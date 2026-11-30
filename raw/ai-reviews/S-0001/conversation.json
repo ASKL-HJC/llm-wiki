@@ -1,0 +1,1679 @@
+{
+  "messages": [
+    {
+      "content": "[https://arxiv.org/abs/2603.26687v2](https://arxiv.org/abs/2603.26687v2)",
+      "id": "c499c90d-7095-4a4e-ad59-fdaa484e4096",
+      "renderFormat": "markdown",
+      "role": "user"
+    },
+    {
+      "approvedUrls": [
+        "https://experts.cmu.edu/expert/sebastian.scherer/Sebastian-Scherer",
+        "https://scifaro.com/en/abs/learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-stair-like-terrain-2603.26687",
+        "https://arxiv.org/abs/2603.26687v2",
+        "https://www.openai.com",
+        "https://images.openai.com/static-rsc-1/unBbe-_sOldZ1WzGLrVVvkBPtkgDr6mSM3HrqAKGtD2svZ12bT_WHquO-6VPY4UOlSLfnPAGSej2-OAv6lB2P_gu8HOHwI2oTJXZRX1nYFtOGj39StF4dthx1dJynnvF",
+        "https://arxiv.org/html/2603.26687v2?utm_source=chatgpt.com",
+        "https://www.ri.cmu.edu/ri-faculty/sebastian-scherer/",
+        "https://dblp.org/rec/journals/corr/abs-2603-26687.html",
+        "https://www.sutd.edu.sg/profile/cao-muqing/?utm_source=chatgpt.com",
+        "https://images.openai.com/static-rsc-4/XwmUnOiDfGN-WNyXTWsUGBKMXl_c8uL8F12uSXguFZv_EG-q5Ti8Vqjvd2tUjD5tm08t20SH6fU8kIG0E5Jz7p73rnJbavHltFfj-B9Mtn4UxmEZYJwhWNKJbDPBBWErmk-VRz9YalGBSx4EC7Fd6u8a7aRWOhRaK5M7h7P_nSE?purpose=inline",
+        "https://theairlab.org/team/sebastian/",
+        "https://arxiv.org/abs/2303.05075",
+        "https://www.alphaxiv.org/abs/2603.26687",
+        "https://ntu.edu.sg/",
+        "https://engineering.cmu.edu/directory/bios/scherer-sebastian.html",
+        "https://www.ri.cmu.edu/robotics-groups/air-lab/?utm_source=chatgpt.com",
+        "https://sutd.edu.sg/",
+        "https://www.scholarbro.com/p/136879-learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-s",
+        "https://www.linkedin.com/posts/mohamed-morshedy-b209731a2_impressive-innovation-the-double-bee-activity-7193740304963821569-5k_F",
+        "https://images.openai.com/static-rsc-4/tb3x-9azLm8Brpurt0wVhR5o7FT4OtwhWkyBP94RcaY9s36W69GPxvTy4ACgdEsdgLNp07dvWGglDMaHDJVm0Q0lXf373Bicda0uzpq0G_GYvGWz-mQFT0w_e2fu2oSESXWTL91vl6RWlY0vIb3DJXMobxaRy24WvkEvl25USMIi30DzmygwDPYPuJlq_Jvs?purpose=fullsize",
+        "https://www.ri.cmu.edu/research/labs-groups/",
+        "https://arxiv.org/abs/2603.26687",
+        "https://www.cmu.edu/news/experts/sebastian.scherer",
+        "https://arxivlens.com/paperview/viewpdf/learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-stair-like-terrain-2536-56600c68"
+      ],
+      "content": "# DoubleBee｜基于能耗感知强化学习的陆空连续动力协调\n\n论文系统解读 · arXiv:2603.26687v2 · 2026年9月19日修订版\n\n**论文：** \n\n这篇论文与你正在研究的陆空动力连续分配问题高度相关。它不仅研究强化学习控制，还直接比较了**连续动力分配、固定推力分配、规则式模式切换**三种控制策略，并通过真实机器人验证。\n\n## 一、核心工作与创新定位\n\n\n论文要解决的问题是：\n\n> 当陆空机器人遇到台阶时，如何协调地面驱动力与旋翼推力，使机器人能够越障，同时避免不必要的能耗？\n\n传统设计一般通过规则判断进入不同运动模式，例如纯地面行驶、旋翼辅助行驶或飞行。\n\n本文使用一个统一的强化学习策略，根据机器人状态和局部地形信息，直接连续输出轮速、旋翼推力和倾转角度，不需要显式指定当前的运动模式。\n\n其创新并不是提出全新的强化学习算法，而是围绕特定陆空耦合问题，将能耗建模、强化学习控制、接触稳定性与 Sim-to-Real 结合起来。\n\n核心实验结果（v2）\n\n# 27%\n\n相比最佳固定推力基线，平均功率降低约27%\n\n# 8/10\n\n实机连续跨越两个6 cm台阶的成功次数\n\n# 41 → 4\n\n策略观测维度 → 连续动作维度\n\n需要强调：27%是相对固定推力策略的功率改善，并不是相对于所有规则切换策略都节能27%。在某些工况下，规则切换策略的平均功率甚至更低，但越障成功率也更低。\n\n## 二、Introduction：研究问题如何构建\n\n作者的引言采用了清晰的四步递进结构。\n\n1. **应用背景：** 陆空平台在平坦地面上使用车轮节能，在障碍物处使用旋翼提供辅助能力。\n2. **提出矛盾：** 推力太小无法跨越台阶，推力太大增加能耗，还会减小车轮正压力，降低可用牵引力。\n3. **识别研究空白：** 传统模式切换虽然可以设计旋翼辅助行驶模式，但模式内部的动力分配与推力施加时机仍依赖人工规则。\n4. **提出方法：** 通过能耗感知强化学习，在不预设模式的条件下学习车轮、倾转舵机与旋翼之间的连续协调。\n\n我认为论文最有价值的研究表述是：\n\n**台阶跨越不仅是“应该使用地面模式还是飞行模式”的决策问题，更是多种动力源在动态接触过程中的控制分配问题。**\n\n这一表述把研究对象从离散模式决策提升到了连续动力协调，但并不意味着作者提出了通用的陆空统一动力学控制理论。\n\n## 三、系统架构与核心方法\n\n### 3.1 机器人与动力耦合\n\nDoubleBee 是双轮自平衡陆空机器人，配置两个独立驱动轮、两个旋翼以及两个控制旋翼倾角的舵机。\n\n论文首先通过简化力学分析建立旋翼辅助越障的合理性。\n\n车轮跨越台阶所需的近似扭矩为：\n\n\\[\n\\tau_{\\mathrm{req}}\\approx\\frac12(mg-f_p)\\sqrt{2rh-h^2}\n\\]\n\n其中：\n\n- \\(m\\)：机器人质量；\n- \\(f_p\\)：两个旋翼提供的总竖直推力；\n- \\(r\\)：车轮半径；\n- \\(h\\)：台阶高度。\n\n增加旋翼推力可以减少车轮需要承担的载荷，从而减小越障所需扭矩。\n\n但旋翼向上卸载还会减少车轮法向力，影响地面牵引能力，因此推力并非越大越好。\n\n对于该平台，作者估算在6 cm台阶处，约46%机体重量的辅助推力即可使所需车轮扭矩降至电机极限以内。\n\n这一分析主要提供物理直觉，**实际策略并没有显式求解上述力学方程**。\n\n### 3.2 控制架构：一个策略直接控制多个执行器\n\n**机器人观测（41维）**\n\n本体状态 + 执行器状态 + 接触信息 + 局部高度扫描 + 目标位置 + 历史动作\n\n**强化学习策略（TQC）**\n\n单一连续控制策略，无显式陆空模式变量\n\n车轮共模\n\n车轮差模\n\n舵机倾角\n\n旋翼转速\n\n4维连续动作映射至左右车轮、左右倾转舵机和两个旋翼，共6个执行通道\n\n动作定义为：\n\n\\[\n\\mathbf a_t=[a_{\\mathrm{com}}^w,a_{\\mathrm{diff}}^w,a^\\sigma,a^p]^\\top\n\\]\n\n这里有两个值得注意的设计：\n\n首先，左右旋翼共享同一个推力命令、左右倾转舵机也共享同一个角度命令。这降低了训练难度，但限制了差动推力及更复杂的三维机动能力。\n\n其次，策略并不是传统意义上的上层控制分配器，它直接给执行器输出参考命令，因而同时承担了运动控制、姿态平衡和动力协调功能。\n\n从控制层级来看，它更接近**端到端的多执行器联合控制策略**，而不只是给现有控制器输出一个分配系数。\n\n### 3.3 强化学习观测与任务设计\n\n| 模块 | 观测内容 | 维度 |\n|--------|--------|--------|\n| 执行器 | 轮速、舵机倾角、旋翼转速 | 6 |\n| 运动状态 | 机体线速度、角速度、投影重力 | 9 |\n| 接触状态 | 左右轮接触指示 | 2 |\n| 任务指令 | 目标方向、距离等 | 4 |\n| 地形感知 | 4×4局部高度扫描 | 16 |\n| 历史信息 | 上一步动作 | 4 |\n| **总计** |  | **41** |\n\n策略目标是到达指定目标位置，而不是跟踪外部给定的参考轨迹。因此，它可以自主决定接近台阶的速度、接触时刻和推力变化。\n\n局部高度扫描的前向感知范围很短，约0.1 m，说明其重点是接触附近的局部协调，而非长距离地形规划。\n\n### 3.4 奖励函数：物理先验与能耗目标结合\n\n总体奖励结构为：\n\n\\[\nr_t=w_{\\mathrm{task}}r_t^{\\mathrm{task}}\n+w_{\\mathrm{prop}}r_t^{\\mathrm{prop}}\n+w_{\\mathrm{stab}}r_t^{\\mathrm{stab}}\n+w_Ep_t^E+r_t^{\\mathrm{term}}\n\\]\n\n作者设计了五类奖励：\n\n| 奖励类别 | 设计目的 |\n|--------|--------|\n| 任务进度 | 鼓励接近目标、向前运动和爬升 |\n| 旋翼辅助 | 鼓励机器人倾斜时提供支撑、台阶附近提供向上推力 |\n| 姿态稳定 | 防止倾倒及过度倾斜 |\n| 电能惩罚 | 避免不必要的旋翼及车轮能耗 |\n| 终止奖励 | 鼓励快速到达并保持合理姿态 |\n\n其中能耗项最值得借鉴：\n\n\\[\nE_t=\\Delta t\\sum_{i=1}^{2}\n\\left[\nP_{\\mathrm{pwm}}(u_{p,i})\n+\nP_{\\mathrm{rpm}}(\\omega_{w,i}^{\\mathrm{ref}})\n\\right]\n\\]\n\n\\[\np_t^E=\\exp\\left(-\\frac{E_t}{20\\,\\mathrm J}\\right)-1\n\\]\n\n它没有简单地采用动作平方和作为能耗，而是根据电机实验标定得到的功率模型估计电能。\n\n不过，这并不是完整电池能耗模型：它没有显式计入舵机、辅助电子设备的功耗，而且车轮功率由指令转速估计，不能准确反映堵转时的真实电流。\n\n更重要的是，策略不是纯靠能耗奖励自主发现越障行为。它还使用了较强的旋翼辅助奖励，明确鼓励某些物理上合理的动作。\n\n所以，本文属于**物理先验引导的奖励塑形 + 数据驱动控制学习**，不能简单理解为完全自主涌现的动力分配规律。\n\n### 3.5 训练算法及 Sim-to-Real\n\n与常见的 PPO 不同，本文使用 **TQC（Truncated Quantile Critics）**。这是一种基于分布式价值估计的离策略强化学习算法，通过截断高估的回报分位数减轻价值过估计，并通过经验回放提高样本利用率。\n\n| 项目 | 具体设置 |\n|--------|--------|\n| 训练框架 | Isaac Lab |\n| RL算法 | TQC |\n| 并行环境 | 1024 |\n| 策略频率 | 50 Hz |\n| 训练设备 | NVIDIA A100 ×1 |\n| 总采样规模 | 约1.45亿次状态转移 |\n| 训练阶段 | 1900轮预训练 + 4000轮能耗微调 |\n| 地形 | 程序化阶梯，3–8 cm |\n| 真实数据集 | 无独立标注数据集，采用仿真交互数据 |\n\n训练分成两阶段：\n\n**阶段1：学习越障能力**\n\n从平衡策略出发，利用进度、旋翼辅助和稳定性奖励学习台阶攀爬，不加入能耗惩罚\n\n**阶段2：能耗优化微调**\n\n保持越障任务不变，增加电能惩罚，学习更经济的旋翼辅助策略\n\nSim-to-Real 方面采用了：\n\n- CAD 质量与惯量模型、真实执行器的推力和功率标定；\n- 质量、质心、摩擦系数、推力及执行器参数随机化；\n- 20 ms 观测延迟、额外40–80 ms轮速指令延迟；\n- 实机端动作映射、低通滤波及执行器限速。\n\n有一个重要限制：**虽然网络权重直接迁移，但实机部署并非完全不加修改的零样本迁移。** 作者采用了额外的推力映射和指令滤波，实机使用动捕、已知静态地形图，并将差速轮控制量固定为零。\n\n## 四、Results：实验如何论证核心贡献\n\n这是论文中尤其值得学习的部分。作者没有只展示RL成功越障，而是逐步回答三个问题。\n\n### 实验一：连续推力是否优于固定推力？\n\n在相同地形和评价条件下，比较允许动态调节旋翼推力的策略，以及四种固定推力策略。轮速与舵机在所有方案中仍由学习策略控制。\n\n结果显示，在6 cm台阶处，连续策略的平均功率为286 W，最佳固定分配约391 W，且连续策略拥有更高的越障率。\n\n这证明了动态调节推力的价值，而不仅仅是证明旋翼有用。\n\n### 实验二：连续分配是否优于模式切换？\n\n作者进一步设计了根据高度扫描结果切换高低推力的规则基线。\n\n\n\n这一结果揭示了更具体的结论：\n\n**在低难度台阶上，简单规则切换已经足够；随着接触过程更困难，连续推力调节带来的优势才变得明显。**\n\n例如，6 cm台阶下RL策略的成功率为39.8%，两种切换策略为28.8%和25.6%。\n\n但不能说RL在所有方面更优。低推力切换策略平均功率为264 W，低于RL的286 W，只是成功率较低。\n\n这种结果对于你的研究尤其有启发：如果只证明RL比分离式状态机更平滑，而没有构建需要精细连续协调的工况，很难充分体现学习方法的必要性。\n\n### 实验三：能耗权重是否真正发挥作用？\n\n作者改变能耗权重 \\(w_E\\)，在相同初始策略基础上微调。\n\n\n\n论文报告，能耗权重从0增至8时，同等完成一步跨越条件下的平均能量从740 J下降至505 J，但是越障可靠性大幅下降。\n\n这说明能耗奖励确实影响了策略，而不仅仅是装饰性的奖励项；但也说明了一个多目标优化中的典型问题：过分强调节能，可能牺牲任务成功率。\n\n### 实验四：真实机器人验证\n\n\n主要实机测试使用两个高度6 cm、间距40 cm的台阶，得到以下结果：\n\n| 指标 | 结果 |\n|--------|--------|\n| 完成两个台阶 | 8/10 |\n| 平均耗时 | 约2.95 s |\n| 平均功率 | 275 W |\n| 平均能量 | 823 J |\n\n另外，作者分别测试了不等高密集台阶、坡道顶部以及泡沫台阶。部分任务能够完成，但最终稳定直立的成功率低于单纯的越障完成率。\n\n失效主要来自不对称轮地接触导致的航向偏移、卡住后缺少退出重试动作，以及机器人底盘与台阶发生机械干涉。\n\n## 五、团队背景与开源情况\n\n论文v2共有8名作者，涉及 Carnegie Mellon University、Nanyang Technological University、Singapore University of Technology and Design 和德国 THWS。\n\n主要研究背景：\n\n- Sebastian Scherer：CMU Robotics Institute研究教授、AirLab负责人，长期研究野外自主机器人、无人机感知规划与复杂环境自主性，曾领导CMU参与DARPA地下挑战赛相关工作。\n- Muqing Cao：DoubleBee原始平台论文作者之一，现为SUTD研究人员，此前在CMU从事博士后研究。2023年DoubleBee工作获得IROS最佳娱乐与应用类论文奖。\n\n研究基础是2023年的 。本篇论文是在已有硬件平台与动力控制研究基础上增加学习式多执行器协调，而非重新提出机器人构型。\n\n截至本次检索：\n\n- **发表情况：** 能确认的是2026年9月19日的arXiv v2预印本，尚未确认正式期刊或会议录用。\n- **开源情况：** 没有找到可验证的本文完整训练代码仓库，因此无法报告可信的GitHub star数量。\n- **引用情况：** 未获得可靠的实时引用数，不能据此判断引用影响力。\n- **公开评价：** 暂未找到足够有代表性的独立审稿或社区复现评价。\n\n注意，网络上有不少基于2026年3月v1版本的介绍，其中实机任务是8 cm障碍、强调38%功率改善。**这些结果不能与v2的双6 cm台阶实验直接混用。**\n\n## 六、从 T-RO / RA-L 审稿视角评价\n\n按照机器人领域方法与系统验证的标准，我认为本文的优势是问题定义明确、物理机理有支撑、对比实验直接针对核心假设，而且坦诚区分了越障率、能量和稳定到达率。\n\n但仍存在几个比较关键的薄弱点。\n\n| 评价方面 | 判断 |\n|--------|--------|\n| 研究问题 | 强：真实的多动力源耦合与能效权衡 |\n| 算法创新 | 有限：主要采用已有TQC和奖励塑形 |\n| 系统集成 | 较强：执行器标定、仿真和实机闭环完整 |\n| 基线充分性 | 中等：有固定推力和规则切换，但缺少优化型连续分配 |\n| 实验统计 | 有待加强：单次训练、缺少训练随机种子统计 |\n| Sim-to-Real | 有效果，但依赖动捕、地图和部署接口适配 |\n| 泛化能力 | 初步验证，尚不足以支持复杂未知环境的广泛泛化 |\n\n我认为最值得审稿人追问的有三点。\n\n**第一，RL的优势到底来自连续分配，还是奖励塑形带来的某种特定动作模式？** 作者比较了连续RL与离散切换，但没有建立一个基于模型的连续推力优化控制器，例如简单的约束优化分配或MPC。\n\n**第二，能耗模型与真实电气能耗的偏差有多大？** 目前使用指令轮速估计轮驱功率，无法准确反映轮胎打滑、堵转及强接触时的负载变化，这正是越障过程最关键的工况之一。\n\n**第三，实机结果能否推广到真正自主的复杂环境？** 动捕定位、静态地形地图和关闭差速输出使演示环境相对受控，尚未验证完整的自主感知和航向控制闭环。\n\n另外，论文的终止奖励使用姿态与角速度判断稳定到达，但其消融主要是对已有轨迹重新计算成功指标，并没有重新训练去掉该奖励的策略。因此，它证明了**评价指标的重要性**，却没有完全隔离证明该奖励设计对学习质量的改善。\n\n## 七、对你的陆空动力分配研究的启发\n\n这篇论文与你的研究在概念上非常接近，但架构层级不同。\n\n| 对比 | DoubleBee | 你的研究方向 |\n|--------|--------|--------|\n| 平台 | 双轮自平衡+双倾转旋翼 | 涵道式陆空两栖平台 |\n| 学习控制 | RL直接输出执行器命令 | RL调整陆空动力分配 |\n| 控制层级 | 较偏端到端联合控制 | 偏学习增强型分层控制 |\n| 模式切换 | 无显式模式变量 | 目标是避免离散控制器切换 |\n| 任务 | 台阶越障与目标到达 | 轨迹跟踪及陆空协同 |\n| 核心实验指标 | 越障率、功率、能量 | 仍需明确连续性、跟踪精度及效率的评价体系 |\n\n我建议借鉴本文的三个方面。\n\n**1\\. Introduction中的问题重新定义。** 不仅强调状态机切换存在延迟，更需要解释在两种动力源同时作用时，接触条件、执行器约束或控制目标为什么使连续分配成为必要。这里的论证比单纯指出状态机不够平滑更有说服力。\n\n**2\\. 第三章方法论写法。** 该论文先解释任务和物理动机，再给出观测、动作、奖励、训练过程，最后独立讨论执行器模型及实机迁移。你可以借鉴这种逻辑，但应该突出RL分配器与底层稳定控制器的职责边界，这是你与DoubleBee的重要区别。\n\n**3\\. 实验基线和指标设计。** 本文最值得借鉴的是先比较固定分配，再比较规则式模式切换，最后通过能耗权重消融回答优化目标是否有效。对于你的平台，尤其值得构建一个**非学习的连续分配基线**，从而证明优势确实来自学习机制，而不只是取消离散切换。\n\n## 八、关于论文写作结构的结论\n\n本文整体结构为：\n\n1. **Introduction：为什么需要连续动力分配？**\n   \n   将陆空模式问题明确为多执行器分配问题。\n2. **System Overview：为什么在物理上有必要协调？**\n   \n   介绍平台，并用两个简化力学模型解释推力辅助。\n3. **Energy-Aware Policy Learning：具体如何学习协调？**\n   \n   任务、观测、动作、奖励与训练算法。\n4. **Sim-to-Real Transfer：如何解决仿真与硬件差异？**\n   \n   执行器标定、随机化、延迟和部署接口。\n5. **Results and Discussion：是否真的优于传统分配？**\n   \n   固定基线、切换基线、奖励消融、实机与失效分析。\n\n**综合评价：** DoubleBee v2最值得学习的，不是TQC算法，而是围绕“连续动力分配是否必要”建立了相对完整的论证链路：物理需求 → 单一连续策略 → 对照实验 → 可靠性与能耗权衡 → 实机验证。\n\n对于你正在定位的“机器人领域学习增强型控制方法”，本文是非常直接的相关工作，也是一篇值得借鉴实验设计和章节叙事的论文。不过它已经验证了RL连续协调轮驱与旋翼推力的可行性，因此你的创新性论证需要进一步聚焦于**分层控制结构、轨迹跟踪能力、动力分配机制的独立性，以及复杂工况下相对于非学习连续分配的优势**。\n\n---\n\n如果你愿意，我可以：\n\n- 继续阅读论文方法细节\n- 分析论文实验结果与结论\n- 探讨论文未来研究方向和存在问题",
+      "id": "9da08eea-2f7d-481f-8528-082beb54d261",
+      "role": "assistant",
+      "source": {
+        "messageId": "9da08eea-2f7d-481f-8528-082beb54d261",
+        "revision": 1,
+        "markdown": "",
+        "references": [
+          {
+            "approvedUrls": [
+              "https://experts.cmu.edu/expert/sebastian.scherer/Sebastian-Scherer",
+              "https://scifaro.com/en/abs/learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-stair-like-terrain-2603.26687",
+              "https://arxiv.org/abs/2603.26687v2",
+              "https://www.openai.com",
+              "https://images.openai.com/static-rsc-1/unBbe-_sOldZ1WzGLrVVvkBPtkgDr6mSM3HrqAKGtD2svZ12bT_WHquO-6VPY4UOlSLfnPAGSej2-OAv6lB2P_gu8HOHwI2oTJXZRX1nYFtOGj39StF4dthx1dJynnvF",
+              "https://arxiv.org/html/2603.26687v2?utm_source=chatgpt.com",
+              "https://www.ri.cmu.edu/ri-faculty/sebastian-scherer/",
+              "https://dblp.org/rec/journals/corr/abs-2603-26687.html",
+              "https://www.sutd.edu.sg/profile/cao-muqing/?utm_source=chatgpt.com",
+              "https://images.openai.com/static-rsc-4/XwmUnOiDfGN-WNyXTWsUGBKMXl_c8uL8F12uSXguFZv_EG-q5Ti8Vqjvd2tUjD5tm08t20SH6fU8kIG0E5Jz7p73rnJbavHltFfj-B9Mtn4UxmEZYJwhWNKJbDPBBWErmk-VRz9YalGBSx4EC7Fd6u8a7aRWOhRaK5M7h7P_nSE?purpose=inline",
+              "https://theairlab.org/team/sebastian/",
+              "https://arxiv.org/abs/2303.05075",
+              "https://www.alphaxiv.org/abs/2603.26687",
+              "https://ntu.edu.sg/",
+              "https://engineering.cmu.edu/directory/bios/scherer-sebastian.html",
+              "https://www.ri.cmu.edu/robotics-groups/air-lab/?utm_source=chatgpt.com",
+              "https://sutd.edu.sg/",
+              "https://www.scholarbro.com/p/136879-learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-s",
+              "https://www.linkedin.com/posts/mohamed-morshedy-b209731a2_impressive-innovation-the-double-bee-activity-7193740304963821569-5k_F",
+              "https://images.openai.com/static-rsc-4/tb3x-9azLm8Brpurt0wVhR5o7FT4OtwhWkyBP94RcaY9s36W69GPxvTy4ACgdEsdgLNp07dvWGglDMaHDJVm0Q0lXf373Bicda0uzpq0G_GYvGWz-mQFT0w_e2fu2oSESXWTL91vl6RWlY0vIb3DJXMobxaRy24WvkEvl25USMIi30DzmygwDPYPuJlq_Jvs?purpose=fullsize",
+              "https://www.ri.cmu.edu/research/labs-groups/",
+              "https://arxiv.org/abs/2603.26687",
+              "https://www.cmu.edu/news/experts/sebastian.scherer",
+              "https://arxivlens.com/paperview/viewpdf/learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-stair-like-terrain-2536-56600c68"
+            ],
+            "data": {
+              "type": "client_defined_widget",
+              "category": "visualization",
+              "data": {
+                "content": {
+                  "chartType": "line",
+                  "meta": {
+                    "title": "不同控制策略的单台阶跨越率",
+                    "description": "原论文 Table IV，仿真结果。数值为跨越至少一个台阶的比例。"
+                  },
+                  "xKey": "height",
+                  "series": [
+                    {
+                      "dataKey": "learned",
+                      "label": "RL连续推力",
+                      "valueSuffix": "%",
+                      "axisId": "learned"
+                    },
+                    {
+                      "dataKey": "switch31",
+                      "label": "规则切换 0.31",
+                      "valueSuffix": "%",
+                      "axisId": "learned"
+                    },
+                    {
+                      "dataKey": "switch46",
+                      "label": "规则切换 0.46",
+                      "valueSuffix": "%",
+                      "axisId": "learned"
+                    }
+                  ],
+                  "yAxisMin": 0,
+                  "yAxisMax": 80,
+                  "data": [
+                    {
+                      "height": "3 cm",
+                      "learned": 67.3,
+                      "switch31": 70.7,
+                      "switch46": 62.6
+                    },
+                    {
+                      "height": "4 cm",
+                      "learned": 60.1,
+                      "switch31": 60.4,
+                      "switch46": 54.1
+                    },
+                    {
+                      "height": "5 cm",
+                      "learned": 52.6,
+                      "switch31": 39.8,
+                      "switch46": 42.6
+                    },
+                    {
+                      "height": "6 cm",
+                      "learned": 39.8,
+                      "switch31": 28.8,
+                      "switch46": 25.6
+                    },
+                    {
+                      "height": "7 cm",
+                      "learned": 28.1,
+                      "switch31": 15.9,
+                      "switch46": 13.1
+                    }
+                  ],
+                  "formattedData": [
+                    {
+                      "height": "3 cm",
+                      "learned": "67.3%",
+                      "switch31": "70.7%",
+                      "switch46": "62.6%"
+                    },
+                    {
+                      "height": "4 cm",
+                      "learned": "60.1%",
+                      "switch31": "60.4%",
+                      "switch46": "54.1%"
+                    },
+                    {
+                      "height": "5 cm",
+                      "learned": "52.6%",
+                      "switch31": "39.8%",
+                      "switch46": "42.6%"
+                    },
+                    {
+                      "height": "6 cm",
+                      "learned": "39.8%",
+                      "switch31": "28.8%",
+                      "switch46": "25.6%"
+                    },
+                    {
+                      "height": "7 cm",
+                      "learned": "28.1%",
+                      "switch31": "15.9%",
+                      "switch46": "13.1%"
+                    }
+                  ],
+                  "axes": [
+                    {
+                      "id": "learned",
+                      "dimension": "y",
+                      "domain": [
+                        0,
+                        80
+                      ],
+                      "ticks": [
+                        {
+                          "value": 0,
+                          "label": "0%"
+                        },
+                        {
+                          "value": 20,
+                          "label": "20%"
+                        },
+                        {
+                          "value": 40,
+                          "label": "40%"
+                        },
+                        {
+                          "value": 60,
+                          "label": "60%"
+                        },
+                        {
+                          "value": 80,
+                          "label": "80%"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "language": "recharts-json",
+                "widget_type": "charts_widget_v2"
+              },
+              "matched_text": "genui{\"charts_widget_v2\":{\"content\":{\"chartType\":\"line\",\"meta\":{\"title\":\"\\u4e0d\\u540c\\u63a7\\u5236\\u7b56\\u7565\\u7684\\u5355\\u53f0\\u9636\\u8de8\\u8d8a\\u7387\",\"description\":\"\\u539f\\u8bba\\u6587 Table IV\\uff0c\\u4eff\\u771f\\u7ed3\\u679c\\u3002\\u6570\\u503c\\u4e3a\\u8de8\\u8d8a\\u81f3\\u5c11\\u4e00\\u4e2a\\u53f0\\u9636\\u7684\\u6bd4\\u4f8b\\u3002\"},\"xKey\":\"height\",\"series\":[{\"dataKey\":\"learned\",\"label\":\"RL\\u8fde\\u7eed\\u63a8\\u529b\",\"valueSuffix\":\"%\"},{\"dataKey\":\"switch31\",\"label\":\"\\u89c4\\u5219\\u5207\\u6362 0.31\",\"valueSuffix\":\"%\"},{\"dataKey\":\"switch46\",\"label\":\"\\u89c4\\u5219\\u5207\\u6362 0.46\",\"valueSuffix\":\"%\"}],\"yAxisMin\":0,\"yAxisMax\":80,\"data\":[{\"height\":\"3 cm\",\"learned\":67.3,\"switch31\":70.7,\"switch46\":62.6},{\"height\":\"4 cm\",\"learned\":60.1,\"switch31\":60.4,\"switch46\":54.1},{\"height\":\"5 cm\",\"learned\":52.6,\"switch31\":39.8,\"switch46\":42.6},{\"height\":\"6 cm\",\"learned\":39.8,\"switch31\":28.8,\"switch46\":25.6},{\"height\":\"7 cm\",\"learned\":28.1,\"switch31\":15.9,\"switch46\":13.1}]}}}",
+              "start_idx": 4485,
+              "end_idx": 5441,
+              "safe_urls": [],
+              "refs": [],
+              "alt": null,
+              "prompt_text": null
+            },
+            "endIndex": 0,
+            "messageId": "9da08eea-2f7d-481f-8528-082beb54d261",
+            "startIndex": 0,
+            "type": "client_defined_widget",
+            "widgetRefId": "9da08eea-2f7d-481f-8528-082beb54d261:0",
+            "sourceIndex": 0,
+            "isHidden": false
+          },
+          {
+            "approvedUrls": [
+              "https://experts.cmu.edu/expert/sebastian.scherer/Sebastian-Scherer",
+              "https://scifaro.com/en/abs/learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-stair-like-terrain-2603.26687",
+              "https://arxiv.org/abs/2603.26687v2",
+              "https://www.openai.com",
+              "https://images.openai.com/static-rsc-1/unBbe-_sOldZ1WzGLrVVvkBPtkgDr6mSM3HrqAKGtD2svZ12bT_WHquO-6VPY4UOlSLfnPAGSej2-OAv6lB2P_gu8HOHwI2oTJXZRX1nYFtOGj39StF4dthx1dJynnvF",
+              "https://arxiv.org/html/2603.26687v2?utm_source=chatgpt.com",
+              "https://www.ri.cmu.edu/ri-faculty/sebastian-scherer/",
+              "https://dblp.org/rec/journals/corr/abs-2603-26687.html",
+              "https://www.sutd.edu.sg/profile/cao-muqing/?utm_source=chatgpt.com",
+              "https://images.openai.com/static-rsc-4/XwmUnOiDfGN-WNyXTWsUGBKMXl_c8uL8F12uSXguFZv_EG-q5Ti8Vqjvd2tUjD5tm08t20SH6fU8kIG0E5Jz7p73rnJbavHltFfj-B9Mtn4UxmEZYJwhWNKJbDPBBWErmk-VRz9YalGBSx4EC7Fd6u8a7aRWOhRaK5M7h7P_nSE?purpose=inline",
+              "https://theairlab.org/team/sebastian/",
+              "https://arxiv.org/abs/2303.05075",
+              "https://www.alphaxiv.org/abs/2603.26687",
+              "https://ntu.edu.sg/",
+              "https://engineering.cmu.edu/directory/bios/scherer-sebastian.html",
+              "https://www.ri.cmu.edu/robotics-groups/air-lab/?utm_source=chatgpt.com",
+              "https://sutd.edu.sg/",
+              "https://www.scholarbro.com/p/136879-learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-s",
+              "https://www.linkedin.com/posts/mohamed-morshedy-b209731a2_impressive-innovation-the-double-bee-activity-7193740304963821569-5k_F",
+              "https://images.openai.com/static-rsc-4/tb3x-9azLm8Brpurt0wVhR5o7FT4OtwhWkyBP94RcaY9s36W69GPxvTy4ACgdEsdgLNp07dvWGglDMaHDJVm0Q0lXf373Bicda0uzpq0G_GYvGWz-mQFT0w_e2fu2oSESXWTL91vl6RWlY0vIb3DJXMobxaRy24WvkEvl25USMIi30DzmygwDPYPuJlq_Jvs?purpose=fullsize",
+              "https://www.ri.cmu.edu/research/labs-groups/",
+              "https://arxiv.org/abs/2603.26687",
+              "https://www.cmu.edu/news/experts/sebastian.scherer",
+              "https://arxivlens.com/paperview/viewpdf/learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-stair-like-terrain-2536-56600c68"
+            ],
+            "data": {
+              "type": "client_defined_widget",
+              "category": "visualization",
+              "data": {
+                "content": {
+                  "chartType": "line",
+                  "meta": {
+                    "title": "能耗惩罚与成功率的权衡",
+                    "description": "6 cm单台阶跨越率，原论文 V-C。"
+                  },
+                  "xKey": "weight",
+                  "series": [
+                    {
+                      "dataKey": "success",
+                      "label": "跨越率",
+                      "valueSuffix": "%",
+                      "axisId": "success"
+                    }
+                  ],
+                  "yAxisMin": 0,
+                  "yAxisMax": 60,
+                  "data": [
+                    {
+                      "weight": "0",
+                      "success": 52.6
+                    },
+                    {
+                      "weight": "4",
+                      "success": 39.8
+                    },
+                    {
+                      "weight": "8",
+                      "success": 11.8
+                    }
+                  ],
+                  "formattedData": [
+                    {
+                      "weight": "0",
+                      "success": "52.6%"
+                    },
+                    {
+                      "weight": "4",
+                      "success": "39.8%"
+                    },
+                    {
+                      "weight": "8",
+                      "success": "11.8%"
+                    }
+                  ],
+                  "axes": [
+                    {
+                      "id": "success",
+                      "dimension": "y",
+                      "domain": [
+                        0,
+                        60
+                      ],
+                      "ticks": [
+                        {
+                          "value": 0,
+                          "label": "0%"
+                        },
+                        {
+                          "value": 15,
+                          "label": "15%"
+                        },
+                        {
+                          "value": 30,
+                          "label": "30%"
+                        },
+                        {
+                          "value": 45,
+                          "label": "45%"
+                        },
+                        {
+                          "value": 60,
+                          "label": "60%"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "language": "recharts-json",
+                "widget_type": "charts_widget_v2"
+              },
+              "matched_text": "genui{\"charts_widget_v2\":{\"content\":{\"chartType\":\"line\",\"meta\":{\"title\":\"\\u80fd\\u8017\\u60e9\\u7f5a\\u4e0e\\u6210\\u529f\\u7387\\u7684\\u6743\\u8861\",\"description\":\"6 cm\\u5355\\u53f0\\u9636\\u8de8\\u8d8a\\u7387\\uff0c\\u539f\\u8bba\\u6587 V-C\\u3002\"},\"xKey\":\"weight\",\"series\":[{\"dataKey\":\"success\",\"label\":\"\\u8de8\\u8d8a\\u7387\",\"valueSuffix\":\"%\"}],\"yAxisMin\":0,\"yAxisMax\":60,\"data\":[{\"weight\":\"0\",\"success\":52.6},{\"weight\":\"4\",\"success\":39.8},{\"weight\":\"8\",\"success\":11.8}]}}}",
+              "start_idx": 5733,
+              "end_idx": 6193,
+              "safe_urls": [],
+              "refs": [],
+              "alt": null,
+              "prompt_text": null
+            },
+            "endIndex": 0,
+            "messageId": "9da08eea-2f7d-481f-8528-082beb54d261",
+            "startIndex": 0,
+            "type": "client_defined_widget",
+            "widgetRefId": "9da08eea-2f7d-481f-8528-082beb54d261:1",
+            "sourceIndex": 1,
+            "isHidden": false
+          },
+          {
+            "approvedUrls": [
+              "https://experts.cmu.edu/expert/sebastian.scherer/Sebastian-Scherer",
+              "https://scifaro.com/en/abs/learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-stair-like-terrain-2603.26687",
+              "https://arxiv.org/abs/2603.26687v2",
+              "https://www.openai.com",
+              "https://images.openai.com/static-rsc-1/unBbe-_sOldZ1WzGLrVVvkBPtkgDr6mSM3HrqAKGtD2svZ12bT_WHquO-6VPY4UOlSLfnPAGSej2-OAv6lB2P_gu8HOHwI2oTJXZRX1nYFtOGj39StF4dthx1dJynnvF",
+              "https://arxiv.org/html/2603.26687v2?utm_source=chatgpt.com",
+              "https://www.ri.cmu.edu/ri-faculty/sebastian-scherer/",
+              "https://dblp.org/rec/journals/corr/abs-2603-26687.html",
+              "https://www.sutd.edu.sg/profile/cao-muqing/?utm_source=chatgpt.com",
+              "https://images.openai.com/static-rsc-4/XwmUnOiDfGN-WNyXTWsUGBKMXl_c8uL8F12uSXguFZv_EG-q5Ti8Vqjvd2tUjD5tm08t20SH6fU8kIG0E5Jz7p73rnJbavHltFfj-B9Mtn4UxmEZYJwhWNKJbDPBBWErmk-VRz9YalGBSx4EC7Fd6u8a7aRWOhRaK5M7h7P_nSE?purpose=inline",
+              "https://theairlab.org/team/sebastian/",
+              "https://arxiv.org/abs/2303.05075",
+              "https://www.alphaxiv.org/abs/2603.26687",
+              "https://ntu.edu.sg/",
+              "https://engineering.cmu.edu/directory/bios/scherer-sebastian.html",
+              "https://www.ri.cmu.edu/robotics-groups/air-lab/?utm_source=chatgpt.com",
+              "https://sutd.edu.sg/",
+              "https://www.scholarbro.com/p/136879-learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-s",
+              "https://www.linkedin.com/posts/mohamed-morshedy-b209731a2_impressive-innovation-the-double-bee-activity-7193740304963821569-5k_F",
+              "https://images.openai.com/static-rsc-4/tb3x-9azLm8Brpurt0wVhR5o7FT4OtwhWkyBP94RcaY9s36W69GPxvTy4ACgdEsdgLNp07dvWGglDMaHDJVm0Q0lXf373Bicda0uzpq0G_GYvGWz-mQFT0w_e2fu2oSESXWTL91vl6RWlY0vIb3DJXMobxaRy24WvkEvl25USMIi30DzmygwDPYPuJlq_Jvs?purpose=fullsize",
+              "https://www.ri.cmu.edu/research/labs-groups/",
+              "https://arxiv.org/abs/2603.26687",
+              "https://www.cmu.edu/news/experts/sebastian.scherer",
+              "https://arxivlens.com/paperview/viewpdf/learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-stair-like-terrain-2536-56600c68"
+            ],
+            "data": {
+              "type": "hidden",
+              "matched_text": "",
+              "start_idx": 0,
+              "end_idx": 0,
+              "safe_urls": [
+                "https://arxiv.org/abs/2603.26687v2?utm_source=chatgpt.com",
+                "https://www.linkedin.com/posts/mohamed-morshedy-b209731a2_impressive-innovation-the-double-bee-activity-7193740304963821569-5k_F",
+                "https://images.openai.com/static-rsc-4/tb3x-9azLm8Brpurt0wVhR5o7FT4OtwhWkyBP94RcaY9s36W69GPxvTy4ACgdEsdgLNp07dvWGglDMaHDJVm0Q0lXf373Bicda0uzpq0G_GYvGWz-mQFT0w_e2fu2oSESXWTL91vl6RWlY0vIb3DJXMobxaRy24WvkEvl25USMIi30DzmygwDPYPuJlq_Jvs?purpose=fullsize",
+                "https://images.openai.com/static-rsc-4/XwmUnOiDfGN-WNyXTWsUGBKMXl_c8uL8F12uSXguFZv_EG-q5Ti8Vqjvd2tUjD5tm08t20SH6fU8kIG0E5Jz7p73rnJbavHltFfj-B9Mtn4UxmEZYJwhWNKJbDPBBWErmk-VRz9YalGBSx4EC7Fd6u8a7aRWOhRaK5M7h7P_nSE?purpose=inline",
+                "https://ntu.edu.sg/",
+                "https://sutd.edu.sg/",
+                "https://arxiv.org/abs/2303.05075?utm_source=chatgpt.com",
+                "https://images.openai.com/static-rsc-1/unBbe-_sOldZ1WzGLrVVvkBPtkgDr6mSM3HrqAKGtD2svZ12bT_WHquO-6VPY4UOlSLfnPAGSej2-OAv6lB2P_gu8HOHwI2oTJXZRX1nYFtOGj39StF4dthx1dJynnvF",
+                "https://arxiv.org/html/2603.26687v2?utm_source=chatgpt.com",
+                "https://www.ri.cmu.edu/robotics-groups/air-lab/?utm_source=chatgpt.com",
+                "https://engineering.cmu.edu/directory/bios/scherer-sebastian.html?utm_source=chatgpt.com",
+                "https://www.sutd.edu.sg/profile/cao-muqing/?utm_source=chatgpt.com"
+              ]
+            },
+            "endIndex": 0,
+            "messageId": "9da08eea-2f7d-481f-8528-082beb54d261",
+            "startIndex": 0,
+            "type": "hidden",
+            "widgetRefId": "9da08eea-2f7d-481f-8528-082beb54d261:2",
+            "sourceIndex": 2,
+            "isHidden": true
+          },
+          {
+            "alt": "继续阅读论文方法细节",
+            "approvedUrls": [
+              "https://experts.cmu.edu/expert/sebastian.scherer/Sebastian-Scherer",
+              "https://scifaro.com/en/abs/learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-stair-like-terrain-2603.26687",
+              "https://arxiv.org/abs/2603.26687v2",
+              "https://www.openai.com",
+              "https://images.openai.com/static-rsc-1/unBbe-_sOldZ1WzGLrVVvkBPtkgDr6mSM3HrqAKGtD2svZ12bT_WHquO-6VPY4UOlSLfnPAGSej2-OAv6lB2P_gu8HOHwI2oTJXZRX1nYFtOGj39StF4dthx1dJynnvF",
+              "https://arxiv.org/html/2603.26687v2?utm_source=chatgpt.com",
+              "https://www.ri.cmu.edu/ri-faculty/sebastian-scherer/",
+              "https://dblp.org/rec/journals/corr/abs-2603-26687.html",
+              "https://www.sutd.edu.sg/profile/cao-muqing/?utm_source=chatgpt.com",
+              "https://images.openai.com/static-rsc-4/XwmUnOiDfGN-WNyXTWsUGBKMXl_c8uL8F12uSXguFZv_EG-q5Ti8Vqjvd2tUjD5tm08t20SH6fU8kIG0E5Jz7p73rnJbavHltFfj-B9Mtn4UxmEZYJwhWNKJbDPBBWErmk-VRz9YalGBSx4EC7Fd6u8a7aRWOhRaK5M7h7P_nSE?purpose=inline",
+              "https://theairlab.org/team/sebastian/",
+              "https://arxiv.org/abs/2303.05075",
+              "https://www.alphaxiv.org/abs/2603.26687",
+              "https://ntu.edu.sg/",
+              "https://engineering.cmu.edu/directory/bios/scherer-sebastian.html",
+              "https://www.ri.cmu.edu/robotics-groups/air-lab/?utm_source=chatgpt.com",
+              "https://sutd.edu.sg/",
+              "https://www.scholarbro.com/p/136879-learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-s",
+              "https://www.linkedin.com/posts/mohamed-morshedy-b209731a2_impressive-innovation-the-double-bee-activity-7193740304963821569-5k_F",
+              "https://images.openai.com/static-rsc-4/tb3x-9azLm8Brpurt0wVhR5o7FT4OtwhWkyBP94RcaY9s36W69GPxvTy4ACgdEsdgLNp07dvWGglDMaHDJVm0Q0lXf373Bicda0uzpq0G_GYvGWz-mQFT0w_e2fu2oSESXWTL91vl6RWlY0vIb3DJXMobxaRy24WvkEvl25USMIi30DzmygwDPYPuJlq_Jvs?purpose=fullsize",
+              "https://www.ri.cmu.edu/research/labs-groups/",
+              "https://arxiv.org/abs/2603.26687",
+              "https://www.cmu.edu/news/experts/sebastian.scherer",
+              "https://arxivlens.com/paperview/viewpdf/learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-stair-like-terrain-2536-56600c68"
+            ],
+            "data": {
+              "type": "followup_a",
+              "matched_text": "继续阅读论文方法细节",
+              "start_idx": 12247,
+              "end_idx": 12257,
+              "alt": "继续阅读论文方法细节",
+              "prompt_text": "请继续详细讲解论文中关于强化学习控制算法和训练流程的后续内容，以及如何解决Sim-to-Real问题。",
+              "receiver_followup_intent": "tailored_continuation",
+              "receiver_followup_position": 1,
+              "receiver_followup_section_prefix": "\n\n---\n\n如果你愿意，我可以：\n\n- ",
+              "source": "receiver_followups_tailored",
+              "receiver_followup_treatment": "tailored",
+              "receiver_followup_capability_scope": "logged_out",
+              "receiver_followup_prompt_version": "v1",
+              "receiver_followup_share_surface": "conversation_share",
+              "receiver_followup_dil_answer_code": "function __dilSafe(evaluate,failureValue){try{return evaluate()}catch{return failureValue}}\n\nDIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"title\",{\"size\":\"xl\"},__dilConstants[\"0\"]),__dil.jsx(\"text\",{\"color\":\"secondary\",\"size\":\"sm\"},__dilConstants[\"1\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"2\"]),__dilConstants[\"3\"],__dilSafe(()=>(__dil.jsx(Link,{\"url\":\"https://arxiv.org/abs/2603.26687v2\",\"title\":__dilConstants[\"4\"],\"__resolutionId\":__dilConstants[\"5\"]})),null)),__dil.jsx(\"text\",null,__dilConstants[\"6\"],__dil.jsx(\"bold\",null,__dilConstants[\"7\"]),__dilConstants[\"8\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"9\"]),__dilSafe(()=>(__dil.jsx(AsyncImageGroup,{\"query\":__dilConstants[\"10\"],\"aspectRatio\":\"5:3\",\"layout\":\"carousel\",\"__resolutionId\":__dilConstants[\"11\"]})),null),__dil.jsx(\"text\",null,__dilConstants[\"12\"]),__dil.jsx(\"blockquote\",null,__dil.jsx(\"text\",null,__dilConstants[\"13\"])),__dil.jsx(\"text\",null,__dilConstants[\"14\"]),__dil.jsx(\"text\",null,__dilConstants[\"15\"]),__dil.jsx(\"text\",null,__dilConstants[\"16\"]),__dil.jsx(\"box\",{\"gap\":2},__dil.jsx(\"text\",{\"weight\":\"medium\"},__dilConstants[\"17\"]),__dil.jsx(\"grid\",{\"columns\":3,\"gap\":2},__dil.jsx(\"grid-item\",null,__dil.jsx(\"box\",{\"background\":\"surface-secondary\",\"radius\":\"lg\",\"padding\":3,\"gap\":1},__dil.jsx(\"title\",{\"size\":\"xl\",\"color\":\"default\",\"tabularNums\":true},__dilConstants[\"18\"]),__dil.jsx(\"text\",{\"size\":\"xs\",\"color\":\"secondary\"},__dilConstants[\"19\"]))),__dil.jsx(\"grid-item\",null,__dil.jsx(\"box\",{\"background\":\"surface-secondary\",\"radius\":\"lg\",\"padding\":3,\"gap\":1},__dil.jsx(\"title\",{\"size\":\"xl\",\"color\":\"default\",\"tabularNums\":true},__dilConstants[\"20\"]),__dil.jsx(\"text\",{\"size\":\"xs\",\"color\":\"secondary\"},__dilConstants[\"21\"]))),__dil.jsx(\"grid-item\",null,__dil.jsx(\"box\",{\"background\":\"surface-secondary\",\"radius\":\"lg\",\"padding\":3,\"gap\":1},__dil.jsx(\"title\",{\"size\":\"xl\",\"color\":\"default\",\"tabularNums\":true},__dilConstants[\"22\"]),__dil.jsx(\"text\",{\"size\":\"xs\",\"color\":\"secondary\"},__dilConstants[\"23\"]))))),__dil.jsx(\"text\",null,__dilConstants[\"24\"],__dilSafe(()=>(__dil.jsx(Cite,{\"refs\":__dilConstants[\"25\"],\"__resolutionId\":__dilConstants[\"26\"]})),null)),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"27\"]),__dil.jsx(\"text\",null,__dilConstants[\"28\"]),__dil.jsx(\"list\",{\"marker\":\"number\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"29\"]),__dilConstants[\"30\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"31\"]),__dilConstants[\"32\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"33\"]),__dilConstants[\"34\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"35\"]),__dilConstants[\"36\"]))),__dil.jsx(\"text\",null,__dilConstants[\"37\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"38\"])),__dil.jsx(\"text\",null,__dilConstants[\"39\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"40\"]),__dil.jsx(\"title\",{\"size\":\"md\"},__dilConstants[\"41\"]),__dil.jsx(\"text\",null,__dilConstants[\"42\"]),__dil.jsx(\"text\",null,__dilConstants[\"43\"]),__dil.jsx(\"text\",null,__dilConstants[\"44\"]),__dil.jsx(\"math\",{\"block\":true,\"value\":__dilConstants[\"45\"]}),__dil.jsx(\"text\",null,__dilConstants[\"46\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"math\",{\"value\":__dilConstants[\"47\"]}),__dilConstants[\"48\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"math\",{\"value\":__dilConstants[\"49\"]}),__dilConstants[\"50\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"math\",{\"value\":__dilConstants[\"51\"]}),__dilConstants[\"52\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"math\",{\"value\":__dilConstants[\"53\"]}),__dilConstants[\"54\"]))),__dil.jsx(\"text\",null,__dilConstants[\"55\"]),__dil.jsx(\"text\",null,__dilConstants[\"56\"]),__dil.jsx(\"text\",null,__dilConstants[\"57\"]),__dil.jsx(\"text\",null,__dilConstants[\"58\"],__dil.jsx(\"bold\",null,__dilConstants[\"59\"]),__dilConstants[\"60\"]),__dil.jsx(\"title\",{\"size\":\"md\"},__dilConstants[\"61\"]),__dil.jsx(\"box\",{\"border\":true,\"radius\":\"lg\",\"padding\":3,\"gap\":2},__dil.jsx(\"box\",{\"background\":\"surface-secondary\",\"radius\":\"md\",\"padding\":3,\"align\":\"center\",\"gap\":1},__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"62\"])),__dil.jsx(\"text\",{\"color\":\"secondary\",\"size\":\"xs\",\"textAlign\":\"center\"},__dilConstants[\"63\"])),__dil.jsx(\"row\",{\"justify\":\"center\",\"align\":\"center\",\"gap\":2},__dil.jsx(\"icon\",{\"name\":\"arrow-down\",\"color\":\"secondary\"})),__dil.jsx(\"box\",{\"background\":\"rgba(32,99,175,0.09)\",\"border\":__dilConstants[\"64\"],\"radius\":\"md\",\"padding\":3,\"align\":\"center\",\"gap\":1},__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"65\"])),__dil.jsx(\"text\",{\"size\":\"xs\",\"color\":\"secondary\"},__dilConstants[\"66\"])),__dil.jsx(\"row\",{\"justify\":\"center\"},__dil.jsx(\"icon\",{\"name\":\"arrow-down\",\"color\":\"secondary\"})),__dil.jsx(\"grid\",{\"columns\":4,\"gap\":1},__dilSafe(()=>(([\"车轮共模\",\"车轮差模\",\"舵机倾角\",\"旋翼转速\"]).map((a)=>__dilSafe(()=>(__dil.jsx(\"grid-item\",null,__dil.jsx(\"box\",{\"background\":\"surface-secondary\",\"padding\":2,\"radius\":\"md\",\"align\":\"center\",\"justify\":\"center\",\"minHeight\":\"58px\"},__dilSafe(()=>(__dil.jsx(\"text\",{\"textAlign\":\"center\",\"size\":\"xs\",\"weight\":\"medium\"},a)),null)))),null))),[])),__dil.jsx(\"caption\",{\"textAlign\":\"center\"},__dilConstants[\"67\"])),__dil.jsx(\"text\",null,__dilConstants[\"68\"]),__dil.jsx(\"math\",{\"block\":true,\"value\":__dilConstants[\"69\"]}),__dil.jsx(\"text\",null,__dilConstants[\"70\"]),__dil.jsx(\"text\",null,__dilConstants[\"71\"]),__dil.jsx(\"text\",null,__dilConstants[\"72\"]),__dil.jsx(\"text\",null,__dilConstants[\"73\"],__dil.jsx(\"bold\",null,__dilConstants[\"74\"]),__dilConstants[\"75\"]),__dil.jsx(\"title\",{\"size\":\"md\"},__dilConstants[\"76\"]),__dil.jsx(\"table\",null,__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"77\"])),__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"78\"])),__dil.jsx(\"table-cell\",{\"header\":true,\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"79\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"80\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"81\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"82\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"83\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"84\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"85\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"86\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"87\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"88\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"89\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"90\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"91\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"92\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"93\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"94\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"95\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"96\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"97\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"98\"]))),__dil.jsx(\"table-cell\",null),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"99\"]))))),__dil.jsx(\"text\",null,__dilConstants[\"100\"]),__dil.jsx(\"text\",null,__dilConstants[\"101\"]),__dil.jsx(\"title\",{\"size\":\"md\"},__dilConstants[\"102\"]),__dil.jsx(\"text\",null,__dilConstants[\"103\"]),__dil.jsx(\"math\",{\"block\":true,\"value\":__dilConstants[\"104\"]}),__dil.jsx(\"text\",null,__dilConstants[\"105\"]),__dil.jsx(\"table\",null,__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"106\"])),__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"107\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"108\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"109\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"110\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"111\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"112\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"113\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"114\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"115\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"116\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"117\"])))),__dil.jsx(\"text\",null,__dilConstants[\"118\"]),__dil.jsx(\"math\",{\"block\":true,\"value\":__dilConstants[\"119\"]}),__dil.jsx(\"math\",{\"block\":true,\"value\":__dilConstants[\"120\"]}),__dil.jsx(\"text\",null,__dilConstants[\"121\"]),__dil.jsx(\"text\",null,__dilConstants[\"122\"]),__dil.jsx(\"text\",null,__dilConstants[\"123\"]),__dil.jsx(\"text\",null,__dilConstants[\"124\"],__dil.jsx(\"bold\",null,__dilConstants[\"125\"]),__dilConstants[\"126\"],__dilSafe(()=>(__dil.jsx(Cite,{\"refs\":__dilConstants[\"127\"],\"__resolutionId\":__dilConstants[\"128\"]})),null)),__dil.jsx(\"title\",{\"size\":\"md\"},__dilConstants[\"129\"]),__dil.jsx(\"text\",null,__dilConstants[\"130\"],__dil.jsx(\"bold\",null,__dilConstants[\"131\"]),__dilConstants[\"132\"]),__dil.jsx(\"table\",null,__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"133\"])),__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"134\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"135\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"136\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"137\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"138\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"139\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"140\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"141\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"142\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"143\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"144\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"145\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"146\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"147\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"148\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"149\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"150\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"151\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"152\"])))),__dil.jsx(\"text\",null,__dilConstants[\"153\"]),__dil.jsx(\"box\",{\"gap\":2,\"border\":true,\"radius\":\"lg\",\"padding\":3},__dil.jsx(\"row\",{\"align\":\"center\",\"gap\":3},__dil.jsx(\"box\",{\"background\":\"surface-secondary\",\"radius\":\"lg\",\"padding\":2},__dil.jsx(\"icon\",{\"name\":\"graduation-cap\",\"size\":\"lg\"})),__dil.jsx(\"box\",{\"flex\":\"1\",\"gap\":1},__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"154\"])),__dil.jsx(\"text\",{\"color\":\"secondary\",\"size\":\"sm\"},__dilConstants[\"155\"]))),__dil.jsx(\"row\",{\"justify\":\"center\"},__dil.jsx(\"icon\",{\"name\":\"arrow-down\",\"color\":\"tertiary\"})),__dil.jsx(\"row\",{\"align\":\"center\",\"gap\":3},__dil.jsx(\"box\",{\"background\":\"surface-secondary\",\"radius\":\"lg\",\"padding\":2},__dil.jsx(\"icon\",{\"name\":\"zap\",\"size\":\"lg\"})),__dil.jsx(\"box\",{\"flex\":\"1\",\"gap\":1},__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"156\"])),__dil.jsx(\"text\",{\"color\":\"secondary\",\"size\":\"sm\"},__dilConstants[\"157\"])))),__dil.jsx(\"text\",null,__dilConstants[\"158\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"159\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"160\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"161\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"162\"]))),__dil.jsx(\"text\",null,__dilConstants[\"163\"],__dil.jsx(\"bold\",null,__dilConstants[\"164\"]),__dilConstants[\"165\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"166\"]),__dil.jsx(\"text\",null,__dilConstants[\"167\"]),__dil.jsx(\"title\",{\"size\":\"md\"},__dilConstants[\"168\"]),__dil.jsx(\"text\",null,__dilConstants[\"169\"]),__dil.jsx(\"text\",null,__dilConstants[\"170\"]),__dil.jsx(\"text\",null,__dilConstants[\"171\"]),__dil.jsx(\"title\",{\"size\":\"md\"},__dilConstants[\"172\"]),__dil.jsx(\"text\",null,__dilConstants[\"173\"]),(__dilConstants[\"175\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"174\"]}):__dilConstants[\"175\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"175\"].value}):__dilConstants[\"175\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"175\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"176\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"177\"])),__dil.jsx(\"text\",null,__dilConstants[\"178\"]),__dil.jsx(\"text\",null,__dilConstants[\"179\"]),__dil.jsx(\"text\",null,__dilConstants[\"180\"]),__dil.jsx(\"title\",{\"size\":\"md\"},__dilConstants[\"181\"]),__dil.jsx(\"text\",null,__dilConstants[\"182\"],__dil.jsx(\"math\",{\"value\":__dilConstants[\"183\"]}),__dilConstants[\"184\"]),(__dilConstants[\"186\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:1\",\"invocationId\":__dilConstants[\"185\"]}):__dilConstants[\"186\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:1\",\"value\":__dilConstants[\"186\"].value}):__dilConstants[\"186\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:1\"},__dilConstants[\"186\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"187\"]),__dil.jsx(\"text\",null,__dilConstants[\"188\"]),__dil.jsx(\"title\",{\"size\":\"md\"},__dilConstants[\"189\"]),__dilSafe(()=>(__dil.jsx(AsyncImage,{\"query\":\"DoubleBee two wheeled bicopter climbing steps physical hardware experiment robot\",\"aspectRatio\":\"16:9\",\"__resolutionId\":__dilConstants[\"190\"]})),null),__dil.jsx(\"text\",null,__dilConstants[\"191\"]),__dil.jsx(\"table\",null,__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"192\"])),__dil.jsx(\"table-cell\",{\"header\":true,\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"193\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"194\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"195\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"196\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"197\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"198\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"199\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"200\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"201\"])))),__dil.jsx(\"text\",null,__dilConstants[\"202\"]),__dil.jsx(\"text\",null,__dilConstants[\"203\"],__dilSafe(()=>(__dil.jsx(Cite,{\"refs\":__dilConstants[\"204\"],\"__resolutionId\":__dilConstants[\"205\"]})),null)),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"206\"]),__dil.jsx(\"text\",null,__dilConstants[\"207\"],__dilSafe(()=>(__dil.jsx(Entity,{\"category\":\"organization\",\"value\":__dilConstants[\"208\"],\"__resolutionId\":__dilConstants[\"209\"]})),null),__dilConstants[\"210\"],__dilSafe(()=>(__dil.jsx(Entity,{\"category\":\"organization\",\"value\":__dilConstants[\"211\"],\"__resolutionId\":__dilConstants[\"212\"]})),null),__dilConstants[\"213\"],__dilSafe(()=>(__dil.jsx(Entity,{\"category\":\"organization\",\"value\":__dilConstants[\"214\"],\"__resolutionId\":__dilConstants[\"215\"]})),null),__dilConstants[\"216\"]),__dil.jsx(\"text\",null,__dilConstants[\"217\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilSafe(()=>(__dil.jsx(Entity,{\"category\":\"people\",\"value\":__dilConstants[\"218\"],\"disambig\":\"CMU Robotics Institute professor\",\"__resolutionId\":__dilConstants[\"219\"]})),null),__dilConstants[\"220\"],__dilSafe(()=>(__dil.jsx(Cite,{\"refs\":__dilConstants[\"221\"],\"__resolutionId\":__dilConstants[\"222\"]})),null))),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilSafe(()=>(__dil.jsx(Entity,{\"category\":\"people\",\"value\":__dilConstants[\"223\"],\"disambig\":\"robotics researcher at SUTD\",\"__resolutionId\":__dilConstants[\"224\"]})),null),__dilConstants[\"225\"],__dilSafe(()=>(__dil.jsx(Cite,{\"ref\":\"turn610467search0\",\"__resolutionId\":__dilConstants[\"226\"]})),null)))),__dil.jsx(\"text\",null,__dilConstants[\"227\"],__dilSafe(()=>(__dil.jsx(Link,{\"url\":\"https://arxiv.org/abs/2303.05075\",\"title\":__dilConstants[\"228\"],\"__resolutionId\":__dilConstants[\"229\"]})),null),__dilConstants[\"230\"]),__dil.jsx(\"text\",null,__dilConstants[\"231\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"232\"]),__dilConstants[\"233\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"234\"]),__dilConstants[\"235\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"236\"]),__dilConstants[\"237\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"238\"]),__dilConstants[\"239\"]))),__dil.jsx(\"text\",null,__dilConstants[\"240\"],__dil.jsx(\"bold\",null,__dilConstants[\"241\"])),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"242\"]),__dil.jsx(\"text\",null,__dilConstants[\"243\"]),__dil.jsx(\"text\",null,__dilConstants[\"244\"]),__dil.jsx(\"table\",null,__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"245\"])),__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"246\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"247\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"248\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"249\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"250\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"251\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"252\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"253\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"254\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"255\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"256\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"257\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"258\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"259\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"260\"])))),__dil.jsx(\"text\",null,__dilConstants[\"261\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"262\"]),__dilConstants[\"263\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"264\"]),__dilConstants[\"265\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"266\"]),__dilConstants[\"267\"]),__dil.jsx(\"text\",null,__dilConstants[\"268\"],__dil.jsx(\"bold\",null,__dilConstants[\"269\"]),__dilConstants[\"270\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"271\"]),__dil.jsx(\"text\",null,__dilConstants[\"272\"]),__dil.jsx(\"table\",null,__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"273\"])),__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"274\"])),__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"275\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"276\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"277\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"278\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"279\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"280\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"281\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"282\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"283\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"284\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"285\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"286\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"287\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"288\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"289\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"290\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"291\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"292\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"293\"])))),__dil.jsx(\"text\",null,__dilConstants[\"294\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"295\"]),__dilConstants[\"296\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"297\"]),__dilConstants[\"298\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"299\"]),__dilConstants[\"300\"],__dil.jsx(\"bold\",null,__dilConstants[\"301\"]),__dilConstants[\"302\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"303\"]),__dil.jsx(\"text\",null,__dilConstants[\"304\"]),__dil.jsx(\"box\",{\"border\":true,\"radius\":\"lg\",\"padding\":3,\"gap\":2},__dil.jsx(\"list\",{\"marker\":\"number\",\"connector\":\"solid\",\"gap\":2},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"305\"])),__dil.jsx(\"text\",null,__dilConstants[\"306\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"307\"])),__dil.jsx(\"text\",null,__dilConstants[\"308\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"309\"])),__dil.jsx(\"text\",null,__dilConstants[\"310\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"311\"])),__dil.jsx(\"text\",null,__dilConstants[\"312\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"313\"])),__dil.jsx(\"text\",null,__dilConstants[\"314\"])))),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"315\"]),__dilConstants[\"316\"]),__dil.jsx(\"text\",null,__dilConstants[\"317\"],__dil.jsx(\"bold\",null,__dilConstants[\"318\"]),__dilConstants[\"319\"]));},{\"key\":\"body:0\"}));",
+              "receiver_followup_legacy_dil_footer": "suggestions_v1"
+            },
+            "endIndex": 0,
+            "messageId": "9da08eea-2f7d-481f-8528-082beb54d261",
+            "startIndex": 0,
+            "type": "followup_a",
+            "widgetRefId": "9da08eea-2f7d-481f-8528-082beb54d261:3",
+            "sourceIndex": 3,
+            "isHidden": false
+          },
+          {
+            "alt": "分析论文实验结果与结论",
+            "approvedUrls": [
+              "https://experts.cmu.edu/expert/sebastian.scherer/Sebastian-Scherer",
+              "https://scifaro.com/en/abs/learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-stair-like-terrain-2603.26687",
+              "https://arxiv.org/abs/2603.26687v2",
+              "https://www.openai.com",
+              "https://images.openai.com/static-rsc-1/unBbe-_sOldZ1WzGLrVVvkBPtkgDr6mSM3HrqAKGtD2svZ12bT_WHquO-6VPY4UOlSLfnPAGSej2-OAv6lB2P_gu8HOHwI2oTJXZRX1nYFtOGj39StF4dthx1dJynnvF",
+              "https://arxiv.org/html/2603.26687v2?utm_source=chatgpt.com",
+              "https://www.ri.cmu.edu/ri-faculty/sebastian-scherer/",
+              "https://dblp.org/rec/journals/corr/abs-2603-26687.html",
+              "https://www.sutd.edu.sg/profile/cao-muqing/?utm_source=chatgpt.com",
+              "https://images.openai.com/static-rsc-4/XwmUnOiDfGN-WNyXTWsUGBKMXl_c8uL8F12uSXguFZv_EG-q5Ti8Vqjvd2tUjD5tm08t20SH6fU8kIG0E5Jz7p73rnJbavHltFfj-B9Mtn4UxmEZYJwhWNKJbDPBBWErmk-VRz9YalGBSx4EC7Fd6u8a7aRWOhRaK5M7h7P_nSE?purpose=inline",
+              "https://theairlab.org/team/sebastian/",
+              "https://arxiv.org/abs/2303.05075",
+              "https://www.alphaxiv.org/abs/2603.26687",
+              "https://ntu.edu.sg/",
+              "https://engineering.cmu.edu/directory/bios/scherer-sebastian.html",
+              "https://www.ri.cmu.edu/robotics-groups/air-lab/?utm_source=chatgpt.com",
+              "https://sutd.edu.sg/",
+              "https://www.scholarbro.com/p/136879-learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-s",
+              "https://www.linkedin.com/posts/mohamed-morshedy-b209731a2_impressive-innovation-the-double-bee-activity-7193740304963821569-5k_F",
+              "https://images.openai.com/static-rsc-4/tb3x-9azLm8Brpurt0wVhR5o7FT4OtwhWkyBP94RcaY9s36W69GPxvTy4ACgdEsdgLNp07dvWGglDMaHDJVm0Q0lXf373Bicda0uzpq0G_GYvGWz-mQFT0w_e2fu2oSESXWTL91vl6RWlY0vIb3DJXMobxaRy24WvkEvl25USMIi30DzmygwDPYPuJlq_Jvs?purpose=fullsize",
+              "https://www.ri.cmu.edu/research/labs-groups/",
+              "https://arxiv.org/abs/2603.26687",
+              "https://www.cmu.edu/news/experts/sebastian.scherer",
+              "https://arxivlens.com/paperview/viewpdf/learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-stair-like-terrain-2536-56600c68"
+            ],
+            "data": {
+              "type": "followup_a",
+              "matched_text": "分析论文实验结果与结论",
+              "start_idx": 12260,
+              "end_idx": 12271,
+              "alt": "分析论文实验结果与结论",
+              "prompt_text": "请继续分析论文剩余的实验设计、结果对比和深入讨论内容，尤其是作者对策略性能的客观评价。",
+              "receiver_followup_intent": "tailored_continuation",
+              "receiver_followup_position": 2,
+              "source": "receiver_followups_tailored",
+              "receiver_followup_treatment": "tailored",
+              "receiver_followup_capability_scope": "logged_out",
+              "receiver_followup_prompt_version": "v1",
+              "receiver_followup_share_surface": "conversation_share"
+            },
+            "endIndex": 0,
+            "messageId": "9da08eea-2f7d-481f-8528-082beb54d261",
+            "startIndex": 0,
+            "type": "followup_a",
+            "widgetRefId": "9da08eea-2f7d-481f-8528-082beb54d261:4",
+            "sourceIndex": 4,
+            "isHidden": false
+          },
+          {
+            "alt": "探讨论文未来研究方向和存在问题",
+            "approvedUrls": [
+              "https://experts.cmu.edu/expert/sebastian.scherer/Sebastian-Scherer",
+              "https://scifaro.com/en/abs/learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-stair-like-terrain-2603.26687",
+              "https://arxiv.org/abs/2603.26687v2",
+              "https://www.openai.com",
+              "https://images.openai.com/static-rsc-1/unBbe-_sOldZ1WzGLrVVvkBPtkgDr6mSM3HrqAKGtD2svZ12bT_WHquO-6VPY4UOlSLfnPAGSej2-OAv6lB2P_gu8HOHwI2oTJXZRX1nYFtOGj39StF4dthx1dJynnvF",
+              "https://arxiv.org/html/2603.26687v2?utm_source=chatgpt.com",
+              "https://www.ri.cmu.edu/ri-faculty/sebastian-scherer/",
+              "https://dblp.org/rec/journals/corr/abs-2603-26687.html",
+              "https://www.sutd.edu.sg/profile/cao-muqing/?utm_source=chatgpt.com",
+              "https://images.openai.com/static-rsc-4/XwmUnOiDfGN-WNyXTWsUGBKMXl_c8uL8F12uSXguFZv_EG-q5Ti8Vqjvd2tUjD5tm08t20SH6fU8kIG0E5Jz7p73rnJbavHltFfj-B9Mtn4UxmEZYJwhWNKJbDPBBWErmk-VRz9YalGBSx4EC7Fd6u8a7aRWOhRaK5M7h7P_nSE?purpose=inline",
+              "https://theairlab.org/team/sebastian/",
+              "https://arxiv.org/abs/2303.05075",
+              "https://www.alphaxiv.org/abs/2603.26687",
+              "https://ntu.edu.sg/",
+              "https://engineering.cmu.edu/directory/bios/scherer-sebastian.html",
+              "https://www.ri.cmu.edu/robotics-groups/air-lab/?utm_source=chatgpt.com",
+              "https://sutd.edu.sg/",
+              "https://www.scholarbro.com/p/136879-learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-s",
+              "https://www.linkedin.com/posts/mohamed-morshedy-b209731a2_impressive-innovation-the-double-bee-activity-7193740304963821569-5k_F",
+              "https://images.openai.com/static-rsc-4/tb3x-9azLm8Brpurt0wVhR5o7FT4OtwhWkyBP94RcaY9s36W69GPxvTy4ACgdEsdgLNp07dvWGglDMaHDJVm0Q0lXf373Bicda0uzpq0G_GYvGWz-mQFT0w_e2fu2oSESXWTL91vl6RWlY0vIb3DJXMobxaRy24WvkEvl25USMIi30DzmygwDPYPuJlq_Jvs?purpose=fullsize",
+              "https://www.ri.cmu.edu/research/labs-groups/",
+              "https://arxiv.org/abs/2603.26687",
+              "https://www.cmu.edu/news/experts/sebastian.scherer",
+              "https://arxivlens.com/paperview/viewpdf/learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-stair-like-terrain-2536-56600c68"
+            ],
+            "data": {
+              "type": "followup_a",
+              "matched_text": "探讨论文未来研究方向和存在问题",
+              "start_idx": 12274,
+              "end_idx": 12289,
+              "alt": "探讨论文未来研究方向和存在问题",
+              "prompt_text": "请继续介绍论文作者指出的局限性、未来改进方向及未解决的关键技术挑战。",
+              "receiver_followup_intent": "tailored_continuation",
+              "receiver_followup_position": 3,
+              "source": "receiver_followups_tailored",
+              "receiver_followup_treatment": "tailored",
+              "receiver_followup_capability_scope": "logged_out",
+              "receiver_followup_prompt_version": "v1",
+              "receiver_followup_share_surface": "conversation_share"
+            },
+            "endIndex": 0,
+            "messageId": "9da08eea-2f7d-481f-8528-082beb54d261",
+            "startIndex": 0,
+            "type": "followup_a",
+            "widgetRefId": "9da08eea-2f7d-481f-8528-082beb54d261:5",
+            "sourceIndex": 5,
+            "isHidden": false
+          }
+        ],
+        "dil": {
+          "kind": "dil",
+          "renderer": "dil-v2",
+          "status": "pending",
+          "code": "function __dilSafe(evaluate,failureValue){try{return evaluate()}catch{return failureValue}}\n\nDIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"title\",{\"size\":\"xl\"},__dilConstants[\"0\"]),__dil.jsx(\"text\",{\"color\":\"secondary\",\"size\":\"sm\"},__dilConstants[\"1\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"2\"]),__dilConstants[\"3\"],__dilSafe(()=>(__dil.jsx(Link,{\"url\":\"https://arxiv.org/abs/2603.26687v2\",\"title\":__dilConstants[\"4\"],\"__resolutionId\":__dilConstants[\"5\"]})),null)),__dil.jsx(\"text\",null,__dilConstants[\"6\"],__dil.jsx(\"bold\",null,__dilConstants[\"7\"]),__dilConstants[\"8\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"9\"]),__dilSafe(()=>(__dil.jsx(AsyncImageGroup,{\"query\":__dilConstants[\"10\"],\"aspectRatio\":\"5:3\",\"layout\":\"carousel\",\"__resolutionId\":__dilConstants[\"11\"]})),null),__dil.jsx(\"text\",null,__dilConstants[\"12\"]),__dil.jsx(\"blockquote\",null,__dil.jsx(\"text\",null,__dilConstants[\"13\"])),__dil.jsx(\"text\",null,__dilConstants[\"14\"]),__dil.jsx(\"text\",null,__dilConstants[\"15\"]),__dil.jsx(\"text\",null,__dilConstants[\"16\"]),__dil.jsx(\"box\",{\"gap\":2},__dil.jsx(\"text\",{\"weight\":\"medium\"},__dilConstants[\"17\"]),__dil.jsx(\"grid\",{\"columns\":3,\"gap\":2},__dil.jsx(\"grid-item\",null,__dil.jsx(\"box\",{\"background\":\"surface-secondary\",\"radius\":\"lg\",\"padding\":3,\"gap\":1},__dil.jsx(\"title\",{\"size\":\"xl\",\"color\":\"default\",\"tabularNums\":true},__dilConstants[\"18\"]),__dil.jsx(\"text\",{\"size\":\"xs\",\"color\":\"secondary\"},__dilConstants[\"19\"]))),__dil.jsx(\"grid-item\",null,__dil.jsx(\"box\",{\"background\":\"surface-secondary\",\"radius\":\"lg\",\"padding\":3,\"gap\":1},__dil.jsx(\"title\",{\"size\":\"xl\",\"color\":\"default\",\"tabularNums\":true},__dilConstants[\"20\"]),__dil.jsx(\"text\",{\"size\":\"xs\",\"color\":\"secondary\"},__dilConstants[\"21\"]))),__dil.jsx(\"grid-item\",null,__dil.jsx(\"box\",{\"background\":\"surface-secondary\",\"radius\":\"lg\",\"padding\":3,\"gap\":1},__dil.jsx(\"title\",{\"size\":\"xl\",\"color\":\"default\",\"tabularNums\":true},__dilConstants[\"22\"]),__dil.jsx(\"text\",{\"size\":\"xs\",\"color\":\"secondary\"},__dilConstants[\"23\"]))))),__dil.jsx(\"text\",null,__dilConstants[\"24\"],__dilSafe(()=>(__dil.jsx(Cite,{\"refs\":__dilConstants[\"25\"],\"__resolutionId\":__dilConstants[\"26\"]})),null)),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"27\"]),__dil.jsx(\"text\",null,__dilConstants[\"28\"]),__dil.jsx(\"list\",{\"marker\":\"number\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"29\"]),__dilConstants[\"30\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"31\"]),__dilConstants[\"32\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"33\"]),__dilConstants[\"34\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"35\"]),__dilConstants[\"36\"]))),__dil.jsx(\"text\",null,__dilConstants[\"37\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"38\"])),__dil.jsx(\"text\",null,__dilConstants[\"39\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"40\"]),__dil.jsx(\"title\",{\"size\":\"md\"},__dilConstants[\"41\"]),__dil.jsx(\"text\",null,__dilConstants[\"42\"]),__dil.jsx(\"text\",null,__dilConstants[\"43\"]),__dil.jsx(\"text\",null,__dilConstants[\"44\"]),__dil.jsx(\"math\",{\"block\":true,\"value\":__dilConstants[\"45\"]}),__dil.jsx(\"text\",null,__dilConstants[\"46\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"math\",{\"value\":__dilConstants[\"47\"]}),__dilConstants[\"48\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"math\",{\"value\":__dilConstants[\"49\"]}),__dilConstants[\"50\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"math\",{\"value\":__dilConstants[\"51\"]}),__dilConstants[\"52\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"math\",{\"value\":__dilConstants[\"53\"]}),__dilConstants[\"54\"]))),__dil.jsx(\"text\",null,__dilConstants[\"55\"]),__dil.jsx(\"text\",null,__dilConstants[\"56\"]),__dil.jsx(\"text\",null,__dilConstants[\"57\"]),__dil.jsx(\"text\",null,__dilConstants[\"58\"],__dil.jsx(\"bold\",null,__dilConstants[\"59\"]),__dilConstants[\"60\"]),__dil.jsx(\"title\",{\"size\":\"md\"},__dilConstants[\"61\"]),__dil.jsx(\"box\",{\"border\":true,\"radius\":\"lg\",\"padding\":3,\"gap\":2},__dil.jsx(\"box\",{\"background\":\"surface-secondary\",\"radius\":\"md\",\"padding\":3,\"align\":\"center\",\"gap\":1},__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"62\"])),__dil.jsx(\"text\",{\"color\":\"secondary\",\"size\":\"xs\",\"textAlign\":\"center\"},__dilConstants[\"63\"])),__dil.jsx(\"row\",{\"justify\":\"center\",\"align\":\"center\",\"gap\":2},__dil.jsx(\"icon\",{\"name\":\"arrow-down\",\"color\":\"secondary\"})),__dil.jsx(\"box\",{\"background\":\"rgba(32,99,175,0.09)\",\"border\":__dilConstants[\"64\"],\"radius\":\"md\",\"padding\":3,\"align\":\"center\",\"gap\":1},__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"65\"])),__dil.jsx(\"text\",{\"size\":\"xs\",\"color\":\"secondary\"},__dilConstants[\"66\"])),__dil.jsx(\"row\",{\"justify\":\"center\"},__dil.jsx(\"icon\",{\"name\":\"arrow-down\",\"color\":\"secondary\"})),__dil.jsx(\"grid\",{\"columns\":4,\"gap\":1},__dilSafe(()=>(([\"车轮共模\",\"车轮差模\",\"舵机倾角\",\"旋翼转速\"]).map((a)=>__dilSafe(()=>(__dil.jsx(\"grid-item\",null,__dil.jsx(\"box\",{\"background\":\"surface-secondary\",\"padding\":2,\"radius\":\"md\",\"align\":\"center\",\"justify\":\"center\",\"minHeight\":\"58px\"},__dilSafe(()=>(__dil.jsx(\"text\",{\"textAlign\":\"center\",\"size\":\"xs\",\"weight\":\"medium\"},a)),null)))),null))),[])),__dil.jsx(\"caption\",{\"textAlign\":\"center\"},__dilConstants[\"67\"])),__dil.jsx(\"text\",null,__dilConstants[\"68\"]),__dil.jsx(\"math\",{\"block\":true,\"value\":__dilConstants[\"69\"]}),__dil.jsx(\"text\",null,__dilConstants[\"70\"]),__dil.jsx(\"text\",null,__dilConstants[\"71\"]),__dil.jsx(\"text\",null,__dilConstants[\"72\"]),__dil.jsx(\"text\",null,__dilConstants[\"73\"],__dil.jsx(\"bold\",null,__dilConstants[\"74\"]),__dilConstants[\"75\"]),__dil.jsx(\"title\",{\"size\":\"md\"},__dilConstants[\"76\"]),__dil.jsx(\"table\",null,__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"77\"])),__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"78\"])),__dil.jsx(\"table-cell\",{\"header\":true,\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"79\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"80\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"81\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"82\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"83\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"84\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"85\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"86\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"87\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"88\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"89\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"90\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"91\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"92\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"93\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"94\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"95\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"96\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"97\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"98\"]))),__dil.jsx(\"table-cell\",null),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"99\"]))))),__dil.jsx(\"text\",null,__dilConstants[\"100\"]),__dil.jsx(\"text\",null,__dilConstants[\"101\"]),__dil.jsx(\"title\",{\"size\":\"md\"},__dilConstants[\"102\"]),__dil.jsx(\"text\",null,__dilConstants[\"103\"]),__dil.jsx(\"math\",{\"block\":true,\"value\":__dilConstants[\"104\"]}),__dil.jsx(\"text\",null,__dilConstants[\"105\"]),__dil.jsx(\"table\",null,__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"106\"])),__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"107\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"108\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"109\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"110\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"111\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"112\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"113\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"114\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"115\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"116\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"117\"])))),__dil.jsx(\"text\",null,__dilConstants[\"118\"]),__dil.jsx(\"math\",{\"block\":true,\"value\":__dilConstants[\"119\"]}),__dil.jsx(\"math\",{\"block\":true,\"value\":__dilConstants[\"120\"]}),__dil.jsx(\"text\",null,__dilConstants[\"121\"]),__dil.jsx(\"text\",null,__dilConstants[\"122\"]),__dil.jsx(\"text\",null,__dilConstants[\"123\"]),__dil.jsx(\"text\",null,__dilConstants[\"124\"],__dil.jsx(\"bold\",null,__dilConstants[\"125\"]),__dilConstants[\"126\"],__dilSafe(()=>(__dil.jsx(Cite,{\"refs\":__dilConstants[\"127\"],\"__resolutionId\":__dilConstants[\"128\"]})),null)),__dil.jsx(\"title\",{\"size\":\"md\"},__dilConstants[\"129\"]),__dil.jsx(\"text\",null,__dilConstants[\"130\"],__dil.jsx(\"bold\",null,__dilConstants[\"131\"]),__dilConstants[\"132\"]),__dil.jsx(\"table\",null,__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"133\"])),__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"134\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"135\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"136\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"137\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"138\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"139\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"140\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"141\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"142\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"143\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"144\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"145\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"146\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"147\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"148\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"149\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"150\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"151\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"152\"])))),__dil.jsx(\"text\",null,__dilConstants[\"153\"]),__dil.jsx(\"box\",{\"gap\":2,\"border\":true,\"radius\":\"lg\",\"padding\":3},__dil.jsx(\"row\",{\"align\":\"center\",\"gap\":3},__dil.jsx(\"box\",{\"background\":\"surface-secondary\",\"radius\":\"lg\",\"padding\":2},__dil.jsx(\"icon\",{\"name\":\"graduation-cap\",\"size\":\"lg\"})),__dil.jsx(\"box\",{\"flex\":\"1\",\"gap\":1},__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"154\"])),__dil.jsx(\"text\",{\"color\":\"secondary\",\"size\":\"sm\"},__dilConstants[\"155\"]))),__dil.jsx(\"row\",{\"justify\":\"center\"},__dil.jsx(\"icon\",{\"name\":\"arrow-down\",\"color\":\"tertiary\"})),__dil.jsx(\"row\",{\"align\":\"center\",\"gap\":3},__dil.jsx(\"box\",{\"background\":\"surface-secondary\",\"radius\":\"lg\",\"padding\":2},__dil.jsx(\"icon\",{\"name\":\"zap\",\"size\":\"lg\"})),__dil.jsx(\"box\",{\"flex\":\"1\",\"gap\":1},__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"156\"])),__dil.jsx(\"text\",{\"color\":\"secondary\",\"size\":\"sm\"},__dilConstants[\"157\"])))),__dil.jsx(\"text\",null,__dilConstants[\"158\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"159\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"160\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"161\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"162\"]))),__dil.jsx(\"text\",null,__dilConstants[\"163\"],__dil.jsx(\"bold\",null,__dilConstants[\"164\"]),__dilConstants[\"165\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"166\"]),__dil.jsx(\"text\",null,__dilConstants[\"167\"]),__dil.jsx(\"title\",{\"size\":\"md\"},__dilConstants[\"168\"]),__dil.jsx(\"text\",null,__dilConstants[\"169\"]),__dil.jsx(\"text\",null,__dilConstants[\"170\"]),__dil.jsx(\"text\",null,__dilConstants[\"171\"]),__dil.jsx(\"title\",{\"size\":\"md\"},__dilConstants[\"172\"]),__dil.jsx(\"text\",null,__dilConstants[\"173\"]),(__dilConstants[\"175\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"174\"]}):__dilConstants[\"175\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"175\"].value}):__dilConstants[\"175\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"175\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"176\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"177\"])),__dil.jsx(\"text\",null,__dilConstants[\"178\"]),__dil.jsx(\"text\",null,__dilConstants[\"179\"]),__dil.jsx(\"text\",null,__dilConstants[\"180\"]),__dil.jsx(\"title\",{\"size\":\"md\"},__dilConstants[\"181\"]),__dil.jsx(\"text\",null,__dilConstants[\"182\"],__dil.jsx(\"math\",{\"value\":__dilConstants[\"183\"]}),__dilConstants[\"184\"]),(__dilConstants[\"186\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:1\",\"invocationId\":__dilConstants[\"185\"]}):__dilConstants[\"186\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:1\",\"value\":__dilConstants[\"186\"].value}):__dilConstants[\"186\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:1\"},__dilConstants[\"186\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"187\"]),__dil.jsx(\"text\",null,__dilConstants[\"188\"]),__dil.jsx(\"title\",{\"size\":\"md\"},__dilConstants[\"189\"]),__dilSafe(()=>(__dil.jsx(AsyncImage,{\"query\":\"DoubleBee two wheeled bicopter climbing steps physical hardware experiment robot\",\"aspectRatio\":\"16:9\",\"__resolutionId\":__dilConstants[\"190\"]})),null),__dil.jsx(\"text\",null,__dilConstants[\"191\"]),__dil.jsx(\"table\",null,__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"192\"])),__dil.jsx(\"table-cell\",{\"header\":true,\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"193\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"194\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"195\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"196\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"197\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"198\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"199\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"200\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"201\"])))),__dil.jsx(\"text\",null,__dilConstants[\"202\"]),__dil.jsx(\"text\",null,__dilConstants[\"203\"],__dilSafe(()=>(__dil.jsx(Cite,{\"refs\":__dilConstants[\"204\"],\"__resolutionId\":__dilConstants[\"205\"]})),null)),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"206\"]),__dil.jsx(\"text\",null,__dilConstants[\"207\"],__dilSafe(()=>(__dil.jsx(Entity,{\"category\":\"organization\",\"value\":__dilConstants[\"208\"],\"__resolutionId\":__dilConstants[\"209\"]})),null),__dilConstants[\"210\"],__dilSafe(()=>(__dil.jsx(Entity,{\"category\":\"organization\",\"value\":__dilConstants[\"211\"],\"__resolutionId\":__dilConstants[\"212\"]})),null),__dilConstants[\"213\"],__dilSafe(()=>(__dil.jsx(Entity,{\"category\":\"organization\",\"value\":__dilConstants[\"214\"],\"__resolutionId\":__dilConstants[\"215\"]})),null),__dilConstants[\"216\"]),__dil.jsx(\"text\",null,__dilConstants[\"217\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilSafe(()=>(__dil.jsx(Entity,{\"category\":\"people\",\"value\":__dilConstants[\"218\"],\"disambig\":\"CMU Robotics Institute professor\",\"__resolutionId\":__dilConstants[\"219\"]})),null),__dilConstants[\"220\"],__dilSafe(()=>(__dil.jsx(Cite,{\"refs\":__dilConstants[\"221\"],\"__resolutionId\":__dilConstants[\"222\"]})),null))),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilSafe(()=>(__dil.jsx(Entity,{\"category\":\"people\",\"value\":__dilConstants[\"223\"],\"disambig\":\"robotics researcher at SUTD\",\"__resolutionId\":__dilConstants[\"224\"]})),null),__dilConstants[\"225\"],__dilSafe(()=>(__dil.jsx(Cite,{\"ref\":\"turn610467search0\",\"__resolutionId\":__dilConstants[\"226\"]})),null)))),__dil.jsx(\"text\",null,__dilConstants[\"227\"],__dilSafe(()=>(__dil.jsx(Link,{\"url\":\"https://arxiv.org/abs/2303.05075\",\"title\":__dilConstants[\"228\"],\"__resolutionId\":__dilConstants[\"229\"]})),null),__dilConstants[\"230\"]),__dil.jsx(\"text\",null,__dilConstants[\"231\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"232\"]),__dilConstants[\"233\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"234\"]),__dilConstants[\"235\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"236\"]),__dilConstants[\"237\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"238\"]),__dilConstants[\"239\"]))),__dil.jsx(\"text\",null,__dilConstants[\"240\"],__dil.jsx(\"bold\",null,__dilConstants[\"241\"])),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"242\"]),__dil.jsx(\"text\",null,__dilConstants[\"243\"]),__dil.jsx(\"text\",null,__dilConstants[\"244\"]),__dil.jsx(\"table\",null,__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"245\"])),__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"246\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"247\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"248\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"249\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"250\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"251\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"252\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"253\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"254\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"255\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"256\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"257\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"258\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"259\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"260\"])))),__dil.jsx(\"text\",null,__dilConstants[\"261\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"262\"]),__dilConstants[\"263\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"264\"]),__dilConstants[\"265\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"266\"]),__dilConstants[\"267\"]),__dil.jsx(\"text\",null,__dilConstants[\"268\"],__dil.jsx(\"bold\",null,__dilConstants[\"269\"]),__dilConstants[\"270\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"271\"]),__dil.jsx(\"text\",null,__dilConstants[\"272\"]),__dil.jsx(\"table\",null,__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"273\"])),__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"274\"])),__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"275\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"276\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"277\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"278\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"279\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"280\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"281\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"282\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"283\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"284\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"285\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"286\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"287\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"288\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"289\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"290\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"291\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"292\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"293\"])))),__dil.jsx(\"text\",null,__dilConstants[\"294\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"295\"]),__dilConstants[\"296\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"297\"]),__dilConstants[\"298\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"299\"]),__dilConstants[\"300\"],__dil.jsx(\"bold\",null,__dilConstants[\"301\"]),__dilConstants[\"302\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"303\"]),__dil.jsx(\"text\",null,__dilConstants[\"304\"]),__dil.jsx(\"box\",{\"border\":true,\"radius\":\"lg\",\"padding\":3,\"gap\":2},__dil.jsx(\"list\",{\"marker\":\"number\",\"connector\":\"solid\",\"gap\":2},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"305\"])),__dil.jsx(\"text\",null,__dilConstants[\"306\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"307\"])),__dil.jsx(\"text\",null,__dilConstants[\"308\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"309\"])),__dil.jsx(\"text\",null,__dilConstants[\"310\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"311\"])),__dil.jsx(\"text\",null,__dilConstants[\"312\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"313\"])),__dil.jsx(\"text\",null,__dilConstants[\"314\"])))),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"315\"]),__dilConstants[\"316\"]),__dil.jsx(\"text\",null,__dilConstants[\"317\"],__dil.jsx(\"bold\",null,__dilConstants[\"318\"]),__dilConstants[\"319\"]),(__dil.jsx(\"col\",{gap:3},__dil.jsx(\"divider\",null),__dil.jsx(\"text\",null,\"\\u5982\\u679c\\u4f60\\u613f\\u610f\\uff0c\\u6211\\u53ef\\u4ee5\\uff1a\"),__dil.jsx(\"list\",null,__dil.jsx(\"list-item\",null,__dil.jsx(\"pressable\",{inline:true,onClick:()=>GenUI.issueNewTurn(\"\\u8bf7\\u7ee7\\u7eed\\u8be6\\u7ec6\\u8bb2\\u89e3\\u8bba\\u6587\\u4e2d\\u5173\\u4e8e\\u5f3a\\u5316\\u5b66\\u4e60\\u63a7\\u5236\\u7b97\\u6cd5\\u548c\\u8bad\\u7ec3\\u6d41\\u7a0b\\u7684\\u540e\\u7eed\\u5185\\u5bb9\\uff0c\\u4ee5\\u53ca\\u5982\\u4f55\\u89e3\\u51b3Sim-to-Real\\u95ee\\u9898\\u3002\")},__dil.jsx(\"text\",{inline:true,underline:\"dotted\"},\"\\u7ee7\\u7eed\\u9605\\u8bfb\\u8bba\\u6587\\u65b9\\u6cd5\\u7ec6\\u8282\"))),__dil.jsx(\"list-item\",null,__dil.jsx(\"pressable\",{inline:true,onClick:()=>GenUI.issueNewTurn(\"\\u8bf7\\u7ee7\\u7eed\\u5206\\u6790\\u8bba\\u6587\\u5269\\u4f59\\u7684\\u5b9e\\u9a8c\\u8bbe\\u8ba1\\u3001\\u7ed3\\u679c\\u5bf9\\u6bd4\\u548c\\u6df1\\u5165\\u8ba8\\u8bba\\u5185\\u5bb9\\uff0c\\u5c24\\u5176\\u662f\\u4f5c\\u8005\\u5bf9\\u7b56\\u7565\\u6027\\u80fd\\u7684\\u5ba2\\u89c2\\u8bc4\\u4ef7\\u3002\")},__dil.jsx(\"text\",{inline:true,underline:\"dotted\"},\"\\u5206\\u6790\\u8bba\\u6587\\u5b9e\\u9a8c\\u7ed3\\u679c\\u4e0e\\u7ed3\\u8bba\"))),__dil.jsx(\"list-item\",null,__dil.jsx(\"pressable\",{inline:true,onClick:()=>GenUI.issueNewTurn(\"\\u8bf7\\u7ee7\\u7eed\\u4ecb\\u7ecd\\u8bba\\u6587\\u4f5c\\u8005\\u6307\\u51fa\\u7684\\u5c40\\u9650\\u6027\\u3001\\u672a\\u6765\\u6539\\u8fdb\\u65b9\\u5411\\u53ca\\u672a\\u89e3\\u51b3\\u7684\\u5173\\u952e\\u6280\\u672f\\u6311\\u6218\\u3002\")},__dil.jsx(\"text\",{inline:true,underline:\"dotted\"},\"\\u63a2\\u8ba8\\u8bba\\u6587\\u672a\\u6765\\u7814\\u7a76\\u65b9\\u5411\\u548c\\u5b58\\u5728\\u95ee\\u9898\")))))));},{\"key\":\"body:0\"}));",
+          "constants": {
+            "0": "DoubleBee｜基于能耗感知强化学习的陆空连续动力协调",
+            "1": "论文系统解读 · arXiv:2603.26687v2 · 2026年9月19日修订版",
+            "2": "论文：",
+            "3": " ",
+            "4": "Learning Energy-Efficient Air–Ground Actuation for Hybrid Robots on Stair-Like Terrain",
+            "5": "25bfac6e-fbcd-5e68-a028-1e13eb99de53",
+            "6": "这篇论文与你正在研究的陆空动力连续分配问题高度相关。它不仅研究强化学习控制，还直接比较了",
+            "7": "连续动力分配、固定推力分配、规则式模式切换",
+            "8": "三种控制策略，并通过真实机器人验证。",
+            "9": "一、核心工作与创新定位",
+            "10": [
+              "DoubleBee hybrid aerial ground robot stair climbing Jiaxing Li Muqing Cao 2026",
+              "Learning Energy Efficient Air Ground Actuation DoubleBee stair like terrain robot figure"
+            ],
+            "11": "c8e367b0-97a6-51dd-a826-8a6881acf55d",
+            "12": "论文要解决的问题是：",
+            "13": "当陆空机器人遇到台阶时，如何协调地面驱动力与旋翼推力，使机器人能够越障，同时避免不必要的能耗？",
+            "14": "传统设计一般通过规则判断进入不同运动模式，例如纯地面行驶、旋翼辅助行驶或飞行。",
+            "15": "本文使用一个统一的强化学习策略，根据机器人状态和局部地形信息，直接连续输出轮速、旋翼推力和倾转角度，不需要显式指定当前的运动模式。",
+            "16": "其创新并不是提出全新的强化学习算法，而是围绕特定陆空耦合问题，将能耗建模、强化学习控制、接触稳定性与 Sim-to-Real 结合起来。",
+            "17": "核心实验结果（v2）",
+            "18": "27%",
+            "19": "相比最佳固定推力基线，平均功率降低约27%",
+            "20": "8/10",
+            "21": "实机连续跨越两个6 cm台阶的成功次数",
+            "22": "41 → 4",
+            "23": "策略观测维度 → 连续动作维度",
+            "24": "需要强调：27%是相对固定推力策略的功率改善，并不是相对于所有规则切换策略都节能27%。在某些工况下，规则切换策略的平均功率甚至更低，但越障成功率也更低。",
+            "25": [
+              "turn672696view0",
+              "turn672696view1"
+            ],
+            "26": "624eac0f-78cb-533b-95ff-98c4c916401a",
+            "27": "二、Introduction：研究问题如何构建",
+            "28": "作者的引言采用了清晰的四步递进结构。",
+            "29": "应用背景：",
+            "30": " 陆空平台在平坦地面上使用车轮节能，在障碍物处使用旋翼提供辅助能力。",
+            "31": "提出矛盾：",
+            "32": " 推力太小无法跨越台阶，推力太大增加能耗，还会减小车轮正压力，降低可用牵引力。",
+            "33": "识别研究空白：",
+            "34": " 传统模式切换虽然可以设计旋翼辅助行驶模式，但模式内部的动力分配与推力施加时机仍依赖人工规则。",
+            "35": "提出方法：",
+            "36": " 通过能耗感知强化学习，在不预设模式的条件下学习车轮、倾转舵机与旋翼之间的连续协调。",
+            "37": "我认为论文最有价值的研究表述是：",
+            "38": "台阶跨越不仅是“应该使用地面模式还是飞行模式”的决策问题，更是多种动力源在动态接触过程中的控制分配问题。",
+            "39": "这一表述把研究对象从离散模式决策提升到了连续动力协调，但并不意味着作者提出了通用的陆空统一动力学控制理论。",
+            "40": "三、系统架构与核心方法",
+            "41": "3.1 机器人与动力耦合",
+            "42": "DoubleBee 是双轮自平衡陆空机器人，配置两个独立驱动轮、两个旋翼以及两个控制旋翼倾角的舵机。",
+            "43": "论文首先通过简化力学分析建立旋翼辅助越障的合理性。",
+            "44": "车轮跨越台阶所需的近似扭矩为：",
+            "45": "\\tau_{\\mathrm{req}}\\approx\\frac12(mg-f_p)\\sqrt{2rh-h^2}",
+            "46": "其中：",
+            "47": "m",
+            "48": "：机器人质量；",
+            "49": "f_p",
+            "50": "：两个旋翼提供的总竖直推力；",
+            "51": "r",
+            "52": "：车轮半径；",
+            "53": "h",
+            "54": "：台阶高度。",
+            "55": "增加旋翼推力可以减少车轮需要承担的载荷，从而减小越障所需扭矩。",
+            "56": "但旋翼向上卸载还会减少车轮法向力，影响地面牵引能力，因此推力并非越大越好。",
+            "57": "对于该平台，作者估算在6 cm台阶处，约46%机体重量的辅助推力即可使所需车轮扭矩降至电机极限以内。",
+            "58": "这一分析主要提供物理直觉，",
+            "59": "实际策略并没有显式求解上述力学方程",
+            "60": "。",
+            "61": "3.2 控制架构：一个策略直接控制多个执行器",
+            "62": "机器人观测（41维）",
+            "63": "本体状态 + 执行器状态 + 接触信息 + 局部高度扫描 + 目标位置 + 历史动作",
+            "64": {
+              "size": 1,
+              "color": "rgba(32,99,175,0.28)"
+            },
+            "65": "强化学习策略（TQC）",
+            "66": "单一连续控制策略，无显式陆空模式变量",
+            "67": "4维连续动作映射至左右车轮、左右倾转舵机和两个旋翼，共6个执行通道",
+            "68": "动作定义为：",
+            "69": "\\mathbf a_t=[a_{\\mathrm{com}}^w,a_{\\mathrm{diff}}^w,a^\\sigma,a^p]^\\top",
+            "70": "这里有两个值得注意的设计：",
+            "71": "首先，左右旋翼共享同一个推力命令、左右倾转舵机也共享同一个角度命令。这降低了训练难度，但限制了差动推力及更复杂的三维机动能力。",
+            "72": "其次，策略并不是传统意义上的上层控制分配器，它直接给执行器输出参考命令，因而同时承担了运动控制、姿态平衡和动力协调功能。",
+            "73": "从控制层级来看，它更接近",
+            "74": "端到端的多执行器联合控制策略",
+            "75": "，而不只是给现有控制器输出一个分配系数。",
+            "76": "3.3 强化学习观测与任务设计",
+            "77": "模块",
+            "78": "观测内容",
+            "79": "维度",
+            "80": "执行器",
+            "81": "轮速、舵机倾角、旋翼转速",
+            "82": "6",
+            "83": "运动状态",
+            "84": "机体线速度、角速度、投影重力",
+            "85": "9",
+            "86": "接触状态",
+            "87": "左右轮接触指示",
+            "88": "2",
+            "89": "任务指令",
+            "90": "目标方向、距离等",
+            "91": "4",
+            "92": "地形感知",
+            "93": "4×4局部高度扫描",
+            "94": "16",
+            "95": "历史信息",
+            "96": "上一步动作",
+            "97": "4",
+            "98": "总计",
+            "99": "41",
+            "100": "策略目标是到达指定目标位置，而不是跟踪外部给定的参考轨迹。因此，它可以自主决定接近台阶的速度、接触时刻和推力变化。",
+            "101": "局部高度扫描的前向感知范围很短，约0.1 m，说明其重点是接触附近的局部协调，而非长距离地形规划。",
+            "102": "3.4 奖励函数：物理先验与能耗目标结合",
+            "103": "总体奖励结构为：",
+            "104": "r_t=w_{\\mathrm{task}}r_t^{\\mathrm{task}}\n+w_{\\mathrm{prop}}r_t^{\\mathrm{prop}}\n+w_{\\mathrm{stab}}r_t^{\\mathrm{stab}}\n+w_Ep_t^E+r_t^{\\mathrm{term}}",
+            "105": "作者设计了五类奖励：",
+            "106": "奖励类别",
+            "107": "设计目的",
+            "108": "任务进度",
+            "109": "鼓励接近目标、向前运动和爬升",
+            "110": "旋翼辅助",
+            "111": "鼓励机器人倾斜时提供支撑、台阶附近提供向上推力",
+            "112": "姿态稳定",
+            "113": "防止倾倒及过度倾斜",
+            "114": "电能惩罚",
+            "115": "避免不必要的旋翼及车轮能耗",
+            "116": "终止奖励",
+            "117": "鼓励快速到达并保持合理姿态",
+            "118": "其中能耗项最值得借鉴：",
+            "119": "E_t=\\Delta t\\sum_{i=1}^{2}\n\\left[\nP_{\\mathrm{pwm}}(u_{p,i})\n+\nP_{\\mathrm{rpm}}(\\omega_{w,i}^{\\mathrm{ref}})\n\\right]",
+            "120": "p_t^E=\\exp\\left(-\\frac{E_t}{20\\,\\mathrm J}\\right)-1",
+            "121": "它没有简单地采用动作平方和作为能耗，而是根据电机实验标定得到的功率模型估计电能。",
+            "122": "不过，这并不是完整电池能耗模型：它没有显式计入舵机、辅助电子设备的功耗，而且车轮功率由指令转速估计，不能准确反映堵转时的真实电流。",
+            "123": "更重要的是，策略不是纯靠能耗奖励自主发现越障行为。它还使用了较强的旋翼辅助奖励，明确鼓励某些物理上合理的动作。",
+            "124": "所以，本文属于",
+            "125": "物理先验引导的奖励塑形 + 数据驱动控制学习",
+            "126": "，不能简单理解为完全自主涌现的动力分配规律。",
+            "127": [
+              "turn672696view1",
+              "turn164463view0"
+            ],
+            "128": "942d2c4a-6ecd-545a-a687-b8420b25b9e3",
+            "129": "3.5 训练算法及 Sim-to-Real",
+            "130": "与常见的 PPO 不同，本文使用 ",
+            "131": "TQC（Truncated Quantile Critics）",
+            "132": "。这是一种基于分布式价值估计的离策略强化学习算法，通过截断高估的回报分位数减轻价值过估计，并通过经验回放提高样本利用率。",
+            "133": "项目",
+            "134": "具体设置",
+            "135": "训练框架",
+            "136": "Isaac Lab",
+            "137": "RL算法",
+            "138": "TQC",
+            "139": "并行环境",
+            "140": "1024",
+            "141": "策略频率",
+            "142": "50 Hz",
+            "143": "训练设备",
+            "144": "NVIDIA A100 ×1",
+            "145": "总采样规模",
+            "146": "约1.45亿次状态转移",
+            "147": "训练阶段",
+            "148": "1900轮预训练 + 4000轮能耗微调",
+            "149": "地形",
+            "150": "程序化阶梯，3–8 cm",
+            "151": "真实数据集",
+            "152": "无独立标注数据集，采用仿真交互数据",
+            "153": "训练分成两阶段：",
+            "154": "阶段1：学习越障能力",
+            "155": "从平衡策略出发，利用进度、旋翼辅助和稳定性奖励学习台阶攀爬，不加入能耗惩罚",
+            "156": "阶段2：能耗优化微调",
+            "157": "保持越障任务不变，增加电能惩罚，学习更经济的旋翼辅助策略",
+            "158": "Sim-to-Real 方面采用了：",
+            "159": "CAD 质量与惯量模型、真实执行器的推力和功率标定；",
+            "160": "质量、质心、摩擦系数、推力及执行器参数随机化；",
+            "161": "20 ms 观测延迟、额外40–80 ms轮速指令延迟；",
+            "162": "实机端动作映射、低通滤波及执行器限速。",
+            "163": "有一个重要限制：",
+            "164": "虽然网络权重直接迁移，但实机部署并非完全不加修改的零样本迁移。",
+            "165": " 作者采用了额外的推力映射和指令滤波，实机使用动捕、已知静态地形图，并将差速轮控制量固定为零。",
+            "166": "四、Results：实验如何论证核心贡献",
+            "167": "这是论文中尤其值得学习的部分。作者没有只展示RL成功越障，而是逐步回答三个问题。",
+            "168": "实验一：连续推力是否优于固定推力？",
+            "169": "在相同地形和评价条件下，比较允许动态调节旋翼推力的策略，以及四种固定推力策略。轮速与舵机在所有方案中仍由学习策略控制。",
+            "170": "结果显示，在6 cm台阶处，连续策略的平均功率为286 W，最佳固定分配约391 W，且连续策略拥有更高的越障率。",
+            "171": "这证明了动态调节推力的价值，而不仅仅是证明旋翼有用。",
+            "172": "实验二：连续分配是否优于模式切换？",
+            "173": "作者进一步设计了根据高度扫描结果切换高低推力的规则基线。",
+            "174": "0960ff8e-9d6d-5d95-96d9-0cee151339bf",
+            "175": null,
+            "176": "这一结果揭示了更具体的结论：",
+            "177": "在低难度台阶上，简单规则切换已经足够；随着接触过程更困难，连续推力调节带来的优势才变得明显。",
+            "178": "例如，6 cm台阶下RL策略的成功率为39.8%，两种切换策略为28.8%和25.6%。",
+            "179": "但不能说RL在所有方面更优。低推力切换策略平均功率为264 W，低于RL的286 W，只是成功率较低。",
+            "180": "这种结果对于你的研究尤其有启发：如果只证明RL比分离式状态机更平滑，而没有构建需要精细连续协调的工况，很难充分体现学习方法的必要性。",
+            "181": "实验三：能耗权重是否真正发挥作用？",
+            "182": "作者改变能耗权重 ",
+            "183": "w_E",
+            "184": "，在相同初始策略基础上微调。",
+            "185": "a141511a-15cb-591b-8603-0424882272d2",
+            "186": null,
+            "187": "论文报告，能耗权重从0增至8时，同等完成一步跨越条件下的平均能量从740 J下降至505 J，但是越障可靠性大幅下降。",
+            "188": "这说明能耗奖励确实影响了策略，而不仅仅是装饰性的奖励项；但也说明了一个多目标优化中的典型问题：过分强调节能，可能牺牲任务成功率。",
+            "189": "实验四：真实机器人验证",
+            "190": "a588d0a9-b3f2-5d84-b96a-e7dbc7573701",
+            "191": "主要实机测试使用两个高度6 cm、间距40 cm的台阶，得到以下结果：",
+            "192": "指标",
+            "193": "结果",
+            "194": "完成两个台阶",
+            "195": "8/10",
+            "196": "平均耗时",
+            "197": "约2.95 s",
+            "198": "平均功率",
+            "199": "275 W",
+            "200": "平均能量",
+            "201": "823 J",
+            "202": "另外，作者分别测试了不等高密集台阶、坡道顶部以及泡沫台阶。部分任务能够完成，但最终稳定直立的成功率低于单纯的越障完成率。",
+            "203": "失效主要来自不对称轮地接触导致的航向偏移、卡住后缺少退出重试动作，以及机器人底盘与台阶发生机械干涉。",
+            "204": [
+              "turn164463view0",
+              "turn934261view0"
+            ],
+            "205": "965e8727-dd6e-5984-99ee-d31eb3b63259",
+            "206": "五、团队背景与开源情况",
+            "207": "论文v2共有8名作者，涉及 ",
+            "208": "Carnegie Mellon University",
+            "209": "3ffebd24-1b61-5e95-8b90-4667c80853e6",
+            "210": "、",
+            "211": "Nanyang Technological University",
+            "212": "8b156f63-e995-50c6-9723-932c37fb8cb4",
+            "213": "、",
+            "214": "Singapore University of Technology and Design",
+            "215": "0fc28757-f71e-5bfe-a04f-e3f232ba79fb",
+            "216": " 和德国 THWS。",
+            "217": "主要研究背景：",
+            "218": "Sebastian Scherer",
+            "219": "5212da76-3de1-5bcb-80f1-b7b378478858",
+            "220": "：CMU Robotics Institute研究教授、AirLab负责人，长期研究野外自主机器人、无人机感知规划与复杂环境自主性，曾领导CMU参与DARPA地下挑战赛相关工作。",
+            "221": [
+              "turn610467search1",
+              "turn610467search3"
+            ],
+            "222": "f6f56486-f9e8-5487-bada-8d928fdfc15f",
+            "223": "Muqing Cao",
+            "224": "1bbf6e8f-3c49-5733-af2d-0e07430e50e3",
+            "225": "：DoubleBee原始平台论文作者之一，现为SUTD研究人员，此前在CMU从事博士后研究。2023年DoubleBee工作获得IROS最佳娱乐与应用类论文奖。",
+            "226": "4d343fcd-41df-5b74-81df-63c72367c41d",
+            "227": "研究基础是2023年的 ",
+            "228": "DoubleBee: A Hybrid Aerial-Ground Robot with Two Active Wheels",
+            "229": "dedf923e-efb9-5796-821d-1bd07d4a9183",
+            "230": "。本篇论文是在已有硬件平台与动力控制研究基础上增加学习式多执行器协调，而非重新提出机器人构型。",
+            "231": "截至本次检索：",
+            "232": "发表情况：",
+            "233": " 能确认的是2026年9月19日的arXiv v2预印本，尚未确认正式期刊或会议录用。",
+            "234": "开源情况：",
+            "235": " 没有找到可验证的本文完整训练代码仓库，因此无法报告可信的GitHub star数量。",
+            "236": "引用情况：",
+            "237": " 未获得可靠的实时引用数，不能据此判断引用影响力。",
+            "238": "公开评价：",
+            "239": " 暂未找到足够有代表性的独立审稿或社区复现评价。",
+            "240": "注意，网络上有不少基于2026年3月v1版本的介绍，其中实机任务是8 cm障碍、强调38%功率改善。",
+            "241": "这些结果不能与v2的双6 cm台阶实验直接混用。",
+            "242": "六、从 T-RO / RA-L 审稿视角评价",
+            "243": "按照机器人领域方法与系统验证的标准，我认为本文的优势是问题定义明确、物理机理有支撑、对比实验直接针对核心假设，而且坦诚区分了越障率、能量和稳定到达率。",
+            "244": "但仍存在几个比较关键的薄弱点。",
+            "245": "评价方面",
+            "246": "判断",
+            "247": "研究问题",
+            "248": "强：真实的多动力源耦合与能效权衡",
+            "249": "算法创新",
+            "250": "有限：主要采用已有TQC和奖励塑形",
+            "251": "系统集成",
+            "252": "较强：执行器标定、仿真和实机闭环完整",
+            "253": "基线充分性",
+            "254": "中等：有固定推力和规则切换，但缺少优化型连续分配",
+            "255": "实验统计",
+            "256": "有待加强：单次训练、缺少训练随机种子统计",
+            "257": "Sim-to-Real",
+            "258": "有效果，但依赖动捕、地图和部署接口适配",
+            "259": "泛化能力",
+            "260": "初步验证，尚不足以支持复杂未知环境的广泛泛化",
+            "261": "我认为最值得审稿人追问的有三点。",
+            "262": "第一，RL的优势到底来自连续分配，还是奖励塑形带来的某种特定动作模式？",
+            "263": " 作者比较了连续RL与离散切换，但没有建立一个基于模型的连续推力优化控制器，例如简单的约束优化分配或MPC。",
+            "264": "第二，能耗模型与真实电气能耗的偏差有多大？",
+            "265": " 目前使用指令轮速估计轮驱功率，无法准确反映轮胎打滑、堵转及强接触时的负载变化，这正是越障过程最关键的工况之一。",
+            "266": "第三，实机结果能否推广到真正自主的复杂环境？",
+            "267": " 动捕定位、静态地形地图和关闭差速输出使演示环境相对受控，尚未验证完整的自主感知和航向控制闭环。",
+            "268": "另外，论文的终止奖励使用姿态与角速度判断稳定到达，但其消融主要是对已有轨迹重新计算成功指标，并没有重新训练去掉该奖励的策略。因此，它证明了",
+            "269": "评价指标的重要性",
+            "270": "，却没有完全隔离证明该奖励设计对学习质量的改善。",
+            "271": "七、对你的陆空动力分配研究的启发",
+            "272": "这篇论文与你的研究在概念上非常接近，但架构层级不同。",
+            "273": "对比",
+            "274": "DoubleBee",
+            "275": "你的研究方向",
+            "276": "平台",
+            "277": "双轮自平衡+双倾转旋翼",
+            "278": "涵道式陆空两栖平台",
+            "279": "学习控制",
+            "280": "RL直接输出执行器命令",
+            "281": "RL调整陆空动力分配",
+            "282": "控制层级",
+            "283": "较偏端到端联合控制",
+            "284": "偏学习增强型分层控制",
+            "285": "模式切换",
+            "286": "无显式模式变量",
+            "287": "目标是避免离散控制器切换",
+            "288": "任务",
+            "289": "台阶越障与目标到达",
+            "290": "轨迹跟踪及陆空协同",
+            "291": "核心实验指标",
+            "292": "越障率、功率、能量",
+            "293": "仍需明确连续性、跟踪精度及效率的评价体系",
+            "294": "我建议借鉴本文的三个方面。",
+            "295": "1. Introduction中的问题重新定义。",
+            "296": " 不仅强调状态机切换存在延迟，更需要解释在两种动力源同时作用时，接触条件、执行器约束或控制目标为什么使连续分配成为必要。这里的论证比单纯指出状态机不够平滑更有说服力。",
+            "297": "2. 第三章方法论写法。",
+            "298": " 该论文先解释任务和物理动机，再给出观测、动作、奖励、训练过程，最后独立讨论执行器模型及实机迁移。你可以借鉴这种逻辑，但应该突出RL分配器与底层稳定控制器的职责边界，这是你与DoubleBee的重要区别。",
+            "299": "3. 实验基线和指标设计。",
+            "300": " 本文最值得借鉴的是先比较固定分配，再比较规则式模式切换，最后通过能耗权重消融回答优化目标是否有效。对于你的平台，尤其值得构建一个",
+            "301": "非学习的连续分配基线",
+            "302": "，从而证明优势确实来自学习机制，而不只是取消离散切换。",
+            "303": "八、关于论文写作结构的结论",
+            "304": "本文整体结构为：",
+            "305": "Introduction：为什么需要连续动力分配？",
+            "306": "将陆空模式问题明确为多执行器分配问题。",
+            "307": "System Overview：为什么在物理上有必要协调？",
+            "308": "介绍平台，并用两个简化力学模型解释推力辅助。",
+            "309": "Energy-Aware Policy Learning：具体如何学习协调？",
+            "310": "任务、观测、动作、奖励与训练算法。",
+            "311": "Sim-to-Real Transfer：如何解决仿真与硬件差异？",
+            "312": "执行器标定、随机化、延迟和部署接口。",
+            "313": "Results and Discussion：是否真的优于传统分配？",
+            "314": "固定基线、切换基线、奖励消融、实机与失效分析。",
+            "315": "综合评价：",
+            "316": " DoubleBee v2最值得学习的，不是TQC算法，而是围绕“连续动力分配是否必要”建立了相对完整的论证链路：物理需求 → 单一连续策略 → 对照实验 → 可靠性与能耗权衡 → 实机验证。",
+            "317": "对于你正在定位的“机器人领域学习增强型控制方法”，本文是非常直接的相关工作，也是一篇值得借鉴实验设计和章节叙事的论文。不过它已经验证了RL连续协调轮驱与旋翼推力的可行性，因此你的创新性论证需要进一步聚焦于",
+            "318": "分层控制结构、轨迹跟踪能力、动力分配机制的独立性，以及复杂工况下相对于非学习连续分配的优势",
+            "319": "。"
+          },
+          "appData": {
+            "opGenui": {
+              "componentResults": {
+                "25bfac6e-fbcd-5e68-a028-1e13eb99de53": {
+                  "status": "resolved",
+                  "state": {
+                    "url": "https://arxiv.org/abs/2603.26687v2?utm_source=chatgpt.com",
+                    "title": "Learning Energy-Efficient Air–Ground Actuation for Hybrid Robots on Stair-Like Terrain",
+                    "source_label": "arxiv.org",
+                    "domain": "arxiv.org",
+                    "snippet": null,
+                    "metadata_label": null,
+                    "refid": null,
+                    "title_before_last_word": "Learning Energy-Efficient Air–Ground Actuation for Hybrid Robots on Stair-Like",
+                    "title_last_word": "Terrain"
+                  },
+                  "safe_urls": [
+                    "https://arxiv.org/abs/2603.26687v2?utm_source=chatgpt.com"
+                  ],
+                  "hide_widget_feedback": true,
+                  "componentName": "Link"
+                },
+                "c8e367b0-97a6-51dd-a826-8a6881acf55d": {
+                  "status": "resolved",
+                  "state": {
+                    "layout": "carousel",
+                    "aspect_ratio": "5:3",
+                    "aspect_ratio_width": "5",
+                    "aspect_ratio_height": "3",
+                    "item_height": "140px",
+                    "item_width": "233.33px",
+                    "has_fallback": false,
+                    "is_loading": false,
+                    "is_refresh_pending": false,
+                    "images": [
+                      {
+                        "url": "https://www.linkedin.com/posts/mohamed-morshedy-b209731a2_impressive-innovation-the-double-bee-activity-7193740304963821569-5k_F",
+                        "content_url": "https://images.openai.com/static-rsc-4/tb3x-9azLm8Brpurt0wVhR5o7FT4OtwhWkyBP94RcaY9s36W69GPxvTy4ACgdEsdgLNp07dvWGglDMaHDJVm0Q0lXf373Bicda0uzpq0G_GYvGWz-mQFT0w_e2fu2oSESXWTL91vl6RWlY0vIb3DJXMobxaRy24WvkEvl25USMIi30DzmygwDPYPuJlq_Jvs?purpose=fullsize",
+                        "thumbnail_url": "https://images.openai.com/static-rsc-4/XwmUnOiDfGN-WNyXTWsUGBKMXl_c8uL8F12uSXguFZv_EG-q5Ti8Vqjvd2tUjD5tm08t20SH6fU8kIG0E5Jz7p73rnJbavHltFfj-B9Mtn4UxmEZYJwhWNKJbDPBBWErmk-VRz9YalGBSx4EC7Fd6u8a7aRWOhRaK5M7h7P_nSE?purpose=inline",
+                        "original_content_url": "https://media.licdn.com/dms/image/v2/D5605AQGHpRQ6TQ1lxQ/videocover-high/videocover-high/0/1714552243632?e=2147483647&t=-NdT-5tvRPOnBnXZFUtrzbsA8C41REPZax8DWplEWH4&v=beta",
+                        "save_target": "image",
+                        "title": "Impressive innovation! 🚀 The Double-Bee robot from Nanyang Technological University is a game-changer, combining drone and rover technology to tackle tough terrains with ease. It's fascinating to… | Mohamed Morshedy",
+                        "image_search_query": "Learning Energy Efficient Air Ground Actuation DoubleBee stair like terrain robot figure",
+                        "show_url": true,
+                        "content_size": {
+                          "width": 1280,
+                          "height": 720
+                        },
+                        "thumbnail_size": {
+                          "width": 1280,
+                          "height": 720
+                        },
+                        "thumbnail_crop_info": {
+                          "center_x_percent": 0.1875,
+                          "center_y_percent": 0.12638888888888888
+                        },
+                        "shop_eligible": false
+                      }
+                    ]
+                  },
+                  "safe_urls": [
+                    "https://www.linkedin.com/posts/mohamed-morshedy-b209731a2_impressive-innovation-the-double-bee-activity-7193740304963821569-5k_F",
+                    "https://images.openai.com/static-rsc-4/tb3x-9azLm8Brpurt0wVhR5o7FT4OtwhWkyBP94RcaY9s36W69GPxvTy4ACgdEsdgLNp07dvWGglDMaHDJVm0Q0lXf373Bicda0uzpq0G_GYvGWz-mQFT0w_e2fu2oSESXWTL91vl6RWlY0vIb3DJXMobxaRy24WvkEvl25USMIi30DzmygwDPYPuJlq_Jvs?purpose=fullsize",
+                    "https://images.openai.com/static-rsc-4/XwmUnOiDfGN-WNyXTWsUGBKMXl_c8uL8F12uSXguFZv_EG-q5Ti8Vqjvd2tUjD5tm08t20SH6fU8kIG0E5Jz7p73rnJbavHltFfj-B9Mtn4UxmEZYJwhWNKJbDPBBWErmk-VRz9YalGBSx4EC7Fd6u8a7aRWOhRaK5M7h7P_nSE?purpose=inline"
+                  ],
+                  "hide_widget_feedback": true,
+                  "componentName": "AsyncImageGroup"
+                },
+                "a588d0a9-b3f2-5d84-b96a-e7dbc7573701": {
+                  "status": "resolved",
+                  "state": {
+                    "frame_aspect_ratio": "16:9",
+                    "frame_width": "100%",
+                    "frame_max_width": "100%",
+                    "frame_height": "auto",
+                    "max_height": null,
+                    "presentation": {
+                      "min_width": "0px",
+                      "min_height": null,
+                      "radius": "xl",
+                      "frame": true
+                    },
+                    "has_fallback": false,
+                    "image_fit": "cover",
+                    "is_loading": false,
+                    "images": [
+                      {
+                        "url": "https://www.linkedin.com/posts/mohamed-morshedy-b209731a2_impressive-innovation-the-double-bee-activity-7193740304963821569-5k_F",
+                        "content_url": "https://images.openai.com/static-rsc-4/tb3x-9azLm8Brpurt0wVhR5o7FT4OtwhWkyBP94RcaY9s36W69GPxvTy4ACgdEsdgLNp07dvWGglDMaHDJVm0Q0lXf373Bicda0uzpq0G_GYvGWz-mQFT0w_e2fu2oSESXWTL91vl6RWlY0vIb3DJXMobxaRy24WvkEvl25USMIi30DzmygwDPYPuJlq_Jvs?purpose=fullsize",
+                        "thumbnail_url": "https://images.openai.com/static-rsc-4/XwmUnOiDfGN-WNyXTWsUGBKMXl_c8uL8F12uSXguFZv_EG-q5Ti8Vqjvd2tUjD5tm08t20SH6fU8kIG0E5Jz7p73rnJbavHltFfj-B9Mtn4UxmEZYJwhWNKJbDPBBWErmk-VRz9YalGBSx4EC7Fd6u8a7aRWOhRaK5M7h7P_nSE?purpose=inline",
+                        "original_content_url": "https://media.licdn.com/dms/image/v2/D5605AQGHpRQ6TQ1lxQ/videocover-high/videocover-high/0/1714552243632?e=2147483647&t=-NdT-5tvRPOnBnXZFUtrzbsA8C41REPZax8DWplEWH4&v=beta",
+                        "save_target": "image",
+                        "title": "Impressive innovation! 🚀 The Double-Bee robot from Nanyang Technological University is a game-changer, combining drone and rover technology to tackle tough terrains with ease. It's fascinating to… | Mohamed Morshedy",
+                        "image_search_query": "DoubleBee two wheeled bicopter climbing steps physical hardware experiment robot",
+                        "show_url": true,
+                        "content_size": {
+                          "width": 1280,
+                          "height": 720
+                        },
+                        "thumbnail_size": {
+                          "width": 1280,
+                          "height": 720
+                        },
+                        "thumbnail_crop_info": {
+                          "center_x_percent": 0.1875,
+                          "center_y_percent": 0.12638888888888888
+                        },
+                        "shop_eligible": false
+                      }
+                    ],
+                    "default_on_click_action": null
+                  },
+                  "safe_urls": [
+                    "https://www.linkedin.com/posts/mohamed-morshedy-b209731a2_impressive-innovation-the-double-bee-activity-7193740304963821569-5k_F",
+                    "https://images.openai.com/static-rsc-4/tb3x-9azLm8Brpurt0wVhR5o7FT4OtwhWkyBP94RcaY9s36W69GPxvTy4ACgdEsdgLNp07dvWGglDMaHDJVm0Q0lXf373Bicda0uzpq0G_GYvGWz-mQFT0w_e2fu2oSESXWTL91vl6RWlY0vIb3DJXMobxaRy24WvkEvl25USMIi30DzmygwDPYPuJlq_Jvs?purpose=fullsize",
+                    "https://images.openai.com/static-rsc-4/XwmUnOiDfGN-WNyXTWsUGBKMXl_c8uL8F12uSXguFZv_EG-q5Ti8Vqjvd2tUjD5tm08t20SH6fU8kIG0E5Jz7p73rnJbavHltFfj-B9Mtn4UxmEZYJwhWNKJbDPBBWErmk-VRz9YalGBSx4EC7Fd6u8a7aRWOhRaK5M7h7P_nSE?purpose=inline"
+                  ],
+                  "hide_widget_feedback": true,
+                  "componentName": "AsyncImage"
+                },
+                "3ffebd24-1b61-5e95-8b90-4667c80853e6": {
+                  "status": "resolved",
+                  "state": {
+                    "value": "Carnegie Mellon University",
+                    "action_payload": {
+                      "query": "Carnegie Mellon University",
+                      "category": "organization",
+                      "event_name": "chatgpt_entity_action",
+                      "event_data": {
+                        "action_type": "clicked",
+                        "surface_location": "response",
+                        "entity_affordance": "inline",
+                        "content_reference_type": "entity",
+                        "entity_category": "organization"
+                      }
+                    },
+                    "click_action": {
+                      "handler": "client",
+                      "type": "open_entity_detail",
+                      "payload": {
+                        "query": "Carnegie Mellon University",
+                        "category": "organization",
+                        "event_name": "chatgpt_entity_action",
+                        "event_data": {
+                          "action_type": "clicked",
+                          "surface_location": "response",
+                          "entity_affordance": "inline",
+                          "content_reference_type": "entity",
+                          "entity_category": "organization"
+                        }
+                      }
+                    },
+                    "entity_data": null,
+                    "image_url": null,
+                    "directions_url": null,
+                    "directions_label": "路线",
+                    "website_label": "网站",
+                    "open_status": null,
+                    "view_details_label": "查看 Carnegie Mellon University 的详情"
+                  },
+                  "hide_widget_feedback": true,
+                  "componentName": "Entity"
+                },
+                "8b156f63-e995-50c6-9723-932c37fb8cb4": {
+                  "status": "resolved",
+                  "state": {
+                    "value": "Nanyang Technological University",
+                    "action_payload": {
+                      "query": "Nanyang Technological University",
+                      "category": "organization",
+                      "event_name": "chatgpt_entity_action",
+                      "event_data": {
+                        "action_type": "clicked",
+                        "surface_location": "response",
+                        "entity_affordance": "inline",
+                        "content_reference_type": "entity",
+                        "entity_category": "organization"
+                      },
+                      "extraParams": {
+                        "provider": "canonical-business-profile",
+                        "business_id": "2ea0df0a-4d53-50ad-be2b-36253842b561"
+                      }
+                    },
+                    "click_action": {
+                      "handler": "client",
+                      "type": "open_entity_detail",
+                      "payload": {
+                        "query": "Nanyang Technological University",
+                        "category": "organization",
+                        "event_name": "chatgpt_entity_action",
+                        "event_data": {
+                          "action_type": "clicked",
+                          "surface_location": "response",
+                          "entity_affordance": "inline",
+                          "content_reference_type": "entity",
+                          "entity_category": "organization"
+                        },
+                        "extraParams": {
+                          "provider": "canonical-business-profile",
+                          "business_id": "2ea0df0a-4d53-50ad-be2b-36253842b561"
+                        }
+                      }
+                    },
+                    "entity_data": null,
+                    "canonical_business_profile": {
+                      "canonical_id": "2ea0df0a-4d53-50ad-be2b-36253842b561",
+                      "profile_id": "bizprof_e5971bd74a008194b1cf90977c9b651a",
+                      "revision": 1,
+                      "content_sha256": "0d65e228eee515e02a68acd2749cce92b4a29296e3644c9a280736add85d671a",
+                      "display_name": "Nanyang Technological University",
+                      "kind": "business",
+                      "eligibility_expires_at": 4102444800000000,
+                      "website_url": "https://ntu.edu.sg/",
+                      "logo_url": null,
+                      "description": null,
+                      "delivery_policy": null,
+                      "returns_policy": null,
+                      "categories": []
+                    },
+                    "image_url": null,
+                    "directions_url": null,
+                    "directions_label": "路线",
+                    "website_label": "网站",
+                    "open_status": null,
+                    "view_details_label": "查看 Nanyang Technological University 的详情"
+                  },
+                  "safe_urls": [
+                    "https://ntu.edu.sg/"
+                  ],
+                  "hide_widget_feedback": true,
+                  "componentName": "Entity"
+                },
+                "0fc28757-f71e-5bfe-a04f-e3f232ba79fb": {
+                  "status": "resolved",
+                  "state": {
+                    "value": "Singapore University of Technology and Design",
+                    "action_payload": {
+                      "query": "Singapore University of Technology and Design",
+                      "category": "organization",
+                      "event_name": "chatgpt_entity_action",
+                      "event_data": {
+                        "action_type": "clicked",
+                        "surface_location": "response",
+                        "entity_affordance": "inline",
+                        "content_reference_type": "entity",
+                        "entity_category": "organization"
+                      },
+                      "extraParams": {
+                        "provider": "canonical-business-profile",
+                        "business_id": "c5ac26ae-d630-54d8-b869-60799793dd21"
+                      }
+                    },
+                    "click_action": {
+                      "handler": "client",
+                      "type": "open_entity_detail",
+                      "payload": {
+                        "query": "Singapore University of Technology and Design",
+                        "category": "organization",
+                        "event_name": "chatgpt_entity_action",
+                        "event_data": {
+                          "action_type": "clicked",
+                          "surface_location": "response",
+                          "entity_affordance": "inline",
+                          "content_reference_type": "entity",
+                          "entity_category": "organization"
+                        },
+                        "extraParams": {
+                          "provider": "canonical-business-profile",
+                          "business_id": "c5ac26ae-d630-54d8-b869-60799793dd21"
+                        }
+                      }
+                    },
+                    "entity_data": null,
+                    "canonical_business_profile": {
+                      "canonical_id": "c5ac26ae-d630-54d8-b869-60799793dd21",
+                      "profile_id": "bizprof_02ae2d30a70c81a3a6db45c387dba9b7",
+                      "revision": 1,
+                      "content_sha256": "35a22015d670f53a0a5ddb3c10c0f96409df16075f540ffdb4c8cb295f029684",
+                      "display_name": "Singapore University of Technology and Design",
+                      "kind": "business",
+                      "eligibility_expires_at": 4102444800000000,
+                      "website_url": "https://sutd.edu.sg/",
+                      "logo_url": null,
+                      "description": null,
+                      "delivery_policy": null,
+                      "returns_policy": null,
+                      "categories": []
+                    },
+                    "image_url": null,
+                    "directions_url": null,
+                    "directions_label": "路线",
+                    "website_label": "网站",
+                    "open_status": null,
+                    "view_details_label": "查看 Singapore University of Technology and Design 的详情"
+                  },
+                  "safe_urls": [
+                    "https://sutd.edu.sg/"
+                  ],
+                  "hide_widget_feedback": true,
+                  "componentName": "Entity"
+                },
+                "5212da76-3de1-5bcb-80f1-b7b378478858": {
+                  "status": "resolved",
+                  "state": {
+                    "value": "Sebastian Scherer",
+                    "action_payload": {
+                      "query": "Sebastian Scherer",
+                      "category": "people",
+                      "extraParams": {
+                        "disambiguation": "CMU Robotics Institute professor"
+                      },
+                      "event_name": "chatgpt_entity_action",
+                      "event_data": {
+                        "action_type": "clicked",
+                        "surface_location": "response",
+                        "entity_affordance": "inline",
+                        "content_reference_type": "entity",
+                        "entity_category": "people"
+                      }
+                    },
+                    "click_action": {
+                      "handler": "client",
+                      "type": "open_entity_detail",
+                      "payload": {
+                        "query": "Sebastian Scherer",
+                        "category": "people",
+                        "extraParams": {
+                          "disambiguation": "CMU Robotics Institute professor"
+                        },
+                        "event_name": "chatgpt_entity_action",
+                        "event_data": {
+                          "action_type": "clicked",
+                          "surface_location": "response",
+                          "entity_affordance": "inline",
+                          "content_reference_type": "entity",
+                          "entity_category": "people"
+                        }
+                      }
+                    },
+                    "entity_data": null,
+                    "image_url": null,
+                    "directions_url": null,
+                    "directions_label": "路线",
+                    "website_label": "网站",
+                    "open_status": null,
+                    "view_details_label": "查看 Sebastian Scherer 的详情"
+                  },
+                  "hide_widget_feedback": true,
+                  "componentName": "Entity"
+                },
+                "1bbf6e8f-3c49-5733-af2d-0e07430e50e3": {
+                  "status": "resolved",
+                  "state": {
+                    "value": "Muqing Cao",
+                    "action_payload": {
+                      "query": "Muqing Cao",
+                      "category": "people",
+                      "extraParams": {
+                        "disambiguation": "robotics researcher at SUTD"
+                      },
+                      "event_name": "chatgpt_entity_action",
+                      "event_data": {
+                        "action_type": "clicked",
+                        "surface_location": "response",
+                        "entity_affordance": "inline",
+                        "content_reference_type": "entity",
+                        "entity_category": "people"
+                      }
+                    },
+                    "click_action": {
+                      "handler": "client",
+                      "type": "open_entity_detail",
+                      "payload": {
+                        "query": "Muqing Cao",
+                        "category": "people",
+                        "extraParams": {
+                          "disambiguation": "robotics researcher at SUTD"
+                        },
+                        "event_name": "chatgpt_entity_action",
+                        "event_data": {
+                          "action_type": "clicked",
+                          "surface_location": "response",
+                          "entity_affordance": "inline",
+                          "content_reference_type": "entity",
+                          "entity_category": "people"
+                        }
+                      }
+                    },
+                    "entity_data": null,
+                    "image_url": null,
+                    "directions_url": null,
+                    "directions_label": "路线",
+                    "website_label": "网站",
+                    "open_status": null,
+                    "view_details_label": "查看 Muqing Cao 的详情"
+                  },
+                  "hide_widget_feedback": true,
+                  "componentName": "Entity"
+                },
+                "dedf923e-efb9-5796-821d-1bd07d4a9183": {
+                  "status": "resolved",
+                  "state": {
+                    "url": "https://arxiv.org/abs/2303.05075?utm_source=chatgpt.com",
+                    "title": "DoubleBee: A Hybrid Aerial-Ground Robot with Two Active Wheels",
+                    "source_label": "arxiv.org",
+                    "domain": "arxiv.org",
+                    "snippet": null,
+                    "metadata_label": null,
+                    "refid": null,
+                    "title_before_last_word": "DoubleBee: A Hybrid Aerial-Ground Robot with Two Active",
+                    "title_last_word": "Wheels"
+                  },
+                  "safe_urls": [
+                    "https://arxiv.org/abs/2303.05075?utm_source=chatgpt.com"
+                  ],
+                  "hide_widget_feedback": true,
+                  "componentName": "Link"
+                },
+                "624eac0f-78cb-533b-95ff-98c4c916401a": {
+                  "status": "resolved",
+                  "state": {
+                    "items": [
+                      {
+                        "url": "https://arxiv.org/abs/2603.26687v2?utm_source=chatgpt.com",
+                        "thumbnail_url": "https://images.openai.com/static-rsc-1/unBbe-_sOldZ1WzGLrVVvkBPtkgDr6mSM3HrqAKGtD2svZ12bT_WHquO-6VPY4UOlSLfnPAGSej2-OAv6lB2P_gu8HOHwI2oTJXZRX1nYFtOGj39StF4dthx1dJynnvF",
+                        "ref_id": "turn672696view0",
+                        "refs": [
+                          {
+                            "turn_index": 672696,
+                            "ref_type": "view",
+                            "ref_index": 0
+                          }
+                        ],
+                        "source_label": "arXiv",
+                        "title": "[2603.26687v2] Learning Energy-Efficient Air--Ground Actuation for Hybrid Robots on Stair-Like Terrain",
+                        "snippet": "Total lines: 164",
+                        "pub_timestamp": null,
+                        "metadata_label": null
+                      },
+                      {
+                        "url": "https://arxiv.org/html/2603.26687v2?utm_source=chatgpt.com",
+                        "ref_id": "turn672696view1",
+                        "refs": [
+                          {
+                            "turn_index": 672696,
+                            "ref_type": "view",
+                            "ref_index": 1
+                          }
+                        ],
+                        "source_label": "arXiv",
+                        "title": "Learning Energy-Efficient Air–Ground Actuation for Hybrid Robots on Stair-Like Terrain",
+                        "snippet": "Total lines: 334",
+                        "pub_timestamp": null,
+                        "metadata_label": null
+                      }
+                    ],
+                    "active_index": 0,
+                    "sources_title": "2 个Sources"
+                  },
+                  "safe_urls": [
+                    "https://arxiv.org/abs/2603.26687v2?utm_source=chatgpt.com",
+                    "https://images.openai.com/static-rsc-1/unBbe-_sOldZ1WzGLrVVvkBPtkgDr6mSM3HrqAKGtD2svZ12bT_WHquO-6VPY4UOlSLfnPAGSej2-OAv6lB2P_gu8HOHwI2oTJXZRX1nYFtOGj39StF4dthx1dJynnvF",
+                    "https://arxiv.org/html/2603.26687v2?utm_source=chatgpt.com"
+                  ],
+                  "hide_widget_feedback": true,
+                  "componentName": "Cite"
+                },
+                "942d2c4a-6ecd-545a-a687-b8420b25b9e3": {
+                  "status": "resolved",
+                  "state": {
+                    "items": [
+                      {
+                        "url": "https://arxiv.org/html/2603.26687v2?utm_source=chatgpt.com",
+                        "ref_id": "turn672696view1",
+                        "refs": [
+                          {
+                            "turn_index": 672696,
+                            "ref_type": "view",
+                            "ref_index": 1
+                          }
+                        ],
+                        "source_label": "arXiv",
+                        "title": "Learning Energy-Efficient Air–Ground Actuation for Hybrid Robots on Stair-Like Terrain",
+                        "snippet": "Total lines: 334",
+                        "pub_timestamp": null,
+                        "metadata_label": null
+                      },
+                      {
+                        "url": "https://arxiv.org/html/2603.26687v2?utm_source=chatgpt.com",
+                        "ref_id": "turn164463view0",
+                        "refs": [
+                          {
+                            "turn_index": 164463,
+                            "ref_type": "view",
+                            "ref_index": 0
+                          }
+                        ],
+                        "source_label": "arXiv",
+                        "title": "Learning Energy-Efficient Air–Ground Actuation for Hybrid Robots on Stair-Like Terrain",
+                        "snippet": "Total lines: 334",
+                        "pub_timestamp": null,
+                        "metadata_label": null
+                      }
+                    ],
+                    "active_index": 0,
+                    "sources_title": "2 个Sources"
+                  },
+                  "safe_urls": [
+                    "https://arxiv.org/html/2603.26687v2?utm_source=chatgpt.com"
+                  ],
+                  "hide_widget_feedback": true,
+                  "componentName": "Cite"
+                },
+                "965e8727-dd6e-5984-99ee-d31eb3b63259": {
+                  "status": "resolved",
+                  "state": {
+                    "items": [
+                      {
+                        "url": "https://arxiv.org/html/2603.26687v2?utm_source=chatgpt.com",
+                        "ref_id": "turn164463view0",
+                        "refs": [
+                          {
+                            "turn_index": 164463,
+                            "ref_type": "view",
+                            "ref_index": 0
+                          }
+                        ],
+                        "source_label": "arXiv",
+                        "title": "Learning Energy-Efficient Air–Ground Actuation for Hybrid Robots on Stair-Like Terrain",
+                        "snippet": "Total lines: 334",
+                        "pub_timestamp": null,
+                        "metadata_label": null
+                      },
+                      {
+                        "url": "https://arxiv.org/html/2603.26687v2?utm_source=chatgpt.com",
+                        "ref_id": "turn934261view0",
+                        "refs": [
+                          {
+                            "turn_index": 934261,
+                            "ref_type": "view",
+                            "ref_index": 0
+                          }
+                        ],
+                        "source_label": "arXiv",
+                        "title": "Learning Energy-Efficient Air–Ground Actuation for Hybrid Robots on Stair-Like Terrain",
+                        "snippet": "Total lines: 334",
+                        "pub_timestamp": null,
+                        "metadata_label": null
+                      }
+                    ],
+                    "active_index": 0,
+                    "sources_title": "2 个Sources"
+                  },
+                  "safe_urls": [
+                    "https://arxiv.org/html/2603.26687v2?utm_source=chatgpt.com"
+                  ],
+                  "hide_widget_feedback": true,
+                  "componentName": "Cite"
+                },
+                "f6f56486-f9e8-5487-bada-8d928fdfc15f": {
+                  "status": "resolved",
+                  "state": {
+                    "items": [
+                      {
+                        "url": "https://www.ri.cmu.edu/robotics-groups/air-lab/?utm_source=chatgpt.com",
+                        "ref_id": "turn610467search1",
+                        "refs": [
+                          {
+                            "turn_index": 610467,
+                            "ref_type": "search",
+                            "ref_index": 1
+                          }
+                        ],
+                        "source_label": "Robotics Institute Carnegie Mellon University",
+                        "source_name": "Robotics Institute Carnegie Mellon University",
+                        "title": "AirLab",
+                        "snippet": null,
+                        "pub_timestamp": null,
+                        "metadata_label": null
+                      },
+                      {
+                        "url": "https://engineering.cmu.edu/directory/bios/scherer-sebastian.html?utm_source=chatgpt.com",
+                        "ref_id": "turn610467search3",
+                        "refs": [
+                          {
+                            "turn_index": 610467,
+                            "ref_type": "search",
+                            "ref_index": 3
+                          }
+                        ],
+                        "source_label": "engineering.cmu.edu",
+                        "title": "Sebastian Scherer - College of Engineering at Carnegie Mellon University",
+                        "snippet": null,
+                        "pub_timestamp": null,
+                        "metadata_label": null
+                      }
+                    ],
+                    "active_index": 0,
+                    "sources_title": "2 个Sources"
+                  },
+                  "safe_urls": [
+                    "https://www.ri.cmu.edu/robotics-groups/air-lab/?utm_source=chatgpt.com",
+                    "https://engineering.cmu.edu/directory/bios/scherer-sebastian.html?utm_source=chatgpt.com"
+                  ],
+                  "hide_widget_feedback": true,
+                  "componentName": "Cite"
+                },
+                "4d343fcd-41df-5b74-81df-63c72367c41d": {
+                  "status": "resolved",
+                  "state": {
+                    "items": [
+                      {
+                        "url": "https://www.sutd.edu.sg/profile/cao-muqing/?utm_source=chatgpt.com",
+                        "ref_id": "turn610467search0",
+                        "refs": [
+                          {
+                            "turn_index": 610467,
+                            "ref_type": "search",
+                            "ref_index": 0
+                          }
+                        ],
+                        "source_label": "新加坡科技设计大学",
+                        "source_name": "Singapore University of Technology and Design (SUTD)",
+                        "title": "Cao Muqing - Singapore University of Technology and Design (SUTD)",
+                        "snippet": null,
+                        "pub_timestamp": null,
+                        "metadata_label": null
+                      }
+                    ],
+                    "active_index": 0,
+                    "sources_title": "1 个Source"
+                  },
+                  "safe_urls": [
+                    "https://www.sutd.edu.sg/profile/cao-muqing/?utm_source=chatgpt.com"
+                  ],
+                  "hide_widget_feedback": true,
+                  "componentName": "Cite"
+                }
+              },
+              "interactionSurface": "mainline",
+              "modelDataBindings": {}
+            }
+          },
+          "clientDefinedWidgets": {
+            "0960ff8e-9d6d-5d95-96d9-0cee151339bf": {
+              "status": "resolved",
+              "refIndex": 0,
+              "isStreaming": false
+            },
+            "a141511a-15cb-591b-8603-0424882272d2": {
+              "status": "resolved",
+              "refIndex": 1,
+              "isStreaming": false
+            }
+          },
+          "requiredComponents": [
+            "AsyncImage",
+            "AsyncImageGroup",
+            "Cite",
+            "Entity",
+            "Link"
+          ],
+          "fallbackMarkdown": "# DoubleBee｜基于能耗感知强化学习的陆空连续动力协调\n\n论文系统解读 · arXiv:2603.26687v2 · 2026年9月19日修订版\n\n**论文：** \n\n这篇论文与你正在研究的陆空动力连续分配问题高度相关。它不仅研究强化学习控制，还直接比较了**连续动力分配、固定推力分配、规则式模式切换**三种控制策略，并通过真实机器人验证。\n\n## 一、核心工作与创新定位\n\n\n论文要解决的问题是：\n\n> 当陆空机器人遇到台阶时，如何协调地面驱动力与旋翼推力，使机器人能够越障，同时避免不必要的能耗？\n\n传统设计一般通过规则判断进入不同运动模式，例如纯地面行驶、旋翼辅助行驶或飞行。\n\n本文使用一个统一的强化学习策略，根据机器人状态和局部地形信息，直接连续输出轮速、旋翼推力和倾转角度，不需要显式指定当前的运动模式。\n\n其创新并不是提出全新的强化学习算法，而是围绕特定陆空耦合问题，将能耗建模、强化学习控制、接触稳定性与 Sim-to-Real 结合起来。\n\n核心实验结果（v2）\n\n# 27%\n\n相比最佳固定推力基线，平均功率降低约27%\n\n# 8/10\n\n实机连续跨越两个6 cm台阶的成功次数\n\n# 41 → 4\n\n策略观测维度 → 连续动作维度\n\n需要强调：27%是相对固定推力策略的功率改善，并不是相对于所有规则切换策略都节能27%。在某些工况下，规则切换策略的平均功率甚至更低，但越障成功率也更低。\n\n## 二、Introduction：研究问题如何构建\n\n作者的引言采用了清晰的四步递进结构。\n\n1. **应用背景：** 陆空平台在平坦地面上使用车轮节能，在障碍物处使用旋翼提供辅助能力。\n2. **提出矛盾：** 推力太小无法跨越台阶，推力太大增加能耗，还会减小车轮正压力，降低可用牵引力。\n3. **识别研究空白：** 传统模式切换虽然可以设计旋翼辅助行驶模式，但模式内部的动力分配与推力施加时机仍依赖人工规则。\n4. **提出方法：** 通过能耗感知强化学习，在不预设模式的条件下学习车轮、倾转舵机与旋翼之间的连续协调。\n\n我认为论文最有价值的研究表述是：\n\n**台阶跨越不仅是“应该使用地面模式还是飞行模式”的决策问题，更是多种动力源在动态接触过程中的控制分配问题。**\n\n这一表述把研究对象从离散模式决策提升到了连续动力协调，但并不意味着作者提出了通用的陆空统一动力学控制理论。\n\n## 三、系统架构与核心方法\n\n### 3.1 机器人与动力耦合\n\nDoubleBee 是双轮自平衡陆空机器人，配置两个独立驱动轮、两个旋翼以及两个控制旋翼倾角的舵机。\n\n论文首先通过简化力学分析建立旋翼辅助越障的合理性。\n\n车轮跨越台阶所需的近似扭矩为：\n\n\\[\n\\tau_{\\mathrm{req}}\\approx\\frac12(mg-f_p)\\sqrt{2rh-h^2}\n\\]\n\n其中：\n\n- \\(m\\)：机器人质量；\n- \\(f_p\\)：两个旋翼提供的总竖直推力；\n- \\(r\\)：车轮半径；\n- \\(h\\)：台阶高度。\n\n增加旋翼推力可以减少车轮需要承担的载荷，从而减小越障所需扭矩。\n\n但旋翼向上卸载还会减少车轮法向力，影响地面牵引能力，因此推力并非越大越好。\n\n对于该平台，作者估算在6 cm台阶处，约46%机体重量的辅助推力即可使所需车轮扭矩降至电机极限以内。\n\n这一分析主要提供物理直觉，**实际策略并没有显式求解上述力学方程**。\n\n### 3.2 控制架构：一个策略直接控制多个执行器\n\n**机器人观测（41维）**\n\n本体状态 + 执行器状态 + 接触信息 + 局部高度扫描 + 目标位置 + 历史动作\n\n**强化学习策略（TQC）**\n\n单一连续控制策略，无显式陆空模式变量\n\n车轮共模\n\n车轮差模\n\n舵机倾角\n\n旋翼转速\n\n4维连续动作映射至左右车轮、左右倾转舵机和两个旋翼，共6个执行通道\n\n动作定义为：\n\n\\[\n\\mathbf a_t=[a_{\\mathrm{com}}^w,a_{\\mathrm{diff}}^w,a^\\sigma,a^p]^\\top\n\\]\n\n这里有两个值得注意的设计：\n\n首先，左右旋翼共享同一个推力命令、左右倾转舵机也共享同一个角度命令。这降低了训练难度，但限制了差动推力及更复杂的三维机动能力。\n\n其次，策略并不是传统意义上的上层控制分配器，它直接给执行器输出参考命令，因而同时承担了运动控制、姿态平衡和动力协调功能。\n\n从控制层级来看，它更接近**端到端的多执行器联合控制策略**，而不只是给现有控制器输出一个分配系数。\n\n### 3.3 强化学习观测与任务设计\n\n| 模块 | 观测内容 | 维度 |\n|--------|--------|--------|\n| 执行器 | 轮速、舵机倾角、旋翼转速 | 6 |\n| 运动状态 | 机体线速度、角速度、投影重力 | 9 |\n| 接触状态 | 左右轮接触指示 | 2 |\n| 任务指令 | 目标方向、距离等 | 4 |\n| 地形感知 | 4×4局部高度扫描 | 16 |\n| 历史信息 | 上一步动作 | 4 |\n| **总计** |  | **41** |\n\n策略目标是到达指定目标位置，而不是跟踪外部给定的参考轨迹。因此，它可以自主决定接近台阶的速度、接触时刻和推力变化。\n\n局部高度扫描的前向感知范围很短，约0.1 m，说明其重点是接触附近的局部协调，而非长距离地形规划。\n\n### 3.4 奖励函数：物理先验与能耗目标结合\n\n总体奖励结构为：\n\n\\[\nr_t=w_{\\mathrm{task}}r_t^{\\mathrm{task}}\n+w_{\\mathrm{prop}}r_t^{\\mathrm{prop}}\n+w_{\\mathrm{stab}}r_t^{\\mathrm{stab}}\n+w_Ep_t^E+r_t^{\\mathrm{term}}\n\\]\n\n作者设计了五类奖励：\n\n| 奖励类别 | 设计目的 |\n|--------|--------|\n| 任务进度 | 鼓励接近目标、向前运动和爬升 |\n| 旋翼辅助 | 鼓励机器人倾斜时提供支撑、台阶附近提供向上推力 |\n| 姿态稳定 | 防止倾倒及过度倾斜 |\n| 电能惩罚 | 避免不必要的旋翼及车轮能耗 |\n| 终止奖励 | 鼓励快速到达并保持合理姿态 |\n\n其中能耗项最值得借鉴：\n\n\\[\nE_t=\\Delta t\\sum_{i=1}^{2}\n\\left[\nP_{\\mathrm{pwm}}(u_{p,i})\n+\nP_{\\mathrm{rpm}}(\\omega_{w,i}^{\\mathrm{ref}})\n\\right]\n\\]\n\n\\[\np_t^E=\\exp\\left(-\\frac{E_t}{20\\,\\mathrm J}\\right)-1\n\\]\n\n它没有简单地采用动作平方和作为能耗，而是根据电机实验标定得到的功率模型估计电能。\n\n不过，这并不是完整电池能耗模型：它没有显式计入舵机、辅助电子设备的功耗，而且车轮功率由指令转速估计，不能准确反映堵转时的真实电流。\n\n更重要的是，策略不是纯靠能耗奖励自主发现越障行为。它还使用了较强的旋翼辅助奖励，明确鼓励某些物理上合理的动作。\n\n所以，本文属于**物理先验引导的奖励塑形 + 数据驱动控制学习**，不能简单理解为完全自主涌现的动力分配规律。\n\n### 3.5 训练算法及 Sim-to-Real\n\n与常见的 PPO 不同，本文使用 **TQC（Truncated Quantile Critics）**。这是一种基于分布式价值估计的离策略强化学习算法，通过截断高估的回报分位数减轻价值过估计，并通过经验回放提高样本利用率。\n\n| 项目 | 具体设置 |\n|--------|--------|\n| 训练框架 | Isaac Lab |\n| RL算法 | TQC |\n| 并行环境 | 1024 |\n| 策略频率 | 50 Hz |\n| 训练设备 | NVIDIA A100 ×1 |\n| 总采样规模 | 约1.45亿次状态转移 |\n| 训练阶段 | 1900轮预训练 + 4000轮能耗微调 |\n| 地形 | 程序化阶梯，3–8 cm |\n| 真实数据集 | 无独立标注数据集，采用仿真交互数据 |\n\n训练分成两阶段：\n\n**阶段1：学习越障能力**\n\n从平衡策略出发，利用进度、旋翼辅助和稳定性奖励学习台阶攀爬，不加入能耗惩罚\n\n**阶段2：能耗优化微调**\n\n保持越障任务不变，增加电能惩罚，学习更经济的旋翼辅助策略\n\nSim-to-Real 方面采用了：\n\n- CAD 质量与惯量模型、真实执行器的推力和功率标定；\n- 质量、质心、摩擦系数、推力及执行器参数随机化；\n- 20 ms 观测延迟、额外40–80 ms轮速指令延迟；\n- 实机端动作映射、低通滤波及执行器限速。\n\n有一个重要限制：**虽然网络权重直接迁移，但实机部署并非完全不加修改的零样本迁移。** 作者采用了额外的推力映射和指令滤波，实机使用动捕、已知静态地形图，并将差速轮控制量固定为零。\n\n## 四、Results：实验如何论证核心贡献\n\n这是论文中尤其值得学习的部分。作者没有只展示RL成功越障，而是逐步回答三个问题。\n\n### 实验一：连续推力是否优于固定推力？\n\n在相同地形和评价条件下，比较允许动态调节旋翼推力的策略，以及四种固定推力策略。轮速与舵机在所有方案中仍由学习策略控制。\n\n结果显示，在6 cm台阶处，连续策略的平均功率为286 W，最佳固定分配约391 W，且连续策略拥有更高的越障率。\n\n这证明了动态调节推力的价值，而不仅仅是证明旋翼有用。\n\n### 实验二：连续分配是否优于模式切换？\n\n作者进一步设计了根据高度扫描结果切换高低推力的规则基线。\n\n\n\n这一结果揭示了更具体的结论：\n\n**在低难度台阶上，简单规则切换已经足够；随着接触过程更困难，连续推力调节带来的优势才变得明显。**\n\n例如，6 cm台阶下RL策略的成功率为39.8%，两种切换策略为28.8%和25.6%。\n\n但不能说RL在所有方面更优。低推力切换策略平均功率为264 W，低于RL的286 W，只是成功率较低。\n\n这种结果对于你的研究尤其有启发：如果只证明RL比分离式状态机更平滑，而没有构建需要精细连续协调的工况，很难充分体现学习方法的必要性。\n\n### 实验三：能耗权重是否真正发挥作用？\n\n作者改变能耗权重 \\(w_E\\)，在相同初始策略基础上微调。\n\n\n\n论文报告，能耗权重从0增至8时，同等完成一步跨越条件下的平均能量从740 J下降至505 J，但是越障可靠性大幅下降。\n\n这说明能耗奖励确实影响了策略，而不仅仅是装饰性的奖励项；但也说明了一个多目标优化中的典型问题：过分强调节能，可能牺牲任务成功率。\n\n### 实验四：真实机器人验证\n\n\n主要实机测试使用两个高度6 cm、间距40 cm的台阶，得到以下结果：\n\n| 指标 | 结果 |\n|--------|--------|\n| 完成两个台阶 | 8/10 |\n| 平均耗时 | 约2.95 s |\n| 平均功率 | 275 W |\n| 平均能量 | 823 J |\n\n另外，作者分别测试了不等高密集台阶、坡道顶部以及泡沫台阶。部分任务能够完成，但最终稳定直立的成功率低于单纯的越障完成率。\n\n失效主要来自不对称轮地接触导致的航向偏移、卡住后缺少退出重试动作，以及机器人底盘与台阶发生机械干涉。\n\n## 五、团队背景与开源情况\n\n论文v2共有8名作者，涉及 Carnegie Mellon University、Nanyang Technological University、Singapore University of Technology and Design 和德国 THWS。\n\n主要研究背景：\n\n- Sebastian Scherer：CMU Robotics Institute研究教授、AirLab负责人，长期研究野外自主机器人、无人机感知规划与复杂环境自主性，曾领导CMU参与DARPA地下挑战赛相关工作。\n- Muqing Cao：DoubleBee原始平台论文作者之一，现为SUTD研究人员，此前在CMU从事博士后研究。2023年DoubleBee工作获得IROS最佳娱乐与应用类论文奖。\n\n研究基础是2023年的 。本篇论文是在已有硬件平台与动力控制研究基础上增加学习式多执行器协调，而非重新提出机器人构型。\n\n截至本次检索：\n\n- **发表情况：** 能确认的是2026年9月19日的arXiv v2预印本，尚未确认正式期刊或会议录用。\n- **开源情况：** 没有找到可验证的本文完整训练代码仓库，因此无法报告可信的GitHub star数量。\n- **引用情况：** 未获得可靠的实时引用数，不能据此判断引用影响力。\n- **公开评价：** 暂未找到足够有代表性的独立审稿或社区复现评价。\n\n注意，网络上有不少基于2026年3月v1版本的介绍，其中实机任务是8 cm障碍、强调38%功率改善。**这些结果不能与v2的双6 cm台阶实验直接混用。**\n\n## 六、从 T-RO / RA-L 审稿视角评价\n\n按照机器人领域方法与系统验证的标准，我认为本文的优势是问题定义明确、物理机理有支撑、对比实验直接针对核心假设，而且坦诚区分了越障率、能量和稳定到达率。\n\n但仍存在几个比较关键的薄弱点。\n\n| 评价方面 | 判断 |\n|--------|--------|\n| 研究问题 | 强：真实的多动力源耦合与能效权衡 |\n| 算法创新 | 有限：主要采用已有TQC和奖励塑形 |\n| 系统集成 | 较强：执行器标定、仿真和实机闭环完整 |\n| 基线充分性 | 中等：有固定推力和规则切换，但缺少优化型连续分配 |\n| 实验统计 | 有待加强：单次训练、缺少训练随机种子统计 |\n| Sim-to-Real | 有效果，但依赖动捕、地图和部署接口适配 |\n| 泛化能力 | 初步验证，尚不足以支持复杂未知环境的广泛泛化 |\n\n我认为最值得审稿人追问的有三点。\n\n**第一，RL的优势到底来自连续分配，还是奖励塑形带来的某种特定动作模式？** 作者比较了连续RL与离散切换，但没有建立一个基于模型的连续推力优化控制器，例如简单的约束优化分配或MPC。\n\n**第二，能耗模型与真实电气能耗的偏差有多大？** 目前使用指令轮速估计轮驱功率，无法准确反映轮胎打滑、堵转及强接触时的负载变化，这正是越障过程最关键的工况之一。\n\n**第三，实机结果能否推广到真正自主的复杂环境？** 动捕定位、静态地形地图和关闭差速输出使演示环境相对受控，尚未验证完整的自主感知和航向控制闭环。\n\n另外，论文的终止奖励使用姿态与角速度判断稳定到达，但其消融主要是对已有轨迹重新计算成功指标，并没有重新训练去掉该奖励的策略。因此，它证明了**评价指标的重要性**，却没有完全隔离证明该奖励设计对学习质量的改善。\n\n## 七、对你的陆空动力分配研究的启发\n\n这篇论文与你的研究在概念上非常接近，但架构层级不同。\n\n| 对比 | DoubleBee | 你的研究方向 |\n|--------|--------|--------|\n| 平台 | 双轮自平衡+双倾转旋翼 | 涵道式陆空两栖平台 |\n| 学习控制 | RL直接输出执行器命令 | RL调整陆空动力分配 |\n| 控制层级 | 较偏端到端联合控制 | 偏学习增强型分层控制 |\n| 模式切换 | 无显式模式变量 | 目标是避免离散控制器切换 |\n| 任务 | 台阶越障与目标到达 | 轨迹跟踪及陆空协同 |\n| 核心实验指标 | 越障率、功率、能量 | 仍需明确连续性、跟踪精度及效率的评价体系 |\n\n我建议借鉴本文的三个方面。\n\n**1\\. Introduction中的问题重新定义。** 不仅强调状态机切换存在延迟，更需要解释在两种动力源同时作用时，接触条件、执行器约束或控制目标为什么使连续分配成为必要。这里的论证比单纯指出状态机不够平滑更有说服力。\n\n**2\\. 第三章方法论写法。** 该论文先解释任务和物理动机，再给出观测、动作、奖励、训练过程，最后独立讨论执行器模型及实机迁移。你可以借鉴这种逻辑，但应该突出RL分配器与底层稳定控制器的职责边界，这是你与DoubleBee的重要区别。\n\n**3\\. 实验基线和指标设计。** 本文最值得借鉴的是先比较固定分配，再比较规则式模式切换，最后通过能耗权重消融回答优化目标是否有效。对于你的平台，尤其值得构建一个**非学习的连续分配基线**，从而证明优势确实来自学习机制，而不只是取消离散切换。\n\n## 八、关于论文写作结构的结论\n\n本文整体结构为：\n\n1. **Introduction：为什么需要连续动力分配？**\n   \n   将陆空模式问题明确为多执行器分配问题。\n2. **System Overview：为什么在物理上有必要协调？**\n   \n   介绍平台，并用两个简化力学模型解释推力辅助。\n3. **Energy-Aware Policy Learning：具体如何学习协调？**\n   \n   任务、观测、动作、奖励与训练算法。\n4. **Sim-to-Real Transfer：如何解决仿真与硬件差异？**\n   \n   执行器标定、随机化、延迟和部署接口。\n5. **Results and Discussion：是否真的优于传统分配？**\n   \n   固定基线、切换基线、奖励消融、实机与失效分析。\n\n**综合评价：** DoubleBee v2最值得学习的，不是TQC算法，而是围绕“连续动力分配是否必要”建立了相对完整的论证链路：物理需求 → 单一连续策略 → 对照实验 → 可靠性与能耗权衡 → 实机验证。\n\n对于你正在定位的“机器人领域学习增强型控制方法”，本文是非常直接的相关工作，也是一篇值得借鉴实验设计和章节叙事的论文。不过它已经验证了RL连续协调轮驱与旋翼推力的可行性，因此你的创新性论证需要进一步聚焦于**分层控制结构、轨迹跟踪能力、动力分配机制的独立性，以及复杂工况下相对于非学习连续分配的优势**。\n\n---\n\n如果你愿意，我可以：\n\n- 继续阅读论文方法细节\n- 分析论文实验结果与结论\n- 探讨论文未来研究方向和存在问题",
+          "viewState": {
+            "widgets": {
+              "4d343fcd-41df-5b74-81df-63c72367c41d": {
+                "0": 0,
+                "1": false
+              }
+            }
+          },
+          "viewStateSync": {
+            "widget_saves": {
+              "4d343fcd-41df-5b74-81df-63c72367c41d": {
+                "client_session_id": "683632d6-fbcc-4a41-a2b9-c54df23029b6",
+                "client_update_id": "9eafb1a8-3ab6-4c8a-b739-58038cab599d"
+              }
+            }
+          }
+        },
+        "approvedUrls": [
+          "https://experts.cmu.edu/expert/sebastian.scherer/Sebastian-Scherer",
+          "https://scifaro.com/en/abs/learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-stair-like-terrain-2603.26687",
+          "https://arxiv.org/abs/2603.26687v2",
+          "https://www.openai.com",
+          "https://images.openai.com/static-rsc-1/unBbe-_sOldZ1WzGLrVVvkBPtkgDr6mSM3HrqAKGtD2svZ12bT_WHquO-6VPY4UOlSLfnPAGSej2-OAv6lB2P_gu8HOHwI2oTJXZRX1nYFtOGj39StF4dthx1dJynnvF",
+          "https://arxiv.org/html/2603.26687v2?utm_source=chatgpt.com",
+          "https://www.ri.cmu.edu/ri-faculty/sebastian-scherer/",
+          "https://dblp.org/rec/journals/corr/abs-2603-26687.html",
+          "https://www.sutd.edu.sg/profile/cao-muqing/?utm_source=chatgpt.com",
+          "https://images.openai.com/static-rsc-4/XwmUnOiDfGN-WNyXTWsUGBKMXl_c8uL8F12uSXguFZv_EG-q5Ti8Vqjvd2tUjD5tm08t20SH6fU8kIG0E5Jz7p73rnJbavHltFfj-B9Mtn4UxmEZYJwhWNKJbDPBBWErmk-VRz9YalGBSx4EC7Fd6u8a7aRWOhRaK5M7h7P_nSE?purpose=inline",
+          "https://theairlab.org/team/sebastian/",
+          "https://arxiv.org/abs/2303.05075",
+          "https://www.alphaxiv.org/abs/2603.26687",
+          "https://ntu.edu.sg/",
+          "https://engineering.cmu.edu/directory/bios/scherer-sebastian.html",
+          "https://www.ri.cmu.edu/robotics-groups/air-lab/?utm_source=chatgpt.com",
+          "https://sutd.edu.sg/",
+          "https://www.scholarbro.com/p/136879-learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-s",
+          "https://www.linkedin.com/posts/mohamed-morshedy-b209731a2_impressive-innovation-the-double-bee-activity-7193740304963821569-5k_F",
+          "https://images.openai.com/static-rsc-4/tb3x-9azLm8Brpurt0wVhR5o7FT4OtwhWkyBP94RcaY9s36W69GPxvTy4ACgdEsdgLNp07dvWGglDMaHDJVm0Q0lXf373Bicda0uzpq0G_GYvGWz-mQFT0w_e2fu2oSESXWTL91vl6RWlY0vIb3DJXMobxaRy24WvkEvl25USMIi30DzmygwDPYPuJlq_Jvs?purpose=fullsize",
+          "https://www.ri.cmu.edu/research/labs-groups/",
+          "https://arxiv.org/abs/2603.26687",
+          "https://www.cmu.edu/news/experts/sebastian.scherer",
+          "https://arxivlens.com/paperview/viewpdf/learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-stair-like-terrain-2536-56600c68"
+        ],
+        "canonicalApprovedUrls": [
+          "https://experts.cmu.edu/expert/sebastian.scherer/Sebastian-Scherer",
+          "https://scifaro.com/en/abs/learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-stair-like-terrain-2603.26687",
+          "https://arxiv.org/abs/2603.26687v2",
+          "https://www.openai.com/",
+          "https://images.openai.com/static-rsc-1/unBbe-_sOldZ1WzGLrVVvkBPtkgDr6mSM3HrqAKGtD2svZ12bT_WHquO-6VPY4UOlSLfnPAGSej2-OAv6lB2P_gu8HOHwI2oTJXZRX1nYFtOGj39StF4dthx1dJynnvF",
+          "https://arxiv.org/html/2603.26687v2?utm_source=chatgpt.com",
+          "https://www.ri.cmu.edu/ri-faculty/sebastian-scherer/",
+          "https://dblp.org/rec/journals/corr/abs-2603-26687.html",
+          "https://www.sutd.edu.sg/profile/cao-muqing/?utm_source=chatgpt.com",
+          "https://images.openai.com/static-rsc-4/XwmUnOiDfGN-WNyXTWsUGBKMXl_c8uL8F12uSXguFZv_EG-q5Ti8Vqjvd2tUjD5tm08t20SH6fU8kIG0E5Jz7p73rnJbavHltFfj-B9Mtn4UxmEZYJwhWNKJbDPBBWErmk-VRz9YalGBSx4EC7Fd6u8a7aRWOhRaK5M7h7P_nSE?purpose=inline",
+          "https://theairlab.org/team/sebastian/",
+          "https://arxiv.org/abs/2303.05075",
+          "https://www.alphaxiv.org/abs/2603.26687",
+          "https://ntu.edu.sg/",
+          "https://engineering.cmu.edu/directory/bios/scherer-sebastian.html",
+          "https://www.ri.cmu.edu/robotics-groups/air-lab/?utm_source=chatgpt.com",
+          "https://sutd.edu.sg/",
+          "https://www.scholarbro.com/p/136879-learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-s",
+          "https://www.linkedin.com/posts/mohamed-morshedy-b209731a2_impressive-innovation-the-double-bee-activity-7193740304963821569-5k_F",
+          "https://images.openai.com/static-rsc-4/tb3x-9azLm8Brpurt0wVhR5o7FT4OtwhWkyBP94RcaY9s36W69GPxvTy4ACgdEsdgLNp07dvWGglDMaHDJVm0Q0lXf373Bicda0uzpq0G_GYvGWz-mQFT0w_e2fu2oSESXWTL91vl6RWlY0vIb3DJXMobxaRy24WvkEvl25USMIi30DzmygwDPYPuJlq_Jvs?purpose=fullsize",
+          "https://www.ri.cmu.edu/research/labs-groups/",
+          "https://arxiv.org/abs/2603.26687",
+          "https://www.cmu.edu/news/experts/sebastian.scherer",
+          "https://arxivlens.com/paperview/viewpdf/learning-energy-efficient-air-ground-actuation-for-hybrid-robots-on-stair-like-terrain-2536-56600c68"
+        ],
+        "deniedUrls": [],
+        "status": "complete",
+        "publicShareId": "6b0c4307-5728-83ec-af11-510f6ef8c284"
+      },
+      "reasoningSummary": "思考了 58s",
+      "renderedHtml": ""
+    }
+  ],
+  "parentMessageId": "19da494b-5525-4115-b0f6-27c9264328d6",
+  "sharedSource": {
+    "id": "6b0c4307-5728-83ec-af11-510f6ef8c284",
+    "kind": "conversation"
+  },
+  "userMessageCount": 1,
+  "sharedContent": {
+    "analyticsMetadata": {
+      "contentType": "shared_conversation",
+      "shareId": "6b0c4307-5728-83ec-af11-510f6ef8c284"
+    },
+    "receiverFollowupCount": 3,
+    "receiverFollowupRichCount": 3,
+    "canonicalPath": "/share/6b0c4307-5728-83ec-af11-510f6ef8c284",
+    "lastMessageId": "9da08eea-2f7d-481f-8528-082beb54d261",
+    "ogDescription": "有人觉得你会想看看这段聊天。",
+    "ogImageUrl": "https://ogimg.chatgpt.com/conversation/6b0c4307-5728-83ec-af11-510f6ef8c284/response_multicolor_v1.png",
+    "ogTitle": "来看看这段聊天",
+    "originalCreatedAt": 1794906839202,
+    "source": {
+      "id": "6b0c4307-5728-83ec-af11-510f6ef8c284",
+      "kind": "conversation"
+    },
+    "title": "DoubleBee｜基于能耗感知强化学习的陆空连续动力协调",
+    "shareImages": {
+      "ogImage": "https://ogimg.chatgpt.com/conversation/6b0c4307-5728-83ec-af11-510f6ef8c284/response_multicolor_v1.png?renderer=lightweight&backend=preview-v1-treatment",
+      "imageAlt": "Preview of shared ChatGPT conversation",
+      "secureUrl": "https://ogimg.chatgpt.com/conversation/6b0c4307-5728-83ec-af11-510f6ef8c284/response_multicolor_v1.png?renderer=lightweight&backend=preview-v1-treatment",
+      "width": 1200,
+      "height": 630,
+      "twitterImage": "https://ogimg.chatgpt.com/conversation/6b0c4307-5728-83ec-af11-510f6ef8c284/response_multicolor_v1.png?renderer=lightweight&backend=preview-v1-treatment"
+    }
+  },
+  "title": "DoubleBee｜基于能耗感知强化学习的陆空连续动力协调"
+}

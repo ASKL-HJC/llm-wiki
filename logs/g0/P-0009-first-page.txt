@@ -1,0 +1,69 @@
+                                    communications engineering                                                                                                                            Article
+                                    A Nature Portfolio journal
+
+
+
+
+                                                                                                                                                         https://doi.org/10.1038/s44172-025-00413-6
+
+
+                                    ATMO: an aerially transforming
+                                    morphobot for dynamic ground-aerial
+                                    transition
+                                                                                                                                                                                   Check for updates
+                                                                 1,2                   1                               3                             2                       1
+                                    Ioannis Mandralis                  , Reza Nemovi , Alireza Ramezani                , Richard M. Murray               & Morteza Gharib
+
+
+                                    Designing ground-aerial robots is challenging due to the increased actuation requirements which can
+                                    lead to added weight and reduced locomotion efﬁciency. Morphobots mitigate this by combining
+                                    actuators into multi-functional groups and leveraging ground transformation to achieve different
+                  1234567890():,;
+1234567890():,;
+
+
+
+
+                                    locomotion modes. However, transforming on the ground requires dealing with the complexity of
+                                    ground-vehicle interactions during morphing, limiting applicability on rough terrain. Mid-air
+                                    transformation offers a solution to this issue but demands operating near or beyond actuator limits
+                                    while managing complex aerodynamic forces. We address this problem by introducing the Aerially
+                                    Transforming Morphobot (ATMO), a robot which transforms near the ground achieving smooth
+                                    transition between aerial and ground modes. To achieve this, we leverage the near ground
+                                    aerodynamics, uncovered by experimental load cell testing, and stabilize the system using a model-
+                                    predictive controller that adapts to ground proximity and body shape. The system is validated through
+                                    numerous experimental demonstrations. We ﬁnd that ATMO can land smoothly at body postures past
+                                    its actuator saturation limits by virtue of the uncovered ground-effect.
+
+
+                                    Effective ground-aerial locomotion is important for a wide range of robotic            autonomous robots faced with changing, unstructured environments15–19.
+                                    applications, including last mile delivery1,2 or space exploration3,4. However,        Indeed, recent work showed that using multi-functional appendages com-
+                                    both ground and aerial robots are still not able to reliably operate in the real       bined with body shape change resulted in increased locomotion plasticity,
+                                    world. Ground robots are limited by their range of operation making it                 enabling maneuvers that were previously impossible14.
+                                    impossible to traverse high obstacles or perform inspection tasks at an                      A lesser explored capability of Morphobots is the ability to use shape
+                                    altitude whilst aerial robots have limited battery performance due to payload          change to transform mid-air as a means to enhance ground-aerial loco-
+                                    requirements as well as safety concerns when ﬂying close to urban centers.             motion. This could provide them with the crucial ability to avoid ground-
+                                    Predictions on the future of autonomous robotic systems point to the fact              vehicle interaction during morphing. For example, ground transformation
+                                    that many challenges facing today’s autonomous systems may be relieved if              may be impossible due to rough terrain that hinders the ground motion of
+                                    we combine aerial and terrestrial capabilities5,6, making the development of           the robot appendages. In such scenarios mid-air transformation may offer a
+                                    effective ground-aerial robots particularly pressing.                                  reliable path to mission safety and behavioral agility.
+                                          Many ground-aerial robot designs rely on the philosophy of redun-                      In this work we envision an aerial transition maneuver that links ﬂying
+                                    dancy and fulﬁll their bi-modal locomotion requirements using multiple                 and driving locomotion called the dynamic wheel landing, depicted in
+                                    actuators that can perform one function only7–13. However, these types of              Fig. 1a. In a dynamic wheel landing, the aim is to transition smoothly from
+                                    redundant robot designs often result in using more actuators and compo-                ﬂying to driving locomotion by morphing near the ground and landing on
+                                    nents than strictly necessary, increasing system weight and cost.                      dual-purpose wheel-thruster appendages with the largest possible tilt angle,
+                                          Instead, Morphobots, or robots that reuse the same appendages for                i.e. as close as possible to drive conﬁguration, while achieving a desired
+                                    different tasks through shape change, are able to generate different loco-             impact velocity. In conventional quadrotor landing maneuvers, illustrated
+                                    motion modes while reducing system weight and complexity14. These robot                in Fig. 1b, the robot usually lands by vertical, non-transforming descent20.
+                                    designs, often inspired by the multi-functional locomotion behaviors of                Instead, the proposed maneuver involves morpho-transitioning i.e. transi-
+                                    animals in nature, are generally thought to enhance the efﬁciency of mobile            tioning between two modes of locomotion through near-ground morphing.
+
+
+                                    1
+                                    Department of Aerospace Engineering, California Institute of Technology, 1200 E California Blvd, Pasadena, CA, 91125, USA. 2Department of Computing and
+                                    Mathematical Sciences, California Institute of Technology, 1200 E California Blvd, Pasadena, CA, 91125, USA. 3Electrical and Computer Engineering Department,
+                                    Northeastern University, 360 Huntington Ave, Boston, MA, 02115, USA.          e-mail: imandralis@caltech.edu
+
+
+                                    Communications Engineering | (2025)4:74                                                                                                                           1
+

@@ -1,0 +1,31 @@
+{
+  "source_id": "S-0002",
+  "source_url": "https://chatgpt.com/share/6b0c432c-b180-83ec-9298-036bb1493375",
+  "title": "TAN｜规划驱动的陆空模式切换与自适应推力控制",
+  "captured_at": "2026-11-29T15:27:12.560Z",
+  "source_model": "ChatGPT",
+  "model_version": null,
+  "original_generation_date": null,
+  "primary_review_file": "assistant-02.md",
+  "assistant_messages": [
+    {
+      "file": "assistant-01.md",
+      "message_id": "fa9a0a40-0bf2-47d7-b565-629afa108a54",
+      "characters": 574,
+      "fallback_file": null
+    },
+    {
+      "file": "assistant-02.md",
+      "message_id": "124bd75d-c0fe-493f-abf3-47223385a60b",
+      "characters": 16667,
+      "fallback_file": "assistant-02.fallback.md"
+    }
+  ],
+  "text_origin": "conversation.messages[].content; rich replies may use fallback Markdown",
+  "rich_source_file": "conversation.json",
+  "format_status": "needs_visual_fidelity_check",
+  "verification": "needs_fulltext_check",
+  "review_locked": true,
+  "publish_web": false,
+  "publish_feishu": false
+}

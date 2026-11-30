@@ -1,0 +1,25 @@
+{
+  "source_id": "S-0001",
+  "source_url": "https://chatgpt.com/share/6b0c4307-5728-83ec-af11-510f6ef8c284",
+  "title": "DoubleBee｜基于能耗感知强化学习的陆空连续动力协调",
+  "captured_at": "2026-11-29T15:27:06.859Z",
+  "source_model": "ChatGPT",
+  "model_version": null,
+  "original_generation_date": null,
+  "primary_review_file": "assistant-01.md",
+  "assistant_messages": [
+    {
+      "file": "assistant-01.md",
+      "message_id": "9da08eea-2f7d-481f-8528-082beb54d261",
+      "characters": 7580,
+      "fallback_file": null
+    }
+  ],
+  "text_origin": "conversation.messages[].content; rich replies may use fallback Markdown",
+  "rich_source_file": "conversation.json",
+  "format_status": "needs_visual_fidelity_check",
+  "verification": "needs_fulltext_check",
+  "review_locked": true,
+  "publish_web": false,
+  "publish_feishu": false
+}

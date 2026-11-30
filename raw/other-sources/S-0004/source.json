@@ -1,0 +1,16 @@
+{
+  "source_id": "S-0004",
+  "source_type": "github_repository",
+  "title": "ZJU-FAST-Lab/TABV-Platform",
+  "source_url": "https://github.com/ZJU-FAST-Lab/TABV-Platform",
+  "captured_at": "2026-11-30T09:21:29.677Z",
+  "snapshot_file": "README.md",
+  "snapshot_url": "https://github.com/ZJU-FAST-Lab/TABV-Platform/blob/main/README.md",
+  "version": null,
+  "version_status": "default_branch_at_capture; commit_not_pinned",
+  "author": "ZJU-FAST-Lab",
+  "review_locked": true,
+  "verification": "source_retrieved_not_executed",
+  "publish_web": false,
+  "publish_feishu": false
+}

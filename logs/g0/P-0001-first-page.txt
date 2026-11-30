@@ -1,0 +1,75 @@
+                                            Learning Energy-Efficient Air–Ground Actuation for Hybrid Robots
+                                                                   on Stair-Like Terrain
+                                                       Jiaxing Li∗1 , Ishaan Bhimwal∗1,2 , Wen Tian1 , Xinhang Xu3 , Junbin Yuan1 , Yuxin Guo1 ,
+                                                                                 Sebastian Scherer1 , Muqing Cao4,1
+
+                                            Abstract— Hybrid aerial–ground robots can use thrust to
+                                         cross obstacles that impede wheel-driven motion, but deciding
+                                         how much thrust to apply during contact remains challenging.
+                                         We present an energy-aware reinforcement learning framework
+                                         that jointly commands wheels, tilt servos and propellers through
+arXiv:2603.26687v2 [cs.RO] 19 Sep 2026
+
+
+
+
+                                         a single continuous policy, without prescribing locomotion
+                                         modes. Hardware-calibrated power models penalise estimated
+                                         electrical energy, while a terrain curriculum and a terminal
+                                         reward for upright, settled arrivals support learning of thrust-
+                                         assisted climbing. In simulation, continuous thrust allocation
+                                         improves single-step clearance over fixed-thrust and mode-
+                                         switching baselines as steps become taller. At the wheel-radius
+                                         step height, it draws approximately 27 % less mean power than             Fig. 1. Thrust-assisted climbing on DoubleBee. Four exposures show the
+                                         the best fixed allocation. An energy-weight ablation shows the            robot approaching and traversing two 6 cm steps spaced 40 cm apart. The
+                                         accompanying trade-off between efficiency and reliability. On             wheels provide forward travel while thrust assists passage over each edge,
+                                         a physical DoubleBee prototype, the unchanged network with                and the robot covers 1.3 m in 2.9 s before settling upright on the top step.
+                                         a deployment interface clears two 6 cm steps in 8 of 10 trials.
+                                         Additional hardware tests show both the potential for transfer
+                                         to different terrain geometries and the remaining limitations in
+                                         heading control, contact robustness and recovery.                         them [5]–[8]. Such architectures can include an assisted-
+                                                                                                                   ground mode in which thrust and wheels act together, but
+                                                                 I. I NTRODUCTION                                  the allocation of effort within that mode and its timing at
+                                                                                                                   the edge still have to be designed by hand. This low-level
+                                            Hybrid aerial–ground robots combine economical ground                  allocation is the focus of this paper.
+                                         travel with the ability to lift over obstacles that wheels cannot
+                                                                                                                      Reinforcement learning has enabled contact-rich locomo-
+                                         cross. Many platforms exploit this complementarity, includ-
+                                                                                                                   tion through large-scale simulation and domain randomisa-
+                                         ing protective rolling cages [1], passive or driven wheels
+                                                                                                                   tion [9], [10]. Learned policies climb stairs without vision on
+                                         mounted on multirotors [2]–[4], reconfigurable airframes that
+                                                                                                                   bipeds [11] and on legged and wheeled-legged robots [12],
+                                         share mechanisms between modes [5] and morphing robots
+                                                                                                                   and two-wheeled platforms have been extended with articu-
+                                         that repurpose their appendages [6]. The common idea is to
+                                                                                                                   lated legs [13]. Other work has learned transitions between
+                                         drive where the ground allows and to use aerial actuation
+                                                                                                                   walking and flying with adversarial motion priors [14] and
+                                         where ground contact alone is not sufficient.
+                                                                                                                   compared learned and model-based control for quadrotor
+                                            A step, however, presents an allocation problem rather
+                                                                                                                   morpho-transition [15]. These methods learn how to move
+                                         than a simple choice between driving and flying. Thrust can
+                                                                                                                   and when to change locomotion style, but they do not address
+                                         support part of the robot’s weight and help the wheels pass
+                                                                                                                   how effort should be divided between propulsion sources
+                                         the edge, but it also changes how strongly the wheels are
+                                                                                                                   with different energetic costs.
+                                         loaded and how the body is oriented. With too little thrust,
+                                         the robot lacks the authority to climb or to stay balanced.                  Energy has also been used directly as a learning objective.
+                                         With too much, it spends unnecessary electrical energy and                Minimising energy consumption causes distinct gaits to
+                                         reduces the traction available to the wheels. The relevant                emerge in legged robots [16], and optimising cost of trans-
+                                         control decision is therefore when to apply thrust, how much              port produces learned gait transitions [17]. Hybrid aerial–
+                                         to apply and in which direction, while the wheels continue                ground robots add a different kind of coupling. Wheel and
+                                         to drive.                                                                 propeller effort have very different electrical costs, and their
+                                            Hybrid locomotion is commonly organised into discrete                  mechanical effects change together when the robot meets
+                                         modes, with planners or switching rules selecting among                   a step, since thrust reduces wheel loading while tilting the
+                                                                                                                   propellers redirects thrust and pitches the body at the same
+                                           ∗ Equal contribution. 1 Carnegie Mellon University, US. 2 Technische    time. The choice also depends on terrain geometry rather
+                                         Hochschule Würzburg-Schweinfurt, Germany. 3 Nanyang Technological        than on a commanded speed, so the policy must perceive
+                                         University, Singapore. 4 Singapore University of Technology and Design,   the step before deciding how to cross it. A generic penalty
+                                         Singapore.
+                                         Emails: {jiaxingl,ibhimwal,went,junbiny,basti,                            on action magnitude treats all actuators alike and therefore
+                                         muqingc}@andrew.cmu.edu, xinhang.xu@ntu.edu.sg                            does not represent the difference in cost.
+

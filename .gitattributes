@@ -1,0 +1,6 @@
+* text=auto
+# 来源与已核验阅读副本按字节保存，避免换行转换。
+raw/** -text
+reading/** -text
+inbox/g1-inputs/** -text
+logs/g0/*first-page.txt -text

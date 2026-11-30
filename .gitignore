@@ -1,0 +1,20 @@
+# Local dependencies for the format conversion and verification tools.
+**/node_modules/
+
+# 本地授权信息与受保护的远端资源映射。
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+config/*.local.*
+config/feishu-targets.json
+config/feishu-map.json
+logs/feishu-*
+docs/飞书启动参数.md
+
+# 独立构建输出和临时文件；备份存放于库外。
+/build/
+/public/
+/tmp/
+*.bundle

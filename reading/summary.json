@@ -1,0 +1,26 @@
+[
+  {
+    "source_id": "S-0001",
+    "title": "DoubleBee｜基于能耗感知强化学习的陆空连续动力协调",
+    "formula_count": 10,
+    "chart_count": 2,
+    "link_count": 15,
+    "media_component_count": 2,
+    "file_citation_count": 0,
+    "table_count": 6,
+    "markdown": "S-0001/review.md",
+    "html": "S-0001/review.html"
+  },
+  {
+    "source_id": "S-0002",
+    "title": "TAN｜规划驱动的陆空模式切换与自适应推力控制",
+    "formula_count": 34,
+    "chart_count": 2,
+    "link_count": 22,
+    "media_component_count": 6,
+    "file_citation_count": 8,
+    "table_count": 9,
+    "markdown": "S-0002/review.md",
+    "html": "S-0002/review.html"
+  }
+]

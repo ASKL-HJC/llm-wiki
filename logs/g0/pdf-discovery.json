@@ -1,0 +1,129 @@
+{
+  "date": "2026-11-30",
+  "method": "pdftotext first page only; no PDF copies",
+  "records": [
+    {
+      "id": "P-0001",
+      "original_path": "E:\\检索论文汇总\\【2026Arxiv CMU曹慕青】Learning Energy-Efficient Air–Ground Actuation for Hybrid Robots on Stair-Like Terrain.pdf",
+      "bytes": 1794356,
+      "evidence": "logs/g0/P-0001-first-page.txt",
+      "head": " Learning Energy-Efficient Air–Ground Actuation for Hybrid Robots on Stair-Like Terrain Jiaxing Li∗1 , Ishaan Bhimwal∗1,2 , Wen Tian1 , Xinhang Xu3 , Junbin Yuan1 , Yuxin Guo1 , Sebastian Scherer1 , Muqing Cao4,1 Abstract— Hybrid aerial–ground robots can use thrust to cross obstacles that impede wheel-driven motion, but deciding ",
+      "identifiers": [
+        "arXiv:2603.26687v2 [cs.RO] 19 Sep 2026"
+      ]
+    },
+    {
+      "id": "P-0002",
+      "original_path": "E:\\检索论文汇总\\【2022RAL 高飞】Autonomous_and_Adaptive_Navigation_for_Terrestrial-Aerial_Bimodal_Vehicles.pdf",
+      "bytes": 4680820,
+      "evidence": "logs/g0/P-0002-first-page.txt",
+      "head": " 3008 IEEE ROBOTICS AND AUTOMATION LETTERS, VOL. 7, NO. 2, APRIL 2022 Autonomous and Adaptive Navigation for Terrestrial-Aerial Bimodal Vehicles Ruibin Zhang , Member, IEEE, Yuze Wu , Lixian Zhang , Fellow, IEEE, Chao Xu , Senior Member, IEEE, and Fei Gao , Member, IEEE Abstract—Terrestrial-aerial bimodal vehicles bloom in both ",
+      "identifiers": [
+        "10.1109/LRA.2022.3145505",
+        "10.1109/LRA.2022.3145505"
+      ]
+    },
+    {
+      "id": "P-0003",
+      "original_path": "E:\\检索论文汇总\\DoubleBee_A_Hybrid_Aerial-Ground_Robot_with_Two_Active_Wheels.pdf",
+      "bytes": 6342360,
+      "evidence": "logs/g0/P-0003-first-page.txt",
+      "head": " 2023 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS) October 1-5, 2023. Detroit, USA DoubleBee: A Hybrid Aerial-Ground Robot with Two Active Wheels Muqing Cao*, Xinhang Xu*, Shenghai Yuan, Kun Cao, Kangcheng Liu, and Lihua Xie, Fellow, IEEE Abstract— In this paper, we present the dynamic model and control of DoubleBee, a novel hybrid aerial-ground vehicle ",
+      "identifiers": [
+        "10.1109/IROS55552.2023.10341984"
+      ]
+    },
+    {
+      "id": "P-0004",
+      "original_path": "E:\\检索论文汇总\\陆空双模态合集\\【2023IROS 高飞】Model-Based_Planning_and_Control_for_Terrestrial-Aerial_Bimodal_Vehicles_with_Passive_Wheels.pdf",
+      "bytes": 4331643,
+      "evidence": "logs/g0/P-0004-first-page.txt",
+      "head": " 2023 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS) October 1-5, 2023. Detroit, USA Model-Based Planning and Control for Terrestrial-Aerial Bimodal Vehicles with Passive Wheels Ruibin Zhang, Junxiao Lin, Yuze Wu, Yuman Gao, Chi Wang, Chao Xu, Yanjun Cao, and Fei Gao Abstract— Terrestrial and aerial bimodal vehicles have ",
+      "identifiers": [
+        "10.1109/IROS55552.2023.10342188"
+      ]
+    },
+    {
+      "id": "P-0005",
+      "original_path": "E:\\检索论文汇总\\【2024 RAL 浙大孟俊】CapsuleBot_A_Novel_Hybrid_Aerial-Ground_Bi-Copter_Robot_With_Two_Actuated-Wheel-Rotors.pdf",
+      "bytes": 5069282,
+      "evidence": "logs/g0/P-0005-first-page.txt",
+      "head": "120 IEEE ROBOTICS AND AUTOMATION LETTERS, VOL. 10, NO. 1, JANUARY 2025 CapsuleBot: A Novel Hybrid Aerial-Ground Bi-Copter Robot With Two Actuated-Wheel-Rotors Zhi Zheng , Qifeng Cai, Jin Wang , Member, IEEE, Xinhang Xu , Muqing Cao , Member, IEEE, Huan Yu , Member, IEEE, Jihao Li , Graduate Student Member, IEEE, Jun Meng , and Guodong Lu Abstract—This paper presents the design, modeling, and exper- ",
+      "identifiers": [
+        "10.1109/LRA.2024.3504232",
+        "10.1109/LRA.2024.3504232"
+      ]
+    },
+    {
+      "id": "P-0006",
+      "original_path": "E:\\检索论文汇总\\【2025ICRA 高飞】TrofyBot_A_Transformable_Rolling_and_Flying_Robot_with_High_Energy_Efficiency.pdf",
+      "bytes": 2482403,
+      "evidence": "logs/g0/P-0006-first-page.txt",
+      "head": " 2025 IEEE International Conference on Robotics and Automation (ICRA) May 19-23, 2025. Atlanta, USA TrofyBot: A Transformable Rolling and Flying Robot with High Energy Efficiency Mingwei Lai1,2 , Yuqian Ye1,3 , Hanyu Wu1,4 , Chice Xuan1 , Ruibin Zhang1,2 , Qiuyu Ren1,2 , Chao Xu1,2 , Fei Gao1,2 , and Yanjun Cao1,2 ",
+      "identifiers": [
+        "10.1109/ICRA55743.2025.11128779"
+      ]
+    },
+    {
+      "id": "P-0007",
+      "original_path": "E:\\检索论文汇总\\【2024 Arxiv 】AirCrab A Hybrid Aerial-Ground Manipulator with An Active Wheel.pdf",
+      "bytes": 6243032,
+      "evidence": "logs/g0/P-0007-first-page.txt",
+      "head": " AirCrab: A Hybrid Aerial-Ground Manipulator with An Active Wheel Muqing Cao*, Jiayan Zhao*, Xinhang Xu, and Lihua Xie1 , Fellow, IEEE Abstract— Inspired by the behavior of birds, we present AirCrab, a hybrid aerial ground manipulator (HAGM) with a single active wheel and a 3-degree of freedom (3-DoF) manipulator. AirCrab leverages a single point of contact with ",
+      "identifiers": [
+        "arXiv:2403.15805v1 [cs.RO] 23 Mar 2024"
+      ]
+    },
+    {
+      "id": "P-0008",
+      "original_path": "E:\\检索论文汇总\\Multi-Modal Mobility Morphobot (M4) with appendage repurposing for locomotion plasticity enhancement.pdf",
+      "bytes": 4088700,
+      "evidence": "logs/g0/P-0008-first-page.txt",
+      "head": " Article https://doi.org/10.1038/s41467-023-39018-y Multi-Modal Mobility Morphobot (M4) with appendage repurposing for locomotion plasticity enhancement Received: 4 January 2023 Eric Sihite1, Arash Kalantari2, Reza Nemovi1, Alireza Ramezani 3 & ",
+      "identifiers": [
+        "10.1038/s41467-023-39018-y"
+      ]
+    },
+    {
+      "id": "P-0009",
+      "original_path": "E:\\检索论文汇总\\ATMO an aerially transforming morphobot for dynamic ground-aerial transition.pdf",
+      "bytes": 2939154,
+      "evidence": "logs/g0/P-0009-first-page.txt",
+      "head": " communications engineering Article A Nature Portfolio journal https://doi.org/10.1038/s44172-025-00413-6 ATMO: an aerially transforming morphobot for dynamic ground-aerial transition ",
+      "identifiers": [
+        "10.1038/s44172-025-00413-6"
+      ]
+    },
+    {
+      "id": "P-0010",
+      "original_path": "E:\\检索论文汇总\\Duawlfin_A_Drone_With_Unified_Actuation_for_Wheeled_Locomotion_and_Flight_Operation.pdf",
+      "bytes": 2011380,
+      "evidence": "logs/g0/P-0010-first-page.txt",
+      "head": " 12692 IEEE ROBOTICS AND AUTOMATION LETTERS, VOL. 10, NO. 12, DECEMBER 2025 Duawlfin: A Drone With Unified Actuation for Wheeled Locomotion and Flight Operation Jerry Tang , Ruiqi Zhang , Graduate Student Member, IEEE, Kaan Beyduz, Yiwei Jiang, Cody Wiebe, Haoyu Zhang, Osaruese Asoro, and Mark W. Mueller , Member, IEEE Abstract—This paper presents Duawlfin, a drone with unified [5]. However, UAVs also suffer from several intrinsic limitations, ",
+      "identifiers": [
+        "10.1109/LRA.2025.3623018",
+        "10.1109/LRA.2025.3623018"
+      ]
+    },
+    {
+      "id": "P-0011",
+      "original_path": "E:\\检索论文汇总\\陆空双模态合集\\【2024 港大崔鹤鸣】AGRNav Efficient and Energy-Saving Autonomous Navigation for Air-Ground Robots in Occlusion-Prone Environments.pdf",
+      "bytes": 5627893,
+      "evidence": "logs/g0/P-0011-first-page.txt",
+      "head": " AGRNav: Efficient and Energy-Saving Autonomous Navigation for Air-Ground Robots in Occlusion-Prone Environments Junming Wang1 , Zekai Sun1 , Xiuxian Guan1 , Tianxiang Shen1 , Zongyuan Zhang1 , Tianyang Duan1 , Dong Huang1 , Shixiong Zhao3 , Heming Cui1,2,∗ Abstract— The exceptional mobility and long endurance of air-ground robots are raising interest in their usage to navigate ",
+      "identifiers": [
+        "arXiv:2403.11607v1 [cs.RO] 18 Mar 2024"
+      ]
+    },
+    {
+      "id": "P-0012",
+      "original_path": "E:\\检索论文汇总\\陆空双模态合集\\【2024Arxiv 华东理工-唐漾】Trajectory Planning and Tracking of Hybrid Flying-Crawling Quadrotors.pdf",
+      "bytes": 1742329,
+      "evidence": "logs/g0/P-0012-first-page.txt",
+      "head": " Trajectory Planning and Tracking of Hybrid Flying-Crawling Quadrotors Dongnan Hu1 , Ruihao Xia1 , Xin Jin2 , and Yang Tang1∗ , Fellow, IEEE Abstract—Hybrid Flying-Crawling Quadrotors (HyFCQs) are Flying mode Active motors transformable robots with the ability of terrestrial and aerial ",
+      "identifiers": [
+        "arXiv:2312.08718v2 [cs.RO] 14 May 2024"
+      ]
+    }
+  ]
+}

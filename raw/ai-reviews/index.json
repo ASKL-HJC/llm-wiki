@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "purpose": "原稿版本与来源索引；保持既有 source.json 不变",
+  "records": [
+    {
+      "source_id": "S-0001",
+      "paper_id": "P-0001",
+      "archive_revision": "capture-2026-11-29-01",
+      "source_model": "ChatGPT",
+      "model_version": null,
+      "original_generation_date": null,
+      "captured_at": "2026-11-29T15:27:06.859Z",
+      "source_url": "https://chatgpt.com/share/6b0c4307-5728-83ec-af11-510f6ef8c284",
+      "source_files": [
+        "raw/ai-reviews/S-0001/share-page.html",
+        "raw/ai-reviews/S-0001/conversation.json",
+        "raw/ai-reviews/S-0001/source.json",
+        "raw/ai-reviews/S-0001/assistant-01.md"
+      ],
+      "review_locked": true,
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "source_id": "S-0002",
+      "paper_id": "P-0002",
+      "archive_revision": "capture-2026-11-29-01",
+      "source_model": "ChatGPT",
+      "model_version": null,
+      "original_generation_date": null,
+      "captured_at": "2026-11-29T15:27:12.560Z",
+      "source_url": "https://chatgpt.com/share/6b0c432c-b180-83ec-9298-036bb1493375",
+      "source_files": [
+        "raw/ai-reviews/S-0002/share-page.html",
+        "raw/ai-reviews/S-0002/conversation.json",
+        "raw/ai-reviews/S-0002/source.json",
+        "raw/ai-reviews/S-0002/assistant-01.md",
+        "raw/ai-reviews/S-0002/assistant-02.md",
+        "raw/ai-reviews/S-0002/assistant-02.fallback.md"
+      ],
+      "review_locked": true,
+      "publish_web": false,
+      "publish_feishu": false
+    }
+  ]
+}

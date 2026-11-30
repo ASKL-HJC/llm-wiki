@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-30",
+  "report": "docs/精读格式保真核验_2026-11-30.md",
+  "records": [
+    {
+      "source_id": "S-0001",
+      "status": "passed_local_compatibility",
+      "raw_source": "raw/ai-reviews/S-0001",
+      "reading_markdown": "reading/S-0001/review.md",
+      "reading_html": "reading/S-0001/review.html",
+      "formula_count": 10,
+      "original_table_count": 6,
+      "static_chart_count": 2,
+      "external_media": "attributed_source_links",
+      "scientific_verification": "needs_fulltext_check",
+      "quartz_feishu_rendering": "pending_G1"
+    },
+    {
+      "source_id": "S-0002",
+      "status": "passed_local_compatibility",
+      "raw_source": "raw/ai-reviews/S-0002",
+      "reading_markdown": "reading/S-0002/review.md",
+      "reading_html": "reading/S-0002/review.html",
+      "formula_count": 34,
+      "original_table_count": 9,
+      "static_chart_count": 2,
+      "external_media": "attributed_source_links",
+      "scientific_verification": "needs_fulltext_check",
+      "quartz_feishu_rendering": "pending_G1"
+    }
+  ]
+}

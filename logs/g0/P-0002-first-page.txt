@@ -1,0 +1,72 @@
+ 3008                                                                                    IEEE ROBOTICS AND AUTOMATION LETTERS, VOL. 7, NO. 2, APRIL 2022
+
+
+
+
+                  Autonomous and Adaptive Navigation for
+                    Terrestrial-Aerial Bimodal Vehicles
+    Ruibin Zhang , Member, IEEE, Yuze Wu , Lixian Zhang , Fellow, IEEE, Chao Xu , Senior Member, IEEE,
+                                       and Fei Gao , Member, IEEE
+
+
+    Abstract—Terrestrial-aerial bimodal vehicles bloom in both
+ academia and industry because they incorporate both the high mo-
+ bility of aerial vehicles and the long endurance of ground vehicles.
+ In this work, we present an autonomous and adaptive navigation
+ framework to bring complete autonomy to this class of vehicles.
+ The framework mainly includes 1) a hierarchical motion planner
+ that generates safe and low-power terrestrial-aerial trajectories in
+ unknown environments and 2) a unified motion controller which
+ dynamically adjusts energy consumption in terrestrial locomotion.
+ Extensive real-world experiments and benchmark comparisons are
+ conducted on a customized robot platform to validate the proposed
+ framework’s robustness and performance. During the tests, the
+ robot safely traverses complex environments with terrestrial-aerial
+ integrated mobility, and achieves 7× energy savings in terrestrial
+ locomotion. Finally, we will release our code and hardware config-
+ uration for the reference of the community.
+   Index Terms—Aerial systems: applications, autonomous vehicle
+ navigation, motion and path planning.                                              Fig. 1. Demonstration of the proposed navigation framework, in which the
+                                                                                    customized TABV autonomously navigates the environment with terrestrial-
+                                                                                    aerial hybrid locomotion. Video is available at https://youtu.be/Bdb5mK9OKIo.
+
+                             I. INTRODUCTION
+     N RECENT years, unmanned aerial vehicles (UAVs) are in-
+ I   volved in more and more applications, such as aerial photog-
+ raphy, search-and-rescue, and delivery. Among them, quadrotors
+                                                                                    tors’ use in long-distance missions such as search-and-rescue,
+                                                                                    delivery, and active exploration. In such missions, the mobility
+                                                                                    of quadrotors is necessary for traversing extreme terrains, while
+ are most widely used due to their simple structure, high mobility,                 the relatively short endurance can hardly support quadrotors to
+ and vertical takeoff and landing (VTOL) capability. Moreover,                      complete the entire mission. In contrast, although unmanned
+ progresses in autonomous navigation enable quadrotors to fly                       ground vehicles (UGVs) cannot cross rugged terrains, they
+ safely and aggressively in unknown cluttered environments                          enjoy a much better PU because the driving force only needs to
+ with full autonomy [1]–[3], greatly expanding their application                    overcome friction, not support their own weight. To combine the
+ area.                                                                              advantages of both types of mobile robots, researchers propose
+    However, quadrotor inherently suffers from sub-optimal                          various terrestrial-aerial bimodal vehicles (TABVs) [4]–[24].
+ power utilization (PU) because most of the energy is wasted                        TABV designs mostly consist of a quadrotor for aerial loco-
+ on counteracting the body weight. This defect limits quadro-                       motion and additional mechanisms attached to it for terrestrial
+                                                                                    locomotion. The most common scheme, which is originally
+                                                                                    conceived by Kalantari et al. [12]–[14], is to use passive mech-
+    Manuscript received September 9, 2021; accepted January 3, 2022. Date of        anisms such as wheels [4]–[10], cylindrical cages [11]–[14],
+ publication January 25, 2022; date of current version February 4, 2022. This
+ letter was recommended for publication by Associate Editor Matthew Garratt         or spherical shells [15]–[17]. There are also other interesting
+ and Editor Pauline Pounds upon evaluation of the reviewers’ comments. This         designs that use motor-driven wheels [18]–[21] or deformable
+ work was supported by the National Natural Science Foundation of China under       mechanisms [22]–[24]. The locomotion modes of TABVs can
+ Grants 62003299 and 62088101. (Corresponding authors: Fei Gao; Chao Xu.)
+    Ruibin Zhang, Yuze Wu, Chao Xu, and Fei Gao are with the State Key              be dynamically adjusted depending on the need for better PU or
+ Laboratory of Industrial Control Technology, Zhejiang University, Hangzhou         higher mobility.
+ 310027, China, and also with the Huzhou Institute, Zhejiang University, Huzhou        In this work, the main focus is the autonomous navigation
+ 313000, China (e-mail: ruibin_zhang@zju.edu.cn; wuyuze000@zju.edu.cn;
+ cxu@zju.edu.cn; fgaoaa@zju.edu.cn).                                                of TABVs, which is rarely covered by previous works. The
+    Lixian Zhang is with the School of Astronautics, Harbin Institute of Technol-   proposed navigation framework endows TABVs with complete
+ ogy, Harbin 150001, China (e-mail: lixianzhang@hit.edu.cn).                        autonomy (as demonstrated in Fig. 1). We adopt the passive-
+    This letter has supplementary downloadable material available at
+ https://doi.org/10.1109/LRA.2022.3145505, provided by the authors.                 wheeled configuration [14] because it has the advantages of uni-
+    Digital Object Identifier 10.1109/LRA.2022.3145505                              fied actuation system and simple structure. Firstly, we develop
+                          2377-3766 © 2022 IEEE. Personal use is permitted, but republication/redistribution requires IEEE permission.
+                                        See https://www.ieee.org/publications/rights/index.html for more information.
+
+
+Authorized licensed use limited to: BEIJING INSTITUTE OF TECHNOLOGY. Downloaded on January 02,2026 at 07:14:19 UTC from IEEE Xplore. Restrictions apply.
+

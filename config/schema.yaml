@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "format": "YAML 1.2 / JSON subset",
+  "catalog": "catalog/papers.json",
+  "record": "papers[]",
+  "fields": {
+    "paper_id": {
+      "type": "string",
+      "required": true,
+      "pattern": "^P-[0-9]{4,}$",
+      "description": "同一工作稳定 ID；平台相同不合并不同论文"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "year": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "required": true,
+      "default": null
+    },
+    "online_year": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "required": true,
+      "default": null
+    },
+    "venue": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "required": true,
+      "default": null
+    },
+    "doi": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "required": true,
+      "default": null,
+      "normalization": "去 URL 前缀、小写"
+    },
+    "arxiv_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "required": true,
+      "default": null,
+      "normalization": "不含版本 v；sources[].version 保存版本"
+    },
+    "sources": {
+      "type": "array",
+      "required": true,
+      "description": "至少一个来源；kind/path/url/version/evidence/authority 可定位；PDF 保持原位"
+    },
+    "review_source_ids": {
+      "type": "array",
+      "required": true
+    },
+    "review_path": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "required": true
+    },
+    "tags": {
+      "type": "array",
+      "required": true,
+      "controlled_by": "config/taxonomy.yaml:tags"
+    },
+    "tag_basis": {
+      "type": "string",
+      "required": true
+    },
+    "reading_status": {
+      "type": "string",
+      "required": true,
+      "enum": [
+        "not_read",
+        "review_archived",
+        "read"
+      ]
+    },
+    "review_quality": {
+      "type": "string",
+      "required": true,
+      "enum": [
+        "not_assessed",
+        "locally_compatible",
+        "researcher_approved"
+      ]
+    },
+    "bibliography_status": {
+      "type": "string",
+      "required": true,
+      "enum": [
+        "not_checked",
+        "metadata_checked",
+        "verified"
+      ]
+    },
+    "fulltext_status": {
+      "type": "string",
+      "required": true,
+      "enum": [
+        "not_checked",
+        "partial",
+        "verified"
+      ]
+    },
+    "figure_status": {
+      "type": "string",
+      "required": true,
+      "enum": [
+        "not_checked",
+        "partial",
+        "verified"
+      ]
+    },
+    "open_source": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "required": true,
+      "default": null
+    },
+    "review_locked": {
+      "type": "boolean",
+      "required": true,
+      "default": true
+    },
+    "publish_web": {
+      "type": "boolean",
+      "required": true,
+      "default": false
+    },
+    "publish_feishu": {
+      "type": "boolean",
+      "required": true,
+      "default": false
+    },
+    "notes": {
+      "type": "string",
+      "required": true
+    }
+  },
+  "source_fields": {
+    "kind": "local_pdf | web_metadata | translation",
+    "path": "本地原文件绝对路径，适用时必填",
+    "url": "外部来源 URL，适用时必填",
+    "version": "明确版本或 null",
+    "version_kind": "preprint | published | translation",
+    "evidence": "本轮核对记录路径",
+    "authority": "author_original | publisher_original | metadata_only | translation_non_authoritative"
+  },
+  "source_archive_fields": [
+    "source_id",
+    "source_url",
+    "source_model",
+    "model_version",
+    "original_generation_date",
+    "captured_at",
+    "archive_revision",
+    "source_files",
+    "review_locked",
+    "publish_web",
+    "publish_feishu"
+  ],
+  "id_prefixes": {
+    "paper": "P-",
+    "topic": "T-",
+    "source": "S-",
+    "concept": "C-",
+    "comparison": "M-"
+  },
+  "identity_policy": "题名、作者及原文/来源版本关系联合确认；同名疑似项不自动合并；预印本和正式版共用 P-ID，译文不计新论文",
+  "unknown_policy": "未知标量为 null；不把阅读质量或格式通过转为事实已核实"
+}

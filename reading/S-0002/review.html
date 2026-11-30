@@ -1,0 +1,897 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TAN｜规划驱动的陆空模式切换与自适应推力控制</title><link rel="stylesheet" href="../assets/katex/katex.min.css"><style>body{margin:0;background:#f3f5f8;color:#202b3d;font:16px/1.8 "Microsoft YaHei",sans-serif}main{max-width:1000px;margin:auto;background:white;padding:36px 48px}h1{font-size:28px;line-height:1.4}h2{font-size:23px;margin-top:2em;border-bottom:1px solid #e5e9f0;padding-bottom:8px}h3{font-size:19px}a{color:#205da8;overflow-wrap:anywhere}table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;font-size:14px;margin:20px 0}th,td{padding:9px 12px;border:1px solid #dce2eb;min-width:90px;vertical-align:top}th{background:#eff3f9}blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid #8ba8ce;background:#f4f7fb;color:#41516a}img{max-width:100%;height:auto}.katex-display{overflow-x:auto;overflow-y:hidden;padding:8px 0}.notice{padding:16px 20px;background:#eef4fc;border-radius:8px;font-size:14px}.math-source{font:13px monospace;white-space:pre-wrap}li{margin:5px 0}code{overflow-wrap:anywhere}@media(max-width:700px){main{padding:18px}body{font-size:15px}}</style><main><h1>TAN｜规划驱动的陆空模式切换与自适应推力控制</h1>
+<blockquote>
+<p>本地兼容阅读副本｜来源：<a href="https://chatgpt.com/share/6b0c432c-b180-83ec-9298-036bb1493375">ChatGPT 分享页</a>。正文按归档结构恢复；交互图表转为静态图和数据表；外部配图保留来源链接。科研事实、配图图源与论文对应关系待核验。</p>
+</blockquote>
+<p>论文系统解读 · IEEE Robotics and Automation Letters (RA-L), 2022</p>
+<p><strong>论文：</strong> Autonomous and Adaptive Navigation for Terrestrial-Aerial Bimodal Vehicles
+<strong>作者：</strong> Ruibin Zhang, Yuze Wu, Lixian Zhang, Chao Xu, Fei Gao
+<strong>机构：</strong> 浙江大学、浙江大学湖州研究院、哈尔滨工业大学
+<strong>DOI：</strong> <a href="https://doi.org/10.1109/LRA.2022.3145505?utm_source=chatgpt.com">10.1109/LRA.2022.3145505</a></p>
+<blockquote>
+<p>页面配图来源：<a href="https://roboticszhang.github.io/publications/">配图 · roboticszhang.github.io</a>。原图片标题和地址保存在核验记录中；配图与论文图号的对应关系待核验。</p>
+</blockquote>
+<p>研究定位</p>
+<p>陆空两栖机器人自主导航系统，重点解决跨模态轨迹规划、地面运动约束与旋翼能耗问题。</p>
+<p>原论文：第 1–8 页；项目简称 TAN 为本次解读使用的简称。</p>
+<h2>一、首先明确：这篇论文究竟做了什么？</h2>
+<p><strong>一句话概括：作者将无人机自主轨迹规划框架扩展至陆空两栖机器人，让机器人在未知环境中自主选择滚行或飞行，并通过地面自适应旋翼推力控制兼顾轨迹跟踪与低能耗。</strong></p>
+<p>其完整的技术逻辑是：</p>
+<p><strong>未知复杂环境</strong></p>
+<p>VIO、深度相机、地图融合</p>
+<p>↓</p>
+<p><strong>第一层：陆空联合轨迹规划</strong></p>
+<p>Kinodynamic A* + 运动模式代价</p>
+<p>优先地面行驶，障碍无法通过时规划飞行</p>
+<p>↓</p>
+<p><strong>第二层：B-spline 轨迹优化</strong></p>
+<p>安全性、平滑性、动力学与地面曲率约束</p>
+<p>↓</p>
+<p><strong>轨迹参考点 + 运动模式触发信号</strong></p>
+<p><strong>地面控制</strong></p>
+<p>偏航纠偏 + 自适应推力 + 姿态控制</p>
+<p><strong>空中控制</strong></p>
+<p>位置/速度反馈 + 姿态控制</p>
+<p>↓</p>
+<p><strong>PX4 内环 + 四旋翼执行器</strong></p>
+<p>依靠旋翼驱动，地面采用被动轮滚行</p>
+<p>这里最重要的是区分三个概念：</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>本文采用的方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>陆空模式决策</td>
+<td><strong>规划驱动的离散切换</strong>，并非神经网络</td>
+</tr>
+<tr>
+<td>统一控制</td>
+<td>共用级联控制框架与姿态内环，但地面、空中外环控制律不同</td>
+</tr>
+<tr>
+<td>动力分配</td>
+<td>地面工况自适应调整旋翼总推力，并非旋翼与主动轮之间的动力分配</td>
+</tr>
+</tbody>
+</table>
+<p>从你的研究问题出发，本文可以视为<strong>陆空自主导航与模式协调的经典系统基线</strong>，但不能直接作为双动力源连续分配方法的同类算法基线。</p>
+<hr>
+<h2>二、团队背景、机构影响力与论文影响力</h2>
+<h3>2.1 研究团队</h3>
+<p>论文共有 <strong>5 位作者</strong>，其中张瑞斌（Ruibin Zhang）为第一作者，高飞（Fei Gao）与许超（Chao Xu）为通讯作者。</p>
+<p>主要工作来自浙江大学 FAST Lab 相关研究团队。</p>
+<ul>
+<li><strong>浙江大学 FAST Lab</strong>：以无人机自主飞行、轨迹规划、集群协同和机载自主系统见长。高飞曾参与 Fast-Planner、EGO-Planner 及多种无人机自主导航研究。</li>
+<li><strong>高飞</strong>：浙江大学长聘副教授，主要研究空中机器人、自主导航、集群协同与具身智能。其团队成果涉及 IEEE T-RO、Science Robotics、RSS、ICRA 等机器人领域重要期刊和会议。<sup><a href="#reference-1">[1]</a></sup> <sup><a href="#reference-2">[2]</a></sup></li>
+<li><strong>哈尔滨工业大学</strong>：第三作者 Lixian Zhang 所在机构。其参与为本文带来了控制理论领域的研究背景，但论文没有逐人列明具体贡献。</li>
+</ul>
+<p>从技术沿革看，这项工作非常具有 FAST Lab 的特点：</p>
+<p><strong>不是重新发明一套规划算法，而是将成熟无人机规划、定位和控制模块，针对陆空两栖平台的物理约束进行拓展和系统集成。</strong></p>
+<p>这也决定了论文的创新重心偏向机器人系统方法，而不是新的强化学习算法或严格的控制理论突破。</p>
+<h3>2.2 引用和开源情况</h3>
+<p>引用量</p>
+<p><strong>89</strong></p>
+<p>ResearchGate 显示值</p>
+<p>GitHub Stars</p>
+<p><strong>114</strong></p>
+<p>检索时仓库值</p>
+<p>发表年份</p>
+<p><strong>2022</strong></p>
+<p>RA-L 7(2)</p>
+<p>引用量因数据库覆盖范围不同而变化，不能视为统一的实时值；GitHub Star 也会持续变化。<sup><a href="#reference-3">[3]</a></sup> <sup><a href="#reference-4">[4]</a></sup></p>
+<p>论文已开源：</p>
+<ul>
+<li><a href="https://github.com/ZJU-FAST-Lab/Terrestrial-Aerial-Navigation?utm_source=chatgpt.com">Terrestrial-Aerial-Navigation — 导航与规划代码</a></li>
+<li><a href="https://github.com/ZJU-FAST-Lab/TABV-Platform?utm_source=chatgpt.com">TABV-Platform — 机器人硬件项目</a></li>
+<li><a href="https://youtu.be/Bdb5mK9OKIo?utm_source=chatgpt.com">论文实机演示视频</a></li>
+</ul>
+<p>官方仓库提供 ROS/Catkin 构建流程，支持 Ubuntu 20.04，使用 NLopt，并基于 Fast-Planner 扩展。仓库采用 GPL-3.0 许可证。<sup><a href="#reference-4">[4]</a></sup></p>
+<p><strong>影响力评价：</strong> 这是一篇有实际开源价值的系统性论文，特别适合研究陆空混合轨迹规划和自主导航的工程实现。它的价值主要在于建立完整技术链路，而不是提出一个被广泛独立复用的全新基础算法。</p>
+<hr>
+<h2>三、Introduction：研究动机与问题定义</h2>
+<p>作者在 Introduction 中构建了明确的问题链条。</p>
+<h3>3.1 为什么需要陆空两栖机器人？</h3>
+<p>纯 UAV 具有优秀的三维机动能力，但飞行时需要持续产生足够的升力抵消重力，因此悬停、巡航的能耗较高。</p>
+<p>纯 UGV 依靠地面支撑，不必持续用自身动力抵消重力，通常更节能，但无法越过高大障碍物。</p>
+<p>TABV（Terrestrial-Aerial Bimodal Vehicle）希望结合二者：</p>
+<ul>
+<li>可通过地面的区域尽可能滚行，节约能量。</li>
+<li>遇到难以通过的障碍时起飞，提高环境通过能力。</li>
+</ul>
+<p>作者选择的具体构型是<strong>四旋翼 + 两侧被动滚轮</strong>。</p>
+<blockquote>
+<p>页面配图来源：<a href="https://newatlas.com/hytaq-rolling-aerial-robot/25220/">配图 · newatlas.com</a>。原图片标题和地址保存在核验记录中；配图与论文图号的对应关系待核验。</p>
+</blockquote>
+<p>被动轮并不提供主动驱动力，其作用主要是接触支撑、约束运动方向。机器人通过调整机体姿态及旋翼推力产生地面滚行动力。</p>
+<h3>3.2 前人工作缺少什么？</h3>
+<p>作者认为，先前的研究主要集中在机械构型、两栖动力学和基础控制，尤其缺少完整的自主导航能力。</p>
+<p>具体而言存在两个缺口：</p>
+<p><strong>问题 A：规划不够精确。</strong></p>
+<p>此前方法能够规划陆空路径，但往往以几何路径或有限运动基元为基础，没有充分考虑地面非完整运动约束，也缺少统一的轨迹优化。</p>
+<p><strong>问题 B：地面推力不够自适应。</strong></p>
+<p>此前部分地面控制器采用固定推力，例如长期保持某个低于悬停推力的值。</p>
+<p>这会产生矛盾：</p>
+<ul>
+<li>固定推力偏低，急转弯时转向能力不足，轨迹误差增大。</li>
+<li>固定推力偏高，直线行驶也持续消耗不必要的能量。</li>
+</ul>
+<p>由此形成本文的主要研究问题：</p>
+<blockquote>
+<p>能否建立一个同时具备自主陆空规划能力与自适应低能耗轨迹跟踪能力的完整机器人系统？</p>
+</blockquote>
+<h3>3.3 论文的三个贡献</h3>
+<p>按照原文 Introduction 第 2 页，作者明确提出：</p>
+<ul>
+<li><strong>两层运动规划器</strong>：生成安全、平滑、动力学可行的陆空联合轨迹。</li>
+<li><strong>统一运动控制器</strong>：支持陆空运动，并在地面工况动态调整旋翼总推力。</li>
+<li><strong>完整机载系统实现</strong>：集成定位、建图、规划和控制，并提供开源代码与平台。<sup><a href="#reference-5">[5]</a></sup></li>
+</ul>
+<p>它本质上是一篇 <strong>System + Planning + Control</strong> 的研究，而不是单纯的控制算法论文。</p>
+<hr>
+<h2>四、Related Work：作者如何定位自身创新？</h2>
+<p>文章主要围绕两类已有工作展开。</p>
+<table>
+<thead>
+<tr>
+<th>研究方向</th>
+<th>代表工作</th>
+<th>作者指出的不足</th>
+<th>本文解决方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>陆空运动规划</td>
+<td>Fan et al., IROS 2019</td>
+<td>几何路径引导粗糙，轨迹缺乏充分优化</td>
+<td>动力学 A* + B-spline</td>
+</tr>
+<tr>
+<td>地面轨迹跟踪</td>
+<td>Colmenares et al., IFAC 2019</td>
+<td>采用恒定推力，缺乏动态能耗调整</td>
+<td>转向需求驱动的自适应推力</td>
+</tr>
+<tr>
+<td>地面控制</td>
+<td>Takahashi et al., 2015</td>
+<td>LQR 和在线辨识，但缺少对应的实机轨迹跟踪验证</td>
+<td>完整闭环自主测试</td>
+</tr>
+<tr>
+<td>两栖动力学控制</td>
+<td>Atay et al., Journal of Mechanisms and Robotics 2021</td>
+<td>论文指出参考轨迹到控制平坦输出的映射不充分</td>
+<td>构建明确的轨迹跟踪控制链</td>
+</tr>
+</tbody>
+</table>
+<p>其中有两篇值得在你的研究中保留：</p>
+<p><strong>[1] Fan et al. (2019)</strong></p>
+<p><em>Autonomous Hybrid Ground/Aerial Mobility in Unknown Environments</em>, IEEE/RSJ IROS.</p>
+<p>它是本文最直接的陆空规划对照组，具备较强的引用价值。</p>
+<p><strong>[2] Atay et al. (2021)</strong></p>
+<p><em>Control and Control Allocation for Bimodal, Rotary Wing, Rolling-Flying Vehicles</em>, Journal of Mechanisms and Robotics.</p>
+<p>它直接研究两栖机器人的动力学、控制与控制分配。对于你的研究，第二篇在控制方法层面的关联可能比本文更直接。</p>
+<p>需要注意，Related Work 中的部分不足是 TAN 作者对前人研究的评价，不等同于这些工作客观上完全不具备相关能力。真正比较时仍应阅读原始文献。<sup><a href="#reference-5">[5]</a></sup></p>
+<hr>
+<h2>五、核心方法一：陆空轨迹规划</h2>
+<p>对应论文 Section III，Fig. 3，Eq. (1)–(4)</p>
+<h3>5.1 第一阶段：Kinodynamic A* 如何生成陆空路径？</h3>
+<p>传统 A* 的搜索状态通常只考虑几何位置，无法直接保证生成的路径满足机器人运动能力。</p>
+<p>Kinodynamic A*（动力学约束 A*）的关键区别，是使用 <strong>符合运动学或动力学约束的运动基元（motion primitives）</strong> 进行搜索。</p>
+<p>例如：</p>
+<ul>
+<li>地面基元：有限曲率的前进、转弯运动。</li>
+<li>空中基元：允许三维移动、越障。</li>
+</ul>
+<p>原文 Fig. 3 使用红色表示地面运动基元、绿色表示空中运动基元。</p>
+<p>对空中运动基元施加额外代价，使搜索算法更倾向于生成地面路径。</p>
+<p>可以从概念上写为：</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>J</mi><mtext>search</mtext></msub><mo>=</mo><msub><mi>J</mi><mtext>motion</mtext></msub><mo>+</mo><msub><mi>J</mi><mtext>air penalty</mtext></msub></mrow><annotation encoding="application/x-tex">J_{\text{search}}=J_{\text{motion}}+J_{\text{air penalty}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0962em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">search</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.0962em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">motion</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0962em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">air penalty</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span></p>
+<p>这只是对论文机制的概括，而非原文完整搜索代价公式。</p>
+<p>当仅通过地面运动无法找到合适路径时，搜索可以使用空中运动基元跨越障碍。</p>
+<p><strong>关键理解：模式选择并不是由专门的决策神经网络完成，而是被编码到了规划搜索空间和代价中。</strong></p>
+<h3>5.2 第二阶段：B-spline 优化</h3>
+<p>第一阶段输出的动力学搜索路径只是初步解，还需要优化。</p>
+<p>作者基于 Fast-Planner 采用 B-spline 表示连续轨迹：</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Q</mi><mo>=</mo><mo stretchy="false">{</mo><msub><mi>Q</mi><mn>0</mn></msub><mo separator="true">,</mo><msub><mi>Q</mi><mn>1</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>Q</mi><mi>N</mi></msub><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">Q=\{Q_0,Q_1,\ldots,Q_N\}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">}</span></span></span></span></span></p>
+<p>优化目标见原文式 (4)：</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><msub><mi>f</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>=</mo><msub><mi>λ</mi><mi>s</mi></msub><msub><mi>f</mi><mi>s</mi></msub><mo>+</mo><msub><mi>λ</mi><mi>c</mi></msub><msub><mi>f</mi><mi>c</mi></msub><mo>+</mo><msub><mi>λ</mi><mi>f</mi></msub><mo stretchy="false">(</mo><msub><mi>f</mi><mi>v</mi></msub><mo>+</mo><msub><mi>f</mi><mi>a</mi></msub><mo stretchy="false">)</mo><mo>+</mo><msub><mi>λ</mi><mi>n</mi></msub><msub><mi>f</mi><mi>n</mi></msub></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{
+f_{\mathrm{total}}=
+\lambda_s f_s+
+\lambda_c f_c+
+\lambda_f(f_v+f_a)+
+\lambda_n f_n
+}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.7161em;vertical-align:-0.6261em;"></span><span class="mord"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.09em;"><span style="top:-3.7161em;"><span class="pstrut" style="height:3.7161em;"></span><span class="boxpad"><span class="mord"><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">total</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span style="top:-3.09em;"><span class="pstrut" style="height:3.7161em;"></span><span class="katex-stretchy fbox" style="height:1.7161em;border-style:solid;border-width:0.04em;"></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.6261em;"><span></span></span></span></span></span></span></span></span></span></p>
+<table>
+<thead>
+<tr>
+<th>代价项</th>
+<th>物理含义</th>
+<th>优化目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">f_s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td>
+<td>平滑性</td>
+<td>减少轨迹突变</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">f_c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td>
+<td>障碍物距离</td>
+<td>保证避障</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">f_v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td>
+<td>速度约束</td>
+<td>保证速度可行</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">f_a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td>
+<td>加速度约束</td>
+<td>保证加速度可行</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">f_n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td>
+<td>地面轨迹曲率</td>
+<td>减少地面急转弯</td>
+</tr>
+</tbody>
+</table>
+<p>其中最具有陆空特点的是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">f_n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>。</p>
+<h3>5.3 为什么额外设计地面曲率约束？</h3>
+<p>这与本文被动轮构型直接相关。</p>
+<p>机器人在地面滚行时，不能像空中一样自由产生横向速度，其运动方向受到轮子滚动方向约束。</p>
+<p>也就是说，<strong>地面机器人不能任意横移，而空中四旋翼相对具有更强的横向机动能力。</strong></p>
+<p>因此，如果按照一般无人机规划算法直接生成曲率极高的轨迹，地面机器人可能难以跟踪。</p>
+<p>作者定义轨迹曲率 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">C_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>，并构造超过最大曲率时才生效的惩罚：</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mi>n</mi></msub><mo stretchy="false">(</mo><msub><mi>Q</mi><mrow><mi>t</mi><mi>i</mi></mrow></msub><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo stretchy="false">(</mo><msub><mi>C</mi><mi>i</mi></msub><mo>−</mo><msub><mi>C</mi><mi>max</mi><mo>⁡</mo></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><msub><mi>C</mi><mi>i</mi></msub><mo>&gt;</mo><msub><mi>C</mi><mi>max</mi><mo>⁡</mo></msub></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>0</mn><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><msub><mi>C</mi><mi>i</mi></msub><mo>≤</mo><msub><mi>C</mi><mi>max</mi><mo>⁡</mo></msub></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">F_n(Q_{ti})=
+\begin{cases}
+(C_i-C_{\max})^2,&amp; C_i&gt;C_{\max}\\
+0,&amp; C_i\le C_{\max}
+\end{cases}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">i</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3em;vertical-align:-1.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">{</span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mpunct">,</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">0</span><span class="mpunct">,</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
+<p>这相当于通过软约束限制地面轨迹的急转弯程度。</p>
+<p>它的优点是实现简单，可直接集成到已有 B-spline 优化器。</p>
+<p>但需要注意：<strong>曲率惩罚是软约束，并不构成所有情况下严格满足非完整约束的数学保证。</strong></p>
+<h3>5.4 规划器到底给控制器什么参考轨迹？</h3>
+<p>原文第 3 页 Section III 末尾明确给出了两类参考状态。</p>
+<p><strong>空中参考状态：</strong></p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>r</mi><mi>a</mi></msub><mo>=</mo><mo stretchy="false">[</mo><msup><mrow></mrow><mi>I</mi></msup><msub><mi>x</mi><mi>a</mi></msub><mo separator="true">,</mo><mtext> </mtext><msup><mrow></mrow><mi>I</mi></msup><msub><mi>v</mi><mi>a</mi></msub><mo separator="true">,</mo><mtext> </mtext><msup><mrow></mrow><mi>I</mi></msup><msub><mi>a</mi><mi>a</mi></msub><mo separator="true">,</mo><mtext> </mtext><msup><mrow></mrow><mi>I</mi></msup><msub><mi>ψ</mi><mi>a</mi></msub><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">r_a=[{}^I x_a,\ {}^I v_a,\ {}^I a_a,\ {}^I\psi_a]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1413em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord"><span class="mord"></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0785em;">I</span></span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord"></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0785em;">I</span></span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord"></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0785em;">I</span></span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord"></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0785em;">I</span></span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">]</span></span></span></span></span></p>
+<p>包括三维位置、三维速度、三维加速度与航向角。</p>
+<p><strong>地面参考状态：</strong></p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>r</mi><mi>t</mi></msub><mo>=</mo><mo stretchy="false">[</mo><msup><mrow></mrow><mi>I</mi></msup><msub><mi>x</mi><mi>t</mi></msub><mo separator="true">,</mo><mtext> </mtext><msup><mrow></mrow><mi>I</mi></msup><msub><mi>v</mi><mi>t</mi></msub><mo separator="true">,</mo><mtext> </mtext><msup><mrow></mrow><mi>I</mi></msup><msub><mi>ψ</mi><mi>t</mi></msub><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">r_t=[{}^I x_t,\ {}^I v_t,\ {}^I\psi_t]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1413em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord"><span class="mord"></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0785em;">I</span></span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord"></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0785em;">I</span></span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord"></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0785em;">I</span></span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">]</span></span></span></span></span></p>
+<p>包括二维位置、二维速度与航向角。</p>
+<p>二者都将参考航向设置为与轨迹切线方向平行。</p>
+<p>由此可见，本文并没有采用完全一致的跨模态参考接口：</p>
+<ul>
+<li>空中控制器显式接收加速度前馈。</li>
+<li>地面控制器以位置、速度和航向为主要参考，进一步计算姿态和推力。</li>
+</ul>
+<p>这也是为什么作者称其为统一控制架构，却仍然保留地面与空中两种控制律。<sup><a href="#reference-6">[6]</a></sup></p>
+<hr>
+<h2>六、核心方法二：陆空切换究竟如何实现？</h2>
+<p>这是本文最值得澄清的部分。</p>
+<h3>6.1 切换触发来自规划器</h3>
+<p>原文明确指出：</p>
+<p>当当前轨迹参考点所属的运动模式与上一参考点不同时，规划模块会向控制器发送额外的运动模式切换触发信号。</p>
+<p>因此，实际逻辑可以概括为：</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>m</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>∈</mo><mo stretchy="false">{</mo><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow><mo separator="true">,</mo><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">m(t)\in\{\mathrm{Ground},\mathrm{Air}\}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">m</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord"><span class="mord mathrm">Ground</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">Air</span></span><span class="mclose">}</span></span></span></span></span></p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>m</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo mathvariant="normal">≠</mo><mi>m</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mi mathvariant="normal">Δ</mi><mi>t</mi><mo stretchy="false">)</mo><mo>⇒</mo><mtext>触发模式切换</mtext></mrow><annotation encoding="application/x-tex">m(t)\neq m(t-\Delta t)
+\Rightarrow \text{触发模式切换}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">m</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mrel"><span class="mord katex-vbox"><span class="katex-thinbox"><span class="rlap"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="katex-inner"><span class="mord"><span class="mrel"></span></span></span><span class="katex-fix"></span></span></span></span></span><span class="mspace nobreak"></span><span class="mrel">=</span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">m</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Δ</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">触发模式切换</span></span></span></span></span></span></p>
+<p>该表达式是对原文触发机制的形式化概括。</p>
+<p>这里并不需要独立学习一个模式分类网络，也不是简单通过当前高度阈值决定是否起飞。</p>
+<p>上层规划结果本身包含了陆空模式信息。</p>
+<h3>6.2 起飞和降落是不对称的</h3>
+<p>原文 Section IV 对切换过程有直接描述：</p>
+<p><strong>起飞时：</strong> 控制器立即进入空中控制模式，没有专门的缓慢过渡过程。</p>
+<p><strong>降落时：</strong> 控制器以恒定下降速度实现平稳着陆，避免地面冲击导致 VIO 失效。</p>
+<p>这说明作者关注的主要是不同运动模式之间的工程安全过渡，而不是对过渡阶段建立连续统一动力学模型。</p>
+<h3>6.3 是否使用状态机？</h3>
+<p>需要区分两个层面。</p>
+<p><strong>决策层面：</strong> 通过运动规划结果选择陆空模式。</p>
+<p><strong>执行层面：</strong> 地面与空中控制通道存在离散选择，以及起飞和降落的不同处理逻辑。</p>
+<p>因此可以将其归类为一种规划驱动的离散混合控制架构。</p>
+<p>但原文没有提供显式有限状态机的完整状态图或转换表，不能断言源码一定实现了某个具体 FSM 框架。</p>
+<p>也就是说：</p>
+<blockquote>
+<p>论文在系统行为上具备模式切换逻辑，但没有提出一种新的状态机决策算法。</p>
+</blockquote>
+<p>对于你的研究，本文恰好可以代表传统方案中的一类：<strong>由上层规划确定运动模式，下层执行模式相关控制律。</strong></p>
+<hr>
+<h2>七、核心方法三：统一陆空控制与自适应推力</h2>
+<p>对应 Section IV，Fig. 5–6，Eq. (5)–(9)</p>
+<p>这是控制方法中最关键的部分。</p>
+<h3>7.1 空中控制器</h3>
+<p>原文 Fig. 5 是典型的四旋翼级联控制结构。</p>
+<p>位置和速度误差经反馈控制，再叠加参考加速度：</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>a</mi><mi>d</mi></msub><mo>=</mo><msub><mi>a</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><mo>+</mo><msub><mi>K</mi><mi>p</mi></msub><msub><mi>e</mi><mi>p</mi></msub><mo>+</mo><msub><mi>K</mi><mi>v</mi></msub><msub><mi>e</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">a_d=a_{\mathrm{ref}}
++K_p e_p+K_v e_v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight" style="margin-right:0.0778em;">ref</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
+<p>上式为便于理解的结构概括，具体增益表达并非论文逐项给出的完整公式。</p>
+<p>利用期望加速度计算总推力与期望姿态，再由 PX4 完成姿态及角速度内环控制，最后实现电机控制分配。</p>
+<p>这一部分主要继承成熟四旋翼差分平坦控制思想。</p>
+<p>创新较少，作用是提供可靠的空中轨迹跟踪基线。</p>
+<h3>7.2 地面控制器</h3>
+<p>原文 Fig. 6 展示了地面控制器。</p>
+<p>它主要包含：</p>
+<ul>
+<li>偏航纠偏控制。</li>
+<li>自适应总推力控制。</li>
+<li>期望姿态计算。</li>
+<li>与空中控制共用的姿态和角速度控制。</li>
+</ul>
+<p>其中<strong>自适应总推力</strong>是最值得重点阅读的设计。</p>
+<h3>7.3 自适应推力的设计动机</h3>
+<p>地面滚行时，轮子提供支撑力，旋翼不需要持续产生与重力相等的升力。</p>
+<p>但旋翼总推力不能无限降低，因为旋翼还承担着姿态和偏航控制的执行能力。</p>
+<p>在四旋翼混控中，部分偏航控制力矩需要依靠不同旋翼推力之间的差异产生。如果整体推力过低，会降低执行器可实现的控制能力。</p>
+<p>作者因此提出：</p>
+<p><strong>所需转向幅度越大，可以临时提高总推力；转向需求较小时，降低推力节省能量。</strong></p>
+<h3>7.4 从期望偏航误差推导推力</h3>
+<p>设：</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>ψ</mi><mi>t</mi></msub><mo>=</mo><msub><mi>ψ</mi><mrow><mi>t</mi><mo separator="true">,</mo><mi>d</mi></mrow></msub><mo>−</mo><msub><mover accent="true"><mi>ψ</mi><mo>^</mo></mover><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">\Delta\psi_t=\psi_{t,d}-\hat\psi_t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1523em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9579em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
+<p>其中 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mrow><mi>t</mi><mo separator="true">,</mo><mi>d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\psi_{t,d}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> 是期望偏航角，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>ψ</mi><mo>^</mo></mover><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">\hat\psi_t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1523em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9579em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 是当前估计偏航角。</p>
+<p>作者希望在短时间 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\Delta t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal">t</span></span></span></span> 内完成转向，采用偏航运动学关系：</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>ψ</mi><mi>t</mi></msub><mo>=</mo><msub><mover accent="true"><mover accent="true"><mi>ψ</mi><mo>^</mo></mover><mo>˙</mo></mover><mi>t</mi></msub><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mover accent="true"><mi>ψ</mi><mo>¨</mo></mover><mi>max</mi><mo>⁡</mo></msub><mi mathvariant="normal">Δ</mi><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\Delta\psi_t
+=
+\dot{\hat\psi}_t\Delta t+
+\frac{1}{2}\ddot\psi_{\max}\Delta t^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.4389em;vertical-align:-0.2441em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1947em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9579em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span></span><span style="top:-3.5269em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1864em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mord">Δ</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9313em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">¨</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></p>
+<p>因此可得到所需偏航角加速度：</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>ψ</mi><mo>¨</mo></mover><mi>max</mi><mo>⁡</mo></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mo stretchy="false">(</mo><mi mathvariant="normal">Δ</mi><msub><mi>ψ</mi><mi>t</mi></msub><mo>−</mo><msub><mover accent="true"><mover accent="true"><mi>ψ</mi><mo>^</mo></mover><mo>˙</mo></mover><mi>t</mi></msub><mi mathvariant="normal">Δ</mi><mi>t</mi><mo stretchy="false">)</mo></mrow><mrow><mi mathvariant="normal">Δ</mi><msup><mi>t</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\ddot\psi_{\max}
+=
+\frac{2(\Delta\psi_t-\dot{\hat\psi}_t\Delta t)}
+{\Delta t^2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1257em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9313em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">¨</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.5577em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8717em;"><span style="top:-2.5087em;"><span class="pstrut" style="height:3.1947em;"></span><span class="mord"><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-3.4247em;"><span class="pstrut" style="height:3.1947em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.8717em;"><span class="pstrut" style="height:3.1947em;"></span><span class="mord"><span class="mord">2</span><span class="mopen">(</span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1947em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9579em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span></span><span style="top:-3.5269em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1864em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mord">Δ</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
+<p>实验中：</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>=</mo><mn>0.1</mn><mtext> </mtext><mi>s</mi></mrow><annotation encoding="application/x-tex">\Delta t=0.1\,s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">s</span></span></span></span></span></p>
+<p>接下来是本文比较有特色的工程处理。</p>
+<p>由于内环姿态控制的非线性，作者并没有直接建立复杂的旋翼动力学与偏航加速度之间的精确映射，而是通过实验辨识得到：</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mi mathvariant="normal">∣</mi><mi>F</mi><mi mathvariant="normal">∣</mi><mo>=</mo><mn>0.04603</mn><msub><mover accent="true"><mi>ψ</mi><mo>¨</mo></mover><mi>max</mi><mo>⁡</mo></msub><mo>+</mo><mn>0.0798</mn></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{
+|F|=0.04603\ddot\psi_{\max}+0.0798
+}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.8613em;vertical-align:-0.59em;"></span><span class="mord"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2713em;"><span style="top:-3.8613em;"><span class="pstrut" style="height:3.8613em;"></span><span class="boxpad"><span class="mord"><span class="mord"><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mord">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0.04603</span><span class="mord"><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9313em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">¨</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">0.0798</span></span></span></span></span><span style="top:-3.2713em;"><span class="pstrut" style="height:3.8613em;"></span><span class="katex-stretchy fbox" style="height:1.8613em;border-style:solid;border-width:0.04em;"></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.59em;"><span></span></span></span></span></span></span></span></span></span></p>
+<p>其中：</p>
+<ul>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>F</mi><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|F|</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mord">∣</span></span></span></span> 是归一化总推力，范围为 0–1。</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>ψ</mi><mo>¨</mo></mover><mi>max</mi><mo>⁡</mo></msub></mrow><annotation encoding="application/x-tex">\ddot\psi_{\max}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1257em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9313em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">¨</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 的单位为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">/</mi><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathrm{rad/s^2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">rad/</span><span class="mord"><span class="mord mathrm">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathrm mtight">2</span></span></span></span></span></span></span></span></span></span></span></span>。</li>
+<li>最终推力被限制在悬停推力以下。</li>
+</ul>
+<p>原文没有充分展开负转向需求的符号处理、拟合区间和饱和细节，因此复现时需要查看源码或重新标定，不能将该拟合关系直接移植到另一台飞行器。</p>
+<p><strong>这是一种以控制需求为依据的经验式推力自适应方法，而不是严格意义上的能耗最优控制或连续控制分配优化。</strong> <sup><a href="#reference-7">[7]</a></sup></p>
+<h3>7.5 地面期望俯仰角如何计算？</h3>
+<p>作者使用位置、速度跟踪误差计算地面前进方向的期望加速度：</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><msup><mrow></mrow><mi>T</mi></msup><msub><mi>a</mi><mrow><mi>t</mi><mo separator="true">,</mo><mi>d</mi></mrow></msub><msub><mo stretchy="false">)</mo><mi>x</mi></msub><mo>=</mo><msub><mi>K</mi><mi>v</mi></msub><mo stretchy="false">(</mo><mi mathvariant="normal">∥</mi><msub><mi>e</mi><mi>v</mi></msub><mi mathvariant="normal">∥</mi><mo>+</mo><msub><mi>K</mi><mi>p</mi></msub><mi mathvariant="normal">∥</mi><msub><mi>e</mi><mi>p</mi></msub><mi mathvariant="normal">∥</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>K</mi><mi>I</mi></msub><mi>δ</mi></mrow><annotation encoding="application/x-tex">({}^T a_{t,d})_x=
+K_v(\|e_v\|+K_p\|e_p\|)+K_I\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1774em;vertical-align:-0.2861em;"></span><span class="mopen">(</span><span class="mord"><span class="mord"></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span></span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord">∥</span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∥</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord">∥</span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord">∥</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0785em;">I</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span></span></span></p>
+<p>其中 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span></span> 为速度跟踪误差的积分项。</p>
+<p>随后通过动力学关系计算期望俯仰角：</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><msub><mi>θ</mi><mrow><mi>t</mi><mo separator="true">,</mo><mi>d</mi></mrow></msub><mo>=</mo><msup><mrow><mi>sin</mi><mo>⁡</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo fence="true">(</mo><mfrac><mrow><mi>M</mi><mo stretchy="false">(</mo><msup><mrow></mrow><mi>T</mi></msup><msub><mi>a</mi><mrow><mi>t</mi><mo separator="true">,</mo><mi>d</mi></mrow></msub><msub><mo stretchy="false">)</mo><mi>x</mi></msub></mrow><mrow><msub><mi>k</mi><mi>f</mi></msub><mi mathvariant="normal">∣</mi><mi>F</mi><mi mathvariant="normal">∣</mi></mrow></mfrac><mo fence="true">)</mo></mrow></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{
+\theta_{t,d}=
+\sin^{-1}
+\left(
+\frac{M({}^T a_{t,d})_x}{k_f|F|}
+\right)
+}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:3.1704em;vertical-align:-1.3121em;"></span><span class="mord"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8583em;"><span style="top:-5.1704em;"><span class="pstrut" style="height:5.1704em;"></span><span class="boxpad"><span class="mord"><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mop"><span class="mop">sin</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8719em;"><span style="top:-3.1208em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5183em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mord">∣</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mopen">(</span><span class="mord"><span class="mord"></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span></span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span></span></span></span></span><span style="top:-3.8583em;"><span class="pstrut" style="height:5.1704em;"></span><span class="katex-stretchy fbox" style="height:3.1704em;border-style:solid;border-width:0.04em;"></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3121em;"><span></span></span></span></span></span></span></span></span></span></p>
+<p>从公式可以看到，期望俯仰角不仅与前进加速度有关，还与旋翼总推力直接耦合。</p>
+<p>这就形成了地面控制中的两个相关控制变量：</p>
+<ul>
+<li>总推力调节转向能力与能耗。</li>
+<li>俯仰角调节前进方向的推进效果。</li>
+</ul>
+<p>但原文同时明确指出，这里的动力学计算<strong>没有计入滚动摩擦等外部作用力</strong>，并假设地面平坦。<sup><a href="#reference-7">[7]</a></sup></p>
+<h3>7.6 对这一控制方法的本质判断</h3>
+<p>我认为它最准确的学术定位是：</p>
+<p><strong>基于偏航控制需求的经验自适应旋翼推力调节。</strong></p>
+<p>它既不是 RL，也不是 NMPC，更不是一个同时求解多个执行器最优输入的控制分配器。</p>
+<p>虽然地面推力随转向误差连续变化，但整个陆空控制架构依旧采用离散的模式切换。</p>
+<p>这是评价其创新点时必须保留的边界。</p>
+<hr>
+<h2>八、系统实现：数据、GPU 与实机平台</h2>
+<p>对应 Section V，Fig. 2、Fig. 8</p>
+<h3>8.1 硬件平台</h3>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>配置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>飞控</td>
+<td>CUAV V5+，PX4</td>
+</tr>
+<tr>
+<td>机载计算机</td>
+<td>Jetson Xavier NX，8 GB RAM</td>
+</tr>
+<tr>
+<td>定位</td>
+<td>RealSense T261，VIO + EKF</td>
+</tr>
+<tr>
+<td>地图感知</td>
+<td>RealSense D430 深度相机</td>
+</tr>
+<tr>
+<td>驱动</td>
+<td>四旋翼电机</td>
+</tr>
+<tr>
+<td>地面结构</td>
+<td>双侧被动滚轮</td>
+</tr>
+<tr>
+<td>整机质量</td>
+<td>847.7 g</td>
+</tr>
+<tr>
+<td>整机尺寸</td>
+<td>280 × 250 × 250 mm</td>
+</tr>
+<tr>
+<td>悬停续航</td>
+<td>最高约 9 分钟</td>
+</tr>
+</tbody>
+</table>
+<p>整套定位、地图、规划与控制流程运行在机载计算机上。</p>
+<h3>8.2 GPU 训练与数据集</h3>
+<p><strong>这篇论文没有使用强化学习，也没有神经网络训练流程。</strong></p>
+<p>因此：</p>
+<ul>
+<li>无 PPO、SAC 等 RL 算法。</li>
+<li>无 Actor-Critic 网络。</li>
+<li>无训练奖励函数。</li>
+<li>无训练数据集划分或训练 GPU 型号。</li>
+<li>无 Sim-to-Real 策略迁移训练过程。</li>
+</ul>
+<p>代码仓库存在 CUDA 相关配置，主要与仿真感知模块的计算实现有关，不能据此推断论文进行了 GPU 神经网络训练。<sup><a href="#reference-4">[4]</a></sup></p>
+<p>实证数据主要来自随机障碍仿真环境、实机轨迹跟踪测试和复杂环境导航实验。</p>
+<h3>8.3 开源复现评价</h3>
+<p>优点是官方代码和硬件设计均公开，包括软件构建流程、PCB、机械装配图和物料清单。<sup><a href="#reference-4">[4]</a></sup> <sup><a href="#reference-8">[8]</a></sup></p>
+<p>不足是公开导航仓库 README 重点介绍规划框架与仿真运行，<strong>不能仅凭其开源声明推断所有论文中的实机控制、标定和完整自主导航细节都已充分发布</strong>。</p>
+<p>如果目标是复现规划部分，入口比较明确；如果目标是直接复现全部实机系统，需要进一步审查各控制模块和飞控接口的源码完整程度。</p>
+<hr>
+<h2>九、实验设计与论证链路</h2>
+<p>对应 Section VI，Fig. 9–13，Table I–II</p>
+<p>对于 RA-L 这类机器人系统研究，我认为实验论证是判断论文质量的关键。</p>
+<p>作者将实验分为两个主要部分：</p>
+<ul>
+<li><strong>模块级基线比较</strong>：分别验证规划器和地面控制器的性能。</li>
+<li><strong>完整系统实机测试</strong>：验证复杂环境中的自主导航能力与节能效果。</li>
+</ul>
+<h3>9.1 实验 A：陆空联合规划性能</h3>
+<p>作者将自己的规划算法与 Fan et al. (2019) 进行对比。</p>
+<p>测试条件包括：</p>
+<ul>
+<li>20 × 20 × 3 m 仿真环境。</li>
+<li>80 个随机障碍物。</li>
+<li>起终点相距 16 m。</li>
+<li>中间设置必须飞越的障碍。</li>
+<li>每种规划方法独立运行 50 次。</li>
+</ul>
+<p>原文 Table I 的结果如下。</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>TAN</th>
+<th>Fan et al.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平均规划耗时</td>
+<td>3.36 ms</td>
+<td>3.66 ms</td>
+</tr>
+<tr>
+<td>平均加速度平方积分</td>
+<td>73.01</td>
+<td>250.10</td>
+</tr>
+<tr>
+<td>最大加速度平方积分</td>
+<td>130.48</td>
+<td>367.86</td>
+</tr>
+<tr>
+<td>最小加速度平方积分</td>
+<td>25.50</td>
+<td>46.69</td>
+</tr>
+<tr>
+<td>规划成功率</td>
+<td><strong>98%</strong></td>
+<td>74%</td>
+</tr>
+</tbody>
+</table>
+<p><img src="assets/chart-1.svg" alt="规划成功率对比"></p>
+<p>来源：原文 Table I，50 次独立仿真</p>
+<table>
+<thead>
+<tr>
+<th>method</th>
+<th>成功率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TAN</td>
+<td>98%</td>
+</tr>
+<tr>
+<td>Fan 2019</td>
+<td>74%</td>
+</tr>
+</tbody>
+</table>
+<p>这组实验支持两个结论：</p>
+<p>首先，B-spline 轨迹优化明显改善了轨迹平滑性。</p>
+<p>其次，结合运动基元搜索和优化，提高了该仿真设置下的规划成功率。</p>
+<p>但是需要注意：<strong>规划成功率并不等价于真实机器人轨迹执行成功率</strong>。论文没有在此项仿真比较中集成完整的运动控制闭环。<sup><a href="#reference-9">[9]</a></sup></p>
+<h3>9.2 实验 B：地面自适应推力控制</h3>
+<p>这个实验对你的研究尤其有参考价值。</p>
+<p>作者采用八字形（Lemniscate）轨迹，分别比较：</p>
+<ul>
+<li>Colmenares et al. 的固定推力控制。</li>
+<li>Fan et al. 的固定推力控制。</li>
+<li>本文的自适应推力控制。</li>
+</ul>
+<p>一个重要设计是：<strong>先运行本文方法，计算其平均归一化推力，再将该平均推力作为其他固定推力方法的输入。</strong></p>
+<p>因此，这是一个在相同平均推力条件下比较跟踪精度的实验。</p>
+<p>原文 Table II 的部分结果如下：</p>
+<table>
+<thead>
+<tr>
+<th>速度</th>
+<th>方法</th>
+<th>平均误差 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">E_a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></th>
+<th>最大误差 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">E_m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.8 m/s</td>
+<td>Colmenares</td>
+<td>0.0404 m</td>
+<td>0.3736 m</td>
+</tr>
+<tr>
+<td></td>
+<td>Fan</td>
+<td>0.0600 m</td>
+<td>0.4608 m</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>TAN</strong></td>
+<td><strong>0.0158 m</strong></td>
+<td><strong>0.0946 m</strong></td>
+</tr>
+<tr>
+<td>1.2 m/s</td>
+<td>Colmenares</td>
+<td>0.1339 m</td>
+<td>0.5293 m</td>
+</tr>
+<tr>
+<td></td>
+<td>Fan</td>
+<td>0.0474 m</td>
+<td>0.3005 m</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>TAN</strong></td>
+<td><strong>0.0338 m</strong></td>
+<td><strong>0.1894 m</strong></td>
+</tr>
+</tbody>
+</table>
+<p><img src="assets/chart-2.svg" alt="1.2 m/s 八字轨迹跟踪误差"></p>
+<p>原文 Table II；三种方法具有相同平均归一化推力 0.171</p>
+<table>
+<thead>
+<tr>
+<th>method</th>
+<th>平均误差</th>
+<th>最大误差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Colmenares</td>
+<td>0.1339 m</td>
+<td>0.5293 m</td>
+</tr>
+<tr>
+<td>Fan</td>
+<td>0.0474 m</td>
+<td>0.3005 m</td>
+</tr>
+<tr>
+<td>TAN</td>
+<td>0.0338 m</td>
+<td>0.1894 m</td>
+</tr>
+</tbody>
+</table>
+<p>这组实验的论证逻辑十分值得借鉴：</p>
+<p><strong>不是仅仅证明新方法误差更小，而是控制平均推力相同，再比较不同推力分配时序带来的性能差异。</strong></p>
+<p>作者的结论是，自适应控制能够将更多推力用于急转弯阶段，从而降低跟踪误差。</p>
+<p>但这一实验仍有一个重要边界：相同平均归一化推力不一定意味着相同实际电能消耗，因为电机功率与推力通常不是线性关系。</p>
+<p>因此它更直接地证明了<strong>平均推力约束下的轨迹跟踪优势</strong>，而不是严格的等能耗优势。</p>
+<h3>9.3 实验 C：地面与空中能耗对比</h3>
+<p>作者设置一个地面和空中均可通过的复杂环境，两种工况采用相同的 1 m/s 速度上限。</p>
+<p>两种运动模式的平均归一化推力</p>
+<p>地面滚行</p>
+<p><strong>0.138</strong></p>
+<p>空中飞行</p>
+<p><strong>0.522</strong></p>
+<p>实测电能消耗比例（地面 : 空中）</p>
+<p><strong>1 : 7</strong></p>
+<p>作者报告，地面滚行的电能消耗约为空中飞行的 1/7。<sup><a href="#reference-10">[10]</a></sup></p>
+<p>这里要严格区分两个问题：</p>
+<ul>
+<li><strong>两种运动模式的能耗差异</strong>：由地面支撑和飞行升力需求差异主导。</li>
+<li><strong>自适应推力相对其他地面控制器的能耗收益</strong>：需要在相同地面任务和相近跟踪质量下单独比较。</li>
+</ul>
+<p>因此，论文摘要中的 7 倍节能效果，不能全部归因于自适应推力控制算法。</p>
+<h3>9.4 完整系统自主导航实验</h3>
+<p>原文另外提供复杂迷宫、弯曲隧道及大型办公区域的实机实验。</p>
+<blockquote>
+<p>页面配图来源：<a href="https://www.bilibili.com/list/257271972?bvid=BV1wgtFz9ErL&amp;oid=114980435268412">配图 · www.bilibili.com</a>。原图片标题和地址保存在核验记录中；配图与论文图号的对应关系待核验。</p>
+</blockquote>
+<p><strong>复杂迷宫</strong></p>
+<p>地面通过急弯，遇到不可通过的高障碍时起飞越障</p>
+<blockquote>
+<p>页面配图来源：<a href="https://www.leaderobot.com/news/2387">配图 · www.leaderobot.com</a>。原图片标题和地址保存在核验记录中；配图与论文图号的对应关系待核验。</p>
+</blockquote>
+<p><strong>弯曲隧道</strong></p>
+<p>验证有限感知范围下的在线重规划和运动能力</p>
+<p>实验报告的典型结果包括：</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>复杂迷宫</td>
+<td>在不可通过障碍处切换至飞行模式</td>
+</tr>
+<tr>
+<td>空中弯曲隧道</td>
+<td>速度最高 2 m/s</td>
+</tr>
+<tr>
+<td>地面弯曲隧道</td>
+<td>速度最高 1.8 m/s</td>
+</tr>
+<tr>
+<td>大型办公室</td>
+<td>约 100 m 路程，平均速度约 0.8 m/s</td>
+</tr>
+</tbody>
+</table>
+<p>特别需要注意办公室实验：</p>
+<p>作者是在路径中间<strong>人为设置一个起飞航点</strong>，机器人经过后保持飞行。</p>
+<p>所以该实验确实证明了系统具备完整陆空导航能力，但不能将整个地面到空中的转换都解释成由能耗规划自动决定。<sup><a href="#reference-10">[10]</a></sup></p>
+<hr>
+<h2>十、以 IEEE RA-L / T-RO 机器人系统审稿视角评价</h2>
+<p>这里采用机器人期刊的审稿视角，重点考察方法是否严谨、系统是否可靠、对照是否充分、结论是否由实验支撑，而不是以 ICLR 式的神经网络算法创新作为主要标准。</p>
+<h3>10.1 创新性评价</h3>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>评价</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>系统创新</td>
+<td>较强</td>
+<td>构建完整未知环境陆空自主导航系统</td>
+</tr>
+<tr>
+<td>规划创新</td>
+<td>中等</td>
+<td>扩展 Fast-Planner，引入陆空代价和地面曲率约束</td>
+</tr>
+<tr>
+<td>控制创新</td>
+<td>中等</td>
+<td>利用转向需求进行经验式自适应推力调节</td>
+</tr>
+<tr>
+<td>理论创新</td>
+<td>有限</td>
+<td>缺少统一动力学稳定性与最优性分析</td>
+</tr>
+<tr>
+<td>实验验证</td>
+<td>较强</td>
+<td>模块级对照与多场景实机实验结合</td>
+</tr>
+<tr>
+<td>方法通用性</td>
+<td>有条件</td>
+<td>依赖被动轮构型和平坦地面假设</td>
+</tr>
+</tbody>
+</table>
+<p>整体而言，这是一篇<strong>机器人系统集成与方法改进均较扎实的 RA-L 论文</strong>。</p>
+<p>其研究贡献并非单一算法突破，而是多个适当改进形成了完整、可运行的自主系统。</p>
+<h3>10.2 我认为最值得质疑的四点</h3>
+<p><strong>问题一：统一控制的定义并不充分。</strong></p>
+<p>虽然作者强调 Unified Controller，但是实际存在不同的地面和空中外环，参考状态也有所不同。</p>
+<p>因此，它更接近统一级联结构下的模式相关控制，而不是在完整动力学层面使用同一套连续控制律。</p>
+<p>如果以 T-RO 更强调方法严谨性的标准审视，需要进一步明确所谓 unified 的形式化定义。</p>
+<p><strong>问题二：自适应推力的物理基础不够通用。</strong></p>
+<p>推力和最大偏航加速度之间的映射由实验线性拟合得到。</p>
+<p>在电机、电池、质量、控制器增益变化后，原有参数可能不再成立。</p>
+<p>而且该方法没有显式考虑电池电压、旋翼动态饱和和轮地接触力变化。</p>
+<p>所以它具有工程有效性，但跨平台可迁移性未得到充分验证。</p>
+<p><strong>问题三：地面动力学假设过于理想。</strong></p>
+<p>作者假设平坦地面，忽略滚动摩擦等外力。</p>
+<p>这在实验室平整地面上可以工作，但在坡道、起伏地形、不同摩擦系数地面上，动力学关系和能耗都可能显著变化。</p>
+<p>这也是原文 Conclusion 承认的未来研究方向。</p>
+<p><strong>问题四：没有充分隔离系统各创新模块的独立贡献。</strong></p>
+<p>论文分别展示了规划对比和控制对比，但还可以补充：</p>
+<ul>
+<li>去除地面曲率约束的规划消融。</li>
+<li>固定推力、经验自适应推力及优化型推力控制的比较。</li>
+<li>不同地形摩擦系数和负载条件下的鲁棒性实验。</li>
+<li>陆空切换过程的跟踪误差、推力峰值和控制连续性分析。</li>
+</ul>
+<p>这些补充能够使“规划有效性”“控制有效性”和“系统鲁棒性”的论证边界更加明确。</p>
+<h3>10.3 综合判断</h3>
+<p>如果我是该论文的机器人期刊审稿人，会认可它在自主导航系统完整性、实机验证以及工程可复现性方面的贡献。</p>
+<p>但不会将其视为一种新的通用陆空动力学统一控制理论。</p>
+<p>对更强调理论与系统可靠性的 T-RO 稿件而言，我会希望看到更深入的接触动力学建模、运动模式转换安全性，以及控制器跨场景泛化证据。</p>
+<hr>
+<h2>十一、后续研究：这条技术路线如何发展？</h2>
+<p>值得关注的是，原团队在后续研究中继续拓展了陆空两栖自主运动。</p>
+<blockquote>
+<p>页面配图来源：<a href="https://zju-fast-lab.github.io/publication/journal-article/ltc/">配图 · zju-fast-lab.github.io</a>。原图片标题和地址保存在核验记录中；配图与论文图号的对应关系待核验。</p>
+</blockquote>
+<p><strong>Autonomous Exploration with Terrestrial-Aerial Bimodal Vehicles</strong></p>
+<p>Gao et al., IEEE RA-L, 2025</p>
+<p>从 TAN 的自主导航进一步扩展到自主探索。采用扩展 Monte Carlo Tree Search，同时优化运动模式选择与探索视点顺序，并考虑能量和时间约束。</p>
+<p><a href="https://doi.org/10.1109/LRA.2025.3597510?utm_source=chatgpt.com">阅读论文</a></p>
+<hr>
+<blockquote>
+<p>页面配图来源：<a href="https://fast-fire.github.io/research/novelrobot/trofybot/">配图 · fast-fire.github.io</a>。原图片标题和地址保存在核验记录中；配图与论文图号的对应关系待核验。</p>
+</blockquote>
+<p><strong>TrofyBot: A Transformable Rolling and Flying Robot with High Energy Efficiency</strong></p>
+<p>Lai et al., IEEE ICRA, 2025</p>
+<p>研究可变形滚行飞行机器人，进一步从机械构型层面提高陆空运动的能量利用效率。</p>
+<p><a href="https://zju-fast-lab.github.io/publication/?utm_source=chatgpt.com">FAST Lab 论文列表</a></p>
+<p>这两项工作属于同一研究方向的后续发展。其中 2025 年自主探索论文具有共同作者和明确的双模态规划技术延续关系；但在未逐项核对参考文献和实现前，不宜将它们全部断言为直接引用并改进了 TAN 控制方法。<sup><a href="#reference-11">[11]</a></sup> <sup><a href="#reference-12">[12]</a></sup></p>
+<p>从研究路径看，技术演化可以概括为：</p>
+<p><strong>自主陆空导航 → 时间/能量感知的自主探索 → 更高效的两栖机械构型与运动能力。</strong></p>
+<p>这些研究仍然与专门针对双独立动力源的连续控制分配存在一定区别。</p>
+<hr>
+<h2>十二、与您的陆空两栖 RL 动力分配研究的联系</h2>
+<p>这是我认为本篇解读最值得保留的部分。</p>
+<p>你当前研究的是具有独立旋翼与地面驱动电机的陆空平台，利用学习增强型控制架构实现连续、自适应的动力协调。</p>
+<p>需要首先明确，两种研究对象存在本质的执行器差异。</p>
+<table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>TAN (2022)</th>
+<th>你的研究</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>地面驱动方式</td>
+<td>被动轮 + 旋翼驱动</td>
+<td>主动轮电机 + 旋翼</td>
+</tr>
+<tr>
+<td>核心问题</td>
+<td>自主导航与低能耗地面控制</td>
+<td>连续陆空动力协调</td>
+</tr>
+<tr>
+<td>模态选择</td>
+<td>规划驱动的离散切换</td>
+<td>希望减少对硬模式切换的依赖</td>
+</tr>
+<tr>
+<td>控制结构</td>
+<td>模态相关的级联控制</td>
+<td>学习增强的统一控制架构</td>
+</tr>
+<tr>
+<td>自适应机制</td>
+<td>基于偏航误差的推力拟合</td>
+<td>RL 根据状态动态调整动力分配</td>
+</tr>
+<tr>
+<td>能耗处理</td>
+<td>飞行惩罚 + 地面推力调整</td>
+<td>可在跟踪与能耗目标之间联合权衡</td>
+</tr>
+<tr>
+<td>主要实验指标</td>
+<td>规划效率、跟踪误差、能耗</td>
+<td>跟踪、控制连续性、动力利用与鲁棒性</td>
+</tr>
+</tbody>
+</table>
+<h3>12.1 这篇论文能够为你提供什么？</h3>
+<p><strong>第一，是与模式切换方法相关的直接文献依据。</strong></p>
+<p>TAN 明确通过规划轨迹中的运动模式标签触发控制切换，说明传统陆空机器人可以通过规划层决定模式，再由控制层执行。</p>
+<p>这正是你的研究所希望改进的一类结构。</p>
+<p>但需要强调：TAN 的规划驱动切换并不必然存在明显延迟或严重控制不连续。若要在论文中提出这一不足，仍需要具体实验和实测证据。</p>
+<p><strong>第二，是非常值得借鉴的实验公平性设计。</strong></p>
+<p>TAN 在比较自适应与固定推力时，使不同方法具有相同平均推力。</p>
+<p>你可以借鉴其思想，研究：</p>
+<blockquote>
+<p>当总控制资源或实际能耗接近时，动态动力分配是否能够比固定动力比例获得更高的轨迹跟踪精度？</p>
+</blockquote>
+<p>这比单纯比较“RL 与状态机谁的误差小”更能解释连续动力协调的实际价值。</p>
+<p>不过，你的旋翼和轮式电机是不同执行机构，不适宜直接使用总归一化推力作为统一资源指标。</p>
+<p>更合理的是采用实际电能，或经合理标定的共同代价指标。</p>
+<p><strong>第三，是一种较低复杂度的非学习对照思路。</strong></p>
+<p>TAN 的推力自适应不依赖 RL，而是根据当前转向控制需求，通过经验公式调整执行器输出。</p>
+<p>这启发你可以考虑建立：</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>α</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><msub><mi>e</mi><mi>p</mi></msub><mo separator="true">,</mo><msub><mi>e</mi><mi>v</mi></msub><mo separator="true">,</mo><msub><mi>e</mi><mi>ψ</mi></msub><mo separator="true">,</mo><mo>…</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\alpha=f(e_p,e_v,e_\psi,\ldots)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">ψ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mclose">)</span></span></span></span></span></p>
+<p>其中 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span> 表示某种动力分配比例，具体含义由你的动力学模型定义。</p>
+<p>这只是一个潜在的解析/规则式对照方法，而非 TAN 原文的方法。</p>
+<p>它的价值是验证：</p>
+<p><strong>RL 的收益究竟来自连续自适应这一结构本身，还是来自学习到的非线性协调策略？</strong></p>
+<p>但不要直接将 TAN 的式 (7) 移植过来：它调节的是单一旋翼系统的总推力，而不是两个独立动力源之间的分配。</p>
+<h3>12.2 哪些方面不宜直接借鉴？</h3>
+<p>我不建议你将以下内容作为主要技术创新参照：</p>
+<ul>
+<li>将 TAN 的模式切换结构描述为真正的连续陆空控制。</li>
+<li>用 TAN 地面与空中约 7 倍能耗差异直接证明 RL 动力分配的节能能力。</li>
+<li>用其经验拟合推力公式直接作为主动轮与旋翼的分配模型。</li>
+<li>将 TAN 的导航系统创新与自己的动力分配控制创新放在完全相同的评估维度。</li>
+</ul>
+<p>两者研究层级不同，直接比较容易产生不公平结论。</p>
+<h3>12.3 对你论文写作的启发</h3>
+<p>如果将 TAN 放入你的 Related Work，我建议把它定位于：</p>
+<p><strong>Planning-driven modality selection and mode-dependent control（规划驱动的模态选择与模态相关控制）</strong></p>
+<p>而不是将其归类为连续动力分配方法。</p>
+<p>可供论文使用的英文表述为：</p>
+<p>Zhang et al. developed an autonomous navigation framework for terrestrial–aerial bimodal vehicles, integrating kinodynamic motion planning with a unified cascaded control architecture. Their method selects locomotion modes through trajectory planning and adaptively regulates rotor thrust during terrestrial locomotion to improve tracking accuracy and energy efficiency. However, the framework relies on discrete mode-dependent control and a passive-wheeled platform, rather than continuously coordinating independently actuated aerial and terrestrial propulsion systems.</p>
+<p>这段表述既承认了 TAN 的贡献，也准确区分了它与你研究的技术边界。</p>
+<hr>
+<h2>十三、总结：如何评价这篇论文的核心价值？</h2>
+<p>✓</p>
+<p><strong>最重要的贡献</strong></p>
+<p>从完整机器人系统角度实现了未知环境中的自主陆空联合规划、轨迹跟踪与低能耗地面运动。</p>
+<p>✓</p>
+<p><strong>最值得借鉴的方法</strong></p>
+<p>通过运动规划代价隐式决定陆空模式，以及根据控制需求动态调整推力，而非始终使用固定推力。</p>
+<p>⚠</p>
+<p><strong>最重要的局限</strong></p>
+<p>依赖被动轮、平坦地面和实验拟合动力学；陆空控制仍采用离散模式相关策略，并未实现双动力源连续协调。</p>
+<p>📖</p>
+<p><strong>对于你研究的价值</strong></p>
+<p>适合作为 Related Work 中的陆空自主导航与传统模态协调代表工作，也可以借鉴其固定推力与自适应推力对照实验设计。</p>
+<p><strong>我的最终判断：</strong> TAN 是一篇以系统集成为核心、规划与控制分别进行适当方法改进的机器人研究。它的最强证据是完整的实机自主导航实验，最有辨识度的控制设计是基于转向需求的地面推力自适应。</p>
+<p>对你的研究而言，真正值得进一步追问的是：</p>
+<p><strong>TAN 已经证明了自适应调节旋翼推力的价值，而你的 RL 分配器能否进一步证明，在拥有主动轮和旋翼两个独立动力源时，连续协调比离散模态选择或简单规则式协调具有实质优势？</strong></p>
+<p>这个问题比单纯证明 RL 能完成陆空切换，更接近你论文应当建立的核心创新和实验论证链路。</p>
+<hr>
+<p>如果你愿意，我可以：</p>
+<ul>
+<li>继续解析自适应推力控制设计</li>
+<li>深入讲解陆空轨迹规划与模式切换机制</li>
+<li>补充介绍地面与空中控制器的区别与统一控制架构</li>
+</ul>
+<h2>引用来源</h2><ol><li id="reference-1"><a href="https://zju-fast-lab.github.io/author/fei-gao-%E9%AB%98%E9%A3%9E/?utm_source=chatgpt.com">Fei Gao 高飞</a></li><li id="reference-2"><a href="https://ecefeigao.wordpress.com/?utm_source=chatgpt.com">Dr. Fei Gao&#39;s Home Page</a></li><li id="reference-3"><a href="https://www.researchgate.net/publication/358115181_Autonomous_and_Adaptive_Navigation_for_Terrestrial-Aerial_Bimodal_Vehicles?utm_source=chatgpt.com">Autonomous and Adaptive Navigation for Terrestrial-Aerial Bimodal Vehicles</a></li><li id="reference-4"><a href="https://github.com/ZJU-FAST-Lab/Terrestrial-Aerial-Navigation?utm_source=chatgpt.com">GitHub - ZJU-FAST-Lab/Terrestrial-Aerial-Navigation: An autonomous navigation framework that brings complete autonomy to terrestrial-aerial bimodal vehicles (TABVs)</a></li><li id="reference-5">原会话附件：【2022RAL 高飞】Autonomous_and_Adaptive_Navigation_for_Terrestrial-Aerial_Bimodal_Vehicles.pdf，第 2 页；本地 PDF 待关联</li><li id="reference-6">原会话附件：【2022RAL 高飞】Autonomous_and_Adaptive_Navigation_for_Terrestrial-Aerial_Bimodal_Vehicles.pdf，第 3 页；本地 PDF 待关联</li><li id="reference-7">原会话附件：【2022RAL 高飞】Autonomous_and_Adaptive_Navigation_for_Terrestrial-Aerial_Bimodal_Vehicles.pdf，第 5 页；本地 PDF 待关联</li><li id="reference-8"><a href="https://github.com/ZJU-FAST-Lab/TABV-Platform?utm_source=chatgpt.com">GitHub - ZJU-FAST-Lab/TABV-Platform: A cusomized terrestrial-aerial bimodal vehicle (TABV) platform for terrestrial-aerial autonomous navigation.</a></li><li id="reference-9">原会话附件：【2022RAL 高飞】Autonomous_and_Adaptive_Navigation_for_Terrestrial-Aerial_Bimodal_Vehicles.pdf，第 6 页；本地 PDF 待关联</li><li id="reference-10">原会话附件：【2022RAL 高飞】Autonomous_and_Adaptive_Navigation_for_Terrestrial-Aerial_Bimodal_Vehicles.pdf，第 7 页；本地 PDF 待关联</li><li id="reference-11"><a href="https://zju-fast-lab.github.io/publication/journal-article/ltc/?utm_source=chatgpt.com">Autonomous Exploration with Terrestrial-Aerial Bimodal Vehicles</a></li><li id="reference-12"><a href="https://zju-fast-lab.github.io/publication/?utm_source=chatgpt.com">Publications</a></li></ol></main></html>

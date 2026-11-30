@@ -1,0 +1,62 @@
+                                              AGRNav: Efficient and Energy-Saving Autonomous Navigation for
+                                                  Air-Ground Robots in Occlusion-Prone Environments
+                                                          Junming Wang1 , Zekai Sun1 , Xiuxian Guan1 , Tianxiang Shen1 , Zongyuan Zhang1 ,
+                                                                  Tianyang Duan1 , Dong Huang1 , Shixiong Zhao3 , Heming Cui1,2,∗
+
+                                            Abstract— The exceptional mobility and long endurance of
+                                         air-ground robots are raising interest in their usage to navigate
+                                         complex environments (e.g., forests and large buildings). How-
+                                         ever, such environments often contain occluded and unknown
+arXiv:2403.11607v1 [cs.RO] 18 Mar 2024
+
+
+
+
+                                         regions, and without accurate prediction of unobserved obsta-
+                                         cles, the movement of the air-ground robot often suffers a sub-
+                                         optimal trajectory under existing mapping-based and learning-
+                                         based navigation methods. In this work, we present AGRNav, a
+                                         novel framework designed to search for safe and energy-saving
+                                         air-ground hybrid paths. AGRNav contains a lightweight se-
+                                         mantic scene completion network (SCONet) with self-attention
+                                         to enable accurate obstacle predictions by capturing contextual
+                                         information and occlusion area features. The framework subse-
+                                         quently employs a query-based method for low-latency updates
+                                         of prediction results to the grid map. Finally, based on the
+                                         updated map, the hierarchical path planner efficiently searches
+                                         for energy-saving paths for navigation. We validate AGRNav’s           Fig. 1: (a) Previous navigation systems had problems predicting
+                                         performance through benchmarks in both simulated and real-             occlusions, resulting in higher collision probabilities and suboptimal
+                                         world environments, demonstrating its superiority over classical       pathways that consumed more energy. (b) By predicting occlusions
+                                         and state-of-the-art methods. The open-source code is available        in advance, AGRNav can minimize and avoid collisions, resulting
+                                         at https://github.com/jmwang0117/AGRNav.                               in efficient and energy-saving paths.
+
+                                                              I. INTRODUCTION
+                                            Air-ground robots (AGR), which are known for their                  obstacle distribution in occluded areas and then enable the
+                                         outstanding mobility and long endurance, have been gain-               path planner to reduce unnecessary paths to achieve energy
+                                         ing significant interest lately and show great potential for           savings. Some networks use 3D convolutions [11] for en-
+                                         applications in search and rescue tasks [1]–[3]. Existing              hanced prediction accuracy; however, their memory-intensive
+                                         works [4]–[6] have demonstrated success in fast air-ground             nature and high inference latency make them unsuitable for
+                                         hybrid path planning, particularly in simple and unobstructed          real-time robotic applications. While some work [12], [13]
+                                         scenarios. However, AGR navigating complex environments                focuses on developing lightweight networks and achieving
+                                         (e.g., forests or buildings) with occluded and unknown areas           success in real-time inference, the network’s limited ability to
+                                         faces a dilemma since obstacles in these areas significantly           capture features and contextual information makes its predic-
+                                         affect the results of path planning, i.e., high collision prob-        tion accuracy drop significantly. Additionally, addressing the
+                                         ability and suboptimal energy consumption (in Fig.1a).                 update delay issue is also important, as delays may cause the
+                                            To enable efficient and energy-saving navigation for air-           path planner to ignore predicted obstacle distribution, thereby
+                                         ground robots in occluded environments, existing mapping-              leading to similar problems as in mapping-based methods.
+                                         based methods [4], [5] use sensors (e.g., cameras or LiDAR)               To tackle the high inference latency of memory-intensive
+                                         to construct a local occupancy grid map and an Euclidean               networks and the low prediction accuracy of lightweight
+                                         Signed Distance Field (ESDF) map [7] for fast path planning.           networks due to their inability to capture useful features, our
+                                         However, since the sensors’ limitation is perceiving only              key observation involves integrating lightweight convolutions
+                                         visible obstacles (in Fig.1a), the constructed maps exclude            and self-attention mechanisms into the network. The former
+                                         obstructions in occluded areas, which increases the risk of            allows the network to perform real-time inference tasks
+                                         collisions and leads to higher energy consumption from                 on robotic devices, while the latter enhances the network’s
+                                         unnecessary aerial paths.                                              ability to learn long-distance dependencies and capture con-
+                                            In contrast, existing learning-based methods employing              textual information, which is beneficial for improving the
+                                         semantic scene completion networks [8]–[10] to predict                 accuracy of prediction. Moreover, regarding update delay
+                                                                                                                issues in existing methods that depend on map merging and
+                                            *denotes corresponding author.                                      result in repeated updates of occupied voxels, one potential
+                                            1 J Wang, Z Sun, X Guan, T Shen, Z Zhang, T Duan, D Huang, H Cui
+                                         is with the University of Hong Kong. 2 H Cui is with the Shanghai AI   method is only querying and updating the occupancy status
+                                         Laboratory. 3 S Zhao is with the Huawei Technologies, Co. Ltd.         of free voxels after scanning to ensure low latency.
+

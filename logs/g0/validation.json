@@ -1,0 +1,64 @@
+{
+  "checked_at": "2026-11-30T09:31:19.810Z",
+  "recorded_interval_started_at": "2026-11-30T09:19:45.481Z",
+  "recorded_elapsed_seconds": 694,
+  "pre_baseline_preparation_duration": null,
+  "status": "passed",
+  "paper_count": 12,
+  "other_sources": 3,
+  "source_files_preserved": 83,
+  "all_existing_unrelated_files_preserved": true,
+  "fields_types_enums_tags": "passed",
+  "source_paths_and_evidence": "passed",
+  "unique_work_ids_and_identifiers": "passed",
+  "preprint_published_same_work": [
+    "P-0003",
+    "P-0005"
+  ],
+  "unknown_fulltext_figures_open_source_retained": true,
+  "original_review_model_and_generation_date_unknown": true,
+  "local_links_checked": 34,
+  "g1_paper_body_byte_exact": true,
+  "g1_images_byte_exact": true,
+  "g1_mutual_links": true,
+  "minimal_directories": [
+    "inbox",
+    "raw/ai-reviews",
+    "raw/papers",
+    "wiki/papers",
+    "wiki/concepts",
+    "wiki/comparisons",
+    "wiki/topics",
+    "catalog",
+    "assets",
+    "config",
+    "logs"
+  ],
+  "publish_flags_false_and_allowlists_empty": true,
+  "protected_files_ignored": [
+    "config/feishu-targets.json",
+    "logs/feishu-auth-status.json",
+    "logs/feishu-connection-verification.json",
+    "docs/飞书启动参数.md",
+    "tools/format-audit/node_modules/markdown-it/package.json"
+  ],
+  "git_remotes": [],
+  "credential_literal_scan_suspects": [],
+  "footnote_link_check": "footnote bodies checked separately; source unchanged",
+  "prior_format_verification": "reused; tools and reading unchanged",
+  "code_changes": "none; static configuration, data and documentation only",
+  "checks_not_run": [
+    "Quartz build and rendering",
+    "Feishu write and publishing",
+    "fulltext or figure scientific verification",
+    "G2-G5 acceptance"
+  ],
+  "journal_version_relation": {
+    "paper_id": "P-0005",
+    "arxiv_id": "2309.09224",
+    "doi": "10.1109/LRA.2024.3504232",
+    "evidence": "logs/g0/CapsuleBot-preprint-metadata.json",
+    "check": "passed"
+  },
+  "last_targeted_check_at": "2026-11-30T09:32:41.370Z"
+}

@@ -1,0 +1,50 @@
+{
+  "version": "1.0",
+  "sources": [
+    {
+      "source_id": "S-0001",
+      "source_type": "ai_review",
+      "paper_id": "P-0001",
+      "archive": "raw/ai-reviews/S-0001/source.json"
+    },
+    {
+      "source_id": "S-0002",
+      "source_type": "ai_review",
+      "paper_id": "P-0002",
+      "archive": "raw/ai-reviews/S-0002/source.json"
+    },
+    {
+      "source_id": "S-0003",
+      "source_type": "github_repository",
+      "title": "ZJU-FAST-Lab/Terrestrial-Aerial-Navigation",
+      "source_url": "https://github.com/ZJU-FAST-Lab/Terrestrial-Aerial-Navigation",
+      "archive": "raw/other-sources/S-0003/source.json",
+      "role": "TAN 软件实现来源",
+      "paper_count_contribution": 0,
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "source_id": "S-0004",
+      "source_type": "github_repository",
+      "title": "ZJU-FAST-Lab/TABV-Platform",
+      "source_url": "https://github.com/ZJU-FAST-Lab/TABV-Platform",
+      "archive": "raw/other-sources/S-0004/source.json",
+      "role": "TAN 硬件工程来源",
+      "paper_count_contribution": 0,
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "source_id": "S-0005",
+      "source_type": "github_repository",
+      "title": "larksuite/cli",
+      "source_url": "https://github.com/larksuite/cli",
+      "archive": "raw/other-sources/S-0005/source.json",
+      "role": "G1 飞书写入工具参考",
+      "paper_count_contribution": 0,
+      "publish_web": false,
+      "publish_feishu": false
+    }
+  ]
+}

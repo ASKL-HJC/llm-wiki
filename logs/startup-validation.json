@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-11-29T15:34:28.069Z",
+  "results": [
+    {
+      "id": "S-0001",
+      "title": "DoubleBee｜基于能耗感知强化学习的陆空连续动力协调",
+      "conversation_messages": 2,
+      "assistant_messages": 1,
+      "primary_characters": 7580,
+      "archive_equals_embedded_data": true,
+      "markdown_equals_source_text": true,
+      "visual_fidelity": "not_yet_verified"
+    },
+    {
+      "id": "S-0002",
+      "title": "TAN｜规划驱动的陆空模式切换与自适应推力控制",
+      "conversation_messages": 4,
+      "assistant_messages": 2,
+      "primary_characters": 16667,
+      "archive_equals_embedded_data": true,
+      "markdown_equals_source_text": true,
+      "visual_fidelity": "not_yet_verified"
+    }
+  ],
+  "unchanged_rerun": "passed",
+  "isolated_overwrite_refusal": "passed",
+  "scratch_location": "C:\\Users\\25891\\AppData\\Local\\Temp\\llm-wiki-startup-KMdefs"
+}

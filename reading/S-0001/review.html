@@ -1,0 +1,505 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DoubleBee｜基于能耗感知强化学习的陆空连续动力协调</title><link rel="stylesheet" href="../assets/katex/katex.min.css"><style>body{margin:0;background:#f3f5f8;color:#202b3d;font:16px/1.8 "Microsoft YaHei",sans-serif}main{max-width:1000px;margin:auto;background:white;padding:36px 48px}h1{font-size:28px;line-height:1.4}h2{font-size:23px;margin-top:2em;border-bottom:1px solid #e5e9f0;padding-bottom:8px}h3{font-size:19px}a{color:#205da8;overflow-wrap:anywhere}table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;font-size:14px;margin:20px 0}th,td{padding:9px 12px;border:1px solid #dce2eb;min-width:90px;vertical-align:top}th{background:#eff3f9}blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid #8ba8ce;background:#f4f7fb;color:#41516a}img{max-width:100%;height:auto}.katex-display{overflow-x:auto;overflow-y:hidden;padding:8px 0}.notice{padding:16px 20px;background:#eef4fc;border-radius:8px;font-size:14px}.math-source{font:13px monospace;white-space:pre-wrap}li{margin:5px 0}code{overflow-wrap:anywhere}@media(max-width:700px){main{padding:18px}body{font-size:15px}}</style><main><h1>DoubleBee｜基于能耗感知强化学习的陆空连续动力协调</h1>
+<blockquote>
+<p>本地兼容阅读副本｜来源：<a href="https://chatgpt.com/share/6b0c4307-5728-83ec-af11-510f6ef8c284">ChatGPT 分享页</a>。正文按归档结构恢复；交互图表转为静态图和数据表；外部配图保留来源链接。科研事实、配图图源与论文对应关系待核验。</p>
+</blockquote>
+<p>论文系统解读 · arXiv:2603.26687v2 · 2026年9月19日修订版</p>
+<p><strong>论文：</strong> <a href="https://arxiv.org/abs/2603.26687v2?utm_source=chatgpt.com">Learning Energy-Efficient Air–Ground Actuation for Hybrid Robots on Stair-Like Terrain</a></p>
+<p>这篇论文与你正在研究的陆空动力连续分配问题高度相关。它不仅研究强化学习控制，还直接比较了<strong>连续动力分配、固定推力分配、规则式模式切换</strong>三种控制策略，并通过真实机器人验证。</p>
+<h2>一、核心工作与创新定位</h2>
+<blockquote>
+<p>页面配图来源：<a href="https://www.linkedin.com/posts/mohamed-morshedy-b209731a2_impressive-innovation-the-double-bee-activity-7193740304963821569-5k_F">配图 · www.linkedin.com</a>。原图片标题和地址保存在核验记录中；配图与论文图号的对应关系待核验。</p>
+</blockquote>
+<p>论文要解决的问题是：</p>
+<blockquote>
+<p>当陆空机器人遇到台阶时，如何协调地面驱动力与旋翼推力，使机器人能够越障，同时避免不必要的能耗？</p>
+</blockquote>
+<p>传统设计一般通过规则判断进入不同运动模式，例如纯地面行驶、旋翼辅助行驶或飞行。</p>
+<p>本文使用一个统一的强化学习策略，根据机器人状态和局部地形信息，直接连续输出轮速、旋翼推力和倾转角度，不需要显式指定当前的运动模式。</p>
+<p>其创新并不是提出全新的强化学习算法，而是围绕特定陆空耦合问题，将能耗建模、强化学习控制、接触稳定性与 Sim-to-Real 结合起来。</p>
+<p>核心实验结果（v2）</p>
+<p><strong>27%</strong></p>
+<p>相比最佳固定推力基线，平均功率降低约27%</p>
+<p><strong>8/10</strong></p>
+<p>实机连续跨越两个6 cm台阶的成功次数</p>
+<p><strong>41 → 4</strong></p>
+<p>策略观测维度 → 连续动作维度</p>
+<p>需要强调：27%是相对固定推力策略的功率改善，并不是相对于所有规则切换策略都节能27%。在某些工况下，规则切换策略的平均功率甚至更低，但越障成功率也更低。<sup><a href="#reference-1">[1]</a></sup> <sup><a href="#reference-2">[2]</a></sup></p>
+<h2>二、Introduction：研究问题如何构建</h2>
+<p>作者的引言采用了清晰的四步递进结构。</p>
+<ul>
+<li><strong>应用背景：</strong> 陆空平台在平坦地面上使用车轮节能，在障碍物处使用旋翼提供辅助能力。</li>
+<li><strong>提出矛盾：</strong> 推力太小无法跨越台阶，推力太大增加能耗，还会减小车轮正压力，降低可用牵引力。</li>
+<li><strong>识别研究空白：</strong> 传统模式切换虽然可以设计旋翼辅助行驶模式，但模式内部的动力分配与推力施加时机仍依赖人工规则。</li>
+<li><strong>提出方法：</strong> 通过能耗感知强化学习，在不预设模式的条件下学习车轮、倾转舵机与旋翼之间的连续协调。</li>
+</ul>
+<p>我认为论文最有价值的研究表述是：</p>
+<p><strong>台阶跨越不仅是“应该使用地面模式还是飞行模式”的决策问题，更是多种动力源在动态接触过程中的控制分配问题。</strong></p>
+<p>这一表述把研究对象从离散模式决策提升到了连续动力协调，但并不意味着作者提出了通用的陆空统一动力学控制理论。</p>
+<h2>三、系统架构与核心方法</h2>
+<h3>3.1 机器人与动力耦合</h3>
+<p>DoubleBee 是双轮自平衡陆空机器人，配置两个独立驱动轮、两个旋翼以及两个控制旋翼倾角的舵机。</p>
+<p>论文首先通过简化力学分析建立旋翼辅助越障的合理性。</p>
+<p>车轮跨越台阶所需的近似扭矩为：</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>τ</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">q</mi></mrow></msub><mo>≈</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="false">(</mo><mi>m</mi><mi>g</mi><mo>−</mo><msub><mi>f</mi><mi>p</mi></msub><mo stretchy="false">)</mo><msqrt><mrow><mn>2</mn><mi>r</mi><mi>h</mi><mo>−</mo><msup><mi>h</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\tau_{\mathrm{req}}\approx\frac12(mg-f_p)\sqrt{2rh-h^2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7692em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">req</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mopen">(</span><span class="mord mathnormal">m</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.3484em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0623em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-3.0223em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"><path d="M263,681c0.7,0,18,39.7,52,119
+c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
+c340,-704.7,510.7,-1060.3,512,-1067
+l0 -0
+c4.7,-7.3,11,-11,19,-11
+H40000v40H1012.3
+s-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232
+c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
+s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
+c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1777em;"><span></span></span></span></span></span></span></span></span></span></p>
+<p>其中：</p>
+<ul>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span>：机器人质量；</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">f_p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span>：两个旋翼提供的总竖直推力；</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span>：车轮半径；</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span>：台阶高度。</li>
+</ul>
+<p>增加旋翼推力可以减少车轮需要承担的载荷，从而减小越障所需扭矩。</p>
+<p>但旋翼向上卸载还会减少车轮法向力，影响地面牵引能力，因此推力并非越大越好。</p>
+<p>对于该平台，作者估算在6 cm台阶处，约46%机体重量的辅助推力即可使所需车轮扭矩降至电机极限以内。</p>
+<p>这一分析主要提供物理直觉，<strong>实际策略并没有显式求解上述力学方程</strong>。</p>
+<h3>3.2 控制架构：一个策略直接控制多个执行器</h3>
+<p><strong>机器人观测（41维）</strong></p>
+<p>本体状态 + 执行器状态 + 接触信息 + 局部高度扫描 + 目标位置 + 历史动作</p>
+<p>↓</p>
+<p><strong>强化学习策略（TQC）</strong></p>
+<p>单一连续控制策略，无显式陆空模式变量</p>
+<p>↓</p>
+<p>车轮共模</p>
+<p>车轮差模</p>
+<p>舵机倾角</p>
+<p>旋翼转速</p>
+<p>4维连续动作映射至左右车轮、左右倾转舵机和两个旋翼，共6个执行通道</p>
+<p>动作定义为：</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="bold">a</mi><mi>t</mi></msub><mo>=</mo><mo stretchy="false">[</mo><msubsup><mi>a</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">m</mi></mrow><mi>w</mi></msubsup><mo separator="true">,</mo><msubsup><mi>a</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow><mi>w</mi></msubsup><mo separator="true">,</mo><msup><mi>a</mi><mi>σ</mi></msup><mo separator="true">,</mo><msup><mi>a</mi><mi>p</mi></msup><msup><mo stretchy="false">]</mo><mi mathvariant="normal">⊤</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf a_t=[a_{\mathrm{com}}^w,a_{\mathrm{diff}}^w,a^\sigma,a^p]^\top</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5944em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathbf">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1491em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7144em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">com</span></span></span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7144em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight" style="margin-right:0.0778em;">diff</span></span></span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7144em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">σ</span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7144em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span></span></span></span></span><span class="mclose"><span class="mclose">]</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">⊤</span></span></span></span></span></span></span></span></span></span></span></span></p>
+<p>这里有两个值得注意的设计：</p>
+<p>首先，左右旋翼共享同一个推力命令、左右倾转舵机也共享同一个角度命令。这降低了训练难度，但限制了差动推力及更复杂的三维机动能力。</p>
+<p>其次，策略并不是传统意义上的上层控制分配器，它直接给执行器输出参考命令，因而同时承担了运动控制、姿态平衡和动力协调功能。</p>
+<p>从控制层级来看，它更接近<strong>端到端的多执行器联合控制策略</strong>，而不只是给现有控制器输出一个分配系数。</p>
+<h3>3.3 强化学习观测与任务设计</h3>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>观测内容</th>
+<th>维度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>执行器</td>
+<td>轮速、舵机倾角、旋翼转速</td>
+<td>6</td>
+</tr>
+<tr>
+<td>运动状态</td>
+<td>机体线速度、角速度、投影重力</td>
+<td>9</td>
+</tr>
+<tr>
+<td>接触状态</td>
+<td>左右轮接触指示</td>
+<td>2</td>
+</tr>
+<tr>
+<td>任务指令</td>
+<td>目标方向、距离等</td>
+<td>4</td>
+</tr>
+<tr>
+<td>地形感知</td>
+<td>4×4局部高度扫描</td>
+<td>16</td>
+</tr>
+<tr>
+<td>历史信息</td>
+<td>上一步动作</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>总计</strong></td>
+<td></td>
+<td><strong>41</strong></td>
+</tr>
+</tbody>
+</table>
+<p>策略目标是到达指定目标位置，而不是跟踪外部给定的参考轨迹。因此，它可以自主决定接近台阶的速度、接触时刻和推力变化。</p>
+<p>局部高度扫描的前向感知范围很短，约0.1 m，说明其重点是接触附近的局部协调，而非长距离地形规划。</p>
+<h3>3.4 奖励函数：物理先验与能耗目标结合</h3>
+<p>总体奖励结构为：</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>r</mi><mi>t</mi></msub><mo>=</mo><msub><mi>w</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">k</mi></mrow></msub><msubsup><mi>r</mi><mi>t</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">k</mi></mrow></msubsup><mo>+</mo><msub><mi>w</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi></mrow></msub><msubsup><mi>r</mi><mi>t</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi></mrow></msubsup><mo>+</mo><msub><mi>w</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">b</mi></mrow></msub><msubsup><mi>r</mi><mi>t</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">b</mi></mrow></msubsup><mo>+</mo><msub><mi>w</mi><mi>E</mi></msub><msubsup><mi>p</mi><mi>t</mi><mi>E</mi></msubsup><mo>+</mo><msubsup><mi>r</mi><mi>t</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">r_t=w_{\mathrm{task}}r_t^{\mathrm{task}}
++w_{\mathrm{prop}}r_t^{\mathrm{prop}}
++w_{\mathrm{stab}}r_t^{\mathrm{stab}}
++w_Ep_t^E+r_t^{\mathrm{term}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1461em;vertical-align:-0.247em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">task</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-2.453em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">task</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0684em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">prop</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7823em;"><span style="top:-2.4542em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span><span style="top:-3.1809em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">prop</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2458em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1461em;vertical-align:-0.247em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">stab</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-2.453em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">stab</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1383em;vertical-align:-0.247em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0906em;vertical-align:-0.247em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8436em;"><span style="top:-2.453em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">term</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span></span></span></span></span></p>
+<p>作者设计了五类奖励：</p>
+<table>
+<thead>
+<tr>
+<th>奖励类别</th>
+<th>设计目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务进度</td>
+<td>鼓励接近目标、向前运动和爬升</td>
+</tr>
+<tr>
+<td>旋翼辅助</td>
+<td>鼓励机器人倾斜时提供支撑、台阶附近提供向上推力</td>
+</tr>
+<tr>
+<td>姿态稳定</td>
+<td>防止倾倒及过度倾斜</td>
+</tr>
+<tr>
+<td>电能惩罚</td>
+<td>避免不必要的旋翼及车轮能耗</td>
+</tr>
+<tr>
+<td>终止奖励</td>
+<td>鼓励快速到达并保持合理姿态</td>
+</tr>
+</tbody>
+</table>
+<p>其中能耗项最值得借鉴：</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>E</mi><mi>t</mi></msub><mo>=</mo><mi mathvariant="normal">Δ</mi><mi>t</mi><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>2</mn></munderover><mrow><mo fence="true">[</mo><msub><mi>P</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">w</mi><mi mathvariant="normal">m</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>u</mi><mrow><mi>p</mi><mo separator="true">,</mo><mi>i</mi></mrow></msub><mo stretchy="false">)</mo><mo>+</mo><msub><mi>P</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">m</mi></mrow></msub><mo stretchy="false">(</mo><msubsup><mi>ω</mi><mrow><mi>w</mi><mo separator="true">,</mo><mi>i</mi></mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msubsup><mo stretchy="false">)</mo><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">E_t=\Delta t\sum_{i=1}^{2}
+\left[
+P_{\mathrm{pwm}}(u_{p,i})
++
+P_{\mathrm{rpm}}(\omega_{w,i}^{\mathrm{ref}})
+\right]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.0788em;vertical-align:-1.2777em;"></span><span class="mord">Δ</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8011em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size1">[</span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">pwm</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">i</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">rpm</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-2.453em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">i</span></span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight" style="margin-right:0.0778em;">ref</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3831em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size1">]</span></span></span></span></span></span></span></p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>p</mi><mi>t</mi><mi>E</mi></msubsup><mo>=</mo><mi>exp</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mo>−</mo><mfrac><msub><mi>E</mi><mi>t</mi></msub><mrow><mn>20</mn><mtext> </mtext><mi mathvariant="normal">J</mi></mrow></mfrac><mo fence="true">)</mo></mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p_t^E=\exp\left(-\frac{E_t}{20\,\mathrm J}\right)-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1383em;vertical-align:-0.247em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="mop">exp</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord">−</span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">20</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">J</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span></p>
+<p>它没有简单地采用动作平方和作为能耗，而是根据电机实验标定得到的功率模型估计电能。</p>
+<p>不过，这并不是完整电池能耗模型：它没有显式计入舵机、辅助电子设备的功耗，而且车轮功率由指令转速估计，不能准确反映堵转时的真实电流。</p>
+<p>更重要的是，策略不是纯靠能耗奖励自主发现越障行为。它还使用了较强的旋翼辅助奖励，明确鼓励某些物理上合理的动作。</p>
+<p>所以，本文属于<strong>物理先验引导的奖励塑形 + 数据驱动控制学习</strong>，不能简单理解为完全自主涌现的动力分配规律。<sup><a href="#reference-2">[2]</a></sup> <sup><a href="#reference-2">[2]</a></sup></p>
+<h3>3.5 训练算法及 Sim-to-Real</h3>
+<p>与常见的 PPO 不同，本文使用 <strong>TQC（Truncated Quantile Critics）</strong>。这是一种基于分布式价值估计的离策略强化学习算法，通过截断高估的回报分位数减轻价值过估计，并通过经验回放提高样本利用率。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>具体设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练框架</td>
+<td>Isaac Lab</td>
+</tr>
+<tr>
+<td>RL算法</td>
+<td>TQC</td>
+</tr>
+<tr>
+<td>并行环境</td>
+<td>1024</td>
+</tr>
+<tr>
+<td>策略频率</td>
+<td>50 Hz</td>
+</tr>
+<tr>
+<td>训练设备</td>
+<td>NVIDIA A100 ×1</td>
+</tr>
+<tr>
+<td>总采样规模</td>
+<td>约1.45亿次状态转移</td>
+</tr>
+<tr>
+<td>训练阶段</td>
+<td>1900轮预训练 + 4000轮能耗微调</td>
+</tr>
+<tr>
+<td>地形</td>
+<td>程序化阶梯，3–8 cm</td>
+</tr>
+<tr>
+<td>真实数据集</td>
+<td>无独立标注数据集，采用仿真交互数据</td>
+</tr>
+</tbody>
+</table>
+<p>训练分成两阶段：</p>
+<p>🎓</p>
+<p><strong>阶段1：学习越障能力</strong></p>
+<p>从平衡策略出发，利用进度、旋翼辅助和稳定性奖励学习台阶攀爬，不加入能耗惩罚</p>
+<p>↓</p>
+<p>⚡</p>
+<p><strong>阶段2：能耗优化微调</strong></p>
+<p>保持越障任务不变，增加电能惩罚，学习更经济的旋翼辅助策略</p>
+<p>Sim-to-Real 方面采用了：</p>
+<ul>
+<li>CAD 质量与惯量模型、真实执行器的推力和功率标定；</li>
+<li>质量、质心、摩擦系数、推力及执行器参数随机化；</li>
+<li>20 ms 观测延迟、额外40–80 ms轮速指令延迟；</li>
+<li>实机端动作映射、低通滤波及执行器限速。</li>
+</ul>
+<p>有一个重要限制：<strong>虽然网络权重直接迁移，但实机部署并非完全不加修改的零样本迁移。</strong> 作者采用了额外的推力映射和指令滤波，实机使用动捕、已知静态地形图，并将差速轮控制量固定为零。</p>
+<h2>四、Results：实验如何论证核心贡献</h2>
+<p>这是论文中尤其值得学习的部分。作者没有只展示RL成功越障，而是逐步回答三个问题。</p>
+<h3>实验一：连续推力是否优于固定推力？</h3>
+<p>在相同地形和评价条件下，比较允许动态调节旋翼推力的策略，以及四种固定推力策略。轮速与舵机在所有方案中仍由学习策略控制。</p>
+<p>结果显示，在6 cm台阶处，连续策略的平均功率为286 W，最佳固定分配约391 W，且连续策略拥有更高的越障率。</p>
+<p>这证明了动态调节推力的价值，而不仅仅是证明旋翼有用。</p>
+<h3>实验二：连续分配是否优于模式切换？</h3>
+<p>作者进一步设计了根据高度扫描结果切换高低推力的规则基线。</p>
+<p><img src="assets/chart-1.svg" alt="不同控制策略的单台阶跨越率"></p>
+<p>原论文 Table IV，仿真结果。数值为跨越至少一个台阶的比例。</p>
+<table>
+<thead>
+<tr>
+<th>height</th>
+<th>RL连续推力</th>
+<th>规则切换 0.31</th>
+<th>规则切换 0.46</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 cm</td>
+<td>67.3%</td>
+<td>70.7%</td>
+<td>62.6%</td>
+</tr>
+<tr>
+<td>4 cm</td>
+<td>60.1%</td>
+<td>60.4%</td>
+<td>54.1%</td>
+</tr>
+<tr>
+<td>5 cm</td>
+<td>52.6%</td>
+<td>39.8%</td>
+<td>42.6%</td>
+</tr>
+<tr>
+<td>6 cm</td>
+<td>39.8%</td>
+<td>28.8%</td>
+<td>25.6%</td>
+</tr>
+<tr>
+<td>7 cm</td>
+<td>28.1%</td>
+<td>15.9%</td>
+<td>13.1%</td>
+</tr>
+</tbody>
+</table>
+<p>这一结果揭示了更具体的结论：</p>
+<p><strong>在低难度台阶上，简单规则切换已经足够；随着接触过程更困难，连续推力调节带来的优势才变得明显。</strong></p>
+<p>例如，6 cm台阶下RL策略的成功率为39.8%，两种切换策略为28.8%和25.6%。</p>
+<p>但不能说RL在所有方面更优。低推力切换策略平均功率为264 W，低于RL的286 W，只是成功率较低。</p>
+<p>这种结果对于你的研究尤其有启发：如果只证明RL比分离式状态机更平滑，而没有构建需要精细连续协调的工况，很难充分体现学习方法的必要性。</p>
+<h3>实验三：能耗权重是否真正发挥作用？</h3>
+<p>作者改变能耗权重 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">w_E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>，在相同初始策略基础上微调。</p>
+<p><img src="assets/chart-2.svg" alt="能耗惩罚与成功率的权衡"></p>
+<p>6 cm单台阶跨越率，原论文 V-C。</p>
+<table>
+<thead>
+<tr>
+<th>weight</th>
+<th>跨越率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>52.6%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>39.8%</td>
+</tr>
+<tr>
+<td>8</td>
+<td>11.8%</td>
+</tr>
+</tbody>
+</table>
+<p>论文报告，能耗权重从0增至8时，同等完成一步跨越条件下的平均能量从740 J下降至505 J，但是越障可靠性大幅下降。</p>
+<p>这说明能耗奖励确实影响了策略，而不仅仅是装饰性的奖励项；但也说明了一个多目标优化中的典型问题：过分强调节能，可能牺牲任务成功率。</p>
+<h3>实验四：真实机器人验证</h3>
+<blockquote>
+<p>页面配图来源：<a href="https://www.linkedin.com/posts/mohamed-morshedy-b209731a2_impressive-innovation-the-double-bee-activity-7193740304963821569-5k_F">配图 · www.linkedin.com</a>。原图片标题和地址保存在核验记录中；配图与论文图号的对应关系待核验。</p>
+</blockquote>
+<p>主要实机测试使用两个高度6 cm、间距40 cm的台阶，得到以下结果：</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>完成两个台阶</td>
+<td>8/10</td>
+</tr>
+<tr>
+<td>平均耗时</td>
+<td>约2.95 s</td>
+</tr>
+<tr>
+<td>平均功率</td>
+<td>275 W</td>
+</tr>
+<tr>
+<td>平均能量</td>
+<td>823 J</td>
+</tr>
+</tbody>
+</table>
+<p>另外，作者分别测试了不等高密集台阶、坡道顶部以及泡沫台阶。部分任务能够完成，但最终稳定直立的成功率低于单纯的越障完成率。</p>
+<p>失效主要来自不对称轮地接触导致的航向偏移、卡住后缺少退出重试动作，以及机器人底盘与台阶发生机械干涉。<sup><a href="#reference-2">[2]</a></sup> <sup><a href="#reference-2">[2]</a></sup></p>
+<h2>五、团队背景与开源情况</h2>
+<p>论文v2共有8名作者，涉及 Carnegie Mellon University、<a href="https://ntu.edu.sg/">Nanyang Technological University</a>、<a href="https://sutd.edu.sg/">Singapore University of Technology and Design</a> 和德国 THWS。</p>
+<p>主要研究背景：</p>
+<ul>
+<li>Sebastian Scherer：CMU Robotics Institute研究教授、AirLab负责人，长期研究野外自主机器人、无人机感知规划与复杂环境自主性，曾领导CMU参与DARPA地下挑战赛相关工作。<sup><a href="#reference-3">[3]</a></sup> <sup><a href="#reference-4">[4]</a></sup></li>
+<li>Muqing Cao：DoubleBee原始平台论文作者之一，现为SUTD研究人员，此前在CMU从事博士后研究。2023年DoubleBee工作获得IROS最佳娱乐与应用类论文奖。<sup><a href="#reference-5">[5]</a></sup></li>
+</ul>
+<p>研究基础是2023年的 <a href="https://arxiv.org/abs/2303.05075?utm_source=chatgpt.com">DoubleBee: A Hybrid Aerial-Ground Robot with Two Active Wheels</a>。本篇论文是在已有硬件平台与动力控制研究基础上增加学习式多执行器协调，而非重新提出机器人构型。</p>
+<p>截至本次检索：</p>
+<ul>
+<li><strong>发表情况：</strong> 能确认的是2026年9月19日的arXiv v2预印本，尚未确认正式期刊或会议录用。</li>
+<li><strong>开源情况：</strong> 没有找到可验证的本文完整训练代码仓库，因此无法报告可信的GitHub star数量。</li>
+<li><strong>引用情况：</strong> 未获得可靠的实时引用数，不能据此判断引用影响力。</li>
+<li><strong>公开评价：</strong> 暂未找到足够有代表性的独立审稿或社区复现评价。</li>
+</ul>
+<p>注意，网络上有不少基于2026年3月v1版本的介绍，其中实机任务是8 cm障碍、强调38%功率改善。<strong>这些结果不能与v2的双6 cm台阶实验直接混用。</strong></p>
+<h2>六、从 T-RO / RA-L 审稿视角评价</h2>
+<p>按照机器人领域方法与系统验证的标准，我认为本文的优势是问题定义明确、物理机理有支撑、对比实验直接针对核心假设，而且坦诚区分了越障率、能量和稳定到达率。</p>
+<p>但仍存在几个比较关键的薄弱点。</p>
+<table>
+<thead>
+<tr>
+<th>评价方面</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>研究问题</td>
+<td>强：真实的多动力源耦合与能效权衡</td>
+</tr>
+<tr>
+<td>算法创新</td>
+<td>有限：主要采用已有TQC和奖励塑形</td>
+</tr>
+<tr>
+<td>系统集成</td>
+<td>较强：执行器标定、仿真和实机闭环完整</td>
+</tr>
+<tr>
+<td>基线充分性</td>
+<td>中等：有固定推力和规则切换，但缺少优化型连续分配</td>
+</tr>
+<tr>
+<td>实验统计</td>
+<td>有待加强：单次训练、缺少训练随机种子统计</td>
+</tr>
+<tr>
+<td>Sim-to-Real</td>
+<td>有效果，但依赖动捕、地图和部署接口适配</td>
+</tr>
+<tr>
+<td>泛化能力</td>
+<td>初步验证，尚不足以支持复杂未知环境的广泛泛化</td>
+</tr>
+</tbody>
+</table>
+<p>我认为最值得审稿人追问的有三点。</p>
+<p><strong>第一，RL的优势到底来自连续分配，还是奖励塑形带来的某种特定动作模式？</strong> 作者比较了连续RL与离散切换，但没有建立一个基于模型的连续推力优化控制器，例如简单的约束优化分配或MPC。</p>
+<p><strong>第二，能耗模型与真实电气能耗的偏差有多大？</strong> 目前使用指令轮速估计轮驱功率，无法准确反映轮胎打滑、堵转及强接触时的负载变化，这正是越障过程最关键的工况之一。</p>
+<p><strong>第三，实机结果能否推广到真正自主的复杂环境？</strong> 动捕定位、静态地形地图和关闭差速输出使演示环境相对受控，尚未验证完整的自主感知和航向控制闭环。</p>
+<p>另外，论文的终止奖励使用姿态与角速度判断稳定到达，但其消融主要是对已有轨迹重新计算成功指标，并没有重新训练去掉该奖励的策略。因此，它证明了<strong>评价指标的重要性</strong>，却没有完全隔离证明该奖励设计对学习质量的改善。</p>
+<h2>七、对你的陆空动力分配研究的启发</h2>
+<p>这篇论文与你的研究在概念上非常接近，但架构层级不同。</p>
+<table>
+<thead>
+<tr>
+<th>对比</th>
+<th>DoubleBee</th>
+<th>你的研究方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>双轮自平衡+双倾转旋翼</td>
+<td>涵道式陆空两栖平台</td>
+</tr>
+<tr>
+<td>学习控制</td>
+<td>RL直接输出执行器命令</td>
+<td>RL调整陆空动力分配</td>
+</tr>
+<tr>
+<td>控制层级</td>
+<td>较偏端到端联合控制</td>
+<td>偏学习增强型分层控制</td>
+</tr>
+<tr>
+<td>模式切换</td>
+<td>无显式模式变量</td>
+<td>目标是避免离散控制器切换</td>
+</tr>
+<tr>
+<td>任务</td>
+<td>台阶越障与目标到达</td>
+<td>轨迹跟踪及陆空协同</td>
+</tr>
+<tr>
+<td>核心实验指标</td>
+<td>越障率、功率、能量</td>
+<td>仍需明确连续性、跟踪精度及效率的评价体系</td>
+</tr>
+</tbody>
+</table>
+<p>我建议借鉴本文的三个方面。</p>
+<p><strong>1. Introduction中的问题重新定义。</strong> 不仅强调状态机切换存在延迟，更需要解释在两种动力源同时作用时，接触条件、执行器约束或控制目标为什么使连续分配成为必要。这里的论证比单纯指出状态机不够平滑更有说服力。</p>
+<p><strong>2. 第三章方法论写法。</strong> 该论文先解释任务和物理动机，再给出观测、动作、奖励、训练过程，最后独立讨论执行器模型及实机迁移。你可以借鉴这种逻辑，但应该突出RL分配器与底层稳定控制器的职责边界，这是你与DoubleBee的重要区别。</p>
+<p><strong>3. 实验基线和指标设计。</strong> 本文最值得借鉴的是先比较固定分配，再比较规则式模式切换，最后通过能耗权重消融回答优化目标是否有效。对于你的平台，尤其值得构建一个<strong>非学习的连续分配基线</strong>，从而证明优势确实来自学习机制，而不只是取消离散切换。</p>
+<h2>八、关于论文写作结构的结论</h2>
+<p>本文整体结构为：</p>
+<ul>
+<li>
+<p><strong>Introduction：为什么需要连续动力分配？</strong></p>
+<p>将陆空模式问题明确为多执行器分配问题。</p>
+</li>
+<li>
+<p><strong>System Overview：为什么在物理上有必要协调？</strong></p>
+<p>介绍平台，并用两个简化力学模型解释推力辅助。</p>
+</li>
+<li>
+<p><strong>Energy-Aware Policy Learning：具体如何学习协调？</strong></p>
+<p>任务、观测、动作、奖励与训练算法。</p>
+</li>
+<li>
+<p><strong>Sim-to-Real Transfer：如何解决仿真与硬件差异？</strong></p>
+<p>执行器标定、随机化、延迟和部署接口。</p>
+</li>
+<li>
+<p><strong>Results and Discussion：是否真的优于传统分配？</strong></p>
+<p>固定基线、切换基线、奖励消融、实机与失效分析。</p>
+</li>
+</ul>
+<p><strong>综合评价：</strong> DoubleBee v2最值得学习的，不是TQC算法，而是围绕“连续动力分配是否必要”建立了相对完整的论证链路：物理需求 → 单一连续策略 → 对照实验 → 可靠性与能耗权衡 → 实机验证。</p>
+<p>对于你正在定位的“机器人领域学习增强型控制方法”，本文是非常直接的相关工作，也是一篇值得借鉴实验设计和章节叙事的论文。不过它已经验证了RL连续协调轮驱与旋翼推力的可行性，因此你的创新性论证需要进一步聚焦于<strong>分层控制结构、轨迹跟踪能力、动力分配机制的独立性，以及复杂工况下相对于非学习连续分配的优势</strong>。</p>
+<hr>
+<p>如果你愿意，我可以：</p>
+<ul>
+<li>继续阅读论文方法细节</li>
+<li>分析论文实验结果与结论</li>
+<li>探讨论文未来研究方向和存在问题</li>
+</ul>
+<h2>引用来源</h2><ol><li id="reference-1"><a href="https://arxiv.org/abs/2603.26687v2?utm_source=chatgpt.com">[2603.26687v2] Learning Energy-Efficient Air--Ground Actuation for Hybrid Robots on Stair-Like Terrain</a></li><li id="reference-2"><a href="https://arxiv.org/html/2603.26687v2?utm_source=chatgpt.com">Learning Energy-Efficient Air–Ground Actuation for Hybrid Robots on Stair-Like Terrain</a></li><li id="reference-3"><a href="https://www.ri.cmu.edu/robotics-groups/air-lab/?utm_source=chatgpt.com">AirLab</a></li><li id="reference-4"><a href="https://engineering.cmu.edu/directory/bios/scherer-sebastian.html?utm_source=chatgpt.com">Sebastian Scherer - College of Engineering at Carnegie Mellon University</a></li><li id="reference-5"><a href="https://www.sutd.edu.sg/profile/cao-muqing/?utm_source=chatgpt.com">Cao Muqing - Singapore University of Technology and Design (SUTD)</a></li></ol></main></html>

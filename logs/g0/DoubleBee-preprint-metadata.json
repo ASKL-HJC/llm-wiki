@@ -1,0 +1,20 @@
+{
+  "checked_on": "2026-11-30",
+  "url": "https://arxiv.org/abs/2303.05075",
+  "arxiv_id": "2303.05075",
+  "version": "v2",
+  "submitted": "2023-03-09",
+  "revised": "2023-03-20",
+  "title": "DoubleBee: A Hybrid Aerial-Ground Robot with Two Active Wheels",
+  "authors": [
+    "Muqing Cao",
+    "Xinhang Xu",
+    "Shenghai Yuan",
+    "Kun Cao",
+    "Kangcheng Liu",
+    "Lihua Xie"
+  ],
+  "method": "arXiv abstract page metadata; cross-check title and authors with local published PDF first page",
+  "published_doi": "10.1109/IROS55552.2023.10341984",
+  "identity_conclusion": "same work; fulltext version differences not assessed"
+}

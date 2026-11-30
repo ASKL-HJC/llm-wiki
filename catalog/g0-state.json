@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-30",
+  "status": "passed",
+  "scope_confirmation": {
+    "researcher": "hjc",
+    "source": "本次对话 request_user_input_async 范围问题",
+    "reply": "确认此范围",
+    "date": "2026-11-30"
+  },
+  "budget": {
+    "hours": 0.5,
+    "source": "用户既有启动信息",
+    "service_cost": "订阅费用不单列"
+  },
+  "paper_count": 12,
+  "other_source_count": 3,
+  "g1": "not_started",
+  "g1_inputs": "catalog/g1-inputs.json",
+  "report": "docs/G0验收报告_2026-11-30.md",
+  "external_write_performed": false
+}

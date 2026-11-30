@@ -1,0 +1,64 @@
+                                         AirCrab: A Hybrid Aerial-Ground Manipulator with An Active Wheel
+                                                                  Muqing Cao*, Jiayan Zhao*, Xinhang Xu, and Lihua Xie1 , Fellow, IEEE
+
+
+                                            Abstract— Inspired by the behavior of birds, we present
+                                         AirCrab, a hybrid aerial ground manipulator (HAGM) with
+                                         a single active wheel and a 3-degree of freedom (3-DoF)
+                                         manipulator. AirCrab leverages a single point of contact with
+                                         the ground to reduce position drift and improve manipulation
+                                         accuracy. The single active wheel enables locomotion on narrow
+arXiv:2403.15805v1 [cs.RO] 23 Mar 2024
+
+
+
+
+                                         surfaces without adding significant weight to the robot. To
+                                         realize accurate attitude maintenance using propellers on the
+                                         ground, we design a control allocation method for AirCrab
+                                         that prioritizes attitude control and dynamically adjusts the
+                                         thrust input to reduce energy consumption. Experiments verify
+                                         the effectiveness of the proposed control method and the gain
+                                         in manipulation accuracy with ground contact. A series of
+                                         operations to complete the letters ‘NTU’ demonstrates the                     Fig. 1: The AirCrab mimics the nesting behavior of egrets, standing on
+                                         capability of the robot to perform challenging hybrid aerial-                 a single active wheel, maintaining attitude with propellers, and performing
+                                         ground manipulation missions.                                                 precise operation.
+
+                                                           S UPPLEMENTARY M ATERIAL
+                                           A video summarizing the approach and experiments is
+                                                                                                                       designs reduce the degree of freedom of the robots and
+                                         available at https://youtu.be/Q1n-IiIt400.
+                                                                                                                       effectively alleviate the position drift and attitude oscillation
+                                                                I. INTRODUCTION                                        during the inspection. However, adding numerous active
+                                            In recent years, new aerial robots have emerged that                       and passive wheels increases the weight and the power
+                                         perform tasks requiring physical interaction with the sur-                    consumption.
+                                         roundings. These include aerial robots equipped with (1)                         In the context of aerial manipulation (AM), a new class of
+                                         robot arms to pick and place objects [1], (2) contact-based                   robots called hybrid aerial-ground manipulators (HAGM) has
+                                         sensing devices for data collection [2], and (3) ground-                      been proposed [1]. Incorporating design principles from hy-
+                                         driving wheels for hybrid air-ground locomotion [3]. These                    brid aerial-ground vehicles (HAGVs) [3], [10], [11], HAGMs
+                                         emerging aerial robots open up many application scenarios,                    are equipped with ground-driving mechanisms to reduce
+                                         such as item manipulation and transportation [4], contact-                    energy consumption and improve manipulation accuracy by
+                                         based façade and bridge inspection [2], and long-duration                    exploiting surface contact. In [12], a hexarotor UAV is
+                                         exploration of unknown regions. However, the need for high                    equipped with a crawler and roller for locomotion on pipes
+                                         robustness and accuracy in the interaction poses a significant                while inspecting the pipes by a 3-DoF arm, but the heavy
+                                         challenge for aerial robots, whose control and localization                   driving mechanisms compromise the aerial efficiency. In
+                                         accuracy are affected by complex aerodynamic effects, wind                    [13], [14], a HAGM design is proposed with two active
+                                         disturbances, and the limitation of the onboard sensors and                   wheels and two passive wheels but no physical robot is built.
+                                         computational resources [5]. The highly coupled position                      Chat-PM [15] combines a dual-passive-wheel HAGV [16]
+                                         and attitude of the traditional multi-rotor robots also make it               with a lightweight 4-DoF arm to achieve the state-of-the-
+                                         challenging to perform accurate contact.                                      art operation accuracy. However, the use of passive wheels
+                                            Various solutions have been proposed in the context of                     means that attitude and position are still highly coupled in
+                                         contact-based inspection. In [6], [7], fully actuated UAVs are                ground motion, reducing its flexibility in manipulation tasks.
+                                         designed to achieve decoupled position and attitude control                   In general, the existing HAGMs employ a multi-wheel design
+                                         for precise sensing using fixed-mounted contact probes. In a                  requiring multiple contact points, hindering applications on
+                                         different research direction, multi-rotor robots are equipped                 narrow surfaces.
+                                         with several top-mounted wheels for inspection of ceiling                        In this work, we propose AirCrab, a design of HAGM
+                                         or bridge floor [8], [9]. During the inspection, thrust from                  with only one active wheel. Such a design is inspired by
+                                         rotors pushes the robot against the surface while the wheels                  the behavior of egrets who can stand on a single leg to
+                                         in contact with the top surface realize the locomotion. Such                  provide an anchor for precise manipulation and flap wings
+                                                                                                                       to maintain balance, as shown in Fig. 1. The lightweight
+                                           *Equal Contribution                                                         active wheel provides a single contact point on narrow
+                                           All authors are with the School of Electrical and Electronic Engineering,
+                                         Nanyang Technological University, 50 Nanyang Avenue, Singapore.               terrain and does not add much redundant weight in the
+                                           1 Corresponding author                                                      aerial operation. The single contact point facilitates rotation
+

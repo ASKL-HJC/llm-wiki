@@ -1,0 +1,60 @@
+                                    Article                                                                                                   https://doi.org/10.1038/s41467-023-39018-y
+
+
+                                    Multi-Modal Mobility Morphobot (M4) with
+                                    appendage repurposing for locomotion
+                                    plasticity enhancement
+                                    Received: 4 January 2023                            Eric Sihite1, Arash Kalantari2, Reza Nemovi1, Alireza Ramezani                   3
+                                                                                                                                                                              &
+                                                                                        Morteza Gharib1
+                                    Accepted: 22 May 2023
+
+                                    Published online: 27 June 2023
+                                                                                        Robot designs can take many inspirations from nature, where there are many
+                                        Check for updates                               examples of highly resilient and fault-tolerant locomotion strategies to navi-
+                  1234567890():,;
+1234567890():,;
+
+
+
+
+                                                                                        gate complex terrains by recruiting multi-functional appendages. For example,
+                                                                                        birds such as Chukars and Hoatzins can repurpose wings for quadrupedal
+                                                                                        walking and wing-assisted incline running. These animals showcase impressive
+                                                                                        dexterity in employing the same appendages in different ways and generating
+                                                                                        multiple modes of locomotion, resulting in highly plastic locomotion traits
+                                                                                        which enable them to interact and navigate various environments and expand
+                                                                                        their habitat range. The robotic biomimicry of animals’ appendage repurpos-
+                                                                                        ing can yield mobile robots with unparalleled capabilities. Taking inspiration
+                                                                                        from animals, we have designed a robot capable of negotiating unstructured,
+                                                                                        multi-substrate environments, including land and air, by employing its com-
+                                                                                        ponents in different ways as wheels, thrusters, and legs. This robot is called the
+                                                                                        Multi-Modal Mobility Morphobot, or M4 in short. M4 can employ its multi-
+                                                                                        functional components composed of several actuator types to (1) ﬂy, (2) roll,
+                                                                                        (3) crawl, (4) crouch, (5) balance, (6) tumble, (7) scout, and (8) loco-
+                                                                                        manipulate. M4 can traverse steep slopes of up to 45 deg. and rough terrains
+                                                                                        with large obstacles when in balancing mode. M4 possesses onboard com-
+                                                                                        puters and sensors and can autonomously employ its modes to negotiate an
+                                                                                        unstructured environment. We present the design of M4 and several experi-
+                                                                                        ments showcasing its multi-modal capabilities.
+
+
+                                    This work aims to design a robot capable of negotiating unstruc-                    Envision search and rescue after natural disasters such as earth-
+                                    tured, multi-substrate environments with extensive locomotion                  quakes, ﬂooding, or windstorm (Fig. 2). In the aftermath of unique
+                                    plasticity by transforming its multi-purpose appendages to achieve             incidents such as ﬂooding, one event may accompany another that
+                                    different functions, including wheel, leg, and thruster. We call this          destroys the landscape differently. A hurricane may produce ﬂooding
+                                    robot M4, which stands for Multi-Modal Mobility Morphobot (Fig. 1).            and wind damage to roads and buildings. Or, a landslide may cause the
+                                    This morphobot could be used in a broad number of applications,                movement of a large rock mass down a slope, dam a river, and create a
+                                    including search and rescue operations, space exploration, auto-               ﬂood. In these scenarios, M4 can leverage its versatility to achieve
+                                    mated package handling in residential spaces, and digital agriculture,         mobility that ﬁts diverse mission requirements in search and rescue.
+                                    to name a few.                                                                 For instance, when ground locomotion is not feasible, M4 delivers
+
+
+                                    1
+                                    Aerospace Engineering Department, California Institute of Technology, 1200 E California Blvd, Pasadena, CA, USA. 2Jet Propulsion Laboratory (JPL), 4800 Oak
+                                    Grove Drive, M/S 82-105 Pasadena, CA, USA. 3Electrical and Computer Engineering Department, Northeastern University, 360 Huntington Ave, Boston, MA,
+                                    USA.   e-mail: a.ramezani@northeastern.edu
+
+
+                                    Nature Communications | (2023)14:3323                                                                                                                    1
+

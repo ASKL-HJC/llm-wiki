@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-30",
+  "skills_applied": [
+    "karpathy-guidelines",
+    "code-review-and-quality",
+    "code-simplification",
+    "debugging-and-error-recovery"
+  ],
+  "source_code_execution": false,
+  "source_archive_writes": false,
+  "mutation_check": {
+    "isolated_copy": true,
+    "change": "invert inline/display formula mode",
+    "producer_exit": 0,
+    "verifier_exit": 1,
+    "rejected": true
+  },
+  "dependency_versions": {
+    "acorn": "8.19.0",
+    "katex": "0.19.1",
+    "markdown-it": "14.3.3"
+  },
+  "notes": [
+    "No page scripts or click handlers are executed.",
+    "A reproduced Node Windows fs.cpSync native crash was avoided by copying the known flat font directory file by file.",
+    "Paired Markdown emphasis in one source text is normalized without changing words."
+  ],
+  "visually_inspected": [
+    "S-0001-top.png",
+    "S-0001-chart.png",
+    "S-0001-math.png",
+    "S-0002-math.png",
+    "S-0002-chart.png"
+  ],
+  "npm_audit": {
+    "total": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0
+  },
+  "dependency_update": {
+    "package": "katex",
+    "from": "0.16.47",
+    "to": "0.19.1",
+    "reason": "use patched current renderer",
+    "release_notes_read": [
+      "https://github.com/KaTeX/KaTeX/releases/tag/v0.19.0",
+      "https://github.com/KaTeX/KaTeX/releases/tag/v0.19.1"
+    ]
+  }
+}

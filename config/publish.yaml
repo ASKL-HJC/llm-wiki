@@ -1,0 +1,52 @@
+{
+  "version": "1.0",
+  "authority": "Markdown + Git",
+  "defaults": {
+    "publish_web": false,
+    "publish_feishu": false
+  },
+  "web": {
+    "mode": "local_preview",
+    "enabled": false,
+    "page_allowlist": [],
+    "asset_allowlist": [],
+    "input_policy": "后续用独立构建输入；不以仓库根目录构建"
+  },
+  "feishu": {
+    "enabled": false,
+    "identity": "user",
+    "page_allowlist": [],
+    "asset_allowlist": [],
+    "target_config": "config/feishu-targets.json",
+    "mapping_store": "config/feishu-map.json",
+    "credential_store": "lark-cli protected configuration",
+    "write_validation": "pending_G1",
+    "remote_edit_policy": "G3 前实现冲突拦截；远端人工改动先回收再发布"
+  },
+  "source_materials": {
+    "raw": "private",
+    "pdf": "private",
+    "private_conversations": "private",
+    "unpublished_data": "private"
+  },
+  "eligibility": "仅布尔 true 表示页面候选；缺失/null/字符串均视为关闭；还需对应阶段通过和显式白名单",
+  "g1_inputs": {
+    "directory": "inbox/g1-inputs",
+    "allow_local_preview": true,
+    "allow_feishu_write": false
+  },
+  "field_mapping": {
+    "paper_id": "稳定工作 ID",
+    "title": "标题",
+    "year": "卷期/会议年；预印本版本年",
+    "tags": "方法与研究方向",
+    "reading_status": "阅读状态",
+    "bibliography_status": "书目信息核验",
+    "fulltext_status": "全文事实核验",
+    "figure_status": "图表核验",
+    "open_source": "开源状态；未知为空",
+    "review_path": "本地相对路径",
+    "feishu_url": "从受保护映射取得；未发布为空",
+    "quartz_url": "仅配置实际可用地址后填写"
+  }
+}

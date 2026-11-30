@@ -1,0 +1,72 @@
+                                                     Trajectory Planning and Tracking of Hybrid
+                                                             Flying-Crawling Quadrotors
+                                                                      Dongnan Hu1 , Ruihao Xia1 , Xin Jin2 , and Yang Tang1∗ , Fellow, IEEE
+
+
+                                            Abstract—Hybrid Flying-Crawling Quadrotors (HyFCQs) are                       Flying mode
+                                                                                                                                                                 Active motors
+                                         transformable robots with the ability of terrestrial and aerial
+                                         hybrid motion. This article presents a trajectory planning and                                                        Arms
+                                                                                                                                    Driver
+                                         tracking framework designed for HyFCQs. In this framework,
+                                                                                                                                    wheels
+                                         a terrestrial-aerial path-searching method with the crawling
+arXiv:2312.08718v2 [cs.RO] 14 May 2024
+
+
+
+
+                                         limitation of HyFCQs is proposed to guarantee the dynamical
+                                         feasibility of trajectories. Additionally, a trajectory tracking
+                                         method is proposed to address the challenges associated with the                                                                        Timing
+                                                                                                                                                                                  belt    Driver
+                                         deformation time required by HyFCQs, which makes tracking                                                                                        wheels
+                                         hybrid trajectories at the junction between terrestrial and aerial
+                                         segments difficult. Simulations and real-world experiments in                                                                              Driven
+                                         diverse scenarios validate the exceptional performance of the                    Driven
+                                                                                                                                      Stereo     Onboard        Flight              wheels
+                                         proposed approach.                                                               wheels
+                                                                                                                                      camera     computer      autopilot
+                                            Index Terms—trajectory planning and tracking, autonomous                                                                                            (a)
+                                         navigation                                                                       Crawling mode
+
+                                                                 I. INTRODUCTION
+                                            In recent years, Unmanned Aerial Vehicles (UAVs) play a
+                                         significant role in various applications, such as disaster inspec-
+                                         tion [1] and transportation [2] because of their high flexibility
+                                         and mobility [3]. Compared with Unmanned Ground Vehicles                         Timing                      Sprawl
+                                                                                                                           belt                        angle                     Servo
+                                         (UGVs), UAVs lack the abilities, such as high power efficiency
+                                                                                                                            20:1                                                 angle
+                                         and robustness, which limits their applications [4]. To combine
+                                                                                                                            Gears                                                               (b)
+                                         UAVs’ high mobility with UGVs’ energy efficiency, several
+                                         researchers pay attention to terrestrial-aerial robots [5].                     Fig. 1. Mechanical structure diagram of the HyFCQ. (a) The body core
+                                            Hybrid Flying-Crawling Quadrotors (HyFCQs) [6], [7] rep-                     is equipped with sensing, computing, and control units. The arms are
+                                                                                                                         equipped with actuation components consisting of reduction gears, timing
+                                         resent a category of terrestrial-aerial robots with the ability to              belts, brushless motors, and wheels. They are linked to the servo mounted
+                                         transition between different motion modes through morphing                      in the core. (b) The reduction gears transfer the torsion from the active
+                                         mechanisms. This capability enables them to utilize advan-                      motors to the rear wheels. The rear wheels convey the torque to the front
+                                                                                                                         wheels via timing belts. Symmetrical actuation of the sprawl angles on both
+                                         tages from both terrestrial and aerial mobility. HyFCQs pos-                    sides is achieved through the servo. The experimental video is available at:
+                                         sess characteristics such as compact design, stable propulsion,                 https://youtu.be/nxFqLxel4c0
+                                         and adjustable dimensions in crawling mode. These features
+                                         make them well-suited for navigating through constrained                           1) The HyFCQ relies on a flight autopilot to control the
+                                         environments, including caves, pipelines, and narrow tunnels,                         motor speeds for crawling, while the speed of each
+                                         enabling them as ideal robots for autonomous navigation in                            motor cannot be adjusted independently and freely. This
+                                         restricted spaces [6].                                                                limitation restricts the minimum crawling turning radius
+                                            Autonomous navigation is widely applied in robots for                              of the quadrotor. Therefore, trajectories that involve
+                                         moving safely in complex environments [8], [9]. The trajec-                           a movement direction significantly deviating from the
+                                         tory planning and tracking modules are crucial for achieving                          current yaw angle of the HyFCQ are infeasible for its
+                                         autonomy in HyFCQs. However, existing research mainly                                 crawling motion.
+                                         focuses on innovations in mechanical structures [10], with                         2) During trajectory tracking, the system sends the setpoint
+                                         less attention on the trajectory planning and tracking of                             corresponding to the current timestamp on the trajectory
+                                         HyFCQs. Several challenges of autonomous navigation for                               as the desired state to the trajectory tracking mod-
+                                         such quadrotors need to be addressed, including:                                      ule. Therefore, this desired state progressively moves
+                                           1 The authors are with the Key Laboratory of Smart Manufacturing in                 towards the end of the trajectory over time. As the
+                                         Energy Chemical Process Ministry of Education, East China University of               HyFCQs transition between motion modes, structural
+                                         Science and Technology, Shanghai, 200237, China.                                      deformation occurs, necessitating a processing duration.
+                                           2 The author is with the Research Institute of Intelligent Complex Systems,
+                                         Fudan University, Shanghai, 200433, China.                                            Meanwhile, the setpoint continues advancing towards
+                                           *Corresponding author’s e-mail: yangtang@ecust.edu.cn (Y.Tang)                      the trajectory’s end according to timestamps. Conse-
+

@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-30",
+  "stage_status": "G1_not_started",
+  "paper": {
+    "page_id": "P-0002",
+    "source_id": "S-0002",
+    "path": "inbox/g1-inputs/P-0002.md",
+    "source": "reading/S-0002/review.md",
+    "body_policy": "原兼容正文按字节完整保留；仅增加元数据与样章互链说明",
+    "expected": {
+      "formulas": 34,
+      "source_tables": 9,
+      "static_charts": 2
+    },
+    "source_sha256": "68162f54a02cae3cb5a8314de68e0ddedc3c2f5eea0454432da5809c65183583"
+  },
+  "topic": {
+    "page_id": "T-0001",
+    "path": "inbox/g1-inputs/T-0001.md",
+    "kind": "format_sample",
+    "research_conclusions": false,
+    "update_probe": "G1_UPDATE_PROBE: baseline",
+    "features": [
+      "headings_and_toc",
+      "inline_and_block_math",
+      "table",
+      "image",
+      "footnote",
+      "citation",
+      "mutual_relative_link"
+    ]
+  },
+  "assets": [
+    "inbox/g1-inputs/assets/chart-1.svg",
+    "inbox/g1-inputs/assets/chart-2.svg"
+  ],
+  "checks_pending": [
+    "G1-01 基架选型及版本固定",
+    "G1-02 独立构建输入与 Quartz 预览",
+    "G1-03~04 测试位置读写和在线 Docx 路线",
+    "G1-05~07 映射、重发、修改更新和双端互链",
+    "G1-08~09 格式兼容、研究者阅读检查及成本复盘"
+  ],
+  "known_gaps": [
+    "外部配图保留来源链接；与论文原图对应关系待核验",
+    "两份原解读科研事实与图表仍待原文核查",
+    "专题样章不代替 G2/G3 完整专题验收",
+    "脚注/附件页码和网页互链需要在所选版本实际测试"
+  ],
+  "publish_web": false,
+  "publish_feishu": false
+}

@@ -1,0 +1,73 @@
+{
+  "checked_on": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "project_root": "E:\\科研\\vibe_reading\\llm-wiki",
+  "owner": "hjc",
+  "maintenance_tool": "Codex",
+  "session_limit_minutes": 30,
+  "git": {
+    "version": "2.50.1.windows.1",
+    "path": "D:\\git\\Git\\cmd\\git.exe",
+    "project_initialized": false
+  },
+  "node": {
+    "version": "24.14.1",
+    "path": "E:\\github_code\\Node.js\\node.exe"
+  },
+  "npm": {
+    "version": "11.16.0",
+    "path": "E:\\github_code\\Node.js\\npm.cmd"
+  },
+  "scaffold": {
+    "repository": "liangdabiao/llm-wiki",
+    "inspected_ref": "main",
+    "quartz_version": "4.5.2",
+    "required_node": ">=22",
+    "required_npm": ">=10.9.2",
+    "declared_node_npm_requirements_met": true,
+    "package_json_blob": "e1d138a52e39213f701c61b7258a660608756133",
+    "fixed_project_commit": null,
+    "local_build_verified": false,
+    "python_agent_requires": ">=3.13",
+    "python_agent_note": "The scaffold Python agent depends on Claude Agent SDK. Adoption by Codex remains undecided."
+  },
+  "python": {
+    "path_found": "C:\\Users\\25891\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe",
+    "runtime_verified": false
+  },
+  "feishu": {
+    "identity": "user",
+    "identity_confirmed_by_user": true,
+    "lark_cli_found_in_path": true,
+    "authentication_verified": true,
+    "space_id": "7713611711185423654",
+    "parent_node_token": "BneswxYVRiONmLkPY4scYXQtndb",
+    "base_app_token": "UaaxbhVvyaNE7HsRhNJcVcGWnQh",
+    "table_id": "tblG1P6I7ZWpvMuw",
+    "reuse_existing_application": true,
+    "cli_profile": "research-wiki",
+    "lark_cli_version": "1.0.100",
+    "lark_cli_path": "C:/Users/25891/AppData/Roaming/npm/node_modules/@larksuite/cli/bin/lark-cli.exe",
+    "app_configuration_status": "configured",
+    "base_wiki_node_token": "E3Mzwo8QYi7YRHkZ0UncYeYMnBh",
+    "view_id": "vewjZSShns",
+    "user_reports_create_edit_permission": true,
+    "api_permission_check_completed": true,
+    "app_id": "cli_ab86f066edb85c09",
+    "app_id_confirmed": true,
+    "unverified_documentation_app_id": "cli_a90354b412b89cca",
+    "user_oauth_status": "ready",
+    "requested_user_scopes": [
+      "wiki:node:retrieve",
+      "base:table:read",
+      "base:field:read",
+      "base:view:read"
+    ],
+    "base_space_id": "7618065936649571279",
+    "api_permission_check_scope": "read_only",
+    "api_write_permission_check_completed": false,
+    "refresh_token_issued": true,
+    "token_expires_at": "2026-11-30T02:12:10+08:00",
+    "granted_scope_count": 101
+  }
+}

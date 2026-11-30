@@ -1,0 +1,71 @@
+  12692                                                                           IEEE ROBOTICS AND AUTOMATION LETTERS, VOL. 10, NO. 12, DECEMBER 2025
+
+
+
+
+           Duawlfin: A Drone With Unified Actuation for
+            Wheeled Locomotion and Flight Operation
+          Jerry Tang , Ruiqi Zhang , Graduate Student Member, IEEE, Kaan Beyduz, Yiwei Jiang, Cody Wiebe,
+                         Haoyu Zhang, Osaruese Asoro, and Mark W. Mueller , Member, IEEE
+
+
+     Abstract—This paper presents Duawlfin, a drone with unified                    [5]. However, UAVs also suffer from several intrinsic limitations,
+  actuation for wheeled locomotion and flight operation that achieves               which primarily stem from the aerodynamic and propulsion
+  efficient, bidirectional ground mobility. Unlike existing hybrid de-              requirements associated with sustained flight. For instance,
+  signs, Duawlfin eliminates the need for additional actuators or
+  propeller-driven ground propulsion by leveraging only its stan-                   multirotor UAVs must constantly generate lift equal to their
+  dard quadrotor motors and introducing a differential drivetrain                   weight through high-speed rotation of propellers, resulting in
+  with one-way bearings. This innovation simplifies the mechani-                    significant energy expenditure even when hovering [6]. Ground
+  cal system, significantly reduces energy usage, and prevents the                  mobility can alleviate some of these issues. By letting aerial
+  disturbance caused by propellers spinning near the ground, such                   robots roll or drive when airborne travel is not essential, energy
+  as dust interference with sensors. Besides, the one-way bearings
+  minimize the power transfer from motors to propellers in the                      consumption can be substantially reduced and safety hazards
+  ground mode, which enables the vehicle to operate safely near                     near the ground can be minimized [3]. However, achieving
+  humans. We provide a detailed mechanical design, present control                  this aerial–ground versatility is non-trivial. Hybrid robots must
+  strategies for rapid and smooth mode transitions, and validate                    incorporate additional hardware or specialized transmissions to
+  the concept through extensive experimental testing. Flight-mode                   enable terrestrial motion, typically adding weight, complexity,
+  tests confirm stable aerial performance comparable to conventional
+  quadcopters. And the ground-mode experiments demonstrate ef-                      and potential failure points [7], [8], [9]. The goal, then, is to
+  ficient slope climbing and agile turning maneuvers. The seamless                  design a hybrid configuration, which can preserve the UAV’s
+  transitions between aerial and ground modes further underscore                    agility and compactness while gaining the energy and functional
+  the practicality and effectiveness of our approach for applications               benefits of ground locomotion.
+  like urban logistics and indoor navigation.
+    Index Terms—Aerial Systems:                 mechanics      and     control,
+  mechanism design, motion control.                                                 A. Literature Review
+                                                                                       Numerous hybrid aerial–ground vehicles have been pro-
+                             I. INTRODUCTION                                        posed to strike a balance between flight capabilities and ter-
+        NCREWED Aerial Vehicles (UAVs) exhibit notable ad-                          restrial efficiency. Existing designs can be broadly divided into
+  U     vantages in terms of mobility and terrain adaptability. Due
+  to their ability to operate in three-dimensional space [1], [2],
+                                                                                    two primary approaches based on how they achieve ground
+                                                                                    propulsion.
+  UAVs possess superior maneuverability that can traverse com-                         1) Propeller-Driven Ground Propulsion: These UAV de-
+  plex or unstructured environments such as rugged terrain, dense                   signs employ angled or redirected thrust from their existing
+  vegetation, or urban obstacles without the constraints imposed                    propellers to achieve ground locomotion. Quadroller is a quadro-
+  by ground contact. Such mobility makes UAVs especially suit-                      tor with low-friction wheels and skateboard steering trucks that
+  able for tasks that require rapid deployment, flexible routing and                rolls farther than it hovers despite a small mass penalty [10].
+  access to otherwise inaccessible locations, like delivery, remote                 In similar fashion, Quadrolltor is a passively reconfigurable
+  sensing, and infrastructure inspection and monitoring [3], [4],                   quadrotor with a rolling cage that enables controlled turning
+                                                                                    and improves low-speed ground endurance [11]. Another design
+                                                                                    named Rollocopter raises a spherical-shell platform that rolls on
+     Received 2 June 2025; accepted 3 October 2025. Date of publication 17
+  October 2025; date of current version 3 November 2025. This article was           extreme terrain and flies, balancing power via an energy-aware
+  recommended for publication by Associate Editor R. Zufferey and Editor G.         controller [12]. People also retrofit a quadcopter’s propellers
+  Loianno upon evaluation of the reviewers’ comments. This work was supported       for ground motion and obstacle avoidance without extra actu-
+  by the Hong Kong Center for Logistics Robotics. (Corresponding author: Ruiqi
+  Zhang.)                                                                           ators [13]. The designers of Delta propose a deformable mul-
+     The authors are with the High Performance Robotics Lab, Department of          tirotor that rolls with its entire body and seamlessly switches
+  Mechanical Engineering, University of California, Berkeley, CA 94720 USA.         modes [9]. Similarly, Hopcopter is a quadcopter with a passive
+  (e-mail: richzhang@berkeley.edu; mwm@berkeley.edu).
+     All the materials including 3D model files, demonstration video and            leg enabling jumps and efficient ground-to-air transitions [14].
+  other assets are open-sourced at https://sites.google.com/view/                   Other researchers design a platform named Skywalker with
+  Duawlfin.                                                                         an omnidirectional wheel and differential-flatness control to
+     This article has supplementary downloadable material available at
+  https://doi.org/10.1109/LRA.2025.3623018, provided by the authors.                achieve up to a speed of 5 m/s and 75.2% energy savings
+     Digital Object Identifier 10.1109/LRA.2025.3623018                             on the ground [15]. A design of terrestrial-aerial bimodal
+       2377-3766 © 2025 IEEE. All rights reserved, including rights for text and data mining, and training of artificial intelligence and similar technologies.
+ Personal use is permitted, but republication/redistribution requires IEEE permission. See https://www.ieee.org/publications/rights/index.html for more information.
+
+
+Authorized licensed use limited to: BEIJING INSTITUTE OF TECHNOLOGY. Downloaded on November 05,2025 at 13:01:12 UTC from IEEE Xplore. Restrictions apply.
+

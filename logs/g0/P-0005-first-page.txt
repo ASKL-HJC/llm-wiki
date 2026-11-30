@@ -1,0 +1,73 @@
+120                                                                              IEEE ROBOTICS AND AUTOMATION LETTERS, VOL. 10, NO. 1, JANUARY 2025
+
+
+
+
+     CapsuleBot: A Novel Hybrid Aerial-Ground
+  Bi-Copter Robot With Two Actuated-Wheel-Rotors
+          Zhi Zheng , Qifeng Cai, Jin Wang , Member, IEEE, Xinhang Xu , Muqing Cao , Member, IEEE,
+         Huan Yu , Member, IEEE, Jihao Li , Graduate Student Member, IEEE, Jun Meng , and Guodong Lu
+
+
+   Abstract—This paper presents the design, modeling, and exper-
+imental validation of CapsuleBot, a novel hybrid aerial-ground
+bi-copter robot designed for long-endurance and low-noise oper-
+ations. CapsuleBot combines the maneuverability of a bi-copter
+in the air with the low power consumption and low noise of a
+two-wheel self-balancing robot on the ground. To achieve this, we
+design an innovative mechanical structure named the actuated-
+wheel-rotor, which uses a servo motor and a brushless motor to
+function as both a tilting rotor in the air and an actuated wheel
+on the ground. CapsuleBot is equipped with two actuated-wheel-
+rotors, enabling it to achieve hybrid aerial-ground propulsion using
+only four motors, with no additional motors required compared
+to a bi-copter. Additionally, we develop comprehensive dynamics
+and control systems for both air and wheel mode, based on the
+bi-copter model and the two-wheel self-balancing robot model.
+A prototype of CapsuleBot is constructed, and its performance
+in terms of low power consumption and low noise is validated
+through experiments. Challenging tasks demonstrate CapsuleBot’s
+capability to climb steep, fly over cliffs, and traverse rough terrains.        Fig. 1.   Our CapsuleBot prototype.
+
+  Index Terms—Aerial systems: applications, aerial systems:
+mechanics and control, mechanism design.                                        applications [1], [2], [3]. Hybrid aerial-ground robots integrate
+                                                                                both flying and driving capabilities, offering significant advan-
+                                                                                tages over ground robots in terms of cross-domain mobility and
+                           I. INTRODUCTION                                      over aerial robots in terms of endurance. However, integrating
+      N recent years, Hybrid Aerial-Ground Robots have seen sig-                these locomotion modes into a single robot prototype presents
+I     nificant development in both academia, industry, and military             considerable design challenges.
+                                                                                   Researchers have introduced numerous designs of aerial-
+                                                                                ground robots to address this challenge, encompassing a wide
+   Received 10 July 2024; accepted 10 November 2024. Date of publication
+21 November 2024; date of current version 29 November 2024. This article        array of combinations involving both flying and driving mech-
+was recommended for publication by Associate Editor K. Tahara and Editor C.     anisms. Firstly, in order to achieve ground mobility, combin-
+Gosselin upon evaluation of the reviewers’ comments. This work was supported    ing the mechanisms of ground robots has become a common
+in part by “Pioneer” and “Leading Goose” R&D Program of Zhejiang under
+Grant 2024C01170, in part by the National Natural Science Foundation of         choice due to their well-developed maturity. To the best of the
+China under Grant 52475033, and in part by the Robotics Institute of Zhejiang   authors’ knowledge, aerial-ground robots equipped with active
+University under Grant K12107 and Grant K11805. (Zhi Zheng and Qifeng Cai       wheels [4], [5], [6], [7], [8], active walking mechanisms [9], [10]
+contributed equally to this work.) (Corresponding author: Jin Wang.)
+   Zhi Zheng, Qifeng Cai, Jin Wang, Huan Yu, Jihao Li, and Guodong              and adaptive structure [1], [11], [12], [13] typically necessitate
+Lu are with the The State Key Laboratory of Fluid Power and Mecha-              additional motors compared to their flight configuration. This
+tronic Systems, School of Mechanical Engineering, Zhejiang University,          not only complicates the control system but also reduces the
+Hangzhou 310027, China, also with the Robotics Institute of Zhejiang Uni-
+versity, Zhejiang University, Hangzhou 310027, China, and also with the         robot’s reliability while increasing manufacturing and mainte-
+Robotics Research Center of Yuyao City, Ningbo 315400, China (e-mail:           nance costs. In addition, aerial-ground robots equipped with pas-
+z.z@zju.edu.cn; 22225022@zju.edu.cn; dwjcom@zju.edu.cn; h.yu@zju.edu.           sive mechanisms, such as passive cage [14], [15] or wheels [16],
+cn; 12225048@zju.edu.cn; lugd@zju.edu.cn).
+   Xinhang Xu is with the School of Electrical and Electronic Engineering,      [17], [18], [19], [20] do not require additional motors. However,
+Nanyang Technological University, Singapore 639798 (e-mail: xu0021ng@           the propulsion of these robots in ground mode is entirely derived
+e.ntu.edu.sg).                                                                  from the thrust generated by the rotors, resulting in significant
+   Muqing Cao is with the Robotics Institute, Carnegie Mellon University,
+Pittsburgh PA 15217 USA (e-mail: caom0006@e.ntu.edu.sg).                        noise and dust, and impacting the control system due to the
+   Jun Meng is with the Center for Data Mining and Systems Biology College      Wing-In-Ground effect [21]. The precise rolling angular con-
+of Electrical Engineering, Zhejiang University, Hangzhou 310027, China.         rol was also difficult to achieve and not demonstrated by the
+   This letter has supplementary downloadable material available at
+https://doi.org/10.1109/LRA.2024.3504232, provided by the authors.              scheme [22]. In contrast, reusing specific motors from the flight
+   Digital Object Identifier 10.1109/LRA.2024.3504232                           configuration in ground mode shows promise in reducing the
+                        2377-3766 © 2024 IEEE. Personal use is permitted, but republication/redistribution requires IEEE permission.
+                                      See https://www.ieee.org/publications/rights/index.html for more information.
+
+
+Authorized licensed use limited to: BEIJING INSTITUTE OF TECHNOLOGY. Downloaded on June 22,2026 at 01:54:07 UTC from IEEE Xplore. Restrictions apply.
+

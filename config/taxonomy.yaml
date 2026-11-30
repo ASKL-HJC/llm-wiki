@@ -1,0 +1,50 @@
+{
+  "taxonomy_version": "1.0",
+  "tags": {
+    "platform_design": "构型设计",
+    "mode_transition": "模式切换与变形",
+    "motion_planning": "轨迹规划与导航",
+    "actuation_coordination": "执行器/动力协调",
+    "manipulation": "操作与任务集成",
+    "model_based": "模型与控制",
+    "learning": "学习方法"
+  },
+  "tag_basis": "本轮依据题名及首页作检索分类；具体方法结论留待全文核对",
+  "source_types": [
+    "ai_review",
+    "local_pdf",
+    "github_repository",
+    "web_metadata",
+    "translation"
+  ],
+  "reading_status": [
+    "not_read",
+    "review_archived",
+    "read"
+  ],
+  "review_quality": [
+    "not_assessed",
+    "locally_compatible",
+    "researcher_approved"
+  ],
+  "bibliography_status": [
+    "not_checked",
+    "metadata_checked",
+    "verified"
+  ],
+  "fulltext_status": [
+    "not_checked",
+    "partial",
+    "verified"
+  ],
+  "figure_status": [
+    "not_checked",
+    "partial",
+    "verified"
+  ],
+  "open_source_values": [
+    true,
+    false,
+    null
+  ]
+}

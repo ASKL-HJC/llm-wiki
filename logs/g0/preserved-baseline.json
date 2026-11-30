@@ -1,0 +1,575 @@
+{
+  "recorded_at": "2026-11-30T09:19:45.481Z",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 88,
+      "sha256": "d191bad9c3b9f285c9295b68ae14f7e098830c962cd4a53c609af611f04dcd12"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 1469,
+      "sha256": "f0eec65a40fad5890356fe4b7d4cbb6e02e4a88890800fe526de04327f641581"
+    },
+    {
+      "path": "catalog/format-audit.json",
+      "bytes": 1073,
+      "sha256": "23a12925d8ad7fd5c3805b3d3450b677a5373ca1806a2f4da1840779c48a67ae"
+    },
+    {
+      "path": "catalog/topics/T-0001-brief.md",
+      "bytes": 1606,
+      "sha256": "3ae2603cb71416b971babae233ecc535fd72783c64c1a6fae459b454aa29cfce"
+    },
+    {
+      "path": "config/feishu-targets.json",
+      "bytes": 1647,
+      "sha256": "44360e51f50375a439042438bc5bc6f24866bf49b1516e37de2f5299b098c054"
+    },
+    {
+      "path": "docs/精读格式保真核验_2026-11-30.md",
+      "bytes": 4565,
+      "sha256": "5e1719fd36dd829f2e9793f8f9e3a377009bcdaa437840f89513016e724a984d"
+    },
+    {
+      "path": "docs/飞书启动参数.md",
+      "bytes": 5364,
+      "sha256": "96dca56106973318818366be70392029c14e9b67455c3c216df9ed2b8c14d0bf"
+    },
+    {
+      "path": "logs/diagnostics/extract-shared-samples.cjs",
+      "bytes": 2910,
+      "sha256": "c70224d631dc0652778ec0c89ba383cd8c9198d0b10ab4aaecfa9243e9f5b614"
+    },
+    {
+      "path": "logs/diagnostics/share-fetch-findings.md",
+      "bytes": 3919,
+      "sha256": "bcb3efb33e42e9ad68f36a287c69622a9878e21698b82afbac7ccaeaf9e58868"
+    },
+    {
+      "path": "logs/feishu-auth-status.json",
+      "bytes": 527,
+      "sha256": "8f39b9311d629ff8934ff6931e80577495c687935222ab5a07acf39e21d02759"
+    },
+    {
+      "path": "logs/feishu-connection-verification.json",
+      "bytes": 1182,
+      "sha256": "bb424f2083b38e52cec3f63011dc7d56ab9f312c6fdc82116dbc48e706e782ed"
+    },
+    {
+      "path": "logs/feishu-user-auth-20261130.png",
+      "bytes": 852,
+      "sha256": "ce7c90b45769198dedc849fc4dddeefad8340db4b9cc7277ecb293bbcf8a605d"
+    },
+    {
+      "path": "logs/format-audit/review.json",
+      "bytes": 1355,
+      "sha256": "959391d6416902aa75a1b56a80bf3fe4f31f6fff6363b23d3eb8e2ff3e329628"
+    },
+    {
+      "path": "logs/format-audit/screenshots/S-0001-chart.png",
+      "bytes": 68073,
+      "sha256": "0ecfed139ac02eabca1a4aac93e501b2724f079e3125fc00ed42144ffae57080"
+    },
+    {
+      "path": "logs/format-audit/screenshots/S-0001-math.png",
+      "bytes": 91297,
+      "sha256": "1fa3e5e60439e1e531a8dec621554d019ff9b3365e7bde4950b553091b820223"
+    },
+    {
+      "path": "logs/format-audit/screenshots/S-0001-top.png",
+      "bytes": 101543,
+      "sha256": "c1f3e5bcdc2227b7f1f86cac0191f324ab966894c1a412f945d2d9530e19e828"
+    },
+    {
+      "path": "logs/format-audit/screenshots/S-0002-chart.png",
+      "bytes": 36259,
+      "sha256": "4e5ac4660a0702757d7502a1532a862d3ae14718590385abbf886f9947cfbe36"
+    },
+    {
+      "path": "logs/format-audit/screenshots/S-0002-math.png",
+      "bytes": 88428,
+      "sha256": "f23398fce05a87120468b46f401b19fb009c83216b6ef4c600509d1c2f833f06"
+    },
+    {
+      "path": "logs/format-audit/screenshots/S-0002-top.png",
+      "bytes": 94881,
+      "sha256": "91244794291ea55be6f05d4277a32dceff380eaf2743c4820176de9619465a67"
+    },
+    {
+      "path": "logs/format-audit/verification.json",
+      "bytes": 1396,
+      "sha256": "37c83f4fa2d88bf6d3171002b2e98b0ab11fa4f75eb5724113198798bb30fb2c"
+    },
+    {
+      "path": "logs/startup-environment.json",
+      "bytes": 2521,
+      "sha256": "3fac26c66a4ab8d80a19f9ec8973b397c1b0a53e67e92654c4d4c924fe8c91f7"
+    },
+    {
+      "path": "logs/startup-validation.json",
+      "bytes": 929,
+      "sha256": "54df334eb8bb1382e5adfd00ae96c63ff8ddf2dfc747de4b195edbee43152046"
+    },
+    {
+      "path": "raw/ai-reviews/S-0001/assistant-01.md",
+      "bytes": 17672,
+      "sha256": "b65631be492495ef74a356f33f52d91ce423dd00564c3928a5b3968818f84b86"
+    },
+    {
+      "path": "raw/ai-reviews/S-0001/conversation.json",
+      "bytes": 189479,
+      "sha256": "631fbb64b3a7dac042c43ad9c0e362b7136938d7b86c3e3cc9bb5966c22af6cc"
+    },
+    {
+      "path": "raw/ai-reviews/S-0001/share-page.html",
+      "bytes": 1353006,
+      "sha256": "4511e8fd8e6aed0af1d836cfa48c5f1f0fdc40c47522655f4ff4d6d1c466e007"
+    },
+    {
+      "path": "raw/ai-reviews/S-0001/source.json",
+      "bytes": 866,
+      "sha256": "337d98e04b9b4fc44b42aa8420908d12f2d9946b97873c50cba69a3b10cadacc"
+    },
+    {
+      "path": "raw/ai-reviews/S-0002/assistant-01.md",
+      "bytes": 1260,
+      "sha256": "a974228f627380471bf42743ed787e5b29b6e1bd3108862e9cd11ecbb2512af1"
+    },
+    {
+      "path": "raw/ai-reviews/S-0002/assistant-02.fallback.md",
+      "bytes": 34341,
+      "sha256": "2293dd3c05ff20dc06bbcd332c505e8f2fc3e708eceb888813a1df3f55453d65"
+    },
+    {
+      "path": "raw/ai-reviews/S-0002/assistant-02.md",
+      "bytes": 35092,
+      "sha256": "32a4f7f59dc411927707250a6fa30c8eff2e59501e2223c2e8a59e6ed73e8a28"
+    },
+    {
+      "path": "raw/ai-reviews/S-0002/conversation.json",
+      "bytes": 390957,
+      "sha256": "5b72814bd5e1576b6139fa3d089ace7d1bcf82821906a0a2cb17c7b51389c503"
+    },
+    {
+      "path": "raw/ai-reviews/S-0002/share-page.html",
+      "bytes": 2318725,
+      "sha256": "802842461871d32f35561493067a1d8a6a9d9a3967c91da8e0db2753d155e9ef"
+    },
+    {
+      "path": "raw/ai-reviews/S-0002/source.json",
+      "bytes": 1042,
+      "sha256": "cb5cc4c3802ada6e0d6a84091be5b3846d99d847e99f37473373acacaa20901a"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_AMS-Regular.ttf",
+      "bytes": 63632,
+      "sha256": "68534840bcfdd2bffb6f0e8deb48684dd01e7f04ea2813267577afb906de1d13"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_AMS-Regular.woff",
+      "bytes": 33516,
+      "sha256": "30da91e84c893f875e252689faebdc590b2871145e8adc7f9a9d4dbd8ce0b251"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_AMS-Regular.woff2",
+      "bytes": 28076,
+      "sha256": "0cdd387c9590a1a9f9794560022dbb59654a7d86f187aa0c81495ad42d3a7308"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Caligraphic-Bold.ttf",
+      "bytes": 12368,
+      "sha256": "07d8e303ce4fc12b4bb54f1004170dd190a1f3db45d400fe68060df3e0897268"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Caligraphic-Bold.woff",
+      "bytes": 7716,
+      "sha256": "1ae6bd7475590e97e7f145a89e09ccde322f7a6bc0b91607b1c8b8ee28290fed"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Caligraphic-Bold.woff2",
+      "bytes": 6912,
+      "sha256": "de7701e42cf1f4cf0b766c03fb27977207eee2f4fd5d76fa82188406da43ea4c"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Caligraphic-Regular.ttf",
+      "bytes": 12344,
+      "sha256": "ed0b74372feefcbb9c0666b2e210da37b7e49fa7fbbf3eeb11db5f693dacfbb7"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Caligraphic-Regular.woff",
+      "bytes": 7656,
+      "sha256": "3398dd02302557a793f2863f88e02d96ce10df2abffa07c8e9fa90775116e65c"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Caligraphic-Regular.woff2",
+      "bytes": 6908,
+      "sha256": "5d53e70ad607c2352162dec9e0923fb54ecdafaccbf604cd8dcf7d00facb989b"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Fraktur-Bold.ttf",
+      "bytes": 19584,
+      "sha256": "9163df9c7122432e6495b4229fa9071cf9ae86a758ae5efc4924ec2e1a6dbce1"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Fraktur-Bold.woff",
+      "bytes": 13296,
+      "sha256": "9be7ceb88004ab8ad124082246fbfcca4091e36385d4ec6ed1df67375dad50fb"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Fraktur-Bold.woff2",
+      "bytes": 11348,
+      "sha256": "74444efd593c005e3f4573b44524704c0af0a937fe911cca9e94068d0d140d3f"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Fraktur-Regular.ttf",
+      "bytes": 19572,
+      "sha256": "1e6f9579e90e2cac37f8f60a597c436e075c114385652b7cbeb0dec0421291b3"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Fraktur-Regular.woff",
+      "bytes": 13208,
+      "sha256": "5e28753be717dac97f559f49bc10be9cf3c124ddcabda6659d11cb68febc6463"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Fraktur-Regular.woff2",
+      "bytes": 11316,
+      "sha256": "51814d270d06ff0255dba0799994fa4d8c84d11f09951d47595f4abb1f3602dc"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Main-Bold.ttf",
+      "bytes": 51336,
+      "sha256": "138ac28d1663b3037e9c5f52371fa5c63d8324f4a38d22cd573e6ea3a3fd0cf8"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Main-Bold.woff",
+      "bytes": 29912,
+      "sha256": "c76c5d696297d51b9cb1639c7da4334f0e7dec81b42b11213b5e25ef671bb822"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Main-Bold.woff2",
+      "bytes": 25324,
+      "sha256": "0f60d1b897938ec918c8ce073092411baf9438f6739465693ff18b0f9d20b021"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Main-BoldItalic.ttf",
+      "bytes": 32968,
+      "sha256": "70ee1f64a20f2048c21940ef46d0144fd215baa953ca69afd1e31e98544f708f"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Main-BoldItalic.woff",
+      "bytes": 19412,
+      "sha256": "a6f7ec0d846ac7ad975adb8959c37ed49b94acbc4ae436db9ce9e20287e4a64c"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Main-BoldItalic.woff2",
+      "bytes": 16780,
+      "sha256": "99cd42a3c072d918f2f44984a807cf7aa16e13545fd0875fc07c6c65f99e715b"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Main-Italic.ttf",
+      "bytes": 33580,
+      "sha256": "0d85ae7cc30f23790a7f1a58c4a112fdca8aae769b6ba11429af1d98b1b6cb3a"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Main-Italic.woff",
+      "bytes": 19676,
+      "sha256": "f1d6ef86f3b11a528bd5185199bd2443ecb2b0dead96d88674b5a2c12be24bdf"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Main-Italic.woff2",
+      "bytes": 16988,
+      "sha256": "97479ca6cce906abc961ecac96faa5f9ca2e61b8e7670d475826bcdee9a7c267"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Main-Regular.ttf",
+      "bytes": 53580,
+      "sha256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Main-Regular.woff",
+      "bytes": 30772,
+      "sha256": "c6368d87e8a1a3a5d337623d83d8dc4b868f242a9ad476237d6f8d1e0f168cdc"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Main-Regular.woff2",
+      "bytes": 26272,
+      "sha256": "c2342cd8b869e01752a9321dc17213fc40d4d04c79688c1d43f2cf316abd7866"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Math-BoldItalic.ttf",
+      "bytes": 31196,
+      "sha256": "f9377ab0271cda59af24bcffbd46a4d0c8a3572ffafdbb38de2ad5ea7b0d5ee5"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Math-BoldItalic.woff",
+      "bytes": 18668,
+      "sha256": "850c0af5c2238497febaf5e461d880bf458c341f42f4f330f1b1ab5698b1998e"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Math-BoldItalic.woff2",
+      "bytes": 16400,
+      "sha256": "dc47344dbb6cb5b655c8460d561f4df5f501b90c804ad3c6cec65fe322351ab1"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Math-Italic.ttf",
+      "bytes": 31308,
+      "sha256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Math-Italic.woff",
+      "bytes": 18748,
+      "sha256": "8a8d244581371912b8f3f5a23e2437cb2a59cd9bcaebb0346e722c05737a2571"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Math-Italic.woff2",
+      "bytes": 16440,
+      "sha256": "7af58c5ec8f132a2ddde9027c6d7814decce4d3b822a11192a42a20e2e973264"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_SansSerif-Bold.ttf",
+      "bytes": 24504,
+      "sha256": "1ece03f79f95277d57dc7f6b435a74e1379b0d46104a8530286b60ff49369ea0"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_SansSerif-Bold.woff",
+      "bytes": 14408,
+      "sha256": "ece03cfd83e22c212cdef66feb8442d25a083beb988db3f1883f3f9738d750ba"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_SansSerif-Bold.woff2",
+      "bytes": 12216,
+      "sha256": "e99ae51144bf1232efcc1bfe5add36262c6866b0faab24fa75740e1b98577a62"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_SansSerif-Italic.ttf",
+      "bytes": 22364,
+      "sha256": "3931dd81faed86ba021bb2bbdc36f5bed9a38d6b4f4077aca59b265aa1b02083"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_SansSerif-Italic.woff",
+      "bytes": 14112,
+      "sha256": "91ee67500cc0129aa0ace3ac5c61ff1692102f0f31d02b69347fba35dcb75bf2"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_SansSerif-Italic.woff2",
+      "bytes": 12028,
+      "sha256": "00b26ac825e2095056396e0553b8ac26d3f8ad158c3826e28b4c45b385c4714a"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_SansSerif-Regular.ttf",
+      "bytes": 19436,
+      "sha256": "f36ea897e19f4a2e571d1e900e4e3710e438deb05a842486045ba0a3e616a4ad"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_SansSerif-Regular.woff",
+      "bytes": 12316,
+      "sha256": "11e4dc8a6471ff6d6ee561d53d10fde8f7489e798257ff449c5d37c197435605"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_SansSerif-Regular.woff2",
+      "bytes": 10344,
+      "sha256": "68e8c73ef42afd3ccec58bf0fba302cce448938e7fc020a5e31f8a952eee1342"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Script-Regular.ttf",
+      "bytes": 16648,
+      "sha256": "1c67f068fea8bb09bf099c088b1cf64bd27516a6e07f4684344873564bb66a67"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Script-Regular.woff",
+      "bytes": 10588,
+      "sha256": "d96cdf2b3bdd4d64a8fd5f74a4c467f123a8a73931cd435889f08ffaf9bf947a"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Script-Regular.woff2",
+      "bytes": 9644,
+      "sha256": "036d4e95149b69ff9bcc0cd55771efeb25ffa3947293e69acd78d5ac328c684b"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Size1-Regular.ttf",
+      "bytes": 12228,
+      "sha256": "95b6d2f1a50173bfedb8c63e1d1c99b10427d0a4df4201cb44513b226951a22b"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Size1-Regular.woff",
+      "bytes": 6496,
+      "sha256": "c943cc986384f59e86bea5fd7dc50a9c4dfe567a7c05eb40d6790720dead97c9"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Size1-Regular.woff2",
+      "bytes": 5468,
+      "sha256": "6b47c40166b6dbe21a5dfca7718413f2147fd2399be1ba605d8ad39cedf25dfe"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Size2-Regular.ttf",
+      "bytes": 11508,
+      "sha256": "a6b2099fb555c60e3a0db3a08842ebf1d732c6eb4e4bf44913613bed4fc4e39b"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Size2-Regular.woff",
+      "bytes": 6188,
+      "sha256": "2014c523c3210bcc166648c4d4cc57f05b747df07a24277bf71c51e67dc79e3d"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Size2-Regular.woff2",
+      "bytes": 5208,
+      "sha256": "d04c54219f9eaec6d4d4fd42dfb28785975a4794d6b2fc71e566b9cd6db842dd"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Size3-Regular.ttf",
+      "bytes": 7588,
+      "sha256": "500e04d54f0d51666332c9d2089aa803be22aa878eca539e59fa53c6e522b082"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Size3-Regular.woff",
+      "bytes": 4420,
+      "sha256": "6ab6b62e9b62dae2c00dd90f791bd10950be0ecc3490d7d6045f51c2e8fe0949"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Size3-Regular.woff2",
+      "bytes": 3624,
+      "sha256": "73d591271b1604960cb10bb90fee021670af7297017e0e98480b332d11f51995"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Size4-Regular.ttf",
+      "bytes": 10364,
+      "sha256": "c647367d1dd4e162468717d020e1fc0f1dc5c26ebfdffbe55261713bf88c5877"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Size4-Regular.woff",
+      "bytes": 5980,
+      "sha256": "99f9c6750b489c9462bf04900bd3f939df9b829339daaaaa99ef5495cdddea58"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Size4-Regular.woff2",
+      "bytes": 4928,
+      "sha256": "a4af7d414440a1c1790825cfb700cf9cf43b0f2c4b04f0ebc523011ad9853ec0"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Typewriter-Regular.ttf",
+      "bytes": 27556,
+      "sha256": "f01f3e87d9c6a61c0c081ceb577abd864eb00a612f7ac1620dd6915fad2ef5aa"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Typewriter-Regular.woff",
+      "bytes": 16028,
+      "sha256": "e14fed02b1aba7ce9f5afd5844b5d0321b22351febc720e0de8b8723527609f7"
+    },
+    {
+      "path": "reading/assets/katex/fonts/KaTeX_Typewriter-Regular.woff2",
+      "bytes": 13568,
+      "sha256": "71d517d67827787cfabdf186914cc3358eda539e37931941f2b2fd4a21f68c0b"
+    },
+    {
+      "path": "reading/assets/katex/katex.min.css",
+      "bytes": 24793,
+      "sha256": "00e0b094171b07f58422075f469b4feac2b2f7bce1aeec943c08da4d697f4dcf"
+    },
+    {
+      "path": "reading/index.html",
+      "bytes": 1793,
+      "sha256": "d36cfb61c5ae12274e4f1eabccab0633410002891255e05d1ad48829258a6d4b"
+    },
+    {
+      "path": "reading/S-0001/assets/chart-1.svg",
+      "bytes": 2807,
+      "sha256": "212c286818b214ec5e89e658f29b2cc8d497e56d30aea159c9f4a78116a5df7d"
+    },
+    {
+      "path": "reading/S-0001/assets/chart-2.svg",
+      "bytes": 1536,
+      "sha256": "53d844bb81e06990d9a652010955bb8757df055de0cdee65874565d396543795"
+    },
+    {
+      "path": "reading/S-0001/audit.json",
+      "bytes": 31018,
+      "sha256": "f37d179d5fdcea57059302df93e6aa06a370be2032913606186d08131ab9a35d"
+    },
+    {
+      "path": "reading/S-0001/review.html",
+      "bytes": 60620,
+      "sha256": "138f62a352a965c297a0c1f804a3b78106e43070260ed899ed9a845d9797ffec"
+    },
+    {
+      "path": "reading/S-0001/review.md",
+      "bytes": 20253,
+      "sha256": "d7e507d54e9b7b8b295543aae7ba8ebfedd6e03b77401530e878fdc9b19a4f27"
+    },
+    {
+      "path": "reading/S-0002/assets/chart-1.svg",
+      "bytes": 1287,
+      "sha256": "316a78347828a6905184bf3051fa8da1a13ed31a8efa889f8c9952c7012a1b22"
+    },
+    {
+      "path": "reading/S-0002/assets/chart-2.svg",
+      "bytes": 2013,
+      "sha256": "056d156175a91637946b9494e64e2cfe5865082f125a5a27b2852929c8d6483b"
+    },
+    {
+      "path": "reading/S-0002/audit.json",
+      "bytes": 55388,
+      "sha256": "41474d2e791be69a733281205925575d04a458eddea08b79d4b423cb554bba15"
+    },
+    {
+      "path": "reading/S-0002/review.html",
+      "bytes": 144687,
+      "sha256": "b7bbe0d865787017caf693eab6397c17c9e7eb50bf0e8b74b9eb8d68c93257af"
+    },
+    {
+      "path": "reading/S-0002/review.md",
+      "bytes": 39045,
+      "sha256": "68162f54a02cae3cb5a8314de68e0ddedc3c2f5eea0454432da5809c65183583"
+    },
+    {
+      "path": "reading/summary.json",
+      "bytes": 685,
+      "sha256": "fcfd6f6e02efcdd512e665d54685c22bbc622c30eb34b2adf4d8d78d97e38085"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2207,
+      "sha256": "73d7c738ceccb2ae46eb8f38b851675b27044e6a6560c7f52c516415ef4f8a54"
+    },
+    {
+      "path": "tools/format-audit/build.cjs",
+      "bytes": 18152,
+      "sha256": "d2d42bff56308264050976efafb15b71e6c6f07d61e7628916f8a7d15f9c3c9f"
+    },
+    {
+      "path": "tools/format-audit/package-lock.json",
+      "bytes": 4487,
+      "sha256": "4bded51c30a514417a4caf92477a053a3e06f814ab5e55b859633b29543665c6"
+    },
+    {
+      "path": "tools/format-audit/package.json",
+      "bytes": 102,
+      "sha256": "8ca1956a1ee8457e33ce2116ccabab8387dcb686b6be8da244de0150bb3f2c0d"
+    },
+    {
+      "path": "tools/format-audit/README.md",
+      "bytes": 1044,
+      "sha256": "7b0c24333a049c19f8c212e718ff3942ecbfa5faf57751affb6d10426fdcca6c"
+    },
+    {
+      "path": "tools/format-audit/verify.cjs",
+      "bytes": 6825,
+      "sha256": "bf45919dc75c27eabe8fb51515b223da10d52c6fd0930c1955e4df4dca1ebbba"
+    },
+    {
+      "path": "启动记录_第1节_2026-11-29.md",
+      "bytes": 5243,
+      "sha256": "d218af5076ea1402a6f46b8894efb7cf1d9f65c9c0a266532c00588e3248e6c6"
+    },
+    {
+      "path": "科研型_LLM_Wiki_本地执行清单_V1.0.md",
+      "bytes": 26622,
+      "sha256": "2f5deabee5ccfa4be6a19586d5079ed2ff3dd3afc281fa4df557d4cbcc240c90"
+    },
+    {
+      "path": "科研型_LLM_Wiki_知识库建设方案_V1.1.md",
+      "bytes": 48468,
+      "sha256": "bb672934423ed421f0157fb285546516b1bcc1de9f131c0ec5a3e8e33ff6dca9"
+    }
+  ]
+}
