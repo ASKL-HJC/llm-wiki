@@ -1,0 +1,1911 @@
+{
+  "schema_version": "1.0",
+  "topic_id": "T-0001",
+  "created_on": "2026-11-30",
+  "reading_depth": "researcher_selected_topic_targeted_check",
+  "researcher_review": "pending_G2-07",
+  "source_scope": "12 selected local primary PDFs; fixed versions; no translations or AI reviews as primary support",
+  "sections": [
+    {
+      "section_id": "configuration",
+      "title": "构型与执行器"
+    },
+    {
+      "section_id": "transition",
+      "title": "模式过渡"
+    },
+    {
+      "section_id": "interface",
+      "title": "规划与控制接口"
+    },
+    {
+      "section_id": "allocation",
+      "title": "动力协调与能耗"
+    },
+    {
+      "section_id": "validation",
+      "title": "实验边界与来源问题"
+    },
+    {
+      "section_id": "synthesis",
+      "title": "跨论文综合（待审定）"
+    }
+  ],
+  "claim_origin_policy": {
+    "author_interpretation": "作者在选定原文中的方法/结果陈述；中文转述",
+    "agent_inference": "执行者据多篇原文的综合判断；待研究者审定",
+    "researcher_opinion": "仅在研究者明确给出后登记；当前为 0"
+  },
+  "caution_policy": "conditions 为被核对的来源条件；caution 为执行者的解释边界，不冒充作者原话",
+  "verification_policy": "checked means the cited passages/tables support the bounded statement, not replication or whole-paper verification",
+  "sources": [
+    {
+      "paper_id": "P-0001",
+      "source_path": "E:\\检索论文汇总\\【2026Arxiv CMU曹慕青】Learning Energy-Efficient Air–Ground Actuation for Hybrid Robots on Stair-Like Terrain.pdf",
+      "source_version": "v2",
+      "version_kind": "preprint",
+      "doi": null,
+      "arxiv_id": "2603.26687",
+      "pdf_pages": 9,
+      "source_sha256": "e56945e4f8dafb3a202740d9d57450bfa9ac6b28e62d4469081aa29bc63055e9",
+      "targeted_pdf_pages": [
+        2,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "paper_id": "P-0002",
+      "source_path": "E:\\检索论文汇总\\【2022RAL 高飞】Autonomous_and_Adaptive_Navigation_for_Terrestrial-Aerial_Bimodal_Vehicles.pdf",
+      "source_version": null,
+      "version_kind": "published",
+      "doi": "10.1109/lra.2022.3145505",
+      "arxiv_id": "2109.04706",
+      "pdf_pages": 8,
+      "source_sha256": "e5580741c64ed95f801d92e24cb2d75585e078f18f2da571d44b08b60b603ca7",
+      "targeted_pdf_pages": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "paper_id": "P-0003",
+      "source_path": "E:\\检索论文汇总\\DoubleBee_A_Hybrid_Aerial-Ground_Robot_with_Two_Active_Wheels.pdf",
+      "source_version": null,
+      "version_kind": "published",
+      "doi": "10.1109/iros55552.2023.10341984",
+      "arxiv_id": "2303.05075",
+      "pdf_pages": 8,
+      "source_sha256": "f4f321b6898d7723ff0898f5de8101a6d144ab820e7e5752bb304e6ed7a203f1",
+      "targeted_pdf_pages": [
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "paper_id": "P-0004",
+      "source_path": "E:\\检索论文汇总\\陆空双模态合集\\【2023IROS 高飞】Model-Based_Planning_and_Control_for_Terrestrial-Aerial_Bimodal_Vehicles_with_Passive_Wheels.pdf",
+      "source_version": null,
+      "version_kind": "published",
+      "doi": "10.1109/iros55552.2023.10342188",
+      "arxiv_id": "2403.00322",
+      "pdf_pages": 8,
+      "source_sha256": "94c7947b675bc9df791d3512346181eba3e3c7b3186ba00b7e59625c6a5bd2d3",
+      "targeted_pdf_pages": [
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "paper_id": "P-0005",
+      "source_path": "E:\\检索论文汇总\\【2024 RAL 浙大孟俊】CapsuleBot_A_Novel_Hybrid_Aerial-Ground_Bi-Copter_Robot_With_Two_Actuated-Wheel-Rotors.pdf",
+      "source_version": null,
+      "version_kind": "published",
+      "doi": "10.1109/lra.2024.3504232",
+      "arxiv_id": "2309.09224",
+      "pdf_pages": 8,
+      "source_sha256": "384889bc11b6ba3bd3341ef0d39e685dab268daa3c02b45743b9f91edd24c7ea",
+      "targeted_pdf_pages": [
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "paper_id": "P-0006",
+      "source_path": "E:\\检索论文汇总\\【2025ICRA 高飞】TrofyBot_A_Transformable_Rolling_and_Flying_Robot_with_High_Energy_Efficiency.pdf",
+      "source_version": null,
+      "version_kind": "published",
+      "doi": "10.1109/icra55743.2025.11128779",
+      "arxiv_id": null,
+      "pdf_pages": 7,
+      "source_sha256": "dddfe1398297a77c09c734effd92d5ce5efd2aed9d8d8a99c171092224a79e58",
+      "targeted_pdf_pages": [
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "paper_id": "P-0007",
+      "source_path": "E:\\检索论文汇总\\【2024 Arxiv 】AirCrab A Hybrid Aerial-Ground Manipulator with An Active Wheel.pdf",
+      "source_version": "v1",
+      "version_kind": "preprint",
+      "doi": "10.1109/iros58592.2024.10802472",
+      "arxiv_id": "2403.15805",
+      "pdf_pages": 7,
+      "source_sha256": "741717d0eca49608b5efaa08ec60a4ba4ea696ec652fc4b20e98142c914ef694",
+      "targeted_pdf_pages": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "paper_id": "P-0008",
+      "source_path": "E:\\检索论文汇总\\Multi-Modal Mobility Morphobot (M4) with appendage repurposing for locomotion plasticity enhancement.pdf",
+      "source_version": null,
+      "version_kind": "published",
+      "doi": "10.1038/s41467-023-39018-y",
+      "arxiv_id": null,
+      "pdf_pages": 15,
+      "source_sha256": "419f25c1dc59609f10a2a272cda737d0e3eedb929c7e53128bf6fb065f05d384",
+      "targeted_pdf_pages": [
+        2,
+        3,
+        4,
+        6,
+        7,
+        9
+      ]
+    },
+    {
+      "paper_id": "P-0009",
+      "source_path": "E:\\检索论文汇总\\ATMO an aerially transforming morphobot for dynamic ground-aerial transition.pdf",
+      "source_version": null,
+      "version_kind": "published",
+      "doi": "10.1038/s44172-025-00413-6",
+      "arxiv_id": "2503.00609",
+      "pdf_pages": 10,
+      "source_sha256": "f8aada3f3815cca8bab0e8b200eab16a844b5ef67ce303b15f5ccfcdaeeded2b",
+      "targeted_pdf_pages": [
+        2,
+        6,
+        7
+      ]
+    },
+    {
+      "paper_id": "P-0010",
+      "source_path": "E:\\检索论文汇总\\Duawlfin_A_Drone_With_Unified_Actuation_for_Wheeled_Locomotion_and_Flight_Operation.pdf",
+      "source_version": null,
+      "version_kind": "published",
+      "doi": "10.1109/lra.2025.3623018",
+      "arxiv_id": "2505.13836",
+      "pdf_pages": 8,
+      "source_sha256": "102ec3d1a171aefda54cb6da8ccdb65797aef93b0cdb35d9061e3e696afb823b",
+      "targeted_pdf_pages": [
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "paper_id": "P-0011",
+      "source_path": "E:\\检索论文汇总\\陆空双模态合集\\【2024 港大崔鹤鸣】AGRNav Efficient and Energy-Saving Autonomous Navigation for Air-Ground Robots in Occlusion-Prone Environments.pdf",
+      "source_version": "v1",
+      "version_kind": "preprint",
+      "doi": "10.1109/icra57147.2024.10610829",
+      "arxiv_id": "2403.11607",
+      "pdf_pages": 7,
+      "source_sha256": "5caf78fc679f6d1a0b109902b95578b92a11bcff502d2f549d80e26fc989110a",
+      "targeted_pdf_pages": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "paper_id": "P-0012",
+      "source_path": "E:\\检索论文汇总\\陆空双模态合集\\【2024Arxiv 华东理工-唐漾】Trajectory Planning and Tracking of Hybrid Flying-Crawling Quadrotors.pdf",
+      "source_version": "v2",
+      "version_kind": "preprint",
+      "doi": null,
+      "arxiv_id": "2312.08718",
+      "pdf_pages": 8,
+      "source_sha256": "6ae34c596d51c64af04f0d979804ff6d2151ce0b044d47930a8659733ce97d6a",
+      "targeted_pdf_pages": [
+        2,
+        4,
+        5
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "CL-T0001-001",
+      "topic_id": "T-0001",
+      "section_id": "allocation",
+      "statement": "P-0001 用连续策略联合命令车轮、倾转舵机和螺旋桨，不显式输入运动模式变量；四维策略动作映射到六个底层通道。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0001",
+          "source_locator": {
+            "pdf_pages": [
+              2
+            ],
+            "section": "II-A；Fig. 2；引言贡献段",
+            "figures": [
+              "2"
+            ]
+          },
+          "evidence_anchor": "without a mode variable",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "DoubleBee 平台；轮地接触与旋翼推力耦合。",
+      "caution": "不能由“无模式变量”推断其已完成任意环境的自主导航。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-002",
+      "topic_id": "T-0001",
+      "section_id": "allocation",
+      "statement": "6 cm 台阶仿真中，连续策略平均功率为 286 W，最佳被测固定推力分配为 391 W；约 27% 的降低针对该固定分配比较。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0001",
+          "source_locator": {
+            "pdf_pages": [
+              6
+            ],
+            "section": "V-A；Table IV",
+            "tables": [
+              "IV"
+            ]
+          },
+          "evidence_anchor": "approximately 27",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "固定与连续策略的轮/舵机仍由学习控制，评估协议匹配但固定策略分别训练。",
+      "caution": "不得把 27% 改写为相对所有规则切换基线的节能比例。",
+      "caution_origin": "agent_inference",
+      "measurements": {
+        "learned_power_W": 286,
+        "fixed_power_W": 391
+      }
+    },
+    {
+      "claim_id": "CL-T0001-003",
+      "topic_id": "T-0001",
+      "section_id": "validation",
+      "statement": "P-0001 在两个 6 cm 台阶的主实机试验中完成 8/10 次跨越；网络和部署接口在这十次试验中保持固定。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0001",
+          "source_locator": {
+            "pdf_pages": [
+              7
+            ],
+            "section": "V-E.1；Table V",
+            "tables": [
+              "V"
+            ]
+          },
+          "evidence_anchor": "8 of 10 trials",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        },
+        {
+          "paper_id": "P-0001",
+          "source_locator": {
+            "pdf_pages": [
+              5
+            ],
+            "section": "IV-C"
+          },
+          "evidence_anchor": "Hardware Observation",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "状态来自动捕、编码器和静态地形图，实机轮差速输出固定为零；硬件完成判据与仿真 settled-goal 判据不完全相同。",
+      "caution": "不能据十次试验宣称普遍地形成功率，也不能把该实机测试等同端到端自主感知导航。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-004",
+      "topic_id": "T-0001",
+      "section_id": "allocation",
+      "statement": "Table IV 的低推力规则切换策略平均功率 264 W，低于连续策略的 286 W，但 6 cm 单台阶跨越率为 28.8%，低于连续策略的 39.8%。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0001",
+          "source_locator": {
+            "pdf_pages": [
+              6
+            ],
+            "section": "V-B；Table IV",
+            "tables": [
+              "IV"
+            ]
+          },
+          "evidence_anchor": "Power (W)",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "功率为 6 cm 工况；表中跨越率是至少跨越一个台阶，不等于完整稳定到达。",
+      "caution": "这是“连续控制在所有指标上均更优”的反例；平均功率与条件化单次跨越能量也要分开。",
+      "caution_origin": "agent_inference",
+      "measurements": {
+        "switch_power_W": 264,
+        "learned_power_W": 286,
+        "switch_clearance_pct": 28.8,
+        "learned_clearance_pct": 39.8
+      }
+    },
+    {
+      "claim_id": "CL-T0001-005",
+      "topic_id": "T-0001",
+      "section_id": "interface",
+      "statement": "TAN 在 kinodynamic 路径搜索中对空中运动增加能耗代价，并以 B-spline 优化轨迹；规划给控制器发送分模式参考状态及模式改变触发。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0002",
+          "source_locator": {
+            "pdf_pages": [
+              3
+            ],
+            "section": "III；Fig. 3；Eq. (1)-(4)",
+            "figures": [
+              "3"
+            ],
+            "equations": [
+              "1-4"
+            ]
+          },
+          "evidence_anchor": "extra energy consumption",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "地面轨迹优化假定平坦地面，地面参考为二维位置/速度及偏航。",
+      "caution": "该能耗代价用于路线偏好，不应与底层连续执行器功率分配混称。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-006",
+      "topic_id": "T-0001",
+      "section_id": "allocation",
+      "statement": "TAN 地面控制依据期望转向角动态调整总推力，并通过实验拟合总推力与最大偏航加速度的关系。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0002",
+          "source_locator": {
+            "pdf_pages": [
+              5
+            ],
+            "section": "IV-B.2；Eq. (6)-(7)",
+            "equations": [
+              "6",
+              "7"
+            ]
+          },
+          "evidence_anchor": "Adaptive Thrust Control",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "推力为归一化量，受低于悬停推力的限制；地面采用被动轮。",
+      "caution": "它不是主动轮电机与旋翼两套动力源之间的联合指令分配。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-007",
+      "topic_id": "T-0001",
+      "section_id": "validation",
+      "statement": "TAN 的规划比较仅在仿真中评估规划器，不含陆空运动控制器；实机地面控制比较另行采用相同平均归一化推力。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0002",
+          "source_locator": {
+            "pdf_pages": [
+              6
+            ],
+            "section": "VI-A.1 / VI-A.2；Table I-II",
+            "tables": [
+              "I",
+              "II"
+            ]
+          },
+          "evidence_anchor": "do not include",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "规划比较为每算法 50 次、20×20×3 m 环境和 80 个随机障碍物；控制比较使用八字轨迹。",
+      "caution": "规划成功率不能替代实机执行成功率；相同平均归一化推力本身也不等于相同实测电能。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-008",
+      "topic_id": "T-0001",
+      "section_id": "validation",
+      "statement": "TAN 原论文 Table I 的加速度平方积分统计列为 Mean、Max、Std；Std 值是 Proposed 20.50、Fan 46.69。",
+      "claim_origin": "author_interpretation",
+      "verification": "table_and_context_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0002",
+          "source_locator": {
+            "pdf_pages": [
+              6
+            ],
+            "section": "VI-A.1；Table I；印刷页 3013",
+            "tables": [
+              "I"
+            ]
+          },
+          "evidence_anchor": "TERRESTRIAL-AERIAL PLANNING COMPARISON",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "每算法 50 次规划仿真；加速度平方积分单位为 m²/s³。",
+      "caution": "现有两份 TAN 阅读输入把 Std 写为“最小”并把 20.50 写为 25.50；纠错仅另存提案，未覆盖正文。",
+      "caution_origin": "agent_inference",
+      "issues": [
+        "D-T0001-001"
+      ],
+      "measurements": {
+        "statistic": "standard_deviation",
+        "proposed": 20.5,
+        "fan": 46.69,
+        "unit": "m^2/s^3"
+      }
+    },
+    {
+      "claim_id": "CL-T0001-009",
+      "topic_id": "T-0001",
+      "section_id": "configuration",
+      "statement": "DoubleBee 原平台论文采用两个螺旋桨和两个主动轮，旋翼装在倾转舵机上，形成双旋翼与两轮自平衡机器人的组合。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0003",
+          "source_locator": {
+            "pdf_pages": [
+              2
+            ],
+            "section": "I；贡献段"
+          },
+          "evidence_anchor": "two active wheels",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        },
+        {
+          "paper_id": "P-0003",
+          "source_locator": {
+            "pdf_pages": [
+              5
+            ],
+            "section": "IV-A"
+          },
+          "evidence_anchor": "mounted on two servo motors",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "这是 P-0003 的平台/控制论文，与 P-0001 的后续能耗学习工作分开计数。",
+      "caution": "共享平台不等于同一论文或同一控制策略。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-010",
+      "topic_id": "T-0001",
+      "section_id": "allocation",
+      "statement": "DoubleBee 解耦模式用螺旋桨推力调节俯仰、用车轮实现平移；该模式由驾驶员命令切入或退出。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0003",
+          "source_locator": {
+            "pdf_pages": [
+              5
+            ],
+            "section": "III-D；Eq. (22)-(23)",
+            "equations": [
+              "22",
+              "23"
+            ]
+          },
+          "evidence_anchor": "pilot command",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "模型分析中倾转角接近负俯仰角，以减小推力对水平平移的影响。",
+      "caution": "“解耦”应按该工作模式和近似条件理解，不扩展为任意状态下的全动力学解耦。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-011",
+      "topic_id": "T-0001",
+      "section_id": "transition",
+      "statement": "DoubleBee 在地空转换时随油门采用输入缩放，逐渐减小一套姿态纠偏输入并增大另一套输入，以避免同时激活造成振荡。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0003",
+          "source_locator": {
+            "pdf_pages": [
+              5
+            ],
+            "section": "III-C；Eq. (17)-(18)",
+            "equations": [
+              "17",
+              "18"
+            ]
+          },
+          "evidence_anchor": "input scaling",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "空中俯仰/偏航纠偏由舵机倾转承担，地面由轮电机转矩承担。",
+      "caution": "平滑输入过渡机制与上层选择何时飞行是不同问题。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-012",
+      "topic_id": "T-0001",
+      "section_id": "validation",
+      "statement": "被动轮规划控制论文在统一模型中用旋翼推力驱动两种模式，并在地面引入接触与非完整约束；建模限定平坦地面。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0004",
+          "source_locator": {
+            "pdf_pages": [
+              3
+            ],
+            "section": "III-A；Eq. (1)-(6)",
+            "equations": [
+              "1-6"
+            ]
+          },
+          "evidence_anchor": "We consider the situation",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "模型省略小的滚阻与所述气动力项，外扰矩留给后续 INDI 处理。",
+      "caution": "不能将这一统一模型不加修改地推广到崎岖、打滑或任意接触地形。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-013",
+      "topic_id": "T-0001",
+      "section_id": "interface",
+      "statement": "P-0004 通过微分平坦性由规划轨迹恢复期望全状态和输入，再交给 NMPC 做有限时域跟踪。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0004",
+          "source_locator": {
+            "pdf_pages": [
+              5
+            ],
+            "section": "IV；V-A；Eq. (20)-(30)",
+            "equations": [
+              "20-30"
+            ]
+          },
+          "evidence_anchor": "reference for trajectory",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "地面段另约束航向角速度/角加速度以满足非完整运动要求。",
+      "caution": "“统一”在此体现为模型与参考接口，不等于去除所有模式相关约束。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-014",
+      "topic_id": "T-0001",
+      "section_id": "interface",
+      "statement": "P-0004 用 INDI 估计未建模外扰矩；实机定位使用 NOKOV 动捕，NMPC 在所述实现中以 200 Hz 求解。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0004",
+          "source_locator": {
+            "pdf_pages": [
+              6
+            ],
+            "section": "V-B；VI-A"
+          },
+          "evidence_anchor": "NOKOV",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "机载计算为 Jetson Xavier NX，环境信息由 Realsense D430 提供。",
+      "caution": "实验展示有外部定位支撑，外场定位和感知条件不能默认相同。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-015",
+      "topic_id": "T-0001",
+      "section_id": "configuration",
+      "statement": "CapsuleBot 的两组 actuated-wheel-rotor 共用四个电机：舵机同时承担空中倾转与地面轮驱，两个无刷电机提供飞行推力。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0005",
+          "source_locator": {
+            "pdf_pages": [
+              2,
+              3
+            ],
+            "section": "II-A；Fig. 3",
+            "figures": [
+              "3"
+            ]
+          },
+          "evidence_anchor": "four motors",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "滑环处理地面持续转动引起的无刷电机线缆缠绕问题。",
+      "caution": "这里复用的是倾转/轮驱功能，不是任何工况都同时用全部电机推进。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-016",
+      "topic_id": "T-0001",
+      "section_id": "allocation",
+      "statement": "CapsuleBot 的旋翼在地面轮模式保持停用；滚行到飞行的过渡状态以平衡和轮位置级联控制使旋翼竖直向上。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0005",
+          "source_locator": {
+            "pdf_pages": [
+              3
+            ],
+            "section": "II-A"
+          },
+          "evidence_anchor": "remains inactive",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        },
+        {
+          "paper_id": "P-0005",
+          "source_locator": {
+            "pdf_pages": [
+              5
+            ],
+            "section": "III-B.2；Eq. (8)-(10)",
+            "equations": [
+              "8-10"
+            ]
+          },
+          "evidence_anchor": "Transitional State",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "地面轮驱来自舵机，过渡包含使轮编码器回到零位的控制。",
+      "caution": "低地面功耗路线不必依赖持续旋翼辅助，与 P-0001 的接触期连续推力分配要分开比较。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-017",
+      "topic_id": "T-0001",
+      "section_id": "allocation",
+      "statement": "CapsuleBot 将综合效率定义为 η=(1-Pg/Pa)×100%；其所述约 0.5 m/s 试验报告地面 5.2 W、空中 480.6 W，对应约 98.9%。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0005",
+          "source_locator": {
+            "pdf_pages": [
+              5
+            ],
+            "section": "IV-A；Eq. (11)",
+            "equations": [
+              "11"
+            ]
+          },
+          "evidence_anchor": "98.9",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "轮模式约 1 m 半径圆轨迹；空中为手动控制、近似相同速度。",
+      "caution": "98.9% 是文中地空功率比定义，不能解释为电机或传动装置的能量转换效率。",
+      "caution_origin": "agent_inference",
+      "measurements": {
+        "ground_power_W": 5.2,
+        "aerial_power_W": 480.6,
+        "defined_efficiency_pct": 98.9
+      }
+    },
+    {
+      "claim_id": "CL-T0001-018",
+      "topic_id": "T-0001",
+      "section_id": "configuration",
+      "statement": "TrofyBot 是被动轮平台，以单舵机的平行四边形连杆同步调整四个电机方向，并通过双向转子控制产生双向推力。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0006",
+          "source_locator": {
+            "pdf_pages": [
+              2,
+              3
+            ],
+            "section": "III-A / III-B；Fig. 3-4",
+            "figures": [
+              "3",
+              "4"
+            ]
+          },
+          "evidence_anchor": "single servo motor",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "TPLM 用于调整推力方向，BFGM 用于双向推力；并非额外主动轮驱。",
+      "caution": "被动轮不意味着所有样本都必须保留同样的向上推力或地面控制结构。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-019",
+      "topic_id": "T-0001",
+      "section_id": "transition",
+      "statement": "TrofyBot 的 HNMPC 显式使用离散切换变量区分地面/空中子系统，变量根据参考高度确定；MINCO 平坦输出轨迹用于恢复全参考。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0006",
+          "source_locator": {
+            "pdf_pages": [
+              5
+            ],
+            "section": "IV-C；Fig. 6；Eq. (22)-(25)",
+            "figures": [
+              "6"
+            ],
+            "equations": [
+              "22-25"
+            ]
+          },
+          "evidence_anchor": "switching variable",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "切换变量依据参考 pz；控制器为模型预测控制。",
+      "caution": "不能把其混合系统建模表述成 P-0001 那种无显式模式变量的策略。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-020",
+      "topic_id": "T-0001",
+      "section_id": "validation",
+      "statement": "TrofyBot 的实验采用 NOKOV 六维定位，ACADO/qpOASES 实现的 HNMPC 以 200 Hz 求解。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0006",
+          "source_locator": {
+            "pdf_pages": [
+              5
+            ],
+            "section": "V；Table II"
+          },
+          "evidence_anchor": "NOKOV",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "该定位与求解配置属于文中具体原型实验。",
+      "caution": "控制频率与地空功耗比例不能脱离平台、轨迹和定位条件直接横排优劣。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-021",
+      "topic_id": "T-0001",
+      "section_id": "configuration",
+      "statement": "AirCrab 在四旋翼下配置一个舵机驱动主动轮和三自由度机械臂，轮驱动平移、旋翼用于姿态维持。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0007",
+          "source_locator": {
+            "pdf_pages": [
+              2
+            ],
+            "section": "II；Fig. 1-2",
+            "figures": [
+              "1",
+              "2"
+            ]
+          },
+          "evidence_anchor": "3-DoF",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "使用本地 arXiv v1；三自由度机械臂末端另带抓手。",
+      "caution": "已有 IROS 正式元数据不代表本轮核查的是正式版全文。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-022",
+      "topic_id": "T-0001",
+      "section_id": "allocation",
+      "statement": "AirCrab 的地面控制分配按横滚/俯仰力矩、偏航力矩、总推力的顺序降低优先级，在可行电机速度范围内尽量保留高优先级输入。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0007",
+          "source_locator": {
+            "pdf_pages": [
+              3,
+              4
+            ],
+            "section": "IV-B；Algorithm 1"
+          },
+          "evidence_anchor": "decreasing priority",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "利用地面支撑，将总推力放在最低优先级并尽量减小。",
+      "caution": "这是可行域内有优先级的分配，不是把总推力单独最小化后忽略姿态稳定。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-023",
+      "topic_id": "T-0001",
+      "section_id": "validation",
+      "statement": "AirCrab 的地面动力学近似针对横滚和俯仰接近零、机体近水平的接触状态。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0007",
+          "source_locator": {
+            "pdf_pages": [
+              2,
+              3
+            ],
+            "section": "III；Eq. (3)-(5)",
+            "equations": [
+              "3-5"
+            ]
+          },
+          "evidence_anchor": "near the level",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "机体旋转近似为仅绕偏航轴，旋翼推力对水平平移作用近似忽略。",
+      "caution": "不将该近似直接外推到大倾角、不规则接触或任意坡面操作。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-024",
+      "topic_id": "T-0001",
+      "section_id": "configuration",
+      "statement": "M4 将同一组附肢在轮、腿、推力器等用途之间重构，原文列举四足、飞行、推力辅助、翻越、操作、倒立摆、四轮及下蹲等八种组合。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0008",
+          "source_locator": {
+            "pdf_pages": [
+              4
+            ],
+            "section": "附肢复用列表；Fig. 1/4 相关说明"
+          },
+          "evidence_anchor": "four legs into",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "八种组合是论文列举的构型/运动用途，不全是同一类自主导航模式。",
+      "caution": "不从模式数量推断上层决策或全部模式均自主。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-025",
+      "topic_id": "T-0001",
+      "section_id": "interface",
+      "statement": "M4 采用 MM-PRM 与 A* 进行多模态路径规划；先有动捕环境测试，再将规划和感知部署到机载 Jetson Nano 与深度相机。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0008",
+          "source_locator": {
+            "pdf_pages": [
+              7
+            ],
+            "section": "Experimental results；Fig. 6-7",
+            "figures": [
+              "6",
+              "7"
+            ]
+          },
+          "evidence_anchor": "MM-PRM",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "Fig. 6 的测试使用外部 OptiTrack；Fig. 7 展示机载自主 UGV/UAS 规划。",
+      "caution": "应区分外部定位验证与机载自主导航，不把二者叙述为同一实验条件。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-026",
+      "topic_id": "T-0001",
+      "section_id": "validation",
+      "statement": "M4 明确指出目前可自主切换 UAS 与 UGV，覆盖所有模式的决策算法仍待补充；池塘跨越演示被明确标为遥操作。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0008",
+          "source_locator": {
+            "pdf_pages": [
+              9
+            ],
+            "section": "Discussion 末段"
+          },
+          "evidence_anchor": "all modes",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        },
+        {
+          "paper_id": "P-0008",
+          "source_locator": {
+            "pdf_pages": [
+              6
+            ],
+            "section": "Experimental results；Fig. 5a",
+            "figures": [
+              "5a"
+            ]
+          },
+          "evidence_anchor": "teleoperated",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "与“八种运动用途”并列记录自主范围。",
+      "caution": "这是“多模态演示数量等于全模式自主能力”的具体反例。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-027",
+      "topic_id": "T-0001",
+      "section_id": "configuration",
+      "statement": "ATMO 将 wheel-thruster 附肢在飞行与轮行间重用，但地面差速运动仍由两侧带轮传动和驾驶电机实现。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0009",
+          "source_locator": {
+            "pdf_pages": [
+              2
+            ],
+            "section": "Results / Robotic platform overview；Fig. 2",
+            "figures": [
+              "2"
+            ]
+          },
+          "evidence_anchor": "driving motors",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "空中形变由专门机构实现；驱动链与推力器控制分别描述。",
+      "caution": "附肢复用不应自动写为“没有额外地面驱动电机”。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-028",
+      "topic_id": "T-0001",
+      "section_id": "transition",
+      "statement": "ATMO 的模型预测控制考虑推力饱和；飞行/过渡目标函数按高度与倾转角计算 α 混合，近地气动效应用于支持动态轮着陆。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0009",
+          "source_locator": {
+            "pdf_pages": [
+              7
+            ],
+            "section": "Methods / Controller description / Objective function"
+          },
+          "evidence_anchor": "blending factor",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        },
+        {
+          "paper_id": "P-0009",
+          "source_locator": {
+            "pdf_pages": [
+              6
+            ],
+            "section": "Discussion"
+          },
+          "evidence_anchor": "ground-effect",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "控制架构区分飞行—过渡控制器与地面驱动控制器。",
+      "caution": "目标函数混合与单个连续策略学习并非同一机制。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-029",
+      "topic_id": "T-0001",
+      "section_id": "validation",
+      "statement": "ATMO 的动态过渡试验使用动捕位置/姿态估计，三维轨迹参考来自手动速度命令；自主选择最优落点/构型被列为后续工作。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0009",
+          "source_locator": {
+            "pdf_pages": [
+              7
+            ],
+            "section": "Discussion；Methods / Trajectory generator"
+          },
+          "evidence_anchor": "motion capture",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "原文认为测试条件受控，轨迹发生器将手动输入转换为参考。",
+      "caution": "不能把过渡稳定控制的演示等同于未知外场的自主落点决策。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-030",
+      "topic_id": "T-0001",
+      "section_id": "configuration",
+      "statement": "Duawlfin 以现有四个飞行电机通过单向轴承、带传动与差速机构实现飞行和双向地面轮驱，不增加地面执行器。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0010",
+          "source_locator": {
+            "pdf_pages": [
+              2,
+              3
+            ],
+            "section": "II-A / II-B；Fig. 2-3",
+            "figures": [
+              "2",
+              "3"
+            ]
+          },
+          "evidence_anchor": "one-way bearing",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "电机反转时桨叶自由转动，差速机构利用相对转速形成双向轮速。",
+      "caution": "复用电机不等于地面仍靠桨叶气动力推进。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-031",
+      "topic_id": "T-0001",
+      "section_id": "allocation",
+      "statement": "Duawlfin 通过电机转向切换地空模式；原文 Fig. 1 图注明确指出地面模式的单向轴承摩擦仍会带动桨叶低速旋转。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0010",
+          "source_locator": {
+            "pdf_pages": [
+              3
+            ],
+            "section": "Fig. 1 caption",
+            "figures": [
+              "1"
+            ]
+          },
+          "evidence_anchor": "friction",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        },
+        {
+          "paper_id": "P-0010",
+          "source_locator": {
+            "pdf_pages": [
+              6
+            ],
+            "section": "III 末段"
+          },
+          "evidence_anchor": "reversing motor spin",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "单向轴承使桨叶与主动驱动脱开，并不保证桨叶绝对静止。",
+      "caution": "不得将“免桨叶推进”简化成“地面桨叶完全不转”。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-032",
+      "topic_id": "T-0001",
+      "section_id": "validation",
+      "statement": "Duawlfin Table III 在 1.0 m/s 条件列出飞行 124.6 W、地面 3.9 W；圆轨迹尺寸的表题与正文标注存在内部不一致。",
+      "claim_origin": "author_interpretation",
+      "verification": "checked_with_open_source_issue",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0010",
+          "source_locator": {
+            "pdf_pages": [
+              6
+            ],
+            "section": "IV-A；Table III；印刷页 12697",
+            "tables": [
+              "III"
+            ]
+          },
+          "evidence_anchor": "DIAMETER",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "表题写 1-meter diameter，正文写 radius of 1 m；本文平均功率取 5 s 窗口。",
+      "caution": "本轮不选择其中一种尺寸，也不据此计算新的侧向加速度或跨论文排名。",
+      "caution_origin": "agent_inference",
+      "issues": [
+        "D-T0001-002"
+      ],
+      "measurements": {
+        "speed_m_per_s": 1,
+        "fly_power_W": 124.6,
+        "drive_power_W": 3.9,
+        "circle_radius_m": null
+      }
+    },
+    {
+      "claim_id": "CL-T0001-033",
+      "topic_id": "T-0001",
+      "section_id": "interface",
+      "statement": "AGRNav 的 SCONet 预测遮挡区障碍，占据图更新与分层规划器在包含扫描和预测障碍的地图上搜索陆空路径。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0011",
+          "source_locator": {
+            "pdf_pages": [
+              3
+            ],
+            "section": "III；IV-A；Fig. 2-3",
+            "figures": [
+              "2",
+              "3"
+            ]
+          },
+          "evidence_anchor": "predicted obstacles",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "本轮所用全文是本地 arXiv v1。",
+      "caution": "神经网络作用于场景补全，不据此称其为直接输出电机命令的学习控制策略。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-034",
+      "topic_id": "T-0001",
+      "section_id": "interface",
+      "statement": "AGRNav 在分层规划中采用查询式占据更新、kinodynamic 搜索和 spline 优化；其地空参考点设置与所引 TAN 工作一致。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0011",
+          "source_locator": {
+            "pdf_pages": [
+              4
+            ],
+            "section": "V-A / V-B；Eq. (4)-(9)",
+            "equations": [
+              "4-9"
+            ]
+          },
+          "evidence_anchor": "same as in [4]",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        },
+        {
+          "paper_id": "P-0011",
+          "source_locator": {
+            "pdf_pages": [
+              7
+            ],
+            "section": "References [4]"
+          },
+          "evidence_anchor": "R. Zhang",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "References [4] 为 P-0002 的 RA-L 2022 论文，关系由正文和参考文献联合核对。",
+      "caution": "这里只登记被作者明确说明的接口沿用关系，不由年份自行推断整套算法继承。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-035",
+      "topic_id": "T-0001",
+      "section_id": "validation",
+      "statement": "AGRNav 的仿真能耗比较使用实机不同模式的平均耗能/功率数据进行估算。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0011",
+          "source_locator": {
+            "pdf_pages": [
+              5,
+              6
+            ],
+            "section": "VI-A / VI-B；Table I-II",
+            "tables": [
+              "I",
+              "II"
+            ]
+          },
+          "evidence_anchor": "calculated using",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "模式数据来自自制平台；Table I 的列单位为 W，Table II 按模式列出平均功率与持续时间。",
+      "caution": "这不是每条仿真轨迹的逐时电池功率实测；能量、平均功率以及模式常数估算应分栏，不能直接与其他平台的整电池功率比较。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-036",
+      "topic_id": "T-0001",
+      "section_id": "configuration",
+      "statement": "HyFCQ 在爬行模式使用后部主动电机，经减速齿轮和同步带将转矩传到前后轮，伺服变形机构切换飞行/爬行构型。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0012",
+          "source_locator": {
+            "pdf_pages": [
+              2
+            ],
+            "section": "III / Brief overview of the quadrotor"
+          },
+          "evidence_anchor": "rear active motors",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "本地 arXiv v2；地面驱动包含 20:1 减速传动。",
+      "caution": "这是复用飞行相关驱动和变形机构的具体实现，不能直接视为被动轮平台。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-037",
+      "topic_id": "T-0001",
+      "section_id": "interface",
+      "statement": "HyFCQ 规划在 Fast-Planner 的 hybrid A* 前端中为地面运动基元扩展加入偏航约束，使其满足爬行约束。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0012",
+          "source_locator": {
+            "pdf_pages": [
+              2
+            ],
+            "section": "IV；Algorithm 1"
+          },
+          "evidence_anchor": "yaw constraints",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "原文指出已有被动轮规划方法不能直接满足该构型的爬行转向约束。",
+      "caution": "采用相同规划框架名称不代表可直接共享所有运动基元或可行性约束。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-038",
+      "topic_id": "T-0001",
+      "section_id": "transition",
+      "statement": "HyFCQ 在模式交界停止当前轨迹跟踪，执行变形与起降，再从当前状态重新规划，避免追踪变形耗时内的跨模态轨迹点。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0012",
+          "source_locator": {
+            "pdf_pages": [
+              4,
+              5
+            ],
+            "section": "V-C；Algorithm 2"
+          },
+          "evidence_anchor": "TrajectoryReplan",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "飞行转爬行与爬行转飞行均包括重规划；变形不是零时长事件。",
+      "caution": "该做法与连续地跟踪原跨模态时间参数轨迹不同。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-039",
+      "topic_id": "T-0001",
+      "section_id": "interface",
+      "statement": "HyFCQ 的地面控制把归一化 throttle 输入映射为前进速度，文中用线性回归标定速度关系；飞行时同一类输入用于旋翼推力。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0012",
+          "source_locator": {
+            "pdf_pages": [
+              4,
+              5
+            ],
+            "section": "V-A.2 / V-B；Eq. (9)-(10)",
+            "equations": [
+              "9",
+              "10"
+            ]
+          },
+          "evidence_anchor": "linear regression",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "该标定针对文中实验平台；地面偏航率输入改变主动电机差速。",
+      "caution": "接口名相同不意味着物理作用量、功率或标定关系相同。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-040",
+      "topic_id": "T-0001",
+      "section_id": "allocation",
+      "statement": "ATMO 讨论指出高倾角着陆能越过部分不平地形，但更高倾角需要更大推力，某些平地条件下较小或零倾角着陆更省能。",
+      "claim_origin": "author_interpretation",
+      "verification": "source_passage_checked",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0009",
+          "source_locator": {
+            "pdf_pages": [
+              6
+            ],
+            "section": "Discussion"
+          },
+          "evidence_anchor": "less energetically beneficial",
+          "relationship": "supports",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "这是文中对过渡机动能力与能耗的权衡，不是跨平台量化比较。",
+      "caution": "不能把“能在更大倾角着陆”直接当作更高能效的结论。",
+      "caution_origin": "agent_inference"
+    },
+    {
+      "claim_id": "CL-T0001-041",
+      "topic_id": "T-0001",
+      "section_id": "synthesis",
+      "statement": "本轮样本的“复用”对象不同：独立轮驱、倾转/轮驱复用、飞行电机经传动复用、附肢复用应分别登记，不能仅按“统一驱动”一词归为同类。",
+      "claim_origin": "agent_inference",
+      "verification": "inference_with_checked_sources",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0003",
+          "source_locator": {
+            "pdf_pages": [
+              2
+            ],
+            "section": "I；贡献段"
+          },
+          "evidence_anchor": "two active wheels",
+          "relationship": "partial_support",
+          "verification": "source_passage_checked"
+        },
+        {
+          "paper_id": "P-0005",
+          "source_locator": {
+            "pdf_pages": [
+              2,
+              3
+            ],
+            "section": "II-A；Fig. 3",
+            "figures": [
+              "3"
+            ]
+          },
+          "evidence_anchor": "four motors",
+          "relationship": "partial_support",
+          "verification": "source_passage_checked"
+        },
+        {
+          "paper_id": "P-0009",
+          "source_locator": {
+            "pdf_pages": [
+              2
+            ],
+            "section": "Results / Robotic platform overview；Fig. 2",
+            "figures": [
+              "2"
+            ]
+          },
+          "evidence_anchor": "driving motors",
+          "relationship": "partial_support",
+          "verification": "source_passage_checked"
+        },
+        {
+          "paper_id": "P-0010",
+          "source_locator": {
+            "pdf_pages": [
+              2,
+              3
+            ],
+            "section": "II-A / II-B；Fig. 2-3",
+            "figures": [
+              "2",
+              "3"
+            ]
+          },
+          "evidence_anchor": "one-way bearing",
+          "relationship": "partial_support",
+          "verification": "source_passage_checked"
+        },
+        {
+          "paper_id": "P-0012",
+          "source_locator": {
+            "pdf_pages": [
+              2
+            ],
+            "section": "III / Brief overview of the quadrotor"
+          },
+          "evidence_anchor": "rear active motors",
+          "relationship": "partial_support",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "仅限本轮 12 篇选定版本的定向证据；不是全领域穷尽判断。",
+      "caution": "分类是执行者的比较框架，仍待 G2-07 审定，不代表作者使用同一术语体系。",
+      "caution_origin": "agent_inference",
+      "derived_from": [
+        "CL-T0001-009",
+        "CL-T0001-015",
+        "CL-T0001-027",
+        "CL-T0001-030",
+        "CL-T0001-036"
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-042",
+      "topic_id": "T-0001",
+      "section_id": "synthesis",
+      "statement": "比较时宜分开模式选择、过渡执行与接触期指令分配：输入缩放、停跟踪重规划、目标函数混合和无模式变量策略解决的层次不同。",
+      "claim_origin": "agent_inference",
+      "verification": "inference_with_checked_sources",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0001",
+          "source_locator": {
+            "pdf_pages": [
+              2
+            ],
+            "section": "II-A；Fig. 2；引言贡献段",
+            "figures": [
+              "2"
+            ]
+          },
+          "evidence_anchor": "without a mode variable",
+          "relationship": "partial_support",
+          "verification": "source_passage_checked"
+        },
+        {
+          "paper_id": "P-0003",
+          "source_locator": {
+            "pdf_pages": [
+              5
+            ],
+            "section": "III-C；Eq. (17)-(18)",
+            "equations": [
+              "17",
+              "18"
+            ]
+          },
+          "evidence_anchor": "input scaling",
+          "relationship": "partial_support",
+          "verification": "source_passage_checked"
+        },
+        {
+          "paper_id": "P-0009",
+          "source_locator": {
+            "pdf_pages": [
+              7
+            ],
+            "section": "Methods / Controller description / Objective function"
+          },
+          "evidence_anchor": "blending factor",
+          "relationship": "partial_support",
+          "verification": "source_passage_checked"
+        },
+        {
+          "paper_id": "P-0012",
+          "source_locator": {
+            "pdf_pages": [
+              4,
+              5
+            ],
+            "section": "V-C；Algorithm 2"
+          },
+          "evidence_anchor": "TrajectoryReplan",
+          "relationship": "partial_support",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "仅限本轮 12 篇选定版本的定向证据；不是全领域穷尽判断。",
+      "caution": "不能只依据是否出现“统一/混合/连续”字样判断方法等价或创新强弱。",
+      "caution_origin": "agent_inference",
+      "derived_from": [
+        "CL-T0001-001",
+        "CL-T0001-011",
+        "CL-T0001-028",
+        "CL-T0001-038"
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-043",
+      "topic_id": "T-0001",
+      "section_id": "synthesis",
+      "statement": "学习方法必须标明作用层：P-0001 的策略直接协调执行器，而 AGRNav 的学习模块用于场景补全、随后仍由地图和规划接口形成参考。",
+      "claim_origin": "agent_inference",
+      "verification": "inference_with_checked_sources",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0001",
+          "source_locator": {
+            "pdf_pages": [
+              2
+            ],
+            "section": "II-A；Fig. 2；引言贡献段",
+            "figures": [
+              "2"
+            ]
+          },
+          "evidence_anchor": "without a mode variable",
+          "relationship": "partial_support",
+          "verification": "source_passage_checked"
+        },
+        {
+          "paper_id": "P-0011",
+          "source_locator": {
+            "pdf_pages": [
+              3
+            ],
+            "section": "III；IV-A；Fig. 2-3",
+            "figures": [
+              "2",
+              "3"
+            ]
+          },
+          "evidence_anchor": "predicted obstacles",
+          "relationship": "partial_support",
+          "verification": "source_passage_checked"
+        },
+        {
+          "paper_id": "P-0011",
+          "source_locator": {
+            "pdf_pages": [
+              4
+            ],
+            "section": "V-A / V-B；Eq. (4)-(9)",
+            "equations": [
+              "4-9"
+            ]
+          },
+          "evidence_anchor": "same as in [4]",
+          "relationship": "partial_support",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "仅限本轮 12 篇选定版本的定向证据；不是全领域穷尽判断。",
+      "caution": "本轮只支持这两项工作的层级差别，不外推为学习方法的一般优劣。",
+      "caution_origin": "agent_inference",
+      "derived_from": [
+        "CL-T0001-001",
+        "CL-T0001-033",
+        "CL-T0001-034"
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-044",
+      "topic_id": "T-0001",
+      "section_id": "synthesis",
+      "statement": "构型或控制演示的丰富程度不能替代自主任务范围的证据；需逐项登记遥操作、外部定位、参考生成与自主模式选择。",
+      "claim_origin": "agent_inference",
+      "verification": "inference_with_checked_sources",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0001",
+          "source_locator": {
+            "pdf_pages": [
+              7
+            ],
+            "section": "V-E.1；Table V",
+            "tables": [
+              "V"
+            ]
+          },
+          "evidence_anchor": "8 of 10 trials",
+          "relationship": "partial_support",
+          "verification": "source_passage_checked"
+        },
+        {
+          "paper_id": "P-0006",
+          "source_locator": {
+            "pdf_pages": [
+              5
+            ],
+            "section": "V；Table II"
+          },
+          "evidence_anchor": "NOKOV",
+          "relationship": "partial_support",
+          "verification": "source_passage_checked"
+        },
+        {
+          "paper_id": "P-0008",
+          "source_locator": {
+            "pdf_pages": [
+              9
+            ],
+            "section": "Discussion 末段"
+          },
+          "evidence_anchor": "all modes",
+          "relationship": "partial_support",
+          "verification": "source_passage_checked"
+        },
+        {
+          "paper_id": "P-0009",
+          "source_locator": {
+            "pdf_pages": [
+              7
+            ],
+            "section": "Discussion；Methods / Trajectory generator"
+          },
+          "evidence_anchor": "motion capture",
+          "relationship": "partial_support",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "仅限本轮 12 篇选定版本的定向证据；不是全领域穷尽判断。",
+      "caution": "有动捕不自动等于没有自主控制；应准确写明被外部提供的状态/参考与自主完成的模块。",
+      "caution_origin": "agent_inference",
+      "derived_from": [
+        "CL-T0001-003",
+        "CL-T0001-020",
+        "CL-T0001-026",
+        "CL-T0001-029"
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-045",
+      "topic_id": "T-0001",
+      "section_id": "synthesis",
+      "statement": "本轮先并列展示同文献内的受控比较，不用各论文的节能百分比或瓦数直接做跨平台排名，因为基线、任务、统计窗口和功率范围不同。",
+      "claim_origin": "agent_inference",
+      "verification": "inference_with_checked_sources",
+      "review_status": "pending_researcher",
+      "evidence": [
+        {
+          "paper_id": "P-0001",
+          "source_locator": {
+            "pdf_pages": [
+              6
+            ],
+            "section": "V-A；Table IV",
+            "tables": [
+              "IV"
+            ]
+          },
+          "evidence_anchor": "approximately 27",
+          "relationship": "partial_support",
+          "verification": "source_passage_checked"
+        },
+        {
+          "paper_id": "P-0002",
+          "source_locator": {
+            "pdf_pages": [
+              6
+            ],
+            "section": "VI-A.1 / VI-A.2；Table I-II",
+            "tables": [
+              "I",
+              "II"
+            ]
+          },
+          "evidence_anchor": "do not include",
+          "relationship": "partial_support",
+          "verification": "source_passage_checked"
+        },
+        {
+          "paper_id": "P-0005",
+          "source_locator": {
+            "pdf_pages": [
+              5
+            ],
+            "section": "IV-A；Eq. (11)",
+            "equations": [
+              "11"
+            ]
+          },
+          "evidence_anchor": "98.9",
+          "relationship": "partial_support",
+          "verification": "source_passage_checked"
+        },
+        {
+          "paper_id": "P-0010",
+          "source_locator": {
+            "pdf_pages": [
+              6
+            ],
+            "section": "IV-A；Table III；印刷页 12697",
+            "tables": [
+              "III"
+            ]
+          },
+          "evidence_anchor": "DIAMETER",
+          "relationship": "partial_support",
+          "verification": "source_passage_checked"
+        },
+        {
+          "paper_id": "P-0011",
+          "source_locator": {
+            "pdf_pages": [
+              5,
+              6
+            ],
+            "section": "VI-A / VI-B；Table I-II",
+            "tables": [
+              "I",
+              "II"
+            ]
+          },
+          "evidence_anchor": "calculated using",
+          "relationship": "partial_support",
+          "verification": "source_passage_checked"
+        }
+      ],
+      "conditions": "仅限本轮 12 篇选定版本的定向证据；不是全领域穷尽判断。",
+      "caution": "源文内部的参数冲突与阅读版转录错误须先隔离；条件不足时保留比较空缺。",
+      "caution_origin": "agent_inference",
+      "derived_from": [
+        "CL-T0001-002",
+        "CL-T0001-007",
+        "CL-T0001-017",
+        "CL-T0001-032",
+        "CL-T0001-035"
+      ]
+    }
+  ],
+  "open_issue_ids": [
+    "D-T0001-001",
+    "D-T0001-002"
+  ],
+  "publish_web": false,
+  "publish_feishu": false
+}

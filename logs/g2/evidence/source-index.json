@@ -1,0 +1,221 @@
+{
+  "created_on": "2026-11-30",
+  "reading_depth": "research_question_targeted_check",
+  "researcher_choice": "专题定向核验（推荐）",
+  "isolation": "E:\\科研\\vibe_reading\\llm-wiki-g2-evidence-20261130",
+  "source_pdfs_copied": false,
+  "raw_text_in_git": false,
+  "records": [
+    {
+      "paper_id": "P-0001",
+      "source_path": "E:\\检索论文汇总\\【2026Arxiv CMU曹慕青】Learning Energy-Efficient Air–Ground Actuation for Hybrid Robots on Stair-Like Terrain.pdf",
+      "source_version": "v2",
+      "version_kind": "preprint",
+      "doi": null,
+      "arxiv_id": "2603.26687",
+      "pdf_pages": 9,
+      "source_sha256": "e56945e4f8dafb3a202740d9d57450bfa9ac6b28e62d4469081aa29bc63055e9",
+      "private_text_cache": "E:\\科研\\vibe_reading\\llm-wiki-g2-evidence-20261130\\text\\P-0001.txt",
+      "targeted_pdf_pages": [
+        2,
+        5,
+        6,
+        7
+      ],
+      "text_cache_purpose": "private section-location search; extraction is not a full-reading or fact-verification claim"
+    },
+    {
+      "paper_id": "P-0002",
+      "source_path": "E:\\检索论文汇总\\【2022RAL 高飞】Autonomous_and_Adaptive_Navigation_for_Terrestrial-Aerial_Bimodal_Vehicles.pdf",
+      "source_version": null,
+      "version_kind": "published",
+      "doi": "10.1109/lra.2022.3145505",
+      "arxiv_id": "2109.04706",
+      "pdf_pages": 8,
+      "source_sha256": "e5580741c64ed95f801d92e24cb2d75585e078f18f2da571d44b08b60b603ca7",
+      "private_text_cache": "E:\\科研\\vibe_reading\\llm-wiki-g2-evidence-20261130\\text\\P-0002.txt",
+      "targeted_pdf_pages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "text_cache_purpose": "private section-location search; extraction is not a full-reading or fact-verification claim"
+    },
+    {
+      "paper_id": "P-0003",
+      "source_path": "E:\\检索论文汇总\\DoubleBee_A_Hybrid_Aerial-Ground_Robot_with_Two_Active_Wheels.pdf",
+      "source_version": null,
+      "version_kind": "published",
+      "doi": "10.1109/iros55552.2023.10341984",
+      "arxiv_id": "2303.05075",
+      "pdf_pages": 8,
+      "source_sha256": "f4f321b6898d7723ff0898f5de8101a6d144ab820e7e5752bb304e6ed7a203f1",
+      "private_text_cache": "E:\\科研\\vibe_reading\\llm-wiki-g2-evidence-20261130\\text\\P-0003.txt",
+      "targeted_pdf_pages": [
+        2,
+        4,
+        5
+      ],
+      "text_cache_purpose": "private section-location search; extraction is not a full-reading or fact-verification claim"
+    },
+    {
+      "paper_id": "P-0004",
+      "source_path": "E:\\检索论文汇总\\陆空双模态合集\\【2023IROS 高飞】Model-Based_Planning_and_Control_for_Terrestrial-Aerial_Bimodal_Vehicles_with_Passive_Wheels.pdf",
+      "source_version": null,
+      "version_kind": "published",
+      "doi": "10.1109/iros55552.2023.10342188",
+      "arxiv_id": "2403.00322",
+      "pdf_pages": 8,
+      "source_sha256": "94c7947b675bc9df791d3512346181eba3e3c7b3186ba00b7e59625c6a5bd2d3",
+      "private_text_cache": "E:\\科研\\vibe_reading\\llm-wiki-g2-evidence-20261130\\text\\P-0004.txt",
+      "targeted_pdf_pages": [
+        3,
+        5,
+        6
+      ],
+      "text_cache_purpose": "private section-location search; extraction is not a full-reading or fact-verification claim"
+    },
+    {
+      "paper_id": "P-0005",
+      "source_path": "E:\\检索论文汇总\\【2024 RAL 浙大孟俊】CapsuleBot_A_Novel_Hybrid_Aerial-Ground_Bi-Copter_Robot_With_Two_Actuated-Wheel-Rotors.pdf",
+      "source_version": null,
+      "version_kind": "published",
+      "doi": "10.1109/lra.2024.3504232",
+      "arxiv_id": "2309.09224",
+      "pdf_pages": 8,
+      "source_sha256": "384889bc11b6ba3bd3341ef0d39e685dab268daa3c02b45743b9f91edd24c7ea",
+      "private_text_cache": "E:\\科研\\vibe_reading\\llm-wiki-g2-evidence-20261130\\text\\P-0005.txt",
+      "targeted_pdf_pages": [
+        2,
+        3,
+        5
+      ],
+      "text_cache_purpose": "private section-location search; extraction is not a full-reading or fact-verification claim"
+    },
+    {
+      "paper_id": "P-0006",
+      "source_path": "E:\\检索论文汇总\\【2025ICRA 高飞】TrofyBot_A_Transformable_Rolling_and_Flying_Robot_with_High_Energy_Efficiency.pdf",
+      "source_version": null,
+      "version_kind": "published",
+      "doi": "10.1109/icra55743.2025.11128779",
+      "arxiv_id": null,
+      "pdf_pages": 7,
+      "source_sha256": "dddfe1398297a77c09c734effd92d5ce5efd2aed9d8d8a99c171092224a79e58",
+      "private_text_cache": "E:\\科研\\vibe_reading\\llm-wiki-g2-evidence-20261130\\text\\P-0006.txt",
+      "targeted_pdf_pages": [
+        2,
+        3,
+        5
+      ],
+      "text_cache_purpose": "private section-location search; extraction is not a full-reading or fact-verification claim"
+    },
+    {
+      "paper_id": "P-0007",
+      "source_path": "E:\\检索论文汇总\\【2024 Arxiv 】AirCrab A Hybrid Aerial-Ground Manipulator with An Active Wheel.pdf",
+      "source_version": "v1",
+      "version_kind": "preprint",
+      "doi": "10.1109/iros58592.2024.10802472",
+      "arxiv_id": "2403.15805",
+      "pdf_pages": 7,
+      "source_sha256": "741717d0eca49608b5efaa08ec60a4ba4ea696ec652fc4b20e98142c914ef694",
+      "private_text_cache": "E:\\科研\\vibe_reading\\llm-wiki-g2-evidence-20261130\\text\\P-0007.txt",
+      "targeted_pdf_pages": [
+        2,
+        3,
+        4
+      ],
+      "text_cache_purpose": "private section-location search; extraction is not a full-reading or fact-verification claim"
+    },
+    {
+      "paper_id": "P-0008",
+      "source_path": "E:\\检索论文汇总\\Multi-Modal Mobility Morphobot (M4) with appendage repurposing for locomotion plasticity enhancement.pdf",
+      "source_version": null,
+      "version_kind": "published",
+      "doi": "10.1038/s41467-023-39018-y",
+      "arxiv_id": null,
+      "pdf_pages": 15,
+      "source_sha256": "419f25c1dc59609f10a2a272cda737d0e3eedb929c7e53128bf6fb065f05d384",
+      "private_text_cache": "E:\\科研\\vibe_reading\\llm-wiki-g2-evidence-20261130\\text\\P-0008.txt",
+      "targeted_pdf_pages": [
+        2,
+        3,
+        4,
+        6,
+        7,
+        9
+      ],
+      "text_cache_purpose": "private section-location search; extraction is not a full-reading or fact-verification claim"
+    },
+    {
+      "paper_id": "P-0009",
+      "source_path": "E:\\检索论文汇总\\ATMO an aerially transforming morphobot for dynamic ground-aerial transition.pdf",
+      "source_version": null,
+      "version_kind": "published",
+      "doi": "10.1038/s44172-025-00413-6",
+      "arxiv_id": "2503.00609",
+      "pdf_pages": 10,
+      "source_sha256": "f8aada3f3815cca8bab0e8b200eab16a844b5ef67ce303b15f5ccfcdaeeded2b",
+      "private_text_cache": "E:\\科研\\vibe_reading\\llm-wiki-g2-evidence-20261130\\text\\P-0009.txt",
+      "targeted_pdf_pages": [
+        2,
+        6,
+        7
+      ],
+      "text_cache_purpose": "private section-location search; extraction is not a full-reading or fact-verification claim"
+    },
+    {
+      "paper_id": "P-0010",
+      "source_path": "E:\\检索论文汇总\\Duawlfin_A_Drone_With_Unified_Actuation_for_Wheeled_Locomotion_and_Flight_Operation.pdf",
+      "source_version": null,
+      "version_kind": "published",
+      "doi": "10.1109/lra.2025.3623018",
+      "arxiv_id": "2505.13836",
+      "pdf_pages": 8,
+      "source_sha256": "102ec3d1a171aefda54cb6da8ccdb65797aef93b0cdb35d9061e3e696afb823b",
+      "private_text_cache": "E:\\科研\\vibe_reading\\llm-wiki-g2-evidence-20261130\\text\\P-0010.txt",
+      "targeted_pdf_pages": [
+        2,
+        3,
+        6
+      ],
+      "text_cache_purpose": "private section-location search; extraction is not a full-reading or fact-verification claim"
+    },
+    {
+      "paper_id": "P-0011",
+      "source_path": "E:\\检索论文汇总\\陆空双模态合集\\【2024 港大崔鹤鸣】AGRNav Efficient and Energy-Saving Autonomous Navigation for Air-Ground Robots in Occlusion-Prone Environments.pdf",
+      "source_version": "v1",
+      "version_kind": "preprint",
+      "doi": "10.1109/icra57147.2024.10610829",
+      "arxiv_id": "2403.11607",
+      "pdf_pages": 7,
+      "source_sha256": "5caf78fc679f6d1a0b109902b95578b92a11bcff502d2f549d80e26fc989110a",
+      "private_text_cache": "E:\\科研\\vibe_reading\\llm-wiki-g2-evidence-20261130\\text\\P-0011.txt",
+      "targeted_pdf_pages": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "text_cache_purpose": "private section-location search; extraction is not a full-reading or fact-verification claim"
+    },
+    {
+      "paper_id": "P-0012",
+      "source_path": "E:\\检索论文汇总\\陆空双模态合集\\【2024Arxiv 华东理工-唐漾】Trajectory Planning and Tracking of Hybrid Flying-Crawling Quadrotors.pdf",
+      "source_version": "v2",
+      "version_kind": "preprint",
+      "doi": null,
+      "arxiv_id": "2312.08718",
+      "pdf_pages": 8,
+      "source_sha256": "6ae34c596d51c64af04f0d979804ff6d2151ce0b044d47930a8659733ce97d6a",
+      "private_text_cache": "E:\\科研\\vibe_reading\\llm-wiki-g2-evidence-20261130\\text\\P-0012.txt",
+      "targeted_pdf_pages": [
+        2,
+        4,
+        5
+      ],
+      "text_cache_purpose": "private section-location search; extraction is not a full-reading or fact-verification claim"
+    }
+  ]
+}

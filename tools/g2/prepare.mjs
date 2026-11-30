@@ -31,7 +31,7 @@ for (const file of [...registry.pages.map(page => page.path), ...registry.naviga
     assert(heading, 'Missing source title: ' + source)
     let body = original.slice(heading.index + heading[0].length).trimStart()
     body = body.replace(/!\[([^\]]*)\]\(assets\/([^\s)]+)\)/g, (_, caption, name) => {
-      return `![${caption}](assets/${page.page_id}/${name})\n\n*整理/重绘；原文定位与科学事实待核验。*`
+      return `![${caption}](assets/${page.page_id}/${name})\n\n*整理/重绘；核验范围见本页“专题证据定位”与证据矩阵。*`
     })
     const slot = /<!-- reading-body:start -->[\s\S]*?<!-- reading-body:end -->/
     assert(slot.test(markdown), 'Missing reading slot: ' + file)

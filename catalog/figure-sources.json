@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "registered_on": "2026-11-30",
-  "scope": "既有两份解读与已确认 TAN 排版的图表来源登记；不代表论文原图已核验",
+  "scope": "既有解读与 TAN 排版的图表来源登记；G2-05 仅推进四幅数据重绘和 TAN Table I 对应，未完成整篇图表盘点",
   "figures": [
     {
       "figure_id": "P-0001-chart-1",
@@ -14,16 +14,28 @@
         "reading/S-0001/assets/chart-1.svg"
       ],
       "claimed_paper_locator": "原论文 Table IV，仿真结果。数值为跨越至少一个台阶的比例。",
-      "paper_locator_verified": false,
+      "paper_locator_verified": true,
       "original_figure_number": null,
       "original_caption": null,
       "source_section": "四、Results：实验如何论证核心贡献",
       "acquisition_method": "归档交互图表的既有 SVG 转换；数值来自原解读",
       "caption_label": "整理/重绘",
-      "scientific_verification": "not_checked",
+      "scientific_verification": "partial",
       "publication_rights": "not_checked",
       "publish_web": false,
-      "publish_feishu": false
+      "publish_feishu": false,
+      "primary_source_check": {
+        "stage": "G2-05",
+        "pdf_pages": [
+          6
+        ],
+        "tables": [
+          "IV"
+        ],
+        "section": "V-B",
+        "scope": "核对 3–7 cm 的三条均值序列；重绘省略标准误差，不是原论文 Fig.",
+        "source_catalog": "catalog/topics/T-0001-evidence.json"
+      }
     },
     {
       "figure_id": "P-0001-chart-2",
@@ -36,16 +48,26 @@
         "reading/S-0001/assets/chart-2.svg"
       ],
       "claimed_paper_locator": "6 cm单台阶跨越率，原论文 V-C。",
-      "paper_locator_verified": false,
+      "paper_locator_verified": true,
       "original_figure_number": null,
       "original_caption": null,
       "source_section": "四、Results：实验如何论证核心贡献",
       "acquisition_method": "归档交互图表的既有 SVG 转换；数值来自原解读",
       "caption_label": "整理/重绘",
-      "scientific_verification": "not_checked",
+      "scientific_verification": "partial",
       "publication_rights": "not_checked",
       "publish_web": false,
-      "publish_feishu": false
+      "publish_feishu": false,
+      "primary_source_check": {
+        "stage": "G2-05",
+        "pdf_pages": [
+          6,
+          7
+        ],
+        "section": "V-C",
+        "scope": "核对 6 cm 工况下 wE=0/4/8 的跨越率 52.6/39.8/11.8%；不覆盖全部能耗或可靠性结论",
+        "source_catalog": "catalog/topics/T-0001-evidence.json"
+      }
     },
     {
       "figure_id": "P-0001-external-1",
@@ -82,16 +104,28 @@
         "inbox/g1-inputs/assets/chart-1.svg"
       ],
       "claimed_paper_locator": "来源：原文 Table I，50 次独立仿真",
-      "paper_locator_verified": false,
+      "paper_locator_verified": true,
       "original_figure_number": null,
       "original_caption": null,
       "source_section": "九、实验设计与论证链路",
       "acquisition_method": "归档交互图表的既有 SVG 转换；数值来自原解读",
       "caption_label": "整理/重绘",
-      "scientific_verification": "not_checked",
+      "scientific_verification": "partial",
       "publication_rights": "not_checked",
       "publish_web": false,
-      "publish_feishu": false
+      "publish_feishu": false,
+      "primary_source_check": {
+        "stage": "G2-05",
+        "pdf_pages": [
+          6
+        ],
+        "tables": [
+          "I"
+        ],
+        "section": "VI-A.1",
+        "scope": "核对 50 次规划仿真成功率 98%/74%；仿真不含陆空运动控制器",
+        "source_catalog": "catalog/topics/T-0001-evidence.json"
+      }
     },
     {
       "figure_id": "P-0002-chart-2",
@@ -105,16 +139,28 @@
         "inbox/g1-inputs/assets/chart-2.svg"
       ],
       "claimed_paper_locator": "原文 Table II；三种方法具有相同平均归一化推力 0.171",
-      "paper_locator_verified": false,
+      "paper_locator_verified": true,
       "original_figure_number": null,
       "original_caption": null,
       "source_section": "九、实验设计与论证链路",
       "acquisition_method": "归档交互图表的既有 SVG 转换；数值来自原解读",
       "caption_label": "整理/重绘",
-      "scientific_verification": "not_checked",
+      "scientific_verification": "partial",
       "publication_rights": "not_checked",
       "publish_web": false,
-      "publish_feishu": false
+      "publish_feishu": false,
+      "primary_source_check": {
+        "stage": "G2-05",
+        "pdf_pages": [
+          6
+        ],
+        "tables": [
+          "II"
+        ],
+        "section": "VI-A.2",
+        "scope": "核对 1.2 m/s、平均归一化推力 0.171 下的六项平均/最大误差；非实测等电能比较",
+        "source_catalog": "catalog/topics/T-0001-evidence.json"
+      }
     },
     {
       "figure_id": "P-0002-external-1",
@@ -577,13 +623,22 @@
       "claimed_paper_locator": [
         "Table I"
       ],
-      "original_table_number": null,
-      "original_caption": null,
-      "paper_locator_verified": false,
+      "original_table_number": "I",
+      "original_caption": "TERRESTRIAL-AERIAL PLANNING COMPARISON",
+      "paper_locator_verified": true,
       "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
-      "scientific_verification": "not_checked",
+      "scientific_verification": "source_discrepancy_found",
       "publish_web": false,
-      "publish_feishu": false
+      "publish_feishu": false,
+      "primary_source_check": {
+        "stage": "G2-05",
+        "pdf_pages": [
+          6
+        ],
+        "section": "VI-A.1",
+        "scope": "原表对应与 Std 行已核对；阅读版的“最小/25.50”错误尚未应用纠正",
+        "issue_id": "D-T0001-001"
+      }
     },
     {
       "table_id": "P-0002-compatible_reading-table-6",
@@ -801,13 +856,22 @@
       "claimed_paper_locator": [
         "Table I"
       ],
-      "original_table_number": null,
-      "original_caption": null,
-      "paper_locator_verified": false,
+      "original_table_number": "I",
+      "original_caption": "TERRESTRIAL-AERIAL PLANNING COMPARISON",
+      "paper_locator_verified": true,
       "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
-      "scientific_verification": "not_checked",
+      "scientific_verification": "source_discrepancy_found",
       "publish_web": false,
-      "publish_feishu": false
+      "publish_feishu": false,
+      "primary_source_check": {
+        "stage": "G2-05",
+        "pdf_pages": [
+          6
+        ],
+        "section": "VI-A.1",
+        "scope": "原表对应与 Std 行已核对；阅读版的“最小/25.50”错误尚未应用纠正",
+        "issue_id": "D-T0001-001"
+      }
     },
     {
       "table_id": "P-0002-accepted_G1_layout-table-4",
@@ -1032,14 +1096,14 @@
   "paper_coverage": [
     {
       "paper_id": "P-0001",
-      "figure_status": "not_checked",
-      "inventory_status": "existing_review_items_registered_originals_not_verified",
+      "figure_status": "partial",
+      "inventory_status": "selected_review_items_checked_original_inventory_incomplete",
       "original_caption": null
     },
     {
       "paper_id": "P-0002",
-      "figure_status": "not_checked",
-      "inventory_status": "existing_review_items_registered_originals_not_verified",
+      "figure_status": "partial",
+      "inventory_status": "selected_review_items_checked_original_inventory_incomplete",
       "original_caption": null
     },
     {

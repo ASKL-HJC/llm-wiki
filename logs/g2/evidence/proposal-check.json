@@ -1,0 +1,20 @@
+{
+  "scope": "TAN Table I source transcription correction",
+  "result": "pass",
+  "isolated_directory": "E:\\科研\\vibe_reading\\llm-wiki-g2-evidence-20261130\\proposal-check",
+  "patches": [
+    {
+      "source": "reading/S-0002/review.md",
+      "patch": "proposals/TAN-fact-check-2026-11-30/table-I-reading.diff",
+      "isolated_check": "pass",
+      "workspace_applied": false
+    },
+    {
+      "source": "inbox/g1-inputs/P-0002.md",
+      "patch": "proposals/TAN-fact-check-2026-11-30/table-I-g1-input.diff",
+      "isolated_check": "pass",
+      "workspace_applied": false
+    }
+  ],
+  "source_bodies_unchanged": true
+}

@@ -1,0 +1,719 @@
+{
+  "checked_at": "2026-11-30T13:40:45.768Z",
+  "result": "pass",
+  "scope": "G2-05 targeted evidence registration and generated view; not whole-paper verification or G2 acceptance",
+  "papers": 12,
+  "claims": 45,
+  "evidence_links": 68,
+  "claim_origins": {
+    "author_interpretation": 40,
+    "agent_inference": 5,
+    "researcher_opinion": 0
+  },
+  "source_hashes_match": true,
+  "all_selected_anchors_found": true,
+  "render_idempotent": true,
+  "manual_comparison_content_preserved": true,
+  "unsupported_relation_rejected_in_isolation": true,
+  "protected_baseline_files_unchanged": 134,
+  "all_researcher_reviews_pending": true,
+  "remote_writes": false,
+  "anchors": [
+    {
+      "claim_id": "CL-T0001-001",
+      "paper_id": "P-0001",
+      "cited_pdf_pages": [
+        2
+      ],
+      "anchor_found_on_pages": [
+        2
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-002",
+      "paper_id": "P-0001",
+      "cited_pdf_pages": [
+        6
+      ],
+      "anchor_found_on_pages": [
+        6
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-003",
+      "paper_id": "P-0001",
+      "cited_pdf_pages": [
+        7
+      ],
+      "anchor_found_on_pages": [
+        7
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-003",
+      "paper_id": "P-0001",
+      "cited_pdf_pages": [
+        5
+      ],
+      "anchor_found_on_pages": [
+        5
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-004",
+      "paper_id": "P-0001",
+      "cited_pdf_pages": [
+        6
+      ],
+      "anchor_found_on_pages": [
+        6
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-005",
+      "paper_id": "P-0002",
+      "cited_pdf_pages": [
+        3
+      ],
+      "anchor_found_on_pages": [
+        3
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-006",
+      "paper_id": "P-0002",
+      "cited_pdf_pages": [
+        5
+      ],
+      "anchor_found_on_pages": [
+        5
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-007",
+      "paper_id": "P-0002",
+      "cited_pdf_pages": [
+        6
+      ],
+      "anchor_found_on_pages": [
+        6
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-008",
+      "paper_id": "P-0002",
+      "cited_pdf_pages": [
+        6
+      ],
+      "anchor_found_on_pages": [
+        6
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-009",
+      "paper_id": "P-0003",
+      "cited_pdf_pages": [
+        2
+      ],
+      "anchor_found_on_pages": [
+        2
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-009",
+      "paper_id": "P-0003",
+      "cited_pdf_pages": [
+        5
+      ],
+      "anchor_found_on_pages": [
+        5
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-010",
+      "paper_id": "P-0003",
+      "cited_pdf_pages": [
+        5
+      ],
+      "anchor_found_on_pages": [
+        5
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-011",
+      "paper_id": "P-0003",
+      "cited_pdf_pages": [
+        5
+      ],
+      "anchor_found_on_pages": [
+        5
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-012",
+      "paper_id": "P-0004",
+      "cited_pdf_pages": [
+        3
+      ],
+      "anchor_found_on_pages": [
+        3
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-013",
+      "paper_id": "P-0004",
+      "cited_pdf_pages": [
+        5
+      ],
+      "anchor_found_on_pages": [
+        5
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-014",
+      "paper_id": "P-0004",
+      "cited_pdf_pages": [
+        6
+      ],
+      "anchor_found_on_pages": [
+        6
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-015",
+      "paper_id": "P-0005",
+      "cited_pdf_pages": [
+        2,
+        3
+      ],
+      "anchor_found_on_pages": [
+        2
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-016",
+      "paper_id": "P-0005",
+      "cited_pdf_pages": [
+        3
+      ],
+      "anchor_found_on_pages": [
+        3
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-016",
+      "paper_id": "P-0005",
+      "cited_pdf_pages": [
+        5
+      ],
+      "anchor_found_on_pages": [
+        5
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-017",
+      "paper_id": "P-0005",
+      "cited_pdf_pages": [
+        5
+      ],
+      "anchor_found_on_pages": [
+        5
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-018",
+      "paper_id": "P-0006",
+      "cited_pdf_pages": [
+        2,
+        3
+      ],
+      "anchor_found_on_pages": [
+        2
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-019",
+      "paper_id": "P-0006",
+      "cited_pdf_pages": [
+        5
+      ],
+      "anchor_found_on_pages": [
+        5
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-020",
+      "paper_id": "P-0006",
+      "cited_pdf_pages": [
+        5
+      ],
+      "anchor_found_on_pages": [
+        5
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-021",
+      "paper_id": "P-0007",
+      "cited_pdf_pages": [
+        2
+      ],
+      "anchor_found_on_pages": [
+        2
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-022",
+      "paper_id": "P-0007",
+      "cited_pdf_pages": [
+        3,
+        4
+      ],
+      "anchor_found_on_pages": [
+        3
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-023",
+      "paper_id": "P-0007",
+      "cited_pdf_pages": [
+        2,
+        3
+      ],
+      "anchor_found_on_pages": [
+        2
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-024",
+      "paper_id": "P-0008",
+      "cited_pdf_pages": [
+        4
+      ],
+      "anchor_found_on_pages": [
+        4
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-025",
+      "paper_id": "P-0008",
+      "cited_pdf_pages": [
+        7
+      ],
+      "anchor_found_on_pages": [
+        7
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-026",
+      "paper_id": "P-0008",
+      "cited_pdf_pages": [
+        9
+      ],
+      "anchor_found_on_pages": [
+        9
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-026",
+      "paper_id": "P-0008",
+      "cited_pdf_pages": [
+        6
+      ],
+      "anchor_found_on_pages": [
+        6
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-027",
+      "paper_id": "P-0009",
+      "cited_pdf_pages": [
+        2
+      ],
+      "anchor_found_on_pages": [
+        2
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-028",
+      "paper_id": "P-0009",
+      "cited_pdf_pages": [
+        7
+      ],
+      "anchor_found_on_pages": [
+        7
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-028",
+      "paper_id": "P-0009",
+      "cited_pdf_pages": [
+        6
+      ],
+      "anchor_found_on_pages": [
+        6
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-029",
+      "paper_id": "P-0009",
+      "cited_pdf_pages": [
+        7
+      ],
+      "anchor_found_on_pages": [
+        7
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-030",
+      "paper_id": "P-0010",
+      "cited_pdf_pages": [
+        2,
+        3
+      ],
+      "anchor_found_on_pages": [
+        2,
+        3
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-031",
+      "paper_id": "P-0010",
+      "cited_pdf_pages": [
+        3
+      ],
+      "anchor_found_on_pages": [
+        3
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-031",
+      "paper_id": "P-0010",
+      "cited_pdf_pages": [
+        6
+      ],
+      "anchor_found_on_pages": [
+        6
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-032",
+      "paper_id": "P-0010",
+      "cited_pdf_pages": [
+        6
+      ],
+      "anchor_found_on_pages": [
+        6
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-033",
+      "paper_id": "P-0011",
+      "cited_pdf_pages": [
+        3
+      ],
+      "anchor_found_on_pages": [
+        3
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-034",
+      "paper_id": "P-0011",
+      "cited_pdf_pages": [
+        4
+      ],
+      "anchor_found_on_pages": [
+        4
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-034",
+      "paper_id": "P-0011",
+      "cited_pdf_pages": [
+        7
+      ],
+      "anchor_found_on_pages": [
+        7
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-035",
+      "paper_id": "P-0011",
+      "cited_pdf_pages": [
+        5,
+        6
+      ],
+      "anchor_found_on_pages": [
+        5
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-036",
+      "paper_id": "P-0012",
+      "cited_pdf_pages": [
+        2
+      ],
+      "anchor_found_on_pages": [
+        2
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-037",
+      "paper_id": "P-0012",
+      "cited_pdf_pages": [
+        2
+      ],
+      "anchor_found_on_pages": [
+        2
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-038",
+      "paper_id": "P-0012",
+      "cited_pdf_pages": [
+        4,
+        5
+      ],
+      "anchor_found_on_pages": [
+        4,
+        5
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-039",
+      "paper_id": "P-0012",
+      "cited_pdf_pages": [
+        4,
+        5
+      ],
+      "anchor_found_on_pages": [
+        5
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-040",
+      "paper_id": "P-0009",
+      "cited_pdf_pages": [
+        6
+      ],
+      "anchor_found_on_pages": [
+        6
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-041",
+      "paper_id": "P-0003",
+      "cited_pdf_pages": [
+        2
+      ],
+      "anchor_found_on_pages": [
+        2
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-041",
+      "paper_id": "P-0005",
+      "cited_pdf_pages": [
+        2,
+        3
+      ],
+      "anchor_found_on_pages": [
+        2
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-041",
+      "paper_id": "P-0009",
+      "cited_pdf_pages": [
+        2
+      ],
+      "anchor_found_on_pages": [
+        2
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-041",
+      "paper_id": "P-0010",
+      "cited_pdf_pages": [
+        2,
+        3
+      ],
+      "anchor_found_on_pages": [
+        2,
+        3
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-041",
+      "paper_id": "P-0012",
+      "cited_pdf_pages": [
+        2
+      ],
+      "anchor_found_on_pages": [
+        2
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-042",
+      "paper_id": "P-0001",
+      "cited_pdf_pages": [
+        2
+      ],
+      "anchor_found_on_pages": [
+        2
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-042",
+      "paper_id": "P-0003",
+      "cited_pdf_pages": [
+        5
+      ],
+      "anchor_found_on_pages": [
+        5
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-042",
+      "paper_id": "P-0009",
+      "cited_pdf_pages": [
+        7
+      ],
+      "anchor_found_on_pages": [
+        7
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-042",
+      "paper_id": "P-0012",
+      "cited_pdf_pages": [
+        4,
+        5
+      ],
+      "anchor_found_on_pages": [
+        4,
+        5
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-043",
+      "paper_id": "P-0001",
+      "cited_pdf_pages": [
+        2
+      ],
+      "anchor_found_on_pages": [
+        2
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-043",
+      "paper_id": "P-0011",
+      "cited_pdf_pages": [
+        3
+      ],
+      "anchor_found_on_pages": [
+        3
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-043",
+      "paper_id": "P-0011",
+      "cited_pdf_pages": [
+        4
+      ],
+      "anchor_found_on_pages": [
+        4
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-044",
+      "paper_id": "P-0001",
+      "cited_pdf_pages": [
+        7
+      ],
+      "anchor_found_on_pages": [
+        7
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-044",
+      "paper_id": "P-0006",
+      "cited_pdf_pages": [
+        5
+      ],
+      "anchor_found_on_pages": [
+        5
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-044",
+      "paper_id": "P-0008",
+      "cited_pdf_pages": [
+        9
+      ],
+      "anchor_found_on_pages": [
+        9
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-044",
+      "paper_id": "P-0009",
+      "cited_pdf_pages": [
+        7
+      ],
+      "anchor_found_on_pages": [
+        7
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-045",
+      "paper_id": "P-0001",
+      "cited_pdf_pages": [
+        6
+      ],
+      "anchor_found_on_pages": [
+        6
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-045",
+      "paper_id": "P-0002",
+      "cited_pdf_pages": [
+        6
+      ],
+      "anchor_found_on_pages": [
+        6
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-045",
+      "paper_id": "P-0005",
+      "cited_pdf_pages": [
+        5
+      ],
+      "anchor_found_on_pages": [
+        5
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-045",
+      "paper_id": "P-0010",
+      "cited_pdf_pages": [
+        6
+      ],
+      "anchor_found_on_pages": [
+        6
+      ]
+    },
+    {
+      "claim_id": "CL-T0001-045",
+      "paper_id": "P-0011",
+      "cited_pdf_pages": [
+        5,
+        6
+      ],
+      "anchor_found_on_pages": [
+        5
+      ]
+    }
+  ]
+}

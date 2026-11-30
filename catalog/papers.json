@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.2",
+  "schema_version": "1.3",
   "selected_on": "2026-11-30",
   "topic_id": "T-0001",
   "paper_count": 12,
@@ -60,14 +60,34 @@
       "reading_status": "review_archived",
       "review_quality": "locally_compatible",
       "bibliography_status": "metadata_checked",
-      "fulltext_status": "not_checked",
-      "figure_status": "not_checked",
+      "fulltext_status": "partial",
+      "figure_status": "partial",
       "open_source": null,
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
       "notes": "DoubleBee 是平台简称；本工作与 P-0003 的原始平台论文分别计数。本地 arXiv v2（2026-09-19）与在线 v2 的题名及八位作者一致；v1 为六位作者。本轮未核实正式版；S-0001 解读所用原文版本未知，版本内容差异待全文核对。",
-      "wiki_path": "wiki/papers/P-0001.md"
+      "wiki_path": "wiki/papers/P-0001.md",
+      "evidence_check": {
+        "stage": "G2-05",
+        "depth": "topic_targeted",
+        "catalog": "catalog/topics/T-0001-evidence.json",
+        "source_sha256": "e56945e4f8dafb3a202740d9d57450bfa9ac6b28e62d4469081aa29bc63055e9",
+        "targeted_pdf_pages": [
+          2,
+          5,
+          6,
+          7
+        ],
+        "claim_ids": [
+          "CL-T0001-001",
+          "CL-T0001-002",
+          "CL-T0001-003",
+          "CL-T0001-004"
+        ],
+        "scope": "仅核对证据矩阵所列命题、条件和原文位置；其余全文事实、图表和版本差异未完成核验",
+        "review_status": "pending_researcher"
+      }
     },
     {
       "paper_id": "P-0002",
@@ -122,14 +142,34 @@
       "reading_status": "review_archived",
       "review_quality": "locally_compatible",
       "bibliography_status": "metadata_checked",
-      "fulltext_status": "not_checked",
-      "figure_status": "not_checked",
+      "fulltext_status": "partial",
+      "figure_status": "partial",
       "open_source": null,
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
       "notes": "正式版与 arXiv:2109.04706v2 的题名和五位作者一致；arXiv 记录注明 RA-L/ICRA2022 接收，保留为同一工作。主书目使用 RA-L 2022，不能据 ICRA 展示信息再计一篇；版本内容差异待核查。",
-      "wiki_path": "wiki/papers/P-0002.md"
+      "wiki_path": "wiki/papers/P-0002.md",
+      "evidence_check": {
+        "stage": "G2-05",
+        "depth": "topic_targeted",
+        "catalog": "catalog/topics/T-0001-evidence.json",
+        "source_sha256": "e5580741c64ed95f801d92e24cb2d75585e078f18f2da571d44b08b60b603ca7",
+        "targeted_pdf_pages": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "claim_ids": [
+          "CL-T0001-005",
+          "CL-T0001-006",
+          "CL-T0001-007",
+          "CL-T0001-008"
+        ],
+        "scope": "仅核对证据矩阵所列命题、条件和原文位置；其余全文事实、图表和版本差异未完成核验",
+        "review_status": "pending_researcher"
+      }
     },
     {
       "paper_id": "P-0003",
@@ -189,17 +229,35 @@
         "actuation_coordination"
       ],
       "tag_basis": "题名及 PDF 首页；标签用于检索，方法细节待全文核对",
-      "reading_status": "not_read",
+      "reading_status": "targeted_read",
       "review_quality": "not_assessed",
       "bibliography_status": "metadata_checked",
-      "fulltext_status": "not_checked",
+      "fulltext_status": "partial",
       "figure_status": "not_checked",
       "open_source": null,
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
       "notes": "arXiv:2303.05075v2 与正式版首页、Crossref 的题名和六位作者一致，登记为同一工作；译文仅辅助阅读。版本内容差异待核查，合计一篇。",
-      "wiki_path": "wiki/papers/P-0003.md"
+      "wiki_path": "wiki/papers/P-0003.md",
+      "evidence_check": {
+        "stage": "G2-05",
+        "depth": "topic_targeted",
+        "catalog": "catalog/topics/T-0001-evidence.json",
+        "source_sha256": "f4f321b6898d7723ff0898f5de8101a6d144ab820e7e5752bb304e6ed7a203f1",
+        "targeted_pdf_pages": [
+          2,
+          4,
+          5
+        ],
+        "claim_ids": [
+          "CL-T0001-009",
+          "CL-T0001-010",
+          "CL-T0001-011"
+        ],
+        "scope": "仅核对证据矩阵所列命题、条件和原文位置；其余全文事实、图表和版本差异未完成核验",
+        "review_status": "pending_researcher"
+      }
     },
     {
       "paper_id": "P-0004",
@@ -252,17 +310,35 @@
         "model_based"
       ],
       "tag_basis": "题名及 PDF 首页；标签用于检索，方法细节待全文核对",
-      "reading_status": "not_read",
+      "reading_status": "targeted_read",
       "review_quality": "not_assessed",
       "bibliography_status": "metadata_checked",
-      "fulltext_status": "not_checked",
+      "fulltext_status": "partial",
       "figure_status": "not_checked",
       "open_source": null,
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
       "notes": "正式 DOI 与 arXiv:2403.00322v1 的题名和八位作者一致；arXiv 注明 Accepted at IROS 2023，但于 2024-03-01 才上传。保留 2023 会议年，arXiv 稿不推断为会前版本；内容差异待核查。",
-      "wiki_path": "wiki/papers/P-0004.md"
+      "wiki_path": "wiki/papers/P-0004.md",
+      "evidence_check": {
+        "stage": "G2-05",
+        "depth": "topic_targeted",
+        "catalog": "catalog/topics/T-0001-evidence.json",
+        "source_sha256": "94c7947b675bc9df791d3512346181eba3e3c7b3186ba00b7e59625c6a5bd2d3",
+        "targeted_pdf_pages": [
+          3,
+          5,
+          6
+        ],
+        "claim_ids": [
+          "CL-T0001-012",
+          "CL-T0001-013",
+          "CL-T0001-014"
+        ],
+        "scope": "仅核对证据矩阵所列命题、条件和原文位置；其余全文事实、图表和版本差异未完成核验",
+        "review_status": "pending_researcher"
+      }
     },
     {
       "paper_id": "P-0005",
@@ -316,17 +392,35 @@
         "actuation_coordination"
       ],
       "tag_basis": "题名及 PDF 首页；标签用于检索，方法细节待全文核对",
-      "reading_status": "not_read",
+      "reading_status": "targeted_read",
       "review_quality": "not_assessed",
       "bibliography_status": "metadata_checked",
-      "fulltext_status": "not_checked",
+      "fulltext_status": "partial",
       "figure_status": "not_checked",
       "open_source": null,
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
       "notes": "文件名前缀写 2024；首页在线发表 2024-11-21，卷期为 2025 年 1 月。year 使用卷期年，online_year 单列。arXiv v2（2024-12-13）直接给出相同期刊 DOI，九位作者一致；共用 P-0005，版本内容差异待核对。",
-      "wiki_path": "wiki/papers/P-0005.md"
+      "wiki_path": "wiki/papers/P-0005.md",
+      "evidence_check": {
+        "stage": "G2-05",
+        "depth": "topic_targeted",
+        "catalog": "catalog/topics/T-0001-evidence.json",
+        "source_sha256": "384889bc11b6ba3bd3341ef0d39e685dab268daa3c02b45743b9f91edd24c7ea",
+        "targeted_pdf_pages": [
+          2,
+          3,
+          5
+        ],
+        "claim_ids": [
+          "CL-T0001-015",
+          "CL-T0001-016",
+          "CL-T0001-017"
+        ],
+        "scope": "仅核对证据矩阵所列命题、条件和原文位置；其余全文事实、图表和版本差异未完成核验",
+        "review_status": "pending_researcher"
+      }
     },
     {
       "paper_id": "P-0006",
@@ -372,17 +466,35 @@
         "mode_transition"
       ],
       "tag_basis": "题名及 PDF 首页；标签用于检索，方法细节待全文核对",
-      "reading_status": "not_read",
+      "reading_status": "targeted_read",
       "review_quality": "not_assessed",
       "bibliography_status": "metadata_checked",
-      "fulltext_status": "not_checked",
+      "fulltext_status": "partial",
       "figure_status": "not_checked",
       "open_source": null,
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
       "notes": "本地正式版首页与 Crossref 的题名、九位作者、DOI 和 ICRA 2025 会议年一致。本轮定向检索未核实同工作 arXiv 条目，arxiv_id 保持 null。",
-      "wiki_path": "wiki/papers/P-0006.md"
+      "wiki_path": "wiki/papers/P-0006.md",
+      "evidence_check": {
+        "stage": "G2-05",
+        "depth": "topic_targeted",
+        "catalog": "catalog/topics/T-0001-evidence.json",
+        "source_sha256": "dddfe1398297a77c09c734effd92d5ce5efd2aed9d8d8a99c171092224a79e58",
+        "targeted_pdf_pages": [
+          2,
+          3,
+          5
+        ],
+        "claim_ids": [
+          "CL-T0001-018",
+          "CL-T0001-019",
+          "CL-T0001-020"
+        ],
+        "scope": "仅核对证据矩阵所列命题、条件和原文位置；其余全文事实、图表和版本差异未完成核验",
+        "review_status": "pending_researcher"
+      }
     },
     {
       "paper_id": "P-0007",
@@ -431,17 +543,35 @@
         "manipulation"
       ],
       "tag_basis": "题名及 PDF 首页；标签用于检索，方法细节待全文核对",
-      "reading_status": "not_read",
+      "reading_status": "targeted_read",
       "review_quality": "not_assessed",
       "bibliography_status": "metadata_checked",
-      "fulltext_status": "not_checked",
+      "fulltext_status": "partial",
       "figure_status": "not_checked",
       "open_source": null,
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
       "notes": "补全 IROS 2024 正式 DOI；Crossref 的题名与四位作者匹配 arXiv v1 和本地首页，作者 IROS 2024 页面直接链接同一 arXiv ID。正式版仅取得元数据，本地 PDF 仍为 2024-03-23 的 v1；版本内容差异待核查。",
-      "wiki_path": "wiki/papers/P-0007.md"
+      "wiki_path": "wiki/papers/P-0007.md",
+      "evidence_check": {
+        "stage": "G2-05",
+        "depth": "topic_targeted",
+        "catalog": "catalog/topics/T-0001-evidence.json",
+        "source_sha256": "741717d0eca49608b5efaa08ec60a4ba4ea696ec652fc4b20e98142c914ef694",
+        "targeted_pdf_pages": [
+          2,
+          3,
+          4
+        ],
+        "claim_ids": [
+          "CL-T0001-021",
+          "CL-T0001-022",
+          "CL-T0001-023"
+        ],
+        "scope": "仅核对证据矩阵所列命题、条件和原文位置；其余全文事实、图表和版本差异未完成核验",
+        "review_status": "pending_researcher"
+      }
     },
     {
       "paper_id": "P-0008",
@@ -483,17 +613,38 @@
         "mode_transition"
       ],
       "tag_basis": "题名及 PDF 首页；标签用于检索，方法细节待全文核对",
-      "reading_status": "not_read",
+      "reading_status": "targeted_read",
       "review_quality": "not_assessed",
       "bibliography_status": "metadata_checked",
-      "fulltext_status": "not_checked",
+      "fulltext_status": "partial",
       "figure_status": "not_checked",
       "open_source": null,
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
       "notes": "本地正式版首页与 Crossref 的题名、五位作者、DOI 和 2023-06-27 在线日期一致。本轮未核实同工作 arXiv 条目；M4 同平台的其他导航/学位研究不因平台相同而合并。",
-      "wiki_path": "wiki/papers/P-0008.md"
+      "wiki_path": "wiki/papers/P-0008.md",
+      "evidence_check": {
+        "stage": "G2-05",
+        "depth": "topic_targeted",
+        "catalog": "catalog/topics/T-0001-evidence.json",
+        "source_sha256": "419f25c1dc59609f10a2a272cda737d0e3eedb929c7e53128bf6fb065f05d384",
+        "targeted_pdf_pages": [
+          2,
+          3,
+          4,
+          6,
+          7,
+          9
+        ],
+        "claim_ids": [
+          "CL-T0001-024",
+          "CL-T0001-025",
+          "CL-T0001-026"
+        ],
+        "scope": "仅核对证据矩阵所列命题、条件和原文位置；其余全文事实、图表和版本差异未完成核验",
+        "review_status": "pending_researcher"
+      }
     },
     {
       "paper_id": "P-0009",
@@ -543,17 +694,36 @@
         "mode_transition"
       ],
       "tag_basis": "题名及 PDF 首页；标签用于检索，方法细节待全文核对",
-      "reading_status": "not_read",
+      "reading_status": "targeted_read",
       "review_quality": "not_assessed",
       "bibliography_status": "metadata_checked",
-      "fulltext_status": "not_checked",
+      "fulltext_status": "partial",
       "figure_status": "not_checked",
       "open_source": null,
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
       "notes": "本地正式版与 Crossref、arXiv:2503.00609v1 的题名（大小写差异）及五位作者一致，登记同一工作。正式在线日期 2025-04-19；版本内容差异待核查。",
-      "wiki_path": "wiki/papers/P-0009.md"
+      "wiki_path": "wiki/papers/P-0009.md",
+      "evidence_check": {
+        "stage": "G2-05",
+        "depth": "topic_targeted",
+        "catalog": "catalog/topics/T-0001-evidence.json",
+        "source_sha256": "f8aada3f3815cca8bab0e8b200eab16a844b5ef67ce303b15f5ccfcdaeeded2b",
+        "targeted_pdf_pages": [
+          2,
+          6,
+          7
+        ],
+        "claim_ids": [
+          "CL-T0001-027",
+          "CL-T0001-028",
+          "CL-T0001-029",
+          "CL-T0001-040"
+        ],
+        "scope": "仅核对证据矩阵所列命题、条件和原文位置；其余全文事实、图表和版本差异未完成核验",
+        "review_status": "pending_researcher"
+      }
     },
     {
       "paper_id": "P-0010",
@@ -606,17 +776,35 @@
         "actuation_coordination"
       ],
       "tag_basis": "题名及 PDF 首页；标签用于检索，方法细节待全文核对",
-      "reading_status": "not_read",
+      "reading_status": "targeted_read",
       "review_quality": "not_assessed",
       "bibliography_status": "metadata_checked",
-      "fulltext_status": "not_checked",
+      "fulltext_status": "partial",
       "figure_status": "not_checked",
       "open_source": null,
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
       "notes": "本地正式版与 Crossref、arXiv:2505.13836v1 的题名（大小写差异）及八位作者一致。首页在线发表 2025-10-17、卷期 2025 年 12 月；不把卷期月份当成在线日期。版本内容差异待核查。",
-      "wiki_path": "wiki/papers/P-0010.md"
+      "wiki_path": "wiki/papers/P-0010.md",
+      "evidence_check": {
+        "stage": "G2-05",
+        "depth": "topic_targeted",
+        "catalog": "catalog/topics/T-0001-evidence.json",
+        "source_sha256": "102ec3d1a171aefda54cb6da8ccdb65797aef93b0cdb35d9061e3e696afb823b",
+        "targeted_pdf_pages": [
+          2,
+          3,
+          6
+        ],
+        "claim_ids": [
+          "CL-T0001-030",
+          "CL-T0001-031",
+          "CL-T0001-032"
+        ],
+        "scope": "仅核对证据矩阵所列命题、条件和原文位置；其余全文事实、图表和版本差异未完成核验",
+        "review_status": "pending_researcher"
+      }
     },
     {
       "paper_id": "P-0011",
@@ -669,17 +857,37 @@
         "motion_planning"
       ],
       "tag_basis": "题名及 PDF 首页；标签用于检索，方法细节待全文核对",
-      "reading_status": "not_read",
+      "reading_status": "targeted_read",
       "review_quality": "not_assessed",
       "bibliography_status": "metadata_checked",
-      "fulltext_status": "not_checked",
+      "fulltext_status": "partial",
       "figure_status": "not_checked",
       "open_source": null,
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
       "notes": "补全 ICRA 2024 正式 DOI；Crossref 的题名与九位作者匹配 arXiv v1 及本地首页，arXiv 明注 Accepted to ICRA 2024。正式版仅取得元数据，本地 PDF 仍为 2024-03-18 的 v1；不与同作者的 OMEGA 后续工作合并。版本内容差异待核查。",
-      "wiki_path": "wiki/papers/P-0011.md"
+      "wiki_path": "wiki/papers/P-0011.md",
+      "evidence_check": {
+        "stage": "G2-05",
+        "depth": "topic_targeted",
+        "catalog": "catalog/topics/T-0001-evidence.json",
+        "source_sha256": "5caf78fc679f6d1a0b109902b95578b92a11bcff502d2f549d80e26fc989110a",
+        "targeted_pdf_pages": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "claim_ids": [
+          "CL-T0001-033",
+          "CL-T0001-034",
+          "CL-T0001-035"
+        ],
+        "scope": "仅核对证据矩阵所列命题、条件和原文位置；其余全文事实、图表和版本差异未完成核验",
+        "review_status": "pending_researcher"
+      }
     },
     {
       "paper_id": "P-0012",
@@ -728,20 +936,40 @@
         "mode_transition"
       ],
       "tag_basis": "题名及 PDF 首页；标签用于检索，方法细节待全文核对",
-      "reading_status": "not_read",
+      "reading_status": "targeted_read",
       "review_quality": "not_assessed",
       "bibliography_status": "metadata_checked",
-      "fulltext_status": "not_checked",
+      "fulltext_status": "partial",
       "figure_status": "not_checked",
       "open_source": null,
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
       "notes": "arXiv:2312.08718v1（2023-12-14）题名为 Motion Planning and Control of Hybrid Flying-Crawling Quadrotors；v2（2024-05-14）改为当前题名，四位作者相同。由同一 arXiv 版本历史确认同一工作，year 保留本地 v2 年 2024。本轮未核实正式版。",
-      "wiki_path": "wiki/papers/P-0012.md"
+      "wiki_path": "wiki/papers/P-0012.md",
+      "evidence_check": {
+        "stage": "G2-05",
+        "depth": "topic_targeted",
+        "catalog": "catalog/topics/T-0001-evidence.json",
+        "source_sha256": "6ae34c596d51c64af04f0d979804ff6d2151ce0b044d47930a8659733ce97d6a",
+        "targeted_pdf_pages": [
+          2,
+          4,
+          5
+        ],
+        "claim_ids": [
+          "CL-T0001-036",
+          "CL-T0001-037",
+          "CL-T0001-038",
+          "CL-T0001-039"
+        ],
+        "scope": "仅核对证据矩阵所列命题、条件和原文位置；其余全文事实、图表和版本差异未完成核验",
+        "review_status": "pending_researcher"
+      }
     }
   ],
   "identity_audit": "catalog/g2-identity-audit.json",
   "page_catalog": "catalog/pages.json",
-  "figure_catalog": "catalog/figure-sources.json"
+  "figure_catalog": "catalog/figure-sources.json",
+  "evidence_catalog": "catalog/topics/T-0001-evidence.json"
 }

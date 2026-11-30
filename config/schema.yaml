@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.2",
+  "schema_version": "1.3",
   "format": "YAML 1.2 / JSON subset",
   "catalog": "catalog/papers.json",
   "record": "papers[]",
@@ -91,6 +91,7 @@
       "required": true,
       "enum": [
         "not_read",
+        "targeted_read",
         "review_archived",
         "read"
       ]
@@ -162,6 +163,11 @@
       "type": "string",
       "required": true,
       "description": "稳定论文主页面；review_path 继续指向已有阅读正文，不重复维护正文"
+    },
+    "evidence_check": {
+      "type": "object",
+      "required": false,
+      "description": "G2-05 定向核查的证据登记路径、来源 SHA256、PDF 页码、观点 ID 和审定状态；不表示全文读完"
     }
   },
   "source_fields": {
