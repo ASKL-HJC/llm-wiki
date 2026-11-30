@@ -1,0 +1,430 @@
+{
+  "paragraphs": [
+    {
+      "paragraph": 1,
+      "text": "陆空两栖机器人连续动力分配方法、现有研究与对比实验设计深度研究报告"
+    },
+    {
+      "paragraph": 2,
+      "text": "1. 核心结论"
+    },
+    {
+      "paragraph": 3,
+      "text": "针对同时配备旋翼推进与主动地面驱动机构的陆空两栖机器人，无需离散模式切换而直接连续协调双源动力的控制方案在现有研究中已经存在，且优化控制路线与强化学习（RL）路线在 2023—2026 年间呈并行演进态势1。在非学习型方向，基于二次规划（QP）的协同分配、统一非线性模型预测控制（NMPC）以及动态推力调度级联框架均已实现跨越触地与离地阶段的连续执行器协调2；在学习型方向，2026 年公开于 arXiv 并亮相于 IROS 2026 研讨会的工作（针对主动轮双旋翼平台 DoubleBee）已率先利用单一连续能量感知 RL 策略，在无离散模态划分下直接联合生成旋翼推力、倾转舵机角与主动轮速参考，在 8 cm 跨隙攀爬实机实验中取得了比规则解耦控制器低 38% 的平均功率1。因此，如果本研究仅将创新主张定义为“用 RL 取代离散模式切换来实现连续陆空协调”，在 IEEE T-RO 或 RA-L 审稿中将面临极高的创新性被削弱风险。"
+    },
+    {
+      "paragraph": 4,
+      "text": "尽管如此，本研究采用的“统一上层控制器 + RL 动态生成动力分配系数/权重”模块化架构，在工程安全性与系统可部署性上仍具备清晰的差异化创新空间。相比端到端 RL 直接接管底层电机指令（如上述 DoubleBee 2026 研究1）或依赖独立双策略滞回切换（如被动轮 TABV 时序切换研究8），将经过验证的飞控级联/几何闭环与混控安全护栏保留在主回路中9，仅让 RL 在受限的冗余动力分配流形上在线自适应调权，既保留了空中飞行与地面巡航的先验稳定性，又与 PX4 飞控生态天然兼容9。不过，这一设计也必然引发审稿人的核心质疑：当上层控制框架已经统一时，为何不能用一段状态相关光滑规则或一个在线加权 QP 分配器求解权重，而必须引入黑箱 RL？"
+    },
+    {
+      "paragraph": 5,
+      "text": "综合科研价值、工程成本与实验说服力，本研究最稳妥的推进决策是建立两级非学习型连续对比基线：一是在同等权重接口下构建物理启发式状态相关非线性连续分配作为低成本基础连续基线，二是在同一虚拟控制指令接口下增配带软接触置信度的加权 QP 控制分配作为高标准优化防卫基线12。实验重心必须从平地常规巡航转移至非平坦台阶/缝隙攀爬、未知变摩擦斜坡及半接地过渡外力扰动等强耦合且接触模型易失配的工况1，并以“分段过渡跟踪误差—物理执行器控制总变差—实测电功率/运输成本（CoT）”三维帕累托前沿作为核心判据，方能为论文确立不可替代的系统与方法贡献4。"
+    },
+    {
+      "paragraph": 6,
+      "text": "2. 代表性文献对比分析"
+    },
+    {
+      "paragraph": 7,
+      "text": "2.1 控制架构谱系与切换层级解剖"
+    },
+    {
+      "paragraph": 8,
+      "text": "现有陆空两栖机器人的动力协调不能以“是否使用状态机”作非黑即白的二分，而应当按照模式切换发生的具体系统层级进行精准解构。在可核验文献中，模式切换分别发生在四个独立或嵌套的层级：第一是任务决策与路径规划层，由双层规划器在地图中划分地面与空中航点，而底层控制律仍可统一运行5；第二是动力学模型与约束层，由单一优化控制器输出连续指令，但内部依据高度或位置指示函数开关地面非完整约束2；第三是控制律与策略选择层，通过有限状态机或概率门控器切换空中与地面控制器或双 RL 策略8；第四是执行器与控制分配层，在同一个上层指令下通过连续权重、优先级映射或在线优化改变旋翼与轮系的出力比例3。"
+    },
+    {
+      "paragraph": 9,
+      "text": "这一分层视角能够避免常见的归因误区。例如，某些采用状态机或概率选择器的系统（如共享 200 Hz 总推力-角速率 CTBR 接口的双 RL 策略框架8，或采用统一级联外环的双层规划导航框架5），虽然在决策或策略层存在离散切换或滞回判定，但其底层执行器指令或地面推力调节律仍具备连续调节能力；相反，采用统一 NMPC 的系统虽无外部状态机切换控制律，但在模型约束层仍可能隐含离散接触指示函数 2。"
+    },
+    {
+      "paragraph": 10,
+      "text": "针对具体运动状态的执行机构协同机制，现有研究在四大典型工况下呈现出显著差异。在纯接地平驶状态下，主动轮平台倾向于由轮组承担推进并用旋翼优先维持机身姿态（如 DoubleBee 解耦模式与 AirCrab 姿态优先分配17），或令旋翼进入低怠速/零推力以实现高达 92.8% 乃至 7 倍的节能效果2；被动轮平台则需限制旋翼推力上限以防止升力过大削弱轮地正压力与侧向摩擦，同时利用偏航/水平误差连续调节最小维持推力5。在半接地越障（如台阶/缝隙攀爬）状态下，预设静态规则或解耦控制器容易因轮组碰壁卡滞、牵引力骤失而失败——DoubleBee 实机对比显示，规则解耦模式在未能获取有效抓地力时平均爬梯速度跌至 0.06 m/s 并失败，而单策略连续 RL 会自发在接近阶段加速积蓄动能，并在轮地接触变化时同步提升旋翼推力与调节倾转角协力越障1。在离地与触地瞬态，纯状态机切换若缺少状态对齐易激起俯仰与高度扰动，而统一 MPC、无扰切换控制或滞回 CTBR 接口则通过连续倾转与推力向量平滑过渡4。在爬坡工况下，地面重力分力与坡面滑动耦合导致基于平地假设的 PID 控制器精度退化，现有研究分别通过数据驱动神经网络姿态补偿或推力矢量与姿态 QP 联合优化加以克服6。"
+    },
+    {
+      "paragraph": 11,
+      "text": "同时必须明确，非 RL 的连续非线性动力分配方法在相关领域已有多条成熟技术路线：其一为基于二次规划（QP）的多模态控制分配，已在两轮腿式陆空机器人协同控制与 Morphobot 延伸平台窄路/斜坡推力矢量控制中直接应用3；其二为结合控制分配矩阵与舵机一阶动力学的统一 NMPC2；其三为增益调度与切换多胞形 LPV 控制（如应对近地效应的 NTSMC-sLPV 调度与防扰切换 LPV）23；其四为非线性控制分配的解析近似、序列二次规划（SQP）以及基于经验幂律或微分平坦性的连续推力映射5。"
+    },
+    {
+      "paragraph": 12,
+      "text": "2.2 代表性文献系统对比表"
+    },
+    {
+      "paragraph": 13,
+      "text": "下表按与本研究的相关度汇总了代表性文献的核心特征（注：凡所检公开文献正文或索引片段中未展示完整作者名单、具体 DOI 后缀、实机验证细节或代码仓库链接者，均如实标注“所检文本未披露”，不作外推也不将其等同于现实中不存在）。"
+    },
+    {
+      "paragraph": 15,
+      "text": "3. 非学习型连续分配基线比较与接口对齐"
+    },
+    {
+      "paragraph": 16,
+      "text": "3.1 权重型 RL 接口下的严格公平对齐方法"
+    },
+    {
+      "paragraph": 17,
+      "text": "若本研究的 RL 策略并不直接输出底层电机转速或舵角，而是挂接在统一上层控制器之后输出一组连续动力分配系数/权重 （例如空-地纵向推进分担比 、垂直升力卸载比 、俯仰力矩分担比  等），那么要使非学习型分配器成为完全公平的实验基线，必须遵循“同上层指令、同底层跟踪、同物理限幅”三同准则：所有方法共用增益完全一致的上层位置/姿态控制器（输出相同结构的期望广义力/加速度指令 ）、同一套底层飞控与轮驱闭环（如 PX4 角速率与电机混控模块及轮毂电机 PI 转速闭环1），以及完全一致的硬件执行器变化率限制（Slew Rate Limit）与优先饱和保护（如 PX4 中的垂直推力优先饱和及序列退饱和逻辑9）。"
+    },
+    {
+      "paragraph": 18,
+      "text": "在代码接口对齐上，非学习型连续分配器有两条完全对称的接入路径。第一条为同构权重输出接口：固定比例分配、状态相关连续权重分配、增益调度以及基于规则的非线性分配均接收与 RL 策略相同的状态观测量  与虚拟需求 ，通过确定性光滑函数  直接产生同维度的分配权重向量，随后经由与 RL 完全相同的底层混控函数  映射至旋翼、倾转舵机与主动轮执行器。第二条为优化等效接口：针对加权 QP 或在线自适应分配等优化类方法，由于控制分配理论直接求解物理执行器空间的最优矢量  使其在约束内最接近 12，因此该类基线依然接收完全一致的上层  并直连底层执行器跟踪环与统一 Slew Rate 限幅，同时可按有效虚拟力贡献比  反算等效分配权重以开展与 RL 策略的行为对比分析。"
+    },
+    {
+      "paragraph": 19,
+      "text": "3.2 六类候选基线的机理剖析与工程评估"
+    },
+    {
+      "paragraph": 20,
+      "text": "在统一的虚拟广义力指令  与执行器物理映射架构下，下文逐一剖析六类非学习型候选基线（其中具体融合与阈值函数均为面向本研究同构接口构造的基线实现方案，与文献原公式已做明确区分）："
+    },
+    {
+      "paragraph": 21,
+      "text": "1. 固定比例分配（Fixed Allocation）。该方法在全任务周期维持静态常值权重 ，或在常值控制效率矩阵  与对角加权阵  下执行静态加权伪逆 。它不依赖任何实时状态观测，仅需标称质量与几何力臂参数，对地面接触与摩擦模型毫无依赖。尽管其支持双源同步输出且在  光滑时严格保证指令连续，但在接触状态改变时存在本质缺陷：纯地面阶段被迫维持高能耗旋翼空转消耗，纯空中阶段则向悬空车轮分配无效扭矩并丢失足额升力。该方法实现成本极低、几乎无调参负担、可零改动替换 RL 模块，但作为学术基线显著偏弱，仅宜作为“无状态适应性”的下界对照。"
+    },
+    {
+      "paragraph": 22,
+      "text": "2. 状态相关连续权重分配（State-Dependent Blending）。该方法依据直接可测的离地高度余量  与上层垂向推力需求  构造光滑单调混合函数，实现地面到空中的平滑过渡。以标准双曲正切或 Sigmoid 构型为例，可定义空中权重因子："
+    },
+    {
+      "paragraph": 24,
+      "text": "其中地面权重取 ，并可针对平动轴与俯仰轴设置不同斜率与偏置阈值 。该方法仅需高度传感器（如 ToF 或 EKF 高度5）与虚拟力需求 ，无需精密接触模型或摩擦参数；在过渡带内天然支持两套动力同时输出，只要高度反馈经过低通平滑且  连续，指令即保持光滑连续。其核心局限是属于开环式高度驱动映射：一旦遇到台阶阻挡或路面打滑导致轮组失牵引但高度  未抬升，权重无法自动提升旋翼补偿推力。该方法编码简单、调参仅涉及数个物理阈值、机载开销极低，且与 RL 权重接口 100% 同构，是极高性价比的基础连续对照组。"
+    },
+    {
+      "paragraph": 25,
+      "text": "3. 平滑插值与增益调度（Smooth Blending / Gain Scheduling）。基于线性参数变化（LPV）切换多胞形思想23，选取低维物理调度向量 ，针对平地巡航、大倾角爬坡、起降过渡与自由悬停等  个典型工作点离线整定局部最优权重  与补偿阵 ，在线通过归一化隶属度函数  () 作光滑凸组合插值："
+    },
+    {
+      "paragraph": 27,
+      "text": "该方法需引入高度、俯仰角、速度估计与离线标定的工作点参数表，接触与气动特征（如近地效应）隐含于各标定工作点内部23。只要调度凸包隶属度光滑连续并叠加防扰速率限幅（Anti-bump filtering），指令连续性即可成立并支持跨区双源协同20。但在接触突变或未知材质切换时，超出预设多胞形工作点边界的动力学失配仍会导致稳态误差或振荡；同时随着调度变量增多，多工作点离线标定难度快速膨胀，需一定程度扩展前馈接口，因此在本研究的对比性价比略逊于规则非线性分配与 QP。"
+    },
+    {
+      "paragraph": 28,
+      "text": "4. 基于规则的非线性分配（Physics-Informed Rule-Based Nonlinear Allocation）。该方法结合陆空受力平衡与摩擦边界，以显式非线性解析规则将物理极限编码进分配权重。核心步骤包括：首先利用旋翼垂直分力与姿态估计轮地名义正压力 ，由名义摩擦系数  得到轮系纵向最大标称牵引力 ；其次借鉴地面姿态优先逻辑将高带宽俯仰稳定优先交由旋翼或协同承担19，地面主推进优先走高能效主动轮5；最后当期望水平推进  超出轮端牵引极限或进入起飞高度域时，利用光滑 Softplus 函数将残余需求无缝转嫁给旋翼通道："
+    },
+    {
+      "paragraph": 30,
+      "text": "该方法需质量 、重力 、名义摩擦  及高度、姿态与虚拟指令状态，显式依赖名义法向与摩擦估计，天然允许牵引接近饱和时旋翼同步协同介入；采用光滑软饱和函数即可严格保障输出连续。其突出局限在于面对真实地形摩擦突变或部分车轮悬空但机身尚未抬高时， 估算会失真。然而该方法开发与调参成本低、无需优化求解器、物理机理透明且与 RL 输出权重完全同构，是最理想的 Baseline 2（简单连续规则基准）。"
+    },
+    {
+      "paragraph": 31,
+      "text": "5. 约束优化与二次规划分配（QP-Based Control Allocation）。依据 Johansen 与 Fossen 的经典控制分配理论12，在线求解带执行器饱和、摩擦锥与增量平滑惩罚的严格凸二次规划："
+    },
+    {
+      "paragraph": 34,
+      "text": "其中令  直接编码地面驱动节能优先，松弛变量  确保超限时仍维持可行解与姿态通道优先级（对应 PX4 中的序列退饱和机制思想35）。需特别注意连续性成立条件：控制效率矩阵  中对应地面轮组的效率列与出力边界绝不能使用二值接触开关突变切换，而必须引入随高度/载荷平滑变化的连续接触置信度 ，且需保证强凸权重矩阵满足 12。该方法依赖完整状态、动力学参数与名义摩擦锥模型，天然协调双源同时出力；尽管其仍受限于瞬时准静态线性化与预设名义摩擦假设（难以自动涌现类似 RL 的越障前助跑储能行为1），但借助标准凸优化库在常见双栖低维执行器空间下可稳定在线运行。对于 T-RO/RA-L 审稿而言，它是科研防卫价值最高的强优化基线，能直面“优化分配是否已足以替代 RL”的质询3。"
+    },
+    {
+      "paragraph": 35,
+      "text": "6. 基于模型的自适应分配（Model-Based Adaptive Allocation）。该方法在加权伪逆或 QP 分配内嵌套在线参数辨识律（如递推最小二乘或扰动观测器），利用线/角加速度跟踪残差在线修正地面有效摩擦与滑转折减参数 。尽管在平稳渐变的摩擦变化下能够跟踪未知参数，但在陆空两栖切换瞬间，触地碰撞脉冲、轮胎瞬时离地与地面气动效应会在动力学残差中引发强烈非高斯跳变，极易导致自适应估计参数出现发散或高频颤振，通常需要复杂的死区冻结与持久激励判定，调参难度高且跨模态稳定性风险大，因而不建议作为本研究的优先基线。"
+    },
+    {
+      "paragraph": 37,
+      "text": "4. 性能评价指标体系"
+    },
+    {
+      "paragraph": 38,
+      "text": "为避免指标堆砌并精准验证本研究关于“统一框架平滑过渡”与“RL 跨模态耦合增益”的论点，建议确立6 项核心论文指标（全程与分段轨迹 RMSE、过渡窗口峰值偏差、物理执行器控制总变差 、过渡恢复时间与姿态冲击峰值、有效协同占空比与饱和率、真实任务能耗与运输成本 CoT），辅以模式决策延迟与计算耗时等诊断性分解指标。各指标严格规范如下："
+    },
+    {
+      "paragraph": 40,
+      "text": "上述指标体系中，有三项方法论细节直接决定了审稿说服力。第一，严禁将 RL 策略网络输出的平滑性直接等同于闭环控制性能更优。在 RL 训练中若对动作变化率施加强惩罚（如  与 37），极易诱导策略变成“过平滑低通滤波器”，以牺牲跟踪带宽和抗扰能力为代价换取光滑输出；同时，即便权重向量  曲线平滑，当触地冲击导致上层指令  含噪时，物理执行器端仍会出现高频振动、电机发热与附加能量损耗38。因此，本文必须统一测量物理执行器端的  与 ，并与跟踪 RMSE 及能耗  联合绘制多目标帕累托权衡图15：仅当 RL 在相同跟踪精度下拥有更低  或相同抖振水平下取得显著更低误差时，连续平滑性才构成正面科学依据。"
+    },
+    {
+      "paragraph": 41,
+      "text": "第二，必须从测试信号上严格区分“状态机计算延迟”、“模式决策延迟”与“控制器切换动态瞬态”，绝不预设状态机必然具备显著计算延迟。在现代机载或飞控处理器上，条件阈值状态机的单次逻辑判断计算耗时（）微乎其微，通常不构成控制瓶颈；实际造成物理滞后的是模式决策延迟（），即工程上为抑制距离或接触传感器噪声而在规则/选择器中引入的多帧连续确认或滞回滤波窗口（例如 arXiv:2609.26564v1 在 50 Hz 下要求连续 2 帧确认才触发切换，天然引入至少 40 ms 延迟8）。而控制器切换引起的动态瞬态则发生于模式切换完成的同一控制拍（），源于两套独立控制器内部积分器状态未对齐或参考系切换带来的期望力突跳 20。通过同步对齐记录传感器触地时刻、模式触发拍与虚拟控制量跳变幅度，实验能够清晰判定性能差距究竟源自“传感滞回迟滞”还是“跨模型瞬态冲击”。"
+    },
+    {
+      "paragraph": 42,
+      "text": "第三，多源协同与能耗评估必须受制于任务成功与速度一致性约束。参照 DoubleBee 实机对比经验，当规则解耦控制器因无法获取地面牵引力而卡滞在台阶前时，其平均前进速度降至 0.06 m/s，耗时大幅拉长或任务中断1；若此时机械对比瞬时功率甚至可能因轮机堵转或低油门产生误导。因此，任务能耗  与无量纲运输成本  必须在标注任务成功率、平均运动速度与总任务完成时间的同一视图内呈报，并且尽量对实机每次试验前校验一致的锂电起始电压区间，排除电池压降带来的推力效率系统性漂移。"
+    },
+    {
+      "paragraph": 43,
+      "text": "5. 最小但有说服力的对比与消融实验矩阵"
+    },
+    {
+      "paragraph": 44,
+      "text": "5.1 对比方法配置与基线公平性协议"
+    },
+    {
+      "paragraph": 45,
+      "text": "最小但足以支撑期刊审稿的对比阵容应覆盖四个层次：其一为 Baseline 1（SM-Dual，传统状态机切换双控制器），采用独立整定优化的空中位置-姿态控制器与地面轮驱/平衡控制器，借助基于高度及接触传感器的滞回状态机进行切换。为杜绝“人为削弱基线”的审稿指控，必须为 SM-Dual 配备规范的无扰切换初始化对齐（即切换瞬间根据当前姿态/推力反向初始化待接管控制器积分器，参照杂交四旋翼无扰切换控制及 PX4 抗饱和规范10）和合理的去抖滞回区间。其二为 Baseline 2（Unified + Physics-Rule，统一控制框架 + 第 3.2 节物理启发式非线性连续分配），作为与 RL 输出同维分配权重的低成本非学习型连续基准，专门用于剥离“统一架构自身红利”与“RL 学习策略增益”。其三为 Baseline 3（强烈推荐增配的防卫基线：Unified + Weighted QP），在同一上层虚拟力  之后接入带软接触置信度、执行器约束与  变化率正则的加权凸 QP 分配器（设 ），以回应审稿人对约束最优分配能力的必然考察3。其四为 Proposed（Unified + RL Allocation），即本研究提出的学习增强统一分配方案。"
+    },
+    {
+      "paragraph": 46,
+      "text": "为保障比较的绝对科学公平，仿真、PX4 SITL 与实机实验必须遵守四条刚性协议：第一，所有方案共用完全相同的上层外环增益、PX4 底层角速率/轮机跟踪环与硬件 Slew Rate 保护参数9；第二，所有方案运行在相同的机载推理/控制频率下（如借鉴同类实机系统采用 200 Hz 控制周期8）并跟踪完全一致的光滑参考轨迹（可采用统一规划器生成的几何/多项式参考5）；第三，实机实验对各控制器采用交叉轮换顺序测试并控制电池荷电/电压区间一致，避免电调热衰退或电压跌落偏置；第四，参照同类研究硬件验证标准 [12]，每个核心实机工况每套方法至少完成 5 次独立重复试验并报告均值、标准差与成功率。"
+    },
+    {
+      "paragraph": 47,
+      "text": "5.2 高区分度最小实验矩阵"
+    },
+    {
+      "paragraph": 48,
+      "text": "若实验仅包含平坦硬质地面巡航与高空自由悬停，由于地面接触稳定、摩擦力恒定且无需跨模态力矩补偿，简单规则分配（Baseline 2）与加权 QP（Baseline 3）预计可取得与 RL 相近乃至更可预测的精度与能效，导致无法展现学习机制的价值。因此，最小矩阵应刻意挑选能够诱发高频接触状态转移、物理摩擦模型失配与强俯仰-平动耦合的四类物理合理工况，如下表所示。"
+    },
+    {
+      "paragraph": 50,
+      "text": "5.3 控制工作量的三项核心消融实验"
+    },
+    {
+      "paragraph": 51,
+      "text": "无需大面积重复真机测试，可在已建立的 PX4 SITL 中通过控制变量完成以下三项关键消融（核心消融趋势建议在实机上抽样 1 组高区分度工况如 E2 进行锚定验证）："
+    },
+    {
+      "paragraph": 52,
+      "text": "连续权重空间 vs. 离散多档位权重消融：保持完全相同的上层闭环、状态观测集与 RL 奖励函数，仅将 RL 动作空间替换为有限离散档位（例如 {纯轮驱, 固定混合比, 纯旋翼} 三档输出）。在工况 E1 与 E2 上对比，以独立剥离“分配系数连续性”本身对消除执行器阶跃跳变  与抑制俯仰震荡的贡献。"
+    },
+    {
+      "paragraph": 53,
+      "text": "多目标帕累托权衡消融：固定网络结构与训练环境，训练三组不同奖励权重的 RL 策略——无能耗与平滑惩罚的“纯追踪策略”、高平滑惩罚的“强正则策略”与本文平衡配置，在工况 E1 与 E2 上绘制“跟踪误差  — 物理端  — 电耗 ”三维散点前沿15，实证本文策略并非依靠牺牲动态响应换取表面平滑。"
+    },
+    {
+      "paragraph": 54,
+      "text": "局部时序与接触残差观测消融：逐步移除 RL 观测向量中的速度/姿态历史窗或角速度跟踪偏差反馈，使其退化为与 Baseline 2 相同信息量的仅依赖当前高度与期望力输入映射。若该消融在 E2 与 E3 工况上退化至与物理规则相近的水平，则可直接证明 RL 性能增益来源于在线隐式感知轮-地动力学失配，而非拟合静态高度曲线。"
+    },
+    {
+      "paragraph": 55,
+      "text": "6. 审稿风险与改进建议"
+    },
+    {
+      "paragraph": 56,
+      "text": "站在 IEEE T-RO 与 RA-L 审稿人的严苛视角下，当前研究面临的首要风险是方法创新性表述陈旧导致直接拒稿。如果论文把核心贡献写为“提出一种用 RL 替代模式切换实现连续协调的新控制方法”，将会同时遭到两路文献的强力狙击：一方面，非学习控制领域在 Tilt-Ropter（2026 统一 NMPC2）、ATMO（2025 统一变形过渡 MPC4）、Zhang 等（2022 统一级联连续推力调配5）及多类 QP 分配研究3 上早已不依赖离散切换双控制器；另一方面，2026 年 arXiv:2603.26687v1 已在双主动轮硬件 DoubleBee 上直接验证了无模式切换的单一连续能量感知 RL 协调并取得显著节能效果1，而 arXiv:2609.26564v1 也已演示了共享 CTBR 接口下的跨地形 RL 策略8。"
+    },
+    {
+      "paragraph": 57,
+      "text": "为化解上述风险并在不提出全新 RL 算法或纯控制理论定理的前提下建立扎实的方法与系统贡献，论文必须主动重构主线叙事——从“无切换连续 RL 控制”升级为“兼容现有飞控级联架构的模块化学习增强动力分配，及其在强接触不确定性下的自适应协同机制”。具体可依托三根彼此咬合的支柱建立防卫：其一，安全先验与模块化可移植性，明确对比端到端 RL 直接出电机指令所伴随的 Sim-to-Real 高风险与无安全边界隐患，论证将学习限定于上层虚拟控制与底层 PX4 混控之间的归一化权重分配流形，如何在保留外环稳定先验、底层退饱和与速率保护的同时注入自适应非线性分配能力9；其二，控制分配有界扰动视角，虽不推导新的李雅普诺夫定理，仍可严谨援引非线性控制分配理论框架，将学习型分配器产生的分配残差表述为闭环名义动力学上的有界输入扰动 12，并通过限制权重输出空间在可行域内满足基本推力/姿态可达性，在系统层面论证不会破坏上层名义闭环的稳定裕度；其三，复杂非平坦强耦合下的物理可解释增益，聚焦揭示在“无在线地形传感与摩擦辨识”约束下，RL 如何克服静态物理规则和名义 QP 的接触假设失配。"
+    },
+    {
+      "paragraph": 58,
+      "text": "同时，研究者必须做好另一项客观预案：如果在严格公平对比后，RL 分配在常规平地或缓坡上相较精心设计的规则或加权 QP 并无统计学显著优势，应当如何调整论文贡献定位？ 此时最致命的做法是故意调差基线增益以“制造”虚假差距；最受 T-RO/RA-L 欢迎的学术处理方式，是把论文升华成一份极具工程指导价值的“跨模态动力分配方法适用边界与帕累托权衡系统研究（Regime-Aware Trade-Off Characterization）”——客观指出在平稳、摩擦可知的低耦合工况中，简单物理启发式规则与轻量级加权 QP 已能实现近最优的能效与精度；而学习型权重分配的不可替代收益高度集中于接触边界模糊、摩擦跳变及半接地动力学强耦合区间（如 E2/E3 工况）。这种坦诚界定方法有效边界的实证结论，本身即具有极高的工程借鉴价值与审稿可信度。"
+    },
+    {
+      "paragraph": 59,
+      "text": "综合评估论文发表的门槛要求：在真机平台上完成含过渡工况（E1）与至少一项强接触耦合工况（E2 或 E3）的多重复试验、与经过无扰对齐的状态机（SM-Dual）及至少一个非学习型连续基线（Rule 或 QP）的同构量化对比、基于物理执行器端的平滑度-精度-实测电耗帕累托分析、以及证明连续性与时序残差机制有效的至少两项消融，属于发表所必需的核心证据；而室外自然阵风抗扰测试、多类全新未知地面材质的零样本跨地形泛化测试，以及有界分配误差分析的定量边界检验，则属于提升文章评审档次、冲刺高水平期刊评价的锦上添花加分项。"
+    },
+    {
+      "paragraph": 60,
+      "text": "7. 最终建议"
+    },
+    {
+      "paragraph": 61,
+      "text": "综合科研防卫价值、当前从 PX4 SITL 迈向真机实验的工程实现成本、以及实验结论在 IEEE T-RO / RA-L 审稿中的说服力，本研究最值得采纳的非学习型连续分配决策是：以“物理启发式状态相关非线性连续分配（Baseline 2）”为必建同构基础基线，并以“带软接触置信度的轻量级加权 QP 控制分配（Baseline 3）”为强烈建议增配的高标准优化防卫基线；暂不投入精力开发增益调度（LPV）或基于在线参数辨识的自适应分配器。"
+    },
+    {
+      "paragraph": 62,
+      "text": "从实现成本来看，物理启发式连续规则（高度光滑权重 + 法向载荷-摩擦锥残差转嫁）可直接复刻当前 RL 分配模块的输入/输出接口，无需任何外部优化库，工程代码精简、调参直觉明确，能够以极低成本快速上线验证统一框架基线；而加权 QP 控制分配虽需集成标准凸二次规划求解器、构造带连续接触权重的效率矩阵  并整定代价比矩阵  与 ，额外开发复杂度适中且远低于稳定性风险极高的在线自适应辨识律。从科研价值与实验说服力来看，单一启发式规则虽然能干净剥离出“统一上层框架”自身的贡献，却难以阻挡审稿人关于“为什么不用经典最优控制分配（QP）来替代学习策略”的深度质疑；补齐加权 QP 基线后，论文便同时封堵了“状态机对比”、“简单连续规则对比”与“传统最优控制分配对比”三条主要攻击路径，无论实测结果显示 RL 在耦合越障与变摩擦斜坡上超越 QP，还是清晰刻画出两者各自的帕累托优势边界，研究结论都将牢不可破3。"
+    },
+    {
+      "paragraph": 63,
+      "text": "建议按以下三阶段可执行步骤推进落地："
+    },
+    {
+      "paragraph": 64,
+      "text": "第一阶段（接口标准化与基础基线闭环）：将现有仿真与 PX4 SITL 代码重构为严格解耦的“统一上层指令  模块化分配节点  统一底层执行环与一致硬件 Slew Rate 限幅”架构9；同步完成带无扰切换对齐的 SM-Dual（Baseline 1）与严格同构权重的物理启发式连续规则（Baseline 2）的联调，建立基线参考日志。"
+    },
+    {
+      "paragraph": 65,
+      "text": "第二阶段（加权 QP 基线接入与 SITL 压力筛选）：接入基于连续接触置信度的加权 QP 分配器（Baseline 3，设 ），在 SITL 中集中跑通 E1–E4 四类高耦合工况与 A1–A3 三项消融；利用真实采集的 、分段 RMSE 与能耗数据先期定位 RL 的真实优势工况与潜在薄弱区，若平地无优势，果断将实验重心与奖励塑形聚焦于非平坦跨隙攀爬（E2）与变摩擦斜坡（E3）。"
+    },
+    {
+      "paragraph": 66,
+      "text": "第三阶段（实机硬件数据闭环）：在真实陆空机器人硬件平台上集成电流/电压实时采样模块与高精度位姿记录管线，保持与 SITL 一致的控制周期及电池初始电压区间规范1，完成 E1（连续过渡）、E2（台阶/跨隙越障）与 E3（斜坡/变摩擦过渡）三组核心工况下各方法至少 5 次独立重复的实机对标试验1，最终汇总生成覆盖分段跟踪误差、物理执行器控制总变差与无量纲运输成本 CoT 的完整实证体系。"
+    },
+    {
+      "paragraph": 67,
+      "text": "引用的著作"
+    },
+    {
+      "paragraph": 68,
+      "text": "Learning Energy-Efficient Air–Ground Actuation for Hybrid Robots, https://arxiv.org/html/2603.26687v1"
+    },
+    {
+      "paragraph": 69,
+      "text": "Tilt-Ropter: A Novel Hybrid Aerial and Terrestrial Vehicle with ... - arXiv, https://arxiv.org/html/2602.01700v1"
+    },
+    {
+      "paragraph": 70,
+      "text": "TMLS Model-Based Control of the Multimode Terrestrial-Aerial, https://www.semanticscholar.org/paper/a3174b58a75f84cc6c69d8951d838b8e7d4c0b02"
+    },
+    {
+      "paragraph": 71,
+      "text": "Leveraging Aerial Transformation for Enhanced Air-Ground Robotic, https://search.proquest.com/openview/0dff3cc7f4746afec190fb1fb7866b5c/1.pdf?pq-origsite=gscholar&cbl=18750&diss=y"
+    },
+    {
+      "paragraph": 72,
+      "text": "Autonomous and Adaptive Navigation for Terrestrial-Aerial Bimodal, https://arxiv.org/html/2109.04706v2"
+    },
+    {
+      "paragraph": 73,
+      "text": "Publications - Silicon Synapse Lab - Northeastern University, https://siliconsynapse.sites.northeastern.edu/publications-2/"
+    },
+    {
+      "paragraph": 74,
+      "text": "Posters | Sim2Real and Classical Control Workshop, https://sim2realgap.github.io/sim2real-and-control-workshop-iros2026/posters.html"
+    },
+    {
+      "paragraph": 75,
+      "text": "Learning Air-Ground Motion Control with Temporal Mode Switching, https://arxiv.org/html/2609.26564v1"
+    },
+    {
+      "paragraph": 76,
+      "text": "Actuator Configuration and Testing | PX4 Guide (main), https://docs.px4.io/main/en/config/actuators"
+    },
+    {
+      "paragraph": 77,
+      "text": "Controller Diagrams | PX4 Guide (main), https://docs.px4.io/main/en/flight_stack/controller_diagrams"
+    },
+    {
+      "paragraph": 78,
+      "text": "PX4-Autopilot v1.14 Release Notes | PX4 Guide (main), https://docs.px4.io/main/en/releases/1.14"
+    },
+    {
+      "paragraph": 79,
+      "text": "Nonlinear Control Allocation: A Learning Based Approach - arXiv, https://arxiv.org/html/2201.06180v2"
+    },
+    {
+      "paragraph": 80,
+      "text": "Control allocation—A survey | Request PDF - ResearchGate, https://www.researchgate.net/publication/256660941_Control_allocation-A_survey"
+    },
+    {
+      "paragraph": 81,
+      "text": "A data-driven control method for ground locomotion on sloped, https://dr.ntu.edu.sg/entities/publication/7b446233-2710-473e-89a2-1cf6fe10db3a"
+    },
+    {
+      "paragraph": 82,
+      "text": "Preference-conditioned Multi-Objective Reinforcement Learning for, https://arxiv.org/html/2610.01260v1"
+    },
+    {
+      "paragraph": 83,
+      "text": "A Reinforcement Learning Method for Adaptive UAV Formation, https://www.mdpi.com/2504-446x/9/12/845"
+    },
+    {
+      "paragraph": 84,
+      "text": "DoubleBee: A Hybrid Aerial-Ground Robot with Two Active Wheels, https://www.researchgate.net/publication/369794283_DoubleBee_A_Hybrid_Aerial-Ground_Robot_with_Two_Active_Wheels"
+    },
+    {
+      "paragraph": 85,
+      "text": "Motion Planning and Control of Hybrid Flying-Crawling Quadrotors, https://arxiv.org/html/2312.08718v1"
+    },
+    {
+      "paragraph": 86,
+      "text": "Build and control a novel aerial robot with an active ... - DR-NTU, https://dr.ntu.edu.sg/entities/publication/767c7e44-83fb-4c3d-b648-1d7a3749f223"
+    },
+    {
+      "paragraph": 87,
+      "text": "空地跨域共轴双旋翼无人机鲁棒平滑控制方法 - SciEngine, https://files.sciengine.com/pdfs/1674-7259/11D0B7793F014D87A93A7B2514AD7E42.pdf"
+    },
+    {
+      "paragraph": 88,
+      "text": "A data-driven control method for ground locomotion on sloped, https://www.sciopen.com/article/10.1016/j.jai.2024.08.001"
+    },
+    {
+      "paragraph": 89,
+      "text": "Alireza Ramezani | Mechanical Science & Engineering - MechSE, https://mechse.illinois.edu/people/profile/aramez"
+    },
+    {
+      "paragraph": 90,
+      "text": "Gain-Scheduling Tracking Control for Quadrotors Under Ground, https://www.researchgate.net/publication/384097086_Gains-Scheduling_Tracking_Control_for_Quadrotors_Under_Ground_Effects_Via_NTSMC-sLPV"
+    },
+    {
+      "paragraph": 91,
+      "text": "Skywalker: A Compact and Agile Air-Ground Omnidirectional Vehicle, https://www.researchgate.net/publication/369247488_Skywalker_A_Compact_and_Agile_Air-Ground_Omnidirectional_Vehicle"
+    },
+    {
+      "paragraph": 92,
+      "text": "Sebastian A. Scherer - DBLP, https://dblp.org/pid/48/3505"
+    },
+    {
+      "paragraph": 93,
+      "text": "Our DoubleBee robot prototype. | Download Scientific Diagram, https://www.researchgate.net/figure/Our-DoubleBee-robot-prototype_fig1_369794283"
+    },
+    {
+      "paragraph": 94,
+      "text": "Muqing Cao's Home Page - Cao Muqing, https://caomuqing.github.io/"
+    },
+    {
+      "paragraph": 95,
+      "text": "AirCrab: A Hybrid Aerial-Ground Manipulator with An Active Wheel, https://arxiv.org/abs/2403.15805"
+    },
+    {
+      "paragraph": 96,
+      "text": "AirCrab: A Hybrid Aerial-Ground Manipulator with An Active Wheel, https://hub.baai.ac.cn/paper/08225110-c403-436b-a968-6c2e1e3783dd"
+    },
+    {
+      "paragraph": 97,
+      "text": "Learning Air-Ground Motion Control with Temporal Mode Switching, https://www.researchgate.net/publication/414634738_Learning_Air-Ground_Motion_Control_with_Temporal_Mode_Switching_and_Cross-Terrain_Tracking"
+    },
+    {
+      "paragraph": 98,
+      "text": "Multi-mode Transformable Land-air Amphibious Robot - 机器人, https://robot.sia.cn/en/article/cstr/32165.14.robot.240334"
+    },
+    {
+      "paragraph": 99,
+      "text": "Multimodal Cross-Domain Motion of Terrestrial- Aerial Amphibious, https://www.semanticscholar.org/paper/Multimodal-Cross-Domain-Motion-of-Terrestrial-and-Wang-Wu/b3d5d9384b9a178d55f593635eda81c6edf9042f"
+    },
+    {
+      "paragraph": 100,
+      "text": "Control and Control Allocation for Bimodal, Rotary Wing, Rolling, https://asmedigitalcollection.asme.org/mechanismsrobotics/article/13/5/050904/1108204/Control-and-Control-Allocation-for-Bimodal-Rotary"
+    },
+    {
+      "paragraph": 101,
+      "text": "Self-Spin Enabled Docking and Detaching of a UAV-UGV System for, https://www.researchgate.net/publication/369098937_Self-Spin_Enabled_Docking_and_Detaching_of_a_UAV-UGV_System_for_Aerial-Terrestrial_Amphibious_and_Independent_Locomotion"
+    },
+    {
+      "paragraph": 102,
+      "text": "Parameter Reference | PX4 User Guide (v1.12), https://docs.px4.io/v1.12/en/advanced_config/parameter_reference"
+    },
+    {
+      "paragraph": 103,
+      "text": "ControlAllocatorStatus (UORB message) | PX4 Guide (main), https://docs.px4.io/main/en/msg_docs/ControlAllocatorStatus"
+    },
+    {
+      "paragraph": 104,
+      "text": "Integrating Trajectory Optimization and Reinforcement Learning for, https://arxiv.org/html/2509.12776v1"
+    },
+    {
+      "paragraph": 105,
+      "text": "Chattering Reduction of Sliding Mode Control for Quadrotor UAVs, https://www.researchgate.net/publication/371879128_Chattering_Reduction_of_Sliding_Mode_Control_for_Quadrotor_UAVs_Based_on_Reinforcement_Learning"
+    }
+  ],
+  "tables": [
+    [
+      "文献与平台 | 作者、年份、载体与链接 | 动力构型 | 控制架构与模式切换层级 | 核心动力分配机制 | 实验验证 | 开源情况 | 与本研究的相似度与定位关系",
+      "Learning Energy-Efficient Air–Ground Actuation for Hybrid Robots on Stair-Like Terrain (DoubleBee) | Jiaxing Li, Wen Tian, Xinhang Xu, Junbin Yuan, Ishaan Bhimwal, Sebastian A. Scherer, Muqing Cao (2026); arXiv:2603.26687v1 / IROS 2026 Workshop1 | 双倾转旋翼 + 双主动驱动轮1 | 单策略端到端连续控制；无显式模式状态机与离散切换层级1 | 单一 RL 策略在显式电功率惩罚下直接输出旋翼推力、舵机倾角与轮速参考，自主涌现助跑与推力-轮驱协同1 | 仿真（比纯旋翼能耗降约 4 倍，约 1500 J 对 6000 J）与 5 次 8 cm 跨隙/攀阶硬件实验（较规则解耦降耗 38%）1 | 所检文本未披露代码仓库 | 相似度极高（直接竞品）；差异在于其端到端输出执行指令，本研究保留统一上层飞控并仅学习分配权重1",
+      "DoubleBee: A Hybrid Aerial-Ground Robot with Two Active Wheels | Muqing Cao, Xinhang Xu, Shenghai Yuan, Kun Cao, Kangcheng Liu, Lihua Xie (2023); IEEE/RSJ IROS 2023 (pp. 6962–6969); arXiv:2303.05075v217 | 双倾转旋翼 + 双主动驱动轮17 | 三模态切换控制；切换发生在控制律层（地面自平衡/空中飞行/地面解耦模态）17 | 地面解耦模态人工划分控制权：旋翼推力专门稳定俯仰角，主动轮专门负责地面平动17 | 室内飞越/钻越障碍与室外草坡攀爬、坡面起飞实机验证17 | 论文提供补充视频材料，所检文本未披露代码仓库 [41, 70] | 平台构型最接近，但该工作采用人工模态划分与固定解耦，缺乏连续权重分配17",
+      "AirCrab: A Hybrid Aerial-Ground Manipulator with An Active Wheel | Muqing Cao, Jiayan Zhao, Xinhang Xu, Lihua Xie (2024); IEEE/RSJ IROS 2024; arXiv:2403.1580527 | 多旋翼 + 单主动轮 + 3 自由度机械臂28 | 空/地分模态控制；切换发生在控制律与分配规则层19 | 地面模态采用姿态优先级控制分配，优先以旋翼维持精确姿态并联合主动轮推进19 | 实机地面接触操作精度提升测试及联合完成 'NTU' 字符作业任务28 | 所检文本未披露代码仓库 | 展示了地面接触下“姿态优先”的规则分配逻辑，可为本文 Baseline 2 提供启发19",
+      "A Data-Driven Control Method for Ground Locomotion on Sloped Terrain of a Hybrid Aerial-Ground Robot | Xinhang Xu, Yizhuo Yang, Muqing Cao, Thien-Minh Nguyen, Kun Cao, Lihua Xie (2024); J. Autom. Intell. 3(4): 219–229; DOI: 10.1016/j.jai.2024.08.00114 | DoubleBee 平台（双旋翼 + 双主动轮）14 | 针对地面斜坡工况的数据驱动局部姿态控制；无跨模态全局分配14 | 采用神经网络拟合斜坡耦合姿态动力学以克服地面倾斜失配14 | 斜坡地面运行对比实验（跟踪误差较基线 PID 降低 40%）21 | 所检文本未披露代码仓库 | 证明坡面耦合对传统定参数控制构成挑战，且学习型机制具有实质增益14",
+      "Tilt-Ropter: A Fully Actuated Hybrid Aerial-Terrestrial Vehicle with Tilt Rotors and Passive Wheels | 所检文本未披露作者 (2026); arXiv:2602.01700v12 | 全驱动倾转旋翼 + 双被动轮2 | 统一 NMPC 控制律；切换发生在动力学模型约束层（指示函数  开关地面约束）2 | 构造与倾转角无关的静态分配矩阵，伪逆计算 ，纳入舵机一阶滞后与外力矩估计2 | 空中与地面 8 字形轨迹跟踪（1.5 m/s 下 RMSE 0.052 m；地面功耗降低 92.8%）2 | 所检文本未披露代码仓库 | 代表高水准纯模型统一控制路线；区别在于其为被动轮且模型层存在离散指示切换2",
+      "Learning Air-Ground Motion Control with Temporal Mode Switching and Cross-Terrain Tracking | 所检文本未披露作者 (2026); arXiv:2609.26564v18 | 被动轮四旋翼 TABV8 | 双独立 RL 策略 + 时序模式选择器；切换明确发生在控制策略层8 | 空中与地面策略共享 200 Hz CTBR 指令接口；50 Hz 选择器以不对称滞回阈值（ / ）切换策略8 | Isaac Lab 训练，MuJoCo 及 Jetson NX 机载实机跨地形长轨迹验证8 | 所检文本未披露代码仓库 | 证明共享 CTBR 接口可维持输出端一致，但仍属于策略层离散切换而非连续双源分配8",
+      "Autonomous and Adaptive Navigation for Terrestrial-Aerial Bimodal Vehicles | Zhang 等（完整作者表未在所检文本披露, 2022）; IEEE RA-L 7(2): 3008–3015; DOI 前缀 10.1109/LRA; arXiv:2109.04706v22 | 被动轮四旋翼 TABV (847.7 g)5 | 任务规划层（A* 空地代价分配）+ 底层统一级联控制框架5 | 地面运动中依据最大偏航角加速度与跟踪误差连续动态调节归一化总推力5 | 实机自主导航越障（3 m/s 限速；地面平均归一化推力 0.138 对空中 0.522；节能最高达 7 倍）5 | 论文正文声明开源全套软硬件方案（所检文本未捕获具体仓库 URL）5 | 确立了“统一级联框架 + 连续推力调节”的经典基线范式5",
+      "ATMO: an aerially transforming morphobot for dynamic ground-aerial transition（及 M4/QP 系列） | Ioannis Mandralis, Reza Nemovi, Alireza Ramezani, Richard M. Murray, Morteza Gharib (2025); Commun. Eng. 4(1): 74; DOI: 10.1038/s44172-025-00413-64 | 可变形旋翼 + 同步带传动主动轮2 | 统一 MPC 跨变形过渡（另在同组足/轮延伸工作中使用 QP 控制分配）4 | MPC 联合处理变形动力学交叉耦合与近地效应；作者博士论文还将 MPC 与端到端 RL 过渡控制进行了对比4 | 空中变形与动态触地着陆转换实机实验4 | 所检文本未披露代码仓库 | 直接揭示了标准飞控在构型/接触转换耦合下的局限，并有 MPC 与 RL 实机对比先例4",
+      "A Multimode Two-Wheel-Legged Land-Air Locomotion Robot and Its Cooperative Control | Wang, Wu 等（完整作者、年份与刊期未在所检文本披露）; IEEE 索引文献3 | 两轮腿式陆空两栖机器人3 | 多模态协同控制架构3 | 采用基于二次规划（QP）的协同控制分配协调轮腿地面反力与旋翼推力3 | 所检文本未披露具体实验细节 | 所检文本未披露 | 证明在含主动地面驱动的陆空平台上，非学习型 QP 协同分配具有直接可行性3",
+      "HyFCQ（混合飞爬四旋翼） | 所检文本未披露作者 (2023); arXiv:2312.08718v118 | 可变展角主动轮四旋翼 (1.6 kg，后轮驱动+同步带)18 | 典型离散状态机切换（CMD_AERIAL / AUTO_HOVER / AUTO_LAND / 爬行）；切换在控制律层18 | 爬行态采用轮速差速偏航并硬限制旋翼推力上限以防降低轮地摩擦；起飞瞬间由垂向加速度估推力18 | 实机爬行、飞越墙体与自主降落验证18 | 所检文本未披露代码仓库 | 典型传统双控制器状态机规范参考，可直接用于指导 Baseline 1 设计18",
+      "Control and Control Allocation for Bimodal, Rotary Wing, Rolling–Flying Vehicles | Stefan Atay, Matthew Bryant, Gregory D. Buckner (2021); ASME J. Mech. Robot. 13(5): 0509045 | 被动轮滚飞复合平台 (RFV)33 | 统一控制分配框架5 | 将控制分配引入双模态系统，融合轮速编码器与惯导信息联合分配旋翼推力、转向与俯仰力矩5 | 所检文本未披露完整实验量化结果 | 所检文本未披露 | 奠定了陆空双模态系统“控制分配”问题的经典表述5"
+    ],
+    [
+      "分配方法 | 状态观测与动力学参数 | 接触/摩擦模型依赖 | 双源同步输出 | 连续性及成立条件 | 接触状态变化局限性 | 复杂度、调参与实时开销 | 模块化替换能力 | 作为本文基线的科研价值",
+      "固定比例分配 | 无实时状态要求；仅静态几何与质量参数 | 无 | 支持（无实际物理分工） | 严格连续（只要  连续） | 空地均严重失配，极度耗能或空中失稳 | 实现极简、无需调参、开销可忽略 | 完全同构替换 | 低（仅作无适应下界，不足以支撑对比）",
+      "状态相关连续权重分配 | 高度 、虚拟推力指令  | 极弱（仅依赖高度起跳阈值） | 支持（过渡区间） | 连续；需滤波后  与  连续及插值光滑 | 开环高度映射，轮端卡滞/打滑时无法主动补推力 | 低；仅需整定 2–4 个阈值与斜率；微秒级开销 | 极高（严格同构权重接口） | 高（不可或缺的基础连续对照）",
+      "平滑插值与增益调度 (LPV) | 高度、俯仰角、速度与多工作点标定矩阵 | 隐含于各标定工作点局部模型 | 支持 | 连续；需凸包隶属度光滑及防扰滤波20 | 调度维度多时标定繁琐，突变接触超出凸包易失准 | 中高；多工作点标定耗时；低算力开销 | 较高（需扩展前馈分支） | 中（特定坡面/近地效场景适用，性价比不如规则与 QP）",
+      "基于规则的非线性分配 | 高度、姿态、期望力 ；质量 、名义  | 中等（依赖名义正压力与摩擦估算） | 天然支持（牵引受限时旋翼介入） | 连续；需采用 Softplus 等光滑函数取代硬饱和 | 未知地形摩擦骤降或单侧悬空时  失真 | 低；仅需少量物理余量与光滑因子；极低算力 | 极高（严格同构权重接口） | 极高（物理透明且低成本的基础强规则基线）",
+      "约束优化与二次规划 (QP) | 完整状态 ；效率阵 、饱和界 | 强（需连续接触置信度与摩擦锥约束） | 最优协调（按代价边界分配） | 连续；需  且  连续化12 | 仍依赖名义局部模型，缺乏预见性越障助跑规划 | 中；需集成凸求解器与权重矩阵调参；可在 200 Hz 级周期内运行（具体耗时依机载处理器与维度实测） | 中高（以同上层  直出 ） | 最高（回应审稿人优化方法对比质疑的最佳防线）",
+      "基于模型的自适应分配 | 完整状态 + 线/角加速度观测残差 | 极强（在线辨识摩擦与效率折减） | 支持 | 仅在投影限幅与高频滤波下局部连续 | 触地碰撞瞬态极易诱发参数辨识发散与剧烈抖振 | 极高；需设计复杂的收敛冻结与抗脉冲机制 | 中等 | 低中（工程稳定性风险大，性价比低）"
+    ],
+    [
+      "维度 | 指标名称 | 数学定义 | 物理含义 | 所需记录信号 | 适用实验工况 | 潜在误导因素与规范 | 核心论文指标",
+      "轨迹跟踪 | 全程及分段位置/速度 RMSE () | 8 | 全程及空/地/过渡各分段的平均跟踪精度 | 动捕/高精度里程计真值  与参考 1 | 全部对比与消融工况 | 长距离稳态会稀释过渡瞬间误差；必须拆分为地面/飞行/过渡分段报告 | 是",
+      "轨迹跟踪 | 过渡窗口峰值位置与姿态偏差 () | ；姿态采用  误差  | 量化离地/触地/越障瞬间的最大安全偏离与翻覆风险 | 高频位姿真值、参考姿态与统一过渡窗口起止时间戳 | 连续过渡、阶梯攀爬、斜坡起降 | 若未严格定义物理统一的窗口 （如基于参考轨迹触地/离地时刻），各方法可比性丧失 | 是",
+      "控制平滑性 | 物理执行器归一化总变差 () 与变化率 RMS |  | 衡量实际下发给旋翼电调与轮机驱动器的高频抖振总量 | 最终物理执行器指令/反馈（PWM/DShot、舵机角、轮力矩指令） | 全部动态跟踪与过渡工况 | 切忌仅测 RL 网络输出权重平滑度；禁止脱离跟踪精度单独对比（防范过平滑降带宽假象） | 是",
+      "控制平滑性 | 单步最大控制跳变 () |  | 精准捕获模态硬切换或接触突变引发的瞬态指令阶跃 | 同上物理执行器逐帧指令日志 | 连续过渡、接触突变测试 | 必须保证各方案外围配置完全一致的硬件 Slew Rate 保护9 | 辅助诊断",
+      "过渡动态 | 切换耗时分解与恢复时间 () | 计算耗时、物理事件至切换触发延迟、误差回落至稳态带时间 | 分别隔离算法计算耗时、传感滞回决策延迟与动力学切换瞬态 | 控制周期耗时计时、接触传感真值、模式标志与内部虚拟力  | 连续起降过渡（E1）、状态机对比工况 | 不应先验预设状态机存在高计算延迟；需记录内部切换瞬态跳变 20 | 是（ 核心，延迟作诊断）",
+      "多动力源协同 | 有效双源协同占空比 () 与执行器饱和率 | ；单轴触顶时间占比 | 度量双源联合出力参与度及物理控制裕度保留情况 | 旋翼推力估计、轮机力矩/电流、控制分配饱和标志（如 PX4 状态话题36） | 半接地越障、爬坡、载荷抗扰 | 必须检验“无效内力对抗”（如旋翼后仰制动力与轮组前推力互相抵消），否则协同率虚高 | 是",
+      "能耗与效率 | 任务总电耗与运输成本 () | 1；4 | 真实系统移动单位质量与距离的物理电能代价 | 电池母线实测电压  与总电流 、实际位移  | 越障攀爬、变摩擦爬坡、长程混合任务 | 任务失败、中途卡死或极低速蠕动会制造“低功率/高时间”或短距离假象1；必须按同成功集、同速度级对比 | 是"
+    ],
+    [
+      "工况编号与测试场景 | 验证环境 | 参与对比方法 | 核心评价指标 | 预期验证的关键科学问题",
+      "工况 E1：连续多轮跨模态过渡（地面高速滑跑  跃起越过低矮障碍  动态平稳触地  持续接地跟踪） | PX4 SITL + 实机必做 (每组  次)1 | Baseline 1 (SM-Dual), Baseline 2 (Rule), [Baseline 3 (QP)], Proposed (RL) | 分段 、、、、物理 、 | 证明统一控制框架的价值：检验 SM-Dual 在连续离/触地边缘受滞回滤波延迟  与切换动态瞬态的影响，验证统一框架下连续分配的无扰平稳性8",
+      "工况 E2：非平坦台阶/离散缝隙攀爬（例如高度/间距在平台轮径耦合区间的刚性台阶或沟隙跨越1） | PX4 SITL + 实机必做 (每组  次)1 | Baseline 1, Baseline 2, [Baseline 3], Proposed | 任务成功率、实测电耗  (J)、平均通过速度、、饱和率 | 证明 RL 相对于简单规则与准静态 QP 的非线性协调优势：轮组碰壁受阻时高度  未明显抬升且平地牵引模型失效，检验 RL 是否能像已知文献观察到的那样通过状态演化自发涌现“接近前加速 + 瞬时抬推力协同攀爬”机制1",
+      "工况 E3：未知变摩擦斜坡行进与坡面起飞（低摩擦光滑斜板切换至高阻地毯/草坡，全程不提供地形标签或改参8） | PX4 SITL + 实机必做（至少完成斜坡爬行或坡面起飞） | Baseline 1, Baseline 2, [Baseline 3], Proposed | 轨迹 、运输成本 、俯仰角误差、轮滑/饱和时间占比 | 验证无显式接触建模的自适应性：当真实地面摩擦  大幅偏离 Baseline 2/3 内置名义值  时，检验 RL 利用历史运动状态残差自动补足旋翼推力的适应增益8",
+      "工况 E4：半接地/过渡态外力脉冲推击或偏心负载扰动（在接触过渡窗内施加横向风扰/推杆冲击或挂载偏心质量） | 优先 SITL（实机可选安全系留推击） | Baseline 2, [Baseline 3], Proposed | 恢复时间 、姿态冲击 、控制裕度与帕累托前沿 | 验证耦合动力学下的冗余裕度重构能力：测试单组执行器逼近物理极限时 RL 对剩余冗余推力与轮驱通道的联合重分配鲁棒性12"
+    ]
+  ]
+}

@@ -45,6 +45,17 @@
       "paper_count_contribution": 0,
       "publish_web": false,
       "publish_feishu": false
+    },
+    {
+      "source_id": "S-0006",
+      "source_type": "user_supplied_research_document",
+      "title": "陆空两栖机器人动力分配研究",
+      "original_path": "E:\\科研\\论文写作\\论文1\\references\\陆空两栖机器人动力分配研究.docx",
+      "archive": "raw/other-sources/S-0006/source.json",
+      "role": "G1 比较维度与研究问题的部分支撑；结论与指标待核验",
+      "paper_count_contribution": 0,
+      "publish_web": false,
+      "publish_feishu": false
     }
   ]
 }

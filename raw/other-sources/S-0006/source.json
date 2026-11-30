@@ -1,0 +1,20 @@
+{
+  "source_id": "S-0006",
+  "source_type": "user_supplied_research_document",
+  "original_path": "E:\\科研\\论文写作\\论文1\\references\\陆空两栖机器人动力分配研究.docx",
+  "sha256": "9099d105d20a0a3732bd6196f4111600daaed86fa59cefd4e7c59a0afa42ed0d",
+  "captured_on": "2026-11-30",
+  "review_locked": true,
+  "publish_web": false,
+  "publish_feishu": false,
+  "use": "G1 local support for comparison dimensions; no Word export or raw content publishing",
+  "paragraphs": 96,
+  "tables": 4,
+  "math_objects": 0,
+  "images": 92,
+  "title": "陆空两栖机器人动力分配研究",
+  "model_version": null,
+  "original_generation_date": null,
+  "format_status": "needs_visual_fidelity_check",
+  "verification": "needs_fulltext_check"
+}

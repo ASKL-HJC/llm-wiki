@@ -18,3 +18,7 @@ docs/飞书启动参数.md
 /public/
 /tmp/
 *.bundle
+/tools/quartz-source/
+/tools/quartz-runtime/
+/logs/g1/feishu/
+/config/g1-feishu-map.json

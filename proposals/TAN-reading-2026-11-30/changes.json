@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-30",
+  "scope": "reading presentation only; locked sources unchanged",
+  "status": "approved_applied_both_targets",
+  "source": "inbox/g1-inputs/P-0002.md",
+  "source_sha256": "aef28b3439bec7009545d84ebb0956950f251fa0e2fb9917ee131661c9040907",
+  "reading_source_sha256": "68162f54a02cae3cb5a8314de68e0ddedc3c2f5eea0454432da5809c65183583",
+  "changes": [
+    {
+      "section": "完整技术逻辑",
+      "change": "纵向文字与箭头改为流程框图，显式呈现地面/空中分支"
+    },
+    {
+      "section": "2.2 引用和开源情况",
+      "change": "三组竖排指标与开源信息合并为紧凑列表；89/114 保持原解读记录，不更新为实时值"
+    },
+    {
+      "section": "三个概念的区分",
+      "change": "短表格改为逐项列表",
+      "rows": 3
+    },
+    {
+      "section": "8.1 硬件平台",
+      "change": "短表格改为逐项列表",
+      "rows": 9
+    },
+    {
+      "section": "9.4 典型场景结果",
+      "change": "短表格改为逐项列表",
+      "rows": 4
+    },
+    {
+      "section": "10.1 创新性评价",
+      "change": "短表格改为逐项列表",
+      "rows": 6
+    },
+    {
+      "section": "9.1 图表对应的两项成功率",
+      "change": "短表格改为逐项列表",
+      "rows": 2
+    }
+  ],
+  "table_count_before": 11,
+  "table_count_after": 6,
+  "flow_nodes": 7,
+  "diagram_elements": 21,
+  "approved_by": "hjc",
+  "approved_on": "2026-11-30",
+  "approval_source": "本次用户回复：确认更换",
+  "applied_source": "inbox/g1-inputs/P-0002.md",
+  "original_archives_unchanged": true,
+  "applied_sha256": "d6471dc663ba2e3193add3f21e6aa89615c2bc3f68480ad3039ded221db96826",
+  "feishu_revision": 49,
+  "current_local_url": "http://127.0.0.1:8731/P-0002",
+  "feishu_url": "https://my.feishu.cn/wiki/YVG6wXsUCiacuHkzGQLcZllgnAg"
+}

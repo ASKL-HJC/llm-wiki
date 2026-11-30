@@ -1,0 +1,19 @@
+{
+  "math": 34,
+  "tables": 6,
+  "images": [
+    {
+      "src": "./assets/tan-technical-flow.svg",
+      "loaded": true
+    },
+    {
+      "src": "./assets/chart-1.svg",
+      "loaded": true
+    },
+    {
+      "src": "./assets/chart-2.svg",
+      "loaded": true
+    }
+  ],
+  "overflow": false
+}

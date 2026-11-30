@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-30",
+  "isolated_copy": "C:\\Users\\25891\\AppData\\Local\\Temp\\tan-layout-isolated-vFlvsZ",
+  "approved_asset_accepted": true,
+  "unapproved_asset_rejected": true,
+  "inverted_image_condition_rejected": true,
+  "live_source_mutated": false,
+  "dependency_junctions": "read-only usage; no dependency writes or remote requests"
+}

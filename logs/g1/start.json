@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-30",
+  "starting_commit": "fd8c7fdc7f18f37f4e0962a64f9db24de6a80259",
+  "recorded_at": "2026-11-30T09:46:24.967Z",
+  "scope": "G1 small sample local preview and two Feishu Docx test pages",
+  "authorization": "user explicitly requested G1 and supplied S-0006 as support",
+  "source_doc_sha256": "9099d105d20a0a3732bd6196f4111600daaed86fa59cefd4e7c59a0afa42ed0d",
+  "private_source_publishing": false
+}

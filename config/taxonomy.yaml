@@ -15,7 +15,8 @@
     "local_pdf",
     "github_repository",
     "web_metadata",
-    "translation"
+    "translation",
+    "user_supplied_research_document"
   ],
   "reading_status": [
     "not_read",

@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-30",
+  "status": "passed",
+  "protected_files": 9,
+  "protected_bytes_unchanged": true,
+  "approved_tan_input_matches_receipt": true,
+  "publication_scope_unchanged": true,
+  "only_TAN_G1_rendering_status_advanced": true,
+  "scientific_verification_still_pending": true,
+  "stage_files": 51,
+  "credential_pattern_scan": "passed",
+  "mapping_and_private_logs_gitignored": true,
+  "node_syntax_checks": "prepare.mjs and serve.cjs passed",
+  "runtime_checks_reused_from": "69b6f63",
+  "remote_readback_and_actual_clicks": "passed",
+  "budget_compliance": "unknown; T15 remains pending",
+  "review": "Four required skills applied; no unresolved findings in the selected G1 files. Existing runtime checks and isolated whitelist mutation proof reused; no source or dependency changes in this closeout.",
+  "whitespace_review": {
+    "active_files": "passed",
+    "preserved_source_data": {
+      "proposals/TAN-reading-2026-11-30/before.md": 4,
+      "proposals/TAN-reading-2026-11-30/reading-layout.diff": 31,
+      "proposals/TAN-reading-2026-11-30/review.md": 4,
+      "raw/other-sources/S-0006/extracted.json": 430
+    },
+    "reason": "Existing approved snapshots/diff and raw CRLF extraction are source data, preserved byte-for-byte; raw/ already has -text in project attributes."
+  }
+}

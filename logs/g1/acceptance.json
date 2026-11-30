@@ -1,0 +1,207 @@
+{
+  "date": "2026-11-30",
+  "status": "passed",
+  "scope": "G1 only: one complex paper and one topic format sample; complete topic and scientific verification remain G2/G3 work",
+  "researcher_confirmation": {
+    "source": "本次用户消息",
+    "quote": "我已确认可以阅读，和md效果差不多",
+    "approved_on": "2026-11-30",
+    "applies_to": "G1-08 飞书整体阅读及已展示格式降级"
+  },
+  "checks": {
+    "G1-01": "passed; fixed scaffold and Quartz version",
+    "G1-02": "passed; reuse validated local builds and reading regressions",
+    "G1-03": "passed; prior user-identity authorization and write records",
+    "G1-04": "passed; native online Docx via lark-cli DocxXML",
+    "G1-05": "passed; two stable page identities, private mapping",
+    "G1-06": "passed; historical repeated writes and probe update, current node count remains two",
+    "G1-07": "passed; actual body hyperlink click in both directions",
+    "G1-08": "passed; researcher reading confirmation and format checks",
+    "G1-09": "passed; route, costs, limitations, selected stage files and backup recorded"
+  },
+  "remote": [
+    {
+      "page_id": "P-0002",
+      "current_revision": 50,
+      "previous_verified_revision": 49,
+      "formulas": 34,
+      "tables": 6,
+      "images": 3,
+      "cells": 120,
+      "formula_text_unchanged": true,
+      "table_cells_unchanged": true,
+      "text_sequence_unchanged": true,
+      "mutual_link_correct": true,
+      "stable_document_identity": true
+    },
+    {
+      "page_id": "T-0001",
+      "current_revision": 14,
+      "previous_verified_revision": 14,
+      "formulas": 4,
+      "tables": 3,
+      "images": 1,
+      "cells": 69,
+      "formula_text_unchanged": true,
+      "table_cells_unchanged": true,
+      "text_sequence_unchanged": true,
+      "mutual_link_correct": true,
+      "stable_document_identity": true
+    }
+  ],
+  "format": {
+    "paper": {
+      "formulas": 34,
+      "tables": 6,
+      "table_cells": 120,
+      "images": 3
+    },
+    "topic": {
+      "formulas": 4,
+      "tables": 3,
+      "table_cells": 69,
+      "images": 1
+    },
+    "footnotes": "accepted degradation: explicit numbered endnotes; Markdown source remains intact",
+    "full_topic_accepted": false,
+    "scientific_facts_verified": false
+  },
+  "dependency_audit": {
+    "status": "fixed",
+    "total": 0,
+    "commit": "69b6f63fb2baa0630adb8e20cd8a5348d92417a8",
+    "evidence": "logs/g1/dependency-fix-verification.json"
+  },
+  "versions": {
+    "scaffold": "liangdabiao/llm-wiki@a877b1ac37b8e75c65c821c1983f9fb57df15c8b",
+    "quartz": "4.5.2",
+    "node": "24.14.1",
+    "npm": "11.16.0",
+    "feishu_cli": "1.0.100"
+  },
+  "historical_writes": [
+    {
+      "file": "P-0002-compat-write.json",
+      "ok": false,
+      "result": "partial_success",
+      "revision": 17,
+      "warnings": 1
+    },
+    {
+      "file": "P-0002-create.json",
+      "ok": true,
+      "result": "created",
+      "revision": 2,
+      "warnings": 0
+    },
+    {
+      "file": "P-0002-first-write.json",
+      "ok": true,
+      "result": "success",
+      "revision": 13,
+      "warnings": 0
+    },
+    {
+      "file": "P-0002-layout-update.json",
+      "ok": true,
+      "result": "success",
+      "revision": 49,
+      "warnings": 0
+    },
+    {
+      "file": "P-0002-repeat.json",
+      "ok": true,
+      "result": "success",
+      "revision": 39,
+      "warnings": 0
+    },
+    {
+      "file": "P-0002-xml-write.json",
+      "ok": true,
+      "result": "success",
+      "revision": 28,
+      "warnings": 0
+    },
+    {
+      "file": "T-0001-compat-write.json",
+      "ok": false,
+      "result": "success",
+      "revision": 7,
+      "warnings": 0
+    },
+    {
+      "file": "T-0001-create.json",
+      "ok": true,
+      "result": "created",
+      "revision": 2,
+      "warnings": 0
+    },
+    {
+      "file": "T-0001-first-write.json",
+      "ok": true,
+      "result": "success",
+      "revision": 5,
+      "warnings": 0
+    },
+    {
+      "file": "T-0001-probe-update.json",
+      "ok": true,
+      "result": "success",
+      "revision": 14,
+      "warnings": 0
+    },
+    {
+      "file": "T-0001-repeat.json",
+      "ok": true,
+      "result": "success",
+      "revision": 13,
+      "warnings": 0
+    },
+    {
+      "file": "T-0001-xml-write.json",
+      "ok": true,
+      "result": "success",
+      "revision": 10,
+      "warnings": 0
+    }
+  ],
+  "cost": {
+    "first_recorded_at": "2026-11-30T09:46:24.967Z",
+    "closeout_checked_at": "2026-11-30T12:15:09.708Z",
+    "wall_clock_elapsed_minutes": 149,
+    "wall_clock_is_active_work_time": false,
+    "includes_user_wait_and_interrupted_browser_work": true,
+    "original_budget_hours": 0.5,
+    "active_human_minutes": null,
+    "active_agent_minutes": null,
+    "tokens": null,
+    "service_cost": null,
+    "fee_policy": "订阅费用依原约定不单列；无精确账单或token读数",
+    "budget_compliance": "not_verifiable; do not claim the 0.5-hour cap was met",
+    "historical_write_result_files": 12,
+    "write_result_files_are_not_total_api_calls": true
+  },
+  "closeout_actions": {
+    "remote_writes": false,
+    "new_pages": false,
+    "visibility_changed": false,
+    "paper_body_changed": false,
+    "new_runtime_or_dependency_changes": false
+  },
+  "protected_file_sha256": {
+    "inbox/g1-inputs/P-0002.md": "d6471dc663ba2e3193add3f21e6aa89615c2bc3f68480ad3039ded221db96826",
+    "inbox/g1-inputs/T-0001.md": "35291c0622c3d57b13713d56cb49b1d8c214513d759060cb1aac395d620bcddd",
+    "reading/S-0001/review.md": "d7e507d54e9b7b8b295543aae7ba8ebfedd6e03b77401530e878fdc9b19a4f27",
+    "reading/S-0002/review.md": "68162f54a02cae3cb5a8314de68e0ddedc3c2f5eea0454432da5809c65183583",
+    "raw/other-sources/S-0006/source.json": "dc6dd8a6a750872ab9153aff640f4b863ed2ecf4de309e4048785361b259da74",
+    "raw/other-sources/S-0006/extracted.json": "d8b6ad14852610557a1a56e3ce614df94f31c391855f150d13e90db44c0c643f",
+    "tools/g1/prepare.mjs": "a06a9e9fec47a320d5a36b39d81e30f6acac19ef2da750a394484e0688249e06",
+    "tools/g1/serve.cjs": "8687d77265b6ed5565e77902ab40632f49542ba9bac7d0457b0570069c5b88d2",
+    "config/quartz.config.ts": "e7565592868852b605f0354cd13a967dd3c6a7071ccff0d3c09578c95b69d1ef"
+  },
+  "next": {
+    "stage": "G2",
+    "status": "not_started",
+    "task": "G2-01/02：基于已有12篇索引复核稳定身份、版本关系与来源，再建设证据矩阵及完整专题"
+  }
+}

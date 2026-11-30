@@ -20,7 +20,7 @@
     "target_config": "config/feishu-targets.json",
     "mapping_store": "config/feishu-map.json",
     "credential_store": "lark-cli protected configuration",
-    "write_validation": "pending_G1",
+    "write_validation": "G1_passed_for_two_test_pages",
     "remote_edit_policy": "G3 前实现冲突拦截；远端人工改动先回收再发布"
   },
   "source_materials": {
@@ -33,7 +33,17 @@
   "g1_inputs": {
     "directory": "inbox/g1-inputs",
     "allow_local_preview": true,
-    "allow_feishu_write": false
+    "allow_feishu_write": true,
+    "feishu_page_allowlist": [
+      "P-0002",
+      "T-0001"
+    ],
+    "feishu_asset_allowlist": [
+      "chart-1.svg",
+      "chart-2.svg",
+      "tan-technical-flow.svg"
+    ],
+    "scope": "G1 only, existing configured test parent; user requested on 2026-11-30"
   },
   "field_mapping": {
     "paper_id": "稳定工作 ID",
