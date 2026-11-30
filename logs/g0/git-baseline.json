@@ -1,4 +1,20 @@
 {
-  "status": "pending_local_save",
-  "note": "本文件在内容提交与独立副本核对后写入实际 commit 和备份证据"
+  "checked_at": "2026-11-30T09:34:17.722Z",
+  "status": "passed",
+  "content_commit": "ebca4824365d9df4ef4f81fbf7af2d5fc77b9c3e",
+  "branch": "main",
+  "remotes": "",
+  "tracked_files": 159,
+  "bundle_path": "E:\\科研\\vibe_reading\\llm-wiki-backups\\g0-2026-11-30-ebca4824365d.bundle",
+  "bundle_verify": "passed",
+  "bundle_is_self_contained": true,
+  "isolated_restore_path": "C:\\Users\\25891\\AppData\\Local\\Temp\\llm-wiki-g0-restore-YcIPMC",
+  "restored_head_matches": true,
+  "restored_worktree_clean": true,
+  "restored_original_files_byte_exact": 83,
+  "restored_catalog_and_configs_parse": true,
+  "private_backup": "E:\\科研\\vibe_reading\\llm-wiki-backups\\private-state-20261130-093407Z.zip",
+  "private_entries_byte_verified": true,
+  "cli_credentials_exported": false,
+  "note": "本记录在内容提交后附加为独立验收提交；G2 站点构建验收尚未执行"
 }
