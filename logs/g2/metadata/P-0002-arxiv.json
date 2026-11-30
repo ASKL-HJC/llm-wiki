@@ -1,0 +1,36 @@
+{
+  "source_url": "https://arxiv.org/abs/2109.04706",
+  "retrieved_at": "2026-11-30T12:37:35.907Z",
+  "citation_metadata": {
+    "citation_title": [
+      "Autonomous and Adaptive Navigation for Terrestrial-Aerial Bimodal Vehicles"
+    ],
+    "citation_author": [
+      "Zhang, Ruibin",
+      "Wu, Yuze",
+      "Zhang, Lixian",
+      "Xu, Chao",
+      "Gao, Fei"
+    ],
+    "citation_date": [
+      "2021/09/10"
+    ],
+    "citation_online_date": [
+      "2022/01/09"
+    ],
+    "citation_pdf_url": [
+      "https://arxiv.org/pdf/2109.04706"
+    ],
+    "citation_arxiv_id": [
+      "2109.04706"
+    ],
+    "citation_abstract": [
+      "Terrestrial-aerial bimodal vehicles bloom in both academia and industry because they incorporate both the high mobility of aerial vehicles and the long endurance of ground vehicles. In this work, we present an autonomous and adaptive navigation framework to bring complete autonomy to this class of vehicles. The framework mainly includes 1) a hierarchical motion planner that generates safe and low-power terrestrial-aerial trajectories in unknown environments and 2) a unified motion controller which dynamically adjusts energy consumption in terrestrial locomotion. Extensive real-world experiments and benchmark comparisons are conducted on a customized robot platform to validate the proposed framework's robustness and performance. During the tests, the robot safely traverses complex environments with terrestrial-aerial integrated mobility, and achieves $7\\times$ energy savings in terrestrial locomotion. Finally, we will release our code and hardware configuration for the reference of the community."
+    ]
+  },
+  "dateline": "[Submitted on 10 Sep 2021 ( v1 ), last revised 9 Jan 2022 (this version, v2)]",
+  "submission_history": "Submission history From: Ruibin Zhang [ view email ] [v1] Fri, 10 Sep 2021 07:19:00 UTC (7,165 KB) [v2] Sun, 9 Jan 2022 07:26:05 UTC (6,076 KB)",
+  "comments": "8pages, 13figures,accepted by RA-L and ICRA2022",
+  "journal_reference": "",
+  "related_doi": ""
+}

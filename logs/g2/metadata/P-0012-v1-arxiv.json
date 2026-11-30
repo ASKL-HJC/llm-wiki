@@ -1,0 +1,35 @@
+{
+  "source_url": "https://arxiv.org/abs/2312.08718v1",
+  "retrieved_at": "2026-11-30T12:38:01.929Z",
+  "citation_metadata": {
+    "citation_title": [
+      "Motion Planning and Control of Hybrid Flying-Crawling Quadrotors"
+    ],
+    "citation_author": [
+      "Hu, Dongnan",
+      "Xia, Ruihao",
+      "Jin, Xin",
+      "Tang, Yang"
+    ],
+    "citation_date": [
+      "2023/12/14"
+    ],
+    "citation_online_date": [
+      "2023/12/14"
+    ],
+    "citation_pdf_url": [
+      "https://arxiv.org/pdf/2312.08718"
+    ],
+    "citation_arxiv_id": [
+      "2312.08718"
+    ],
+    "citation_abstract": [
+      "Hybrid Flying-Crawling Quadrotors (HyFCQs) are transformable robots with the ability of terrestrial and aerial hybrid motion. This article presents a motion planning and control framework designed for HyFCQs. A kinodynamic path-searching method with the crawling limitation of HyFCQs is proposed to guarantee the dynamical feasibility of trajectories. Subsequently, a hierarchical motion controller is designed to map the execution of the flight autopilot to both crawling and flying modes. Considering the distinct driving methods for crawling and flying, we introduce a motion state machine for autonomous locomotion regulation. Real-world experiments in diverse scenarios validate the exceptional performance of the proposed approach."
+    ]
+  },
+  "dateline": "[Submitted on 14 Dec 2023 (this version), latest version 14 May 2024 ( v2 )]",
+  "submission_history": "Submission history From: Dongnan Hu [ view email ] [v1] Thu, 14 Dec 2023 08:02:23 UTC (2,082 KB) [v2] Tue, 14 May 2024 06:59:02 UTC (1,356 KB)",
+  "comments": "",
+  "journal_reference": "",
+  "related_doi": ""
+}

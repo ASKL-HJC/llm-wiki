@@ -1,0 +1,35 @@
+{
+  "source_url": "https://arxiv.org/abs/2312.08718",
+  "retrieved_at": "2026-11-30T12:36:32.414Z",
+  "citation_metadata": {
+    "citation_title": [
+      "Trajectory Planning and Tracking of Hybrid Flying-Crawling Quadrotors"
+    ],
+    "citation_author": [
+      "Hu, Dongnan",
+      "Xia, Ruihao",
+      "Jin, Xin",
+      "Tang, Yang"
+    ],
+    "citation_date": [
+      "2023/12/14"
+    ],
+    "citation_online_date": [
+      "2024/05/14"
+    ],
+    "citation_pdf_url": [
+      "https://arxiv.org/pdf/2312.08718"
+    ],
+    "citation_arxiv_id": [
+      "2312.08718"
+    ],
+    "citation_abstract": [
+      "Hybrid Flying-Crawling Quadrotors (HyFCQs) are transformable robots with the ability of terrestrial and aerial hybrid motion. This article presents a trajectory planning and tracking framework designed for HyFCQs. In this framework, a terrestrial-aerial path-searching method with the crawling limitation of HyFCQs is proposed to guarantee the dynamical feasibility of trajectories. Additionally, a trajectory tracking method is proposed to address the challenges associated with the deformation time required by HyFCQs, which makes tracking hybrid trajectories at the junction between terrestrial and aerial segments difficult. Simulations and real-world experiments in diverse scenarios validate the exceptional performance of the proposed approach."
+    ]
+  },
+  "dateline": "[Submitted on 14 Dec 2023 ( v1 ), last revised 14 May 2024 (this version, v2)]",
+  "submission_history": "Submission history From: Dongnan Hu [ view email ] [v1] Thu, 14 Dec 2023 08:02:23 UTC (2,082 KB) [v2] Tue, 14 May 2024 06:59:02 UTC (1,356 KB)",
+  "comments": "",
+  "journal_reference": "",
+  "related_doi": ""
+}

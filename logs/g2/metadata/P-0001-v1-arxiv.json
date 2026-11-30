@@ -1,0 +1,37 @@
+{
+  "source_url": "https://arxiv.org/abs/2603.26687v1",
+  "retrieved_at": "2026-11-30T12:38:14.739Z",
+  "citation_metadata": {
+    "citation_title": [
+      "Learning Energy-Efficient Air--Ground Actuation for Hybrid Robots on Stair-Like Terrain"
+    ],
+    "citation_author": [
+      "Li, Jiaxing",
+      "Tian, Wen",
+      "Xu, Xinhang",
+      "Yuan, Junbin",
+      "Scherer, Sebastian",
+      "Cao, Muqing"
+    ],
+    "citation_date": [
+      "2026/03/13"
+    ],
+    "citation_online_date": [
+      "2026/03/13"
+    ],
+    "citation_pdf_url": [
+      "https://arxiv.org/pdf/2603.26687"
+    ],
+    "citation_arxiv_id": [
+      "2603.26687"
+    ],
+    "citation_abstract": [
+      "Hybrid aerial--ground robots offer both traversability and endurance, but stair-like discontinuities create a trade-off: wheels alone often stall at edges, while flight is energy-hungry for small height gains. We propose an energy-aware reinforcement learning framework that trains a single continuous policy to coordinate propellers, wheels, and tilt servos without predefined aerial and ground modes. We train policies from proprioception and a local height scan in Isaac Lab with parallel environments, using hardware-calibrated thrust/power models so the reward penalizes true electrical energy. The learned policy discovers thrust-assisted driving that blends aerial thrust and ground traction. In simulation it achieves about 4 times lower energy than propeller-only control. We transfer the policy to a DoubleBee prototype on an 8cm gap-climbing task; it achieves 38% lower average power than a rule-based decoupled controller. These results show that efficient hybrid actuation can emerge from learning and deploy on hardware."
+    ]
+  },
+  "dateline": "[Submitted on 13 Mar 2026 (this version), latest version 19 Sep 2026 ( v2 )]",
+  "submission_history": "Submission history From: Muqing Cao Dr [ view email ] [v1] Fri, 13 Mar 2026 14:55:01 UTC (6,249 KB) [v2] Sat, 19 Sep 2026 08:52:20 UTC (1,532 KB)",
+  "comments": "",
+  "journal_reference": "",
+  "related_doi": ""
+}

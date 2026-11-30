@@ -1,0 +1,1124 @@
+{
+  "source_url": "https://api.crossref.org/works?query.title=AGRNav%3A%20Efficient%20and%20Energy-Saving%20Autonomous%20Navigation%20for%20Air-Ground%20Robots%20in%20Occlusion-Prone%20Environments&rows=3",
+  "retrieved_at": "2026-11-30T12:36:18.687Z",
+  "response": {
+    "status": "ok",
+    "message-type": "work-list",
+    "message-version": "1.0.0",
+    "message": {
+      "facets": {},
+      "total-results": 3560244,
+      "items": [
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                11,
+                24
+              ]
+            ],
+            "date-time": "2026-11-24T19:27:13Z",
+            "timestamp": 1795548433112,
+            "version": "4.11.0"
+          },
+          "reference-count": 25,
+          "publisher": "IEEE",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2024,
+                    5,
+                    13
+                  ]
+                ],
+                "date-time": "2024-05-13T00:00:00Z",
+                "timestamp": 1715558400000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-029"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2024,
+                    5,
+                    13
+                  ]
+                ],
+                "date-time": "2024-05-13T00:00:00Z",
+                "timestamp": 1715558400000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-037"
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "published-print": {
+            "date-parts": [
+              [
+                2024,
+                5,
+                13
+              ]
+            ]
+          },
+          "DOI": "10.1109/icra57147.2024.10610829",
+          "type": "proceedings-article",
+          "created": {
+            "date-parts": [
+              [
+                2024,
+                8,
+                8
+              ]
+            ],
+            "date-time": "2024-08-08T17:51:05Z",
+            "timestamp": 1723139465000
+          },
+          "page": "11133-11139",
+          "source": "Crossref",
+          "is-referenced-by-count": 14,
+          "title": [
+            "AGRNav: Efficient and Energy-Saving Autonomous Navigation for Air-Ground Robots in Occlusion-Prone Environments"
+          ],
+          "prefix": "10.1109",
+          "author": [
+            {
+              "given": "Junming",
+              "family": "Wang",
+              "sequence": "first",
+              "affiliation": [
+                {
+                  "name": "University of Hong Kong"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Zekai",
+              "family": "Sun",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "University of Hong Kong"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Xiuxian",
+              "family": "Guan",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "University of Hong Kong"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Tianxiang",
+              "family": "Shen",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "University of Hong Kong"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Zongyuan",
+              "family": "Zhang",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "University of Hong Kong"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Tianyang",
+              "family": "Duan",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "University of Hong Kong"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Dong",
+              "family": "Huang",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "University of Hong Kong"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Shixiong",
+              "family": "Zhao",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "Huawei Technologies, Co. Ltd."
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Heming",
+              "family": "Cui",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "University of Hong Kong"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "263",
+          "reference": [
+            {
+              "key": "ref1",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ICRA.2013.6631208"
+            },
+            {
+              "key": "ref2",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/LRA.2023.3256920"
+            },
+            {
+              "key": "ref3",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/IROS45743.2020.9341577"
+            },
+            {
+              "key": "ref4",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/LRA.2022.3145505"
+            },
+            {
+              "key": "ref5",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/IROS40897.2019.8968276"
+            },
+            {
+              "key": "ref6",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/IROS45743.2020.9340761"
+            },
+            {
+              "key": "ref7",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/LRA.2019.2927938"
+            },
+            {
+              "key": "ref8",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CVPR52688.2022.00396"
+            },
+            {
+              "key": "ref9",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CVPR52729.2023.00877"
+            },
+            {
+              "key": "ref10",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CVPR.2017.28"
+            },
+            {
+              "key": "ref11",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ICCV.2015.510"
+            },
+            {
+              "key": "ref12",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/IROS51168.2021.9636333"
+            },
+            {
+              "key": "ref13",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/3DV50981.2020.00021"
+            },
+            {
+              "key": "ref14",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CVPR.2017.195"
+            },
+            {
+              "key": "ref15",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ICRA48506.2021.9561034"
+            },
+            {
+              "key": "ref16",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ICRA40945.2020.9197522"
+            },
+            {
+              "key": "ref17",
+              "article-title": "Multi-scale context aggregation by dilated convolutions",
+              "author": "Yu",
+              "year": "2015"
+            },
+            {
+              "key": "ref18",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ICCV.2019.00069"
+            },
+            {
+              "key": "ref19",
+              "article-title": "Separable self-attention for mobile vision transformers",
+              "author": "Mehta",
+              "year": "2022"
+            },
+            {
+              "key": "ref20",
+              "article-title": "Prometheus UAV open source project"
+            },
+            {
+              "key": "ref21",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CVPR42600.2020.00093"
+            },
+            {
+              "key": "ref22",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1609/aaai.v35i4.16419"
+            },
+            {
+              "key": "ref23",
+              "first-page": "2148",
+              "article-title": "S3cnet: A sparse semantic scene completion network for lidar point clouds",
+              "volume-title": "Conference on Robot Learning",
+              "author": "Cheng"
+            },
+            {
+              "key": "ref24",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CVPRW.2019.00055"
+            },
+            {
+              "key": "ref25",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ICCV.2019.00939"
+            }
+          ],
+          "event": {
+            "name": "2024 IEEE International Conference on Robotics and Automation (ICRA)",
+            "location": "Yokohama, Japan",
+            "start": {
+              "date-parts": [
+                [
+                  2024,
+                  5,
+                  13
+                ]
+              ]
+            },
+            "end": {
+              "date-parts": [
+                [
+                  2024,
+                  5,
+                  17
+                ]
+              ]
+            }
+          },
+          "container-title": [
+            "2024 IEEE International Conference on Robotics and Automation (ICRA)"
+          ],
+          "link": [
+            {
+              "URL": "http://xplorestaging.ieee.org/ielx8/10609961/10609862/10610829.pdf?arnumber=10610829",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2024,
+                8,
+                10
+              ]
+            ],
+            "date-time": "2024-08-10T05:56:56Z",
+            "timestamp": 1723269416000
+          },
+          "score": 79.13391,
+          "resource": {
+            "primary": {
+              "URL": "https://ieeexplore.ieee.org/document/10610829/"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2024,
+                5,
+                13
+              ]
+            ]
+          },
+          "references-count": 25,
+          "URL": "https://doi.org/10.1109/icra57147.2024.10610829",
+          "published": {
+            "date-parts": [
+              [
+                2024,
+                5,
+                13
+              ]
+            ]
+          }
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                10,
+                13
+              ]
+            ],
+            "date-time": "2026-10-13T18:28:51Z",
+            "timestamp": 1791916131379,
+            "version": "4.3.4"
+          },
+          "reference-count": 37,
+          "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+          "issue": "2",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2025,
+                    2,
+                    1
+                  ]
+                ],
+                "date-time": "2025-02-01T00:00:00Z",
+                "timestamp": 1738368000000
+              },
+              "content-version": "vor",
+              "delay-in-days": 0,
+              "URL": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2025,
+                    2,
+                    1
+                  ]
+                ],
+                "date-time": "2025-02-01T00:00:00Z",
+                "timestamp": 1738368000000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-029"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2025,
+                    2,
+                    1
+                  ]
+                ],
+                "date-time": "2025-02-01T00:00:00Z",
+                "timestamp": 1738368000000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-037"
+            }
+          ],
+          "funder": [
+            {
+              "name": "National Key R&amp;D Program of China",
+              "award": [
+                "2022ZD0160201"
+              ],
+              "award-info": [
+                {
+                  "award-number": [
+                    "2022ZD0160201"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "HK RGC RIF",
+              "award": [
+                "R7030-22"
+              ],
+              "award-info": [
+                {
+                  "award-number": [
+                    "R7030-22"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "HK ITF",
+              "award": [
+                "GHP/169/20SZ"
+              ],
+              "award-info": [
+                {
+                  "award-number": [
+                    "GHP/169/20SZ"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Huawei Flagship Research",
+              "award": [
+                "2023"
+              ],
+              "award-info": [
+                {
+                  "award-number": [
+                    "2023"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "HK RGC GRF",
+              "award": [
+                "17208223"
+              ],
+              "award-info": [
+                {
+                  "award-number": [
+                    "17208223"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "HK RGC GRF",
+              "award": [
+                "17204424"
+              ],
+              "award-info": [
+                {
+                  "award-number": [
+                    "17204424"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "HKU-CAS Joint Laboratory for Intelligent System Software"
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "short-container-title": [
+            "IEEE Robot. Autom. Lett."
+          ],
+          "published-print": {
+            "date-parts": [
+              [
+                2025,
+                2
+              ]
+            ]
+          },
+          "DOI": "10.1109/lra.2024.3518076",
+          "type": "journal-article",
+          "created": {
+            "date-parts": [
+              [
+                2024,
+                12,
+                16
+              ]
+            ],
+            "date-time": "2024-12-16T19:31:50Z",
+            "timestamp": 1734377510000
+          },
+          "page": "1066-1073",
+          "source": "Crossref",
+          "is-referenced-by-count": 11,
+          "title": [
+            "OMEGA: Efficient Occlusion-Aware Navigation for Air-Ground Robots in Dynamic Environments via State Space Model"
+          ],
+          "prefix": "10.1109",
+          "volume": "10",
+          "author": [
+            {
+              "ORCID": "https://orcid.org/0000-0002-2271-8270",
+              "authenticated-orcid": false,
+              "given": "Junming",
+              "family": "Wang",
+              "sequence": "first",
+              "affiliation": [
+                {
+                  "name": "University of Hong Kong, Hong Kong, China"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "ORCID": "https://orcid.org/0000-0001-6133-8388",
+              "authenticated-orcid": false,
+              "given": "Xiuxian",
+              "family": "Guan",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "University of Hong Kong, Hong Kong, China"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "ORCID": "https://orcid.org/0000-0003-0269-7940",
+              "authenticated-orcid": false,
+              "given": "Zekai",
+              "family": "Sun",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "University of Hong Kong, Hong Kong, China"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "ORCID": "https://orcid.org/0000-0002-6116-5488",
+              "authenticated-orcid": false,
+              "given": "Tianxiang",
+              "family": "Shen",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "University of Hong Kong, Hong Kong, China"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Dong",
+              "family": "Huang",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "University of Hong Kong, Hong Kong, China"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "ORCID": "https://orcid.org/0000-0002-8570-1345",
+              "authenticated-orcid": false,
+              "given": "Fangming",
+              "family": "Liu",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "Peng Cheng Laboratory, Huazhong University of Science and Technology, Wuhan, China"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "ORCID": "https://orcid.org/0000-0001-7746-440X",
+              "authenticated-orcid": false,
+              "given": "Heming",
+              "family": "Cui",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "University of Hong Kong, Hong Kong, China"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "263",
+          "reference": [
+            {
+              "key": "ref1",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/IROS40897.2019.8968276"
+            },
+            {
+              "key": "ref2",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/LRA.2022.3145505"
+            },
+            {
+              "key": "ref3",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/IROS55552.2023.10342188"
+            },
+            {
+              "key": "ref4",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ICRA57147.2024.10610829"
+            },
+            {
+              "key": "ref5",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CVPR52688.2022.00396"
+            },
+            {
+              "key": "ref6",
+              "first-page": "2148",
+              "article-title": "S3CNet: A sparse semantic scene completion network for LiDAR point clouds",
+              "volume-title": "Proc. Conf. Robot Learn.",
+              "author": "Cheng",
+              "year": "2021"
+            },
+            {
+              "key": "ref7",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CVPR52733.2024.01424"
+            },
+            {
+              "key": "ref8",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CVPR52733.2024.01915"
+            },
+            {
+              "key": "ref9",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ICCV51070.2023.00865"
+            },
+            {
+              "key": "ref10",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CVPR52729.2023.00877"
+            },
+            {
+              "key": "ref11",
+              "article-title": "Efficiently modeling long sequences with structured state spaces",
+              "author": "Gu",
+              "year": "2021"
+            },
+            {
+              "key": "ref12",
+              "first-page": "2024",
+              "article-title": "Transformers are SSMS: Generalized models and efficient algorithms through structured state space duality",
+              "volume-title": "Proc. 41st Int. Conf. Mach. Learn.",
+              "author": "Dao"
+            },
+            {
+              "key": "ref13",
+              "article-title": "Mamba: Linear-time sequence modeling with selective state spaces",
+              "volume-title": "Proc. Conf. Lang. Model.",
+              "author": "Gu",
+              "year": "2024"
+            },
+            {
+              "key": "ref14",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ICRA48506.2021.9561902"
+            },
+            {
+              "key": "ref15",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/LRA.2024.3468091"
+            },
+            {
+              "key": "ref16",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/LRA.2023.3236839"
+            },
+            {
+              "key": "ref17",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/LRA.2023.3256920"
+            },
+            {
+              "key": "ref18",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ICRA.2013.6631208"
+            },
+            {
+              "key": "ref19",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/AIM46323.2023.10196115"
+            },
+            {
+              "key": "ref20",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1609/aaai.v35i4.16419"
+            },
+            {
+              "key": "ref21",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/IROS51168.2021.9636662"
+            },
+            {
+              "key": "ref22",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ICCV51070.2023.01636"
+            },
+            {
+              "key": "ref23",
+              "article-title": "Robomamba: Multimodal state space model for efficient robot reasoning and manipulation",
+              "author": "Liu",
+              "year": "2024"
+            },
+            {
+              "key": "ref24",
+              "article-title": "Pointmamba: A simple state space model for point cloud analysis",
+              "author": "Liang",
+              "year": "2024"
+            },
+            {
+              "key": "ref25",
+              "article-title": "Vision mamba: Efficient visual representation learning with bidirectional state space model",
+              "author": "Zhu",
+              "year": "2024"
+            },
+            {
+              "key": "ref26",
+              "article-title": "Videomamba: State space model for efficient video understanding",
+              "author": "Li",
+              "year": "2024"
+            },
+            {
+              "key": "ref27",
+              "article-title": "Spconv: Spatially sparse convolution library",
+              "author": "Contributors",
+              "year": "2022"
+            },
+            {
+              "key": "ref28",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/IROS55552.2023.10341742"
+            },
+            {
+              "key": "ref29",
+              "first-page": "4413",
+              "article-title": "The Lovsz-softmax loss: A tractable surrogate for the optimization of the intersection-over-union measure in neural networks",
+              "volume-title": "Proc. IEEE Conf. Comput. Vis. Pattern Recognit.",
+              "author": "Berman",
+              "year": "2018"
+            },
+            {
+              "key": "ref30",
+              "first-page": "8792",
+              "article-title": "Generalized cross entropy loss for training deep neural networks with noisy labels",
+              "volume-title": "Proc. 32nd Int. Conf. Neural Inf. Process. Syst.",
+              "author": "Zhang",
+              "year": "2018"
+            },
+            {
+              "key": "ref31",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CVPR52729.2023.00890"
+            },
+            {
+              "key": "ref32",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/3DV50981.2020.00021"
+            },
+            {
+              "key": "ref33",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/LRA.2024.3396092"
+            },
+            {
+              "key": "ref34",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ICCV.2019.00939"
+            },
+            {
+              "key": "ref35",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ICCV51070.2023.00867"
+            },
+            {
+              "key": "ref36",
+              "article-title": "Context and geometry aware voxel transformer for semantic scene completion",
+              "author": "Yu",
+              "year": "2024"
+            },
+            {
+              "key": "ref37",
+              "article-title": "Adam: A method for stochastic optimization",
+              "author": "Kingma",
+              "year": "2014"
+            }
+          ],
+          "container-title": [
+            "IEEE Robotics and Automation Letters"
+          ],
+          "link": [
+            {
+              "URL": "http://xplorestaging.ieee.org/ielx8/7083369/10805214/10803034.pdf?arnumber=10803034",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2024,
+                12,
+                25
+              ]
+            ],
+            "date-time": "2024-12-25T06:19:08Z",
+            "timestamp": 1735107548000
+          },
+          "score": 40.234177,
+          "resource": {
+            "primary": {
+              "URL": "https://ieeexplore.ieee.org/document/10803034/"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2025,
+                2
+              ]
+            ]
+          },
+          "references-count": 37,
+          "journal-issue": {
+            "issue": "2"
+          },
+          "URL": "https://doi.org/10.1109/lra.2024.3518076",
+          "ISSN": [
+            "2377-3766",
+            "2377-3774"
+          ],
+          "issn-type": [
+            {
+              "value": "2377-3766",
+              "type": "electronic"
+            },
+            {
+              "value": "2377-3774",
+              "type": "electronic"
+            }
+          ],
+          "published": {
+            "date-parts": [
+              [
+                2025,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                2,
+                27
+              ]
+            ],
+            "date-time": "2026-02-27T02:33:07Z",
+            "timestamp": 1772159587626,
+            "version": "3.50.1"
+          },
+          "description": "The supplementary video is a supporting document to the article.",
+          "reference-count": 0,
+          "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "DOI": "10.1109/lra.2024.3518076/mm1",
+          "type": "component",
+          "created": {
+            "date-parts": [
+              [
+                2024,
+                12,
+                17
+              ]
+            ],
+            "date-time": "2024-12-17T14:26:44Z",
+            "timestamp": 1734445604000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            ": Efficient Occlusion-Aware Navigation for Air-Ground Robots in Dynamic Environments Via State Space Model_supp1-3518076.mp4"
+          ],
+          "prefix": "10.1109",
+          "author": [
+            {
+              "given": "Junming",
+              "family": "Wang",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            }
+          ],
+          "member": "263",
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                1,
+                30
+              ]
+            ],
+            "date-time": "2026-01-30T16:32:26Z",
+            "timestamp": 1769790746000
+          },
+          "score": 38.990704,
+          "resource": {
+            "primary": {
+              "URL": "https://ieeexplore.ieee.org/ielx8/7083369/10805214/10803034/supp1-3518076.mp4?arnumber=10803034"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                null
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.1109/lra.2024.3518076/mm1",
+          "relation": {
+            "is-component-of": [
+              {
+                "id-type": "doi",
+                "id": "10.1109/LRA.2024.3518076",
+                "asserted-by": "object"
+              }
+            ]
+          }
+        }
+      ],
+      "items-per-page": 3,
+      "query": {
+        "start-index": 0,
+        "search-terms": null
+      }
+    }
+  }
+}

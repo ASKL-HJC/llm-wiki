@@ -1,0 +1,454 @@
+{
+  "source_url": "https://api.crossref.org/works/10.1109/IROS55552.2023.10342188",
+  "retrieved_at": "2026-11-30T12:36:10.386Z",
+  "response": {
+    "status": "ok",
+    "message-type": "work",
+    "message-version": "1.0.0",
+    "message": {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            11,
+            24
+          ]
+        ],
+        "date-time": "2026-11-24T19:39:32Z",
+        "timestamp": 1795549172621,
+        "version": "4.11.0"
+      },
+      "reference-count": 29,
+      "publisher": "IEEE",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2023,
+                10,
+                1
+              ]
+            ],
+            "date-time": "2023-10-01T00:00:00Z",
+            "timestamp": 1696118400000
+          },
+          "content-version": "stm-asf",
+          "delay-in-days": 0,
+          "URL": "https://doi.org/10.15223/policy-029"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2023,
+                10,
+                1
+              ]
+            ],
+            "date-time": "2023-10-01T00:00:00Z",
+            "timestamp": 1696118400000
+          },
+          "content-version": "stm-asf",
+          "delay-in-days": 0,
+          "URL": "https://doi.org/10.15223/policy-037"
+        }
+      ],
+      "content-domain": {
+        "domain": [],
+        "crossmark-restriction": false
+      },
+      "short-container-title": [],
+      "published-print": {
+        "date-parts": [
+          [
+            2023,
+            10,
+            1
+          ]
+        ]
+      },
+      "DOI": "10.1109/iros55552.2023.10342188",
+      "type": "proceedings-article",
+      "created": {
+        "date-parts": [
+          [
+            2023,
+            12,
+            13
+          ]
+        ],
+        "date-time": "2023-12-13T14:17:55Z",
+        "timestamp": 1702477075000
+      },
+      "page": "1070-1077",
+      "source": "Crossref",
+      "is-referenced-by-count": 27,
+      "title": [
+        "Model-Based Planning and Control for Terrestrial-Aerial Bimodal Vehicles with Passive Wheels"
+      ],
+      "prefix": "10.1109",
+      "author": [
+        {
+          "given": "Ruibin",
+          "family": "Zhang",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "State Key Laboratory of Industrial Control Technology, Zhejiang University,Hangzhou,China,310027"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Junxiao",
+          "family": "Lin",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "State Key Laboratory of Industrial Control Technology, Zhejiang University,Hangzhou,China,310027"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Yuze",
+          "family": "Wu",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "State Key Laboratory of Industrial Control Technology, Zhejiang University,Hangzhou,China,310027"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Yuman",
+          "family": "Gao",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "State Key Laboratory of Industrial Control Technology, Zhejiang University,Hangzhou,China,310027"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Chi",
+          "family": "Wang",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "State Key Laboratory of Industrial Control Technology, Zhejiang University,Hangzhou,China,310027"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Chao",
+          "family": "Xu",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "State Key Laboratory of Industrial Control Technology, Zhejiang University,Hangzhou,China,310027"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Yanjun",
+          "family": "Cao",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "State Key Laboratory of Industrial Control Technology, Zhejiang University,Hangzhou,China,310027"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Fei",
+          "family": "Gao",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "State Key Laboratory of Industrial Control Technology, Zhejiang University,Hangzhou,China,310027"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "member": "263",
+      "reference": [
+        {
+          "key": "ref1",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/ICRA.2013.6631208"
+        },
+        {
+          "key": "ref2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/IROS.2015.7354210"
+        },
+        {
+          "key": "ref3",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/IROS.2017.8206402"
+        },
+        {
+          "key": "ref4",
+          "article-title": "A multi-modal hovering and terrestrial robot with adaptive morphology",
+          "volume-title": "Proceedings of the 2nd International Symposium on Aerial Robotics",
+          "author": "Mintchev"
+        },
+        {
+          "key": "ref5",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/AERO.2019.8741685"
+        },
+        {
+          "key": "ref6",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1049/csy2.12014"
+        },
+        {
+          "key": "ref7",
+          "article-title": "Baxter: Bi-modal aerial-terrestrial hy-brid vehicle for long-endurance versatile mobility: Preprint version",
+          "author": "Choi",
+          "year": "2021",
+          "journal-title": "arXiv preprint"
+        },
+        {
+          "key": "ref8",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/LRA.2021.3077851"
+        },
+        {
+          "key": "ref9",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1126/scirobotics.abf8136"
+        },
+        {
+          "key": "ref10",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TMECH.2022.3164929"
+        },
+        {
+          "key": "ref11",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/ICRA.2017.7989657"
+        },
+        {
+          "key": "ref12",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.5220/0006912602110220"
+        },
+        {
+          "key": "ref13",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/IVS.2019.8814018"
+        },
+        {
+          "key": "ref14",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/iros40897.2019.8968276"
+        },
+        {
+          "key": "ref15",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/LRA.2022.3145505"
+        },
+        {
+          "key": "ref16",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/lra.2023.3236839"
+        },
+        {
+          "key": "ref17",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1016/j.ifacol.2019.08.042"
+        },
+        {
+          "key": "ref18",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/LRA.2022.3190099"
+        },
+        {
+          "key": "ref19",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TRO.2022.3177279"
+        },
+        {
+          "key": "ref20",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1115/1.4050998"
+        },
+        {
+          "key": "ref21",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/LRA.2022.3154033"
+        },
+        {
+          "key": "ref22",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/ICRA.2011.5980409"
+        },
+        {
+          "key": "ref23",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/LRA.2017.2776353"
+        },
+        {
+          "key": "ref24",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/978-3-030-28619-4_20"
+        },
+        {
+          "key": "ref25",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/IROS47612.2022.9982032"
+        },
+        {
+          "issue": "48105",
+          "key": "ref26",
+          "first-page": "18",
+          "article-title": "Practical search techniques in path planning for autonomous driving",
+          "volume": "1001",
+          "author": "Dolgov",
+          "year": "2008",
+          "journal-title": "Ann Arbor"
+        },
+        {
+          "key": "ref27",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TRO.2022.3160022"
+        },
+        {
+          "key": "ref28",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1002/oca.939"
+        },
+        {
+          "key": "ref29",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/s12532-014-0071-1"
+        }
+      ],
+      "event": {
+        "name": "2023 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+        "location": "Detroit, MI, USA",
+        "start": {
+          "date-parts": [
+            [
+              2023,
+              10,
+              1
+            ]
+          ]
+        },
+        "end": {
+          "date-parts": [
+            [
+              2023,
+              10,
+              5
+            ]
+          ]
+        }
+      },
+      "container-title": [
+        "2023 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"
+      ],
+      "original-title": [],
+      "link": [
+        {
+          "URL": "http://xplorestaging.ieee.org/ielx7/10341341/10341342/10342188.pdf?arnumber=10342188",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2024,
+            1,
+            11
+          ]
+        ],
+        "date-time": "2024-01-11T20:35:54Z",
+        "timestamp": 1705005354000
+      },
+      "score": 1,
+      "resource": {
+        "primary": {
+          "URL": "https://ieeexplore.ieee.org/document/10342188/"
+        }
+      },
+      "subtitle": [],
+      "short-title": [],
+      "issued": {
+        "date-parts": [
+          [
+            2023,
+            10,
+            1
+          ]
+        ]
+      },
+      "references-count": 29,
+      "URL": "https://doi.org/10.1109/iros55552.2023.10342188",
+      "relation": {},
+      "subject": [],
+      "published": {
+        "date-parts": [
+          [
+            2023,
+            10,
+            1
+          ]
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "source_url": "https://arxiv.org/abs/2505.13836",
+  "retrieved_at": "2026-11-30T12:37:54.135Z",
+  "citation_metadata": {
+    "citation_title": [
+      "Duawlfin: A Drone with Unified Actuation for Wheeled Locomotion and Flight Operation"
+    ],
+    "citation_author": [
+      "Tang, Jerry",
+      "Zhang, Ruiqi",
+      "Beyduz, Kaan",
+      "Jiang, Yiwei",
+      "Wiebe, Cody",
+      "Zhang, Haoyu",
+      "Asoro, Osaruese",
+      "Mueller, Mark W."
+    ],
+    "citation_date": [
+      "2025/05/20"
+    ],
+    "citation_online_date": [
+      "2025/05/20"
+    ],
+    "citation_pdf_url": [
+      "https://arxiv.org/pdf/2505.13836"
+    ],
+    "citation_arxiv_id": [
+      "2505.13836"
+    ],
+    "citation_abstract": [
+      "This paper presents Duawlfin, a drone with unified actuation for wheeled locomotion and flight operation that achieves efficient, bidirectional ground mobility. Unlike existing hybrid designs, Duawlfin eliminates the need for additional actuators or propeller-driven ground propulsion by leveraging only its standard quadrotor motors and introducing a differential drivetrain with one-way bearings. This innovation simplifies the mechanical system, significantly reduces energy usage, and prevents the disturbance caused by propellers spinning near the ground, such as dust interference with sensors. Besides, the one-way bearings minimize the power transfer from motors to propellers in the ground mode, which enables the vehicle to operate safely near humans. We provide a detailed mechanical design, present control strategies for rapid and smooth mode transitions, and validate the concept through extensive experimental testing. Flight-mode tests confirm stable aerial performance comparable to conventional quadcopters, while ground-mode experiments demonstrate efficient slope climbing (up to 30{\\deg}) and agile turning maneuvers approaching 1g lateral acceleration. The seamless transitions between aerial and ground modes further underscore the practicality and effectiveness of our approach for applications like urban logistics and indoor navigation. All the materials including 3-D model files, demonstration video and other assets are open-sourced at https://sites.google.com/view/Duawlfin."
+    ]
+  },
+  "dateline": "[Submitted on 20 May 2025]",
+  "submission_history": "Submission history From: Ruiqi Zhang [ view email ] [v1] Tue, 20 May 2025 02:21:34 UTC (2,378 KB)",
+  "comments": "8 pages, 8 figures",
+  "journal_reference": "",
+  "related_doi": ""
+}

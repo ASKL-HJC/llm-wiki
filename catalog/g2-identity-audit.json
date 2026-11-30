@@ -1,0 +1,261 @@
+{
+  "schema_version": "1.0",
+  "checked_on": "2026-11-30",
+  "scope": "G2-01/02；已有 12 篇稳定身份、版本关系与来源复核",
+  "source_cutoff": "2026-11-30",
+  "topic_id": "T-0001",
+  "identity_result": "12 个原有 P-ID 全部保留；无重复工作、无未解决的同名疑似项",
+  "summary": {
+    "work_count": 12,
+    "published_metadata_confirmed": 10,
+    "formal_publication_not_verified": 2,
+    "local_published_pdfs": 8,
+    "local_preprint_pdfs": 4,
+    "arxiv_linked_works": 10,
+    "existing_ai_reviews": 2,
+    "pdf_only_reading_depth_pending": 10,
+    "nonpaper_sources": 6
+  },
+  "records": [
+    {
+      "paper_id": "P-0001",
+      "identity_status": "checked",
+      "input_type": "existing_ai_review_and_pdf",
+      "reading_depth_status": "existing_review_preserved_fulltext_not_checked",
+      "publication_status": "formal_publication_not_verified",
+      "identity_basis": "本地首页与指定 arXiv 版本的题名、完整作者及版本号核对",
+      "version_relationship": "DoubleBee 是平台简称；本工作与 P-0003 的原始平台论文分别计数。本地 arXiv v2（2026-09-19）与在线 v2 的题名及八位作者一致；v1 为六位作者。本轮未核实正式版；S-0001 解读所用原文版本未知，版本内容差异待全文核对。",
+      "evidence": [
+        "logs/g0/P-0001-first-page.txt",
+        "logs/g2/metadata/P-0001-crossref.json",
+        "logs/g2/metadata/P-0001-arxiv.json",
+        "logs/g2/metadata/P-0001-v1-arxiv.json"
+      ],
+      "fulltext_version_comparison": "not_checked"
+    },
+    {
+      "paper_id": "P-0002",
+      "identity_status": "checked",
+      "input_type": "existing_ai_review_and_pdf",
+      "reading_depth_status": "existing_review_preserved_fulltext_not_checked",
+      "publication_status": "published_metadata_confirmed",
+      "identity_basis": "题名、完整作者名单及来源标识联合匹配；本地首页与正式出版登记/作者稿元数据核对",
+      "version_relationship": "正式版与 arXiv:2109.04706v2 的题名和五位作者一致；arXiv 记录注明 RA-L/ICRA2022 接收，保留为同一工作。主书目使用 RA-L 2022，不能据 ICRA 展示信息再计一篇；版本内容差异待核查。",
+      "evidence": [
+        "logs/g0/P-0002-first-page.txt",
+        "logs/g2/metadata/P-0002-crossref.json",
+        "logs/g2/metadata/P-0002-arxiv.json"
+      ],
+      "fulltext_version_comparison": "not_checked"
+    },
+    {
+      "paper_id": "P-0003",
+      "identity_status": "checked",
+      "input_type": "pdf_only",
+      "reading_depth_status": "pending_researcher_choice",
+      "publication_status": "published_metadata_confirmed",
+      "identity_basis": "题名、完整作者名单及来源标识联合匹配；本地首页与正式出版登记/作者稿元数据核对",
+      "version_relationship": "arXiv:2303.05075v2 与正式版首页、Crossref 的题名和六位作者一致，登记为同一工作；译文仅辅助阅读。版本内容差异待核查，合计一篇。",
+      "evidence": [
+        "logs/g0/P-0003-first-page.txt",
+        "logs/g2/metadata/P-0003-crossref.json",
+        "logs/g2/metadata/P-0003-arxiv.json"
+      ],
+      "fulltext_version_comparison": "not_checked"
+    },
+    {
+      "paper_id": "P-0004",
+      "identity_status": "checked",
+      "input_type": "pdf_only",
+      "reading_depth_status": "pending_researcher_choice",
+      "publication_status": "published_metadata_confirmed",
+      "identity_basis": "题名、完整作者名单及来源标识联合匹配；本地首页与正式出版登记/作者稿元数据核对",
+      "version_relationship": "正式 DOI 与 arXiv:2403.00322v1 的题名和八位作者一致；arXiv 注明 Accepted at IROS 2023，但于 2024-03-01 才上传。保留 2023 会议年，arXiv 稿不推断为会前版本；内容差异待核查。",
+      "evidence": [
+        "logs/g0/P-0004-first-page.txt",
+        "logs/g2/metadata/P-0004-crossref.json",
+        "logs/g2/metadata/P-0004-arxiv.json"
+      ],
+      "fulltext_version_comparison": "not_checked"
+    },
+    {
+      "paper_id": "P-0005",
+      "identity_status": "checked",
+      "input_type": "pdf_only",
+      "reading_depth_status": "pending_researcher_choice",
+      "publication_status": "published_metadata_confirmed",
+      "identity_basis": "题名、完整作者名单及来源标识联合匹配；本地首页与正式出版登记/作者稿元数据核对",
+      "version_relationship": "文件名前缀写 2024；首页在线发表 2024-11-21，卷期为 2025 年 1 月。year 使用卷期年，online_year 单列。arXiv v2（2024-12-13）直接给出相同期刊 DOI，九位作者一致；共用 P-0005，版本内容差异待核对。",
+      "evidence": [
+        "logs/g0/P-0005-first-page.txt",
+        "logs/g2/metadata/P-0005-crossref.json",
+        "logs/g2/metadata/P-0005-arxiv.json"
+      ],
+      "fulltext_version_comparison": "not_checked"
+    },
+    {
+      "paper_id": "P-0006",
+      "identity_status": "checked",
+      "input_type": "pdf_only",
+      "reading_depth_status": "pending_researcher_choice",
+      "publication_status": "published_metadata_confirmed",
+      "identity_basis": "题名、完整作者名单及来源标识联合匹配；本地首页与正式出版登记/作者稿元数据核对",
+      "version_relationship": "本地正式版首页与 Crossref 的题名、九位作者、DOI 和 ICRA 2025 会议年一致。本轮定向检索未核实同工作 arXiv 条目，arxiv_id 保持 null。",
+      "evidence": [
+        "logs/g0/P-0006-first-page.txt",
+        "logs/g2/metadata/P-0006-crossref.json"
+      ],
+      "fulltext_version_comparison": "not_checked"
+    },
+    {
+      "paper_id": "P-0007",
+      "identity_status": "checked",
+      "input_type": "pdf_only",
+      "reading_depth_status": "pending_researcher_choice",
+      "publication_status": "published_metadata_confirmed",
+      "identity_basis": "题名、完整作者名单及来源标识联合匹配；本地首页与正式出版登记/作者稿元数据核对",
+      "version_relationship": "补全 IROS 2024 正式 DOI；Crossref 的题名与四位作者匹配 arXiv v1 和本地首页，作者 IROS 2024 页面直接链接同一 arXiv ID。正式版仅取得元数据，本地 PDF 仍为 2024-03-23 的 v1；版本内容差异待核查。",
+      "evidence": [
+        "logs/g0/P-0007-first-page.txt",
+        "logs/g2/metadata/P-0007-published-crossref.json",
+        "logs/g2/metadata/P-0007-arxiv.json",
+        "logs/g2/metadata/P-0007-author-link.json"
+      ],
+      "fulltext_version_comparison": "not_checked"
+    },
+    {
+      "paper_id": "P-0008",
+      "identity_status": "checked",
+      "input_type": "pdf_only",
+      "reading_depth_status": "pending_researcher_choice",
+      "publication_status": "published_metadata_confirmed",
+      "identity_basis": "题名、完整作者名单及来源标识联合匹配；本地首页与正式出版登记/作者稿元数据核对",
+      "version_relationship": "本地正式版首页与 Crossref 的题名、五位作者、DOI 和 2023-06-27 在线日期一致。本轮未核实同工作 arXiv 条目；M4 同平台的其他导航/学位研究不因平台相同而合并。",
+      "evidence": [
+        "logs/g0/P-0008-first-page.txt",
+        "logs/g2/metadata/P-0008-crossref.json"
+      ],
+      "fulltext_version_comparison": "not_checked"
+    },
+    {
+      "paper_id": "P-0009",
+      "identity_status": "checked",
+      "input_type": "pdf_only",
+      "reading_depth_status": "pending_researcher_choice",
+      "publication_status": "published_metadata_confirmed",
+      "identity_basis": "题名、完整作者名单及来源标识联合匹配；本地首页与正式出版登记/作者稿元数据核对",
+      "version_relationship": "本地正式版与 Crossref、arXiv:2503.00609v1 的题名（大小写差异）及五位作者一致，登记同一工作。正式在线日期 2025-04-19；版本内容差异待核查。",
+      "evidence": [
+        "logs/g0/P-0009-first-page.txt",
+        "logs/g2/metadata/P-0009-crossref.json",
+        "logs/g2/metadata/P-0009-arxiv.json"
+      ],
+      "fulltext_version_comparison": "not_checked"
+    },
+    {
+      "paper_id": "P-0010",
+      "identity_status": "checked",
+      "input_type": "pdf_only",
+      "reading_depth_status": "pending_researcher_choice",
+      "publication_status": "published_metadata_confirmed",
+      "identity_basis": "题名、完整作者名单及来源标识联合匹配；本地首页与正式出版登记/作者稿元数据核对",
+      "version_relationship": "本地正式版与 Crossref、arXiv:2505.13836v1 的题名（大小写差异）及八位作者一致。首页在线发表 2025-10-17、卷期 2025 年 12 月；不把卷期月份当成在线日期。版本内容差异待核查。",
+      "evidence": [
+        "logs/g0/P-0010-first-page.txt",
+        "logs/g2/metadata/P-0010-crossref.json",
+        "logs/g2/metadata/P-0010-arxiv.json"
+      ],
+      "fulltext_version_comparison": "not_checked"
+    },
+    {
+      "paper_id": "P-0011",
+      "identity_status": "checked",
+      "input_type": "pdf_only",
+      "reading_depth_status": "pending_researcher_choice",
+      "publication_status": "published_metadata_confirmed",
+      "identity_basis": "题名、完整作者名单及来源标识联合匹配；本地首页与正式出版登记/作者稿元数据核对",
+      "version_relationship": "补全 ICRA 2024 正式 DOI；Crossref 的题名与九位作者匹配 arXiv v1 及本地首页，arXiv 明注 Accepted to ICRA 2024。正式版仅取得元数据，本地 PDF 仍为 2024-03-18 的 v1；不与同作者的 OMEGA 后续工作合并。版本内容差异待核查。",
+      "evidence": [
+        "logs/g0/P-0011-first-page.txt",
+        "logs/g2/metadata/P-0011-published-crossref.json",
+        "logs/g2/metadata/P-0011-arxiv.json"
+      ],
+      "fulltext_version_comparison": "not_checked"
+    },
+    {
+      "paper_id": "P-0012",
+      "identity_status": "checked",
+      "input_type": "pdf_only",
+      "reading_depth_status": "pending_researcher_choice",
+      "publication_status": "formal_publication_not_verified",
+      "identity_basis": "本地首页与指定 arXiv 版本的题名、完整作者及版本号核对",
+      "version_relationship": "arXiv:2312.08718v1（2023-12-14）题名为 Motion Planning and Control of Hybrid Flying-Crawling Quadrotors；v2（2024-05-14）改为当前题名，四位作者相同。由同一 arXiv 版本历史确认同一工作，year 保留本地 v2 年 2024。本轮未核实正式版。",
+      "evidence": [
+        "logs/g0/P-0012-first-page.txt",
+        "logs/g2/metadata/P-0012-crossref.json",
+        "logs/g2/metadata/P-0012-arxiv.json",
+        "logs/g2/metadata/P-0012-v1-arxiv.json"
+      ],
+      "fulltext_version_comparison": "not_checked"
+    }
+  ],
+  "pending_checks": [
+    {
+      "paper_ids": [
+        "P-0001",
+        "P-0012"
+      ],
+      "item": "正式出版关系尚未核实；null 不表示尚未发表。"
+    },
+    {
+      "paper_ids": [
+        "P-0006",
+        "P-0008"
+      ],
+      "item": "本轮未核实同工作 arXiv ID；null 不表示不存在作者稿。"
+    },
+    {
+      "paper_ids": [
+        "P-0007",
+        "P-0011"
+      ],
+      "item": "正式版目前仅有出版元数据，本地仍为 v1；全文使用时注明版本并核查差异。"
+    },
+    {
+      "paper_ids": [
+        "P-0001",
+        "P-0002",
+        "P-0003",
+        "P-0004",
+        "P-0005",
+        "P-0007",
+        "P-0009",
+        "P-0010",
+        "P-0011",
+        "P-0012"
+      ],
+      "item": "仅确认身份与版本书目关系，未比对不同版本全文、实验与图表。"
+    },
+    {
+      "source_ids": [
+        "S-0001",
+        "S-0002"
+      ],
+      "item": "解读使用的论文版本、模型版本及原始生成日期未知，保留原稿与 null。"
+    },
+    {
+      "source_ids": [
+        "S-0003",
+        "S-0004",
+        "S-0005"
+      ],
+      "item": "历史 README 快照未固定提交；不以当前默认分支替代采集时版本。"
+    },
+    {
+      "source_ids": [
+        "S-0006"
+      ],
+      "item": "用户研究文档不计论文数，科学事实与视觉保真待核验。"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "selected_on": "2026-11-30",
   "topic_id": "T-0001",
   "paper_count": 12,
@@ -7,6 +7,16 @@
     {
       "paper_id": "P-0001",
       "title": "Learning Energy-Efficient Air–Ground Actuation for Hybrid Robots on Stair-Like Terrain",
+      "authors": [
+        "Jiaxing Li",
+        "Ishaan Bhimwal",
+        "Wen Tian",
+        "Xinhang Xu",
+        "Junbin Yuan",
+        "Yuxin Guo",
+        "Sebastian Scherer",
+        "Muqing Cao"
+      ],
       "year": 2026,
       "online_year": null,
       "venue": null,
@@ -20,6 +30,22 @@
           "version_kind": "preprint",
           "evidence": "logs/g0/P-0001-first-page.txt",
           "authority": "author_original"
+        },
+        {
+          "kind": "web_metadata",
+          "url": "https://arxiv.org/abs/2603.26687v2",
+          "version": "v2",
+          "version_kind": "preprint",
+          "evidence": "logs/g2/metadata/P-0001-arxiv.json",
+          "authority": "metadata_only"
+        },
+        {
+          "kind": "web_metadata",
+          "url": "https://arxiv.org/abs/2603.26687v1",
+          "version": "v1",
+          "version_kind": "preprint",
+          "evidence": "logs/g2/metadata/P-0001-v1-arxiv.json",
+          "authority": "metadata_only"
         }
       ],
       "review_source_ids": [
@@ -40,16 +66,23 @@
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
-      "notes": "DoubleBee 是平台简称；本工作与 P-0003 的原始平台论文分别计数。来源首页为 arXiv v2，未核实正式发表。"
+      "notes": "DoubleBee 是平台简称；本工作与 P-0003 的原始平台论文分别计数。本地 arXiv v2（2026-09-19）与在线 v2 的题名及八位作者一致；v1 为六位作者。本轮未核实正式版；S-0001 解读所用原文版本未知，版本内容差异待全文核对。"
     },
     {
       "paper_id": "P-0002",
       "title": "Autonomous and Adaptive Navigation for Terrestrial-Aerial Bimodal Vehicles",
+      "authors": [
+        "Ruibin Zhang",
+        "Yuze Wu",
+        "Lixian Zhang",
+        "Chao Xu",
+        "Fei Gao"
+      ],
       "year": 2022,
       "online_year": 2022,
       "venue": "IEEE Robotics and Automation Letters",
-      "doi": "10.1109/LRA.2022.3145505",
-      "arxiv_id": null,
+      "doi": "10.1109/lra.2022.3145505",
+      "arxiv_id": "2109.04706",
       "sources": [
         {
           "kind": "local_pdf",
@@ -58,6 +91,22 @@
           "version_kind": "published",
           "evidence": "logs/g0/P-0002-first-page.txt",
           "authority": "publisher_original"
+        },
+        {
+          "kind": "web_metadata",
+          "url": "https://arxiv.org/abs/2109.04706v2",
+          "version": "v2",
+          "version_kind": "preprint",
+          "evidence": "logs/g2/metadata/P-0002-arxiv.json",
+          "authority": "metadata_only"
+        },
+        {
+          "kind": "web_metadata",
+          "url": "https://doi.org/10.1109/lra.2022.3145505",
+          "version": null,
+          "version_kind": "published",
+          "evidence": "logs/g2/metadata/P-0002-crossref.json",
+          "authority": "metadata_only"
         }
       ],
       "review_source_ids": [
@@ -78,15 +127,23 @@
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
-      "notes": ""
+      "notes": "正式版与 arXiv:2109.04706v2 的题名和五位作者一致；arXiv 记录注明 RA-L/ICRA2022 接收，保留为同一工作。主书目使用 RA-L 2022，不能据 ICRA 展示信息再计一篇；版本内容差异待核查。"
     },
     {
       "paper_id": "P-0003",
       "title": "DoubleBee: A Hybrid Aerial-Ground Robot with Two Active Wheels",
+      "authors": [
+        "Muqing Cao",
+        "Xinhang Xu",
+        "Shenghai Yuan",
+        "Kun Cao",
+        "Kangcheng Liu",
+        "Lihua Xie"
+      ],
       "year": 2023,
       "online_year": null,
       "venue": "IEEE/RSJ IROS",
-      "doi": "10.1109/IROS55552.2023.10341984",
+      "doi": "10.1109/iros55552.2023.10341984",
       "arxiv_id": "2303.05075",
       "sources": [
         {
@@ -113,85 +170,13 @@
           "version_kind": "translation",
           "evidence": "logs/g0/P-0003-translation-first-page.txt",
           "authority": "translation_non_authoritative"
-        }
-      ],
-      "review_source_ids": [],
-      "review_path": null,
-      "tags": [
-        "platform_design",
-        "actuation_coordination"
-      ],
-      "tag_basis": "题名及 PDF 首页；标签用于检索，方法细节待全文核对",
-      "reading_status": "not_read",
-      "review_quality": "not_assessed",
-      "bibliography_status": "metadata_checked",
-      "fulltext_status": "not_checked",
-      "figure_status": "not_checked",
-      "open_source": null,
-      "review_locked": true,
-      "publish_web": false,
-      "publish_feishu": false,
-      "notes": "arXiv 元数据与正式版首页的题名和六位作者一致，登记为同一工作；译文仅辅助阅读。版本内容差异待核查，合计一篇。"
-    },
-    {
-      "paper_id": "P-0004",
-      "title": "Model-Based Planning and Control for Terrestrial-Aerial Bimodal Vehicles with Passive Wheels",
-      "year": 2023,
-      "online_year": null,
-      "venue": "IEEE/RSJ IROS",
-      "doi": "10.1109/IROS55552.2023.10342188",
-      "arxiv_id": null,
-      "sources": [
-        {
-          "kind": "local_pdf",
-          "path": "E:\\检索论文汇总\\陆空双模态合集\\【2023IROS 高飞】Model-Based_Planning_and_Control_for_Terrestrial-Aerial_Bimodal_Vehicles_with_Passive_Wheels.pdf",
-          "version": null,
-          "version_kind": "published",
-          "evidence": "logs/g0/P-0004-first-page.txt",
-          "authority": "publisher_original"
-        }
-      ],
-      "review_source_ids": [],
-      "review_path": null,
-      "tags": [
-        "motion_planning",
-        "model_based"
-      ],
-      "tag_basis": "题名及 PDF 首页；标签用于检索，方法细节待全文核对",
-      "reading_status": "not_read",
-      "review_quality": "not_assessed",
-      "bibliography_status": "metadata_checked",
-      "fulltext_status": "not_checked",
-      "figure_status": "not_checked",
-      "open_source": null,
-      "review_locked": true,
-      "publish_web": false,
-      "publish_feishu": false,
-      "notes": ""
-    },
-    {
-      "paper_id": "P-0005",
-      "title": "CapsuleBot: A Novel Hybrid Aerial-Ground Bi-Copter Robot With Two Actuated-Wheel-Rotors",
-      "year": 2025,
-      "online_year": 2024,
-      "venue": "IEEE Robotics and Automation Letters",
-      "doi": "10.1109/LRA.2024.3504232",
-      "arxiv_id": "2309.09224",
-      "sources": [
-        {
-          "kind": "local_pdf",
-          "path": "E:\\检索论文汇总\\【2024 RAL 浙大孟俊】CapsuleBot_A_Novel_Hybrid_Aerial-Ground_Bi-Copter_Robot_With_Two_Actuated-Wheel-Rotors.pdf",
-          "version": null,
-          "version_kind": "published",
-          "evidence": "logs/g0/P-0005-first-page.txt",
-          "authority": "publisher_original"
         },
         {
           "kind": "web_metadata",
-          "url": "https://arxiv.org/abs/2309.09224v2",
-          "version": "v2",
-          "version_kind": "preprint",
-          "evidence": "logs/g0/CapsuleBot-preprint-metadata.json",
+          "url": "https://doi.org/10.1109/iros55552.2023.10341984",
+          "version": null,
+          "version_kind": "published",
+          "evidence": "logs/g2/metadata/P-0003-crossref.json",
           "authority": "metadata_only"
         }
       ],
@@ -211,103 +196,57 @@
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
-      "notes": "文件名前缀写 2024；首页在线发表 2024-11-21，卷期为 2025 年 1 月。year 使用卷期年，online_year 单列。 arXiv v2 直接给出相同期刊 DOI，预印本与期刊版共用 P-0005；版本内容差异待核对。"
+      "notes": "arXiv:2303.05075v2 与正式版首页、Crossref 的题名和六位作者一致，登记为同一工作；译文仅辅助阅读。版本内容差异待核查，合计一篇。"
     },
     {
-      "paper_id": "P-0006",
-      "title": "TrofyBot: A Transformable Rolling and Flying Robot with High Energy Efficiency",
-      "year": 2025,
+      "paper_id": "P-0004",
+      "title": "Model-Based Planning and Control for Terrestrial-Aerial Bimodal Vehicles with Passive Wheels",
+      "authors": [
+        "Ruibin Zhang",
+        "Junxiao Lin",
+        "Yuze Wu",
+        "Yuman Gao",
+        "Chi Wang",
+        "Chao Xu",
+        "Yanjun Cao",
+        "Fei Gao"
+      ],
+      "year": 2023,
       "online_year": null,
-      "venue": "IEEE ICRA",
-      "doi": "10.1109/ICRA55743.2025.11128779",
-      "arxiv_id": null,
+      "venue": "IEEE/RSJ IROS",
+      "doi": "10.1109/iros55552.2023.10342188",
+      "arxiv_id": "2403.00322",
       "sources": [
         {
           "kind": "local_pdf",
-          "path": "E:\\检索论文汇总\\【2025ICRA 高飞】TrofyBot_A_Transformable_Rolling_and_Flying_Robot_with_High_Energy_Efficiency.pdf",
+          "path": "E:\\检索论文汇总\\陆空双模态合集\\【2023IROS 高飞】Model-Based_Planning_and_Control_for_Terrestrial-Aerial_Bimodal_Vehicles_with_Passive_Wheels.pdf",
           "version": null,
           "version_kind": "published",
-          "evidence": "logs/g0/P-0006-first-page.txt",
+          "evidence": "logs/g0/P-0004-first-page.txt",
           "authority": "publisher_original"
-        }
-      ],
-      "review_source_ids": [],
-      "review_path": null,
-      "tags": [
-        "platform_design",
-        "mode_transition"
-      ],
-      "tag_basis": "题名及 PDF 首页；标签用于检索，方法细节待全文核对",
-      "reading_status": "not_read",
-      "review_quality": "not_assessed",
-      "bibliography_status": "metadata_checked",
-      "fulltext_status": "not_checked",
-      "figure_status": "not_checked",
-      "open_source": null,
-      "review_locked": true,
-      "publish_web": false,
-      "publish_feishu": false,
-      "notes": ""
-    },
-    {
-      "paper_id": "P-0007",
-      "title": "AirCrab: A Hybrid Aerial-Ground Manipulator with An Active Wheel",
-      "year": 2024,
-      "online_year": null,
-      "venue": null,
-      "doi": null,
-      "arxiv_id": "2403.15805",
-      "sources": [
+        },
         {
-          "kind": "local_pdf",
-          "path": "E:\\检索论文汇总\\【2024 Arxiv 】AirCrab A Hybrid Aerial-Ground Manipulator with An Active Wheel.pdf",
+          "kind": "web_metadata",
+          "url": "https://arxiv.org/abs/2403.00322v1",
           "version": "v1",
           "version_kind": "preprint",
-          "evidence": "logs/g0/P-0007-first-page.txt",
-          "authority": "author_original"
-        }
-      ],
-      "review_source_ids": [],
-      "review_path": null,
-      "tags": [
-        "platform_design",
-        "manipulation"
-      ],
-      "tag_basis": "题名及 PDF 首页；标签用于检索，方法细节待全文核对",
-      "reading_status": "not_read",
-      "review_quality": "not_assessed",
-      "bibliography_status": "metadata_checked",
-      "fulltext_status": "not_checked",
-      "figure_status": "not_checked",
-      "open_source": null,
-      "review_locked": true,
-      "publish_web": false,
-      "publish_feishu": false,
-      "notes": ""
-    },
-    {
-      "paper_id": "P-0008",
-      "title": "Multi-Modal Mobility Morphobot (M4) with appendage repurposing for locomotion plasticity enhancement",
-      "year": 2023,
-      "online_year": 2023,
-      "venue": "Nature Communications",
-      "doi": "10.1038/s41467-023-39018-y",
-      "arxiv_id": null,
-      "sources": [
+          "evidence": "logs/g2/metadata/P-0004-arxiv.json",
+          "authority": "metadata_only"
+        },
         {
-          "kind": "local_pdf",
-          "path": "E:\\检索论文汇总\\Multi-Modal Mobility Morphobot (M4) with appendage repurposing for locomotion plasticity enhancement.pdf",
+          "kind": "web_metadata",
+          "url": "https://doi.org/10.1109/iros55552.2023.10342188",
           "version": null,
           "version_kind": "published",
-          "evidence": "logs/g0/P-0008-first-page.txt",
-          "authority": "publisher_original"
+          "evidence": "logs/g2/metadata/P-0004-crossref.json",
+          "authority": "metadata_only"
         }
       ],
       "review_source_ids": [],
       "review_path": null,
       "tags": [
-        "platform_design",
-        "mode_transition"
+        "motion_planning",
+        "model_based"
       ],
       "tag_basis": "题名及 PDF 首页；标签用于检索，方法细节待全文核对",
       "reading_status": "not_read",
@@ -319,60 +258,51 @@
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
-      "notes": ""
+      "notes": "正式 DOI 与 arXiv:2403.00322v1 的题名和八位作者一致；arXiv 注明 Accepted at IROS 2023，但于 2024-03-01 才上传。保留 2023 会议年，arXiv 稿不推断为会前版本；内容差异待核查。"
     },
     {
-      "paper_id": "P-0009",
-      "title": "ATMO: an aerially transforming morphobot for dynamic ground-aerial transition",
-      "year": 2025,
-      "online_year": null,
-      "venue": "Communications Engineering",
-      "doi": "10.1038/s44172-025-00413-6",
-      "arxiv_id": null,
-      "sources": [
-        {
-          "kind": "local_pdf",
-          "path": "E:\\检索论文汇总\\ATMO an aerially transforming morphobot for dynamic ground-aerial transition.pdf",
-          "version": null,
-          "version_kind": "published",
-          "evidence": "logs/g0/P-0009-first-page.txt",
-          "authority": "publisher_original"
-        }
+      "paper_id": "P-0005",
+      "title": "CapsuleBot: A Novel Hybrid Aerial-Ground Bi-Copter Robot With Two Actuated-Wheel-Rotors",
+      "authors": [
+        "Zhi Zheng",
+        "Qifeng Cai",
+        "Jin Wang",
+        "Xinhang Xu",
+        "Muqing Cao",
+        "Huan Yu",
+        "Jihao Li",
+        "Jun Meng",
+        "Guodong Lu"
       ],
-      "review_source_ids": [],
-      "review_path": null,
-      "tags": [
-        "platform_design",
-        "mode_transition"
-      ],
-      "tag_basis": "题名及 PDF 首页；标签用于检索，方法细节待全文核对",
-      "reading_status": "not_read",
-      "review_quality": "not_assessed",
-      "bibliography_status": "metadata_checked",
-      "fulltext_status": "not_checked",
-      "figure_status": "not_checked",
-      "open_source": null,
-      "review_locked": true,
-      "publish_web": false,
-      "publish_feishu": false,
-      "notes": ""
-    },
-    {
-      "paper_id": "P-0010",
-      "title": "Duawlfin: A Drone With Unified Actuation for Wheeled Locomotion and Flight Operation",
       "year": 2025,
-      "online_year": null,
+      "online_year": 2024,
       "venue": "IEEE Robotics and Automation Letters",
-      "doi": "10.1109/LRA.2025.3623018",
-      "arxiv_id": null,
+      "doi": "10.1109/lra.2024.3504232",
+      "arxiv_id": "2309.09224",
       "sources": [
         {
           "kind": "local_pdf",
-          "path": "E:\\检索论文汇总\\Duawlfin_A_Drone_With_Unified_Actuation_for_Wheeled_Locomotion_and_Flight_Operation.pdf",
+          "path": "E:\\检索论文汇总\\【2024 RAL 浙大孟俊】CapsuleBot_A_Novel_Hybrid_Aerial-Ground_Bi-Copter_Robot_With_Two_Actuated-Wheel-Rotors.pdf",
           "version": null,
           "version_kind": "published",
-          "evidence": "logs/g0/P-0010-first-page.txt",
+          "evidence": "logs/g0/P-0005-first-page.txt",
           "authority": "publisher_original"
+        },
+        {
+          "kind": "web_metadata",
+          "url": "https://arxiv.org/abs/2309.09224v2",
+          "version": "v2",
+          "version_kind": "preprint",
+          "evidence": "logs/g0/CapsuleBot-preprint-metadata.json",
+          "authority": "metadata_only"
+        },
+        {
+          "kind": "web_metadata",
+          "url": "https://doi.org/10.1109/lra.2024.3504232",
+          "version": null,
+          "version_kind": "published",
+          "evidence": "logs/g2/metadata/P-0005-crossref.json",
+          "authority": "metadata_only"
         }
       ],
       "review_source_ids": [],
@@ -391,15 +321,311 @@
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
-      "notes": ""
+      "notes": "文件名前缀写 2024；首页在线发表 2024-11-21，卷期为 2025 年 1 月。year 使用卷期年，online_year 单列。arXiv v2（2024-12-13）直接给出相同期刊 DOI，九位作者一致；共用 P-0005，版本内容差异待核对。"
+    },
+    {
+      "paper_id": "P-0006",
+      "title": "TrofyBot: A Transformable Rolling and Flying Robot with High Energy Efficiency",
+      "authors": [
+        "Mingwei Lai",
+        "Yuqian Ye",
+        "Hanyu Wu",
+        "Chice Xuan",
+        "Ruibin Zhang",
+        "Qiuyu Ren",
+        "Chao Xu",
+        "Fei Gao",
+        "Yanjun Cao"
+      ],
+      "year": 2025,
+      "online_year": null,
+      "venue": "IEEE ICRA",
+      "doi": "10.1109/icra55743.2025.11128779",
+      "arxiv_id": null,
+      "sources": [
+        {
+          "kind": "local_pdf",
+          "path": "E:\\检索论文汇总\\【2025ICRA 高飞】TrofyBot_A_Transformable_Rolling_and_Flying_Robot_with_High_Energy_Efficiency.pdf",
+          "version": null,
+          "version_kind": "published",
+          "evidence": "logs/g0/P-0006-first-page.txt",
+          "authority": "publisher_original"
+        },
+        {
+          "kind": "web_metadata",
+          "url": "https://doi.org/10.1109/icra55743.2025.11128779",
+          "version": null,
+          "version_kind": "published",
+          "evidence": "logs/g2/metadata/P-0006-crossref.json",
+          "authority": "metadata_only"
+        }
+      ],
+      "review_source_ids": [],
+      "review_path": null,
+      "tags": [
+        "platform_design",
+        "mode_transition"
+      ],
+      "tag_basis": "题名及 PDF 首页；标签用于检索，方法细节待全文核对",
+      "reading_status": "not_read",
+      "review_quality": "not_assessed",
+      "bibliography_status": "metadata_checked",
+      "fulltext_status": "not_checked",
+      "figure_status": "not_checked",
+      "open_source": null,
+      "review_locked": true,
+      "publish_web": false,
+      "publish_feishu": false,
+      "notes": "本地正式版首页与 Crossref 的题名、九位作者、DOI 和 ICRA 2025 会议年一致。本轮定向检索未核实同工作 arXiv 条目，arxiv_id 保持 null。"
+    },
+    {
+      "paper_id": "P-0007",
+      "title": "AirCrab: A Hybrid Aerial-Ground Manipulator with An Active Wheel",
+      "authors": [
+        "Muqing Cao",
+        "Jiayan Zhao",
+        "Xinhang Xu",
+        "Lihua Xie"
+      ],
+      "year": 2024,
+      "online_year": null,
+      "venue": "IEEE/RSJ IROS",
+      "doi": "10.1109/iros58592.2024.10802472",
+      "arxiv_id": "2403.15805",
+      "sources": [
+        {
+          "kind": "local_pdf",
+          "path": "E:\\检索论文汇总\\【2024 Arxiv 】AirCrab A Hybrid Aerial-Ground Manipulator with An Active Wheel.pdf",
+          "version": "v1",
+          "version_kind": "preprint",
+          "evidence": "logs/g0/P-0007-first-page.txt",
+          "authority": "author_original"
+        },
+        {
+          "kind": "web_metadata",
+          "url": "https://arxiv.org/abs/2403.15805v1",
+          "version": "v1",
+          "version_kind": "preprint",
+          "evidence": "logs/g2/metadata/P-0007-arxiv.json",
+          "authority": "metadata_only"
+        },
+        {
+          "kind": "web_metadata",
+          "url": "https://doi.org/10.1109/iros58592.2024.10802472",
+          "version": null,
+          "version_kind": "published",
+          "evidence": "logs/g2/metadata/P-0007-published-crossref.json",
+          "authority": "metadata_only"
+        }
+      ],
+      "review_source_ids": [],
+      "review_path": null,
+      "tags": [
+        "platform_design",
+        "manipulation"
+      ],
+      "tag_basis": "题名及 PDF 首页；标签用于检索，方法细节待全文核对",
+      "reading_status": "not_read",
+      "review_quality": "not_assessed",
+      "bibliography_status": "metadata_checked",
+      "fulltext_status": "not_checked",
+      "figure_status": "not_checked",
+      "open_source": null,
+      "review_locked": true,
+      "publish_web": false,
+      "publish_feishu": false,
+      "notes": "补全 IROS 2024 正式 DOI；Crossref 的题名与四位作者匹配 arXiv v1 和本地首页，作者 IROS 2024 页面直接链接同一 arXiv ID。正式版仅取得元数据，本地 PDF 仍为 2024-03-23 的 v1；版本内容差异待核查。"
+    },
+    {
+      "paper_id": "P-0008",
+      "title": "Multi-Modal Mobility Morphobot (M4) with appendage repurposing for locomotion plasticity enhancement",
+      "authors": [
+        "Eric Sihite",
+        "Arash Kalantari",
+        "Reza Nemovi",
+        "Alireza Ramezani",
+        "Morteza Gharib"
+      ],
+      "year": 2023,
+      "online_year": 2023,
+      "venue": "Nature Communications",
+      "doi": "10.1038/s41467-023-39018-y",
+      "arxiv_id": null,
+      "sources": [
+        {
+          "kind": "local_pdf",
+          "path": "E:\\检索论文汇总\\Multi-Modal Mobility Morphobot (M4) with appendage repurposing for locomotion plasticity enhancement.pdf",
+          "version": null,
+          "version_kind": "published",
+          "evidence": "logs/g0/P-0008-first-page.txt",
+          "authority": "publisher_original"
+        },
+        {
+          "kind": "web_metadata",
+          "url": "https://doi.org/10.1038/s41467-023-39018-y",
+          "version": null,
+          "version_kind": "published",
+          "evidence": "logs/g2/metadata/P-0008-crossref.json",
+          "authority": "metadata_only"
+        }
+      ],
+      "review_source_ids": [],
+      "review_path": null,
+      "tags": [
+        "platform_design",
+        "mode_transition"
+      ],
+      "tag_basis": "题名及 PDF 首页；标签用于检索，方法细节待全文核对",
+      "reading_status": "not_read",
+      "review_quality": "not_assessed",
+      "bibliography_status": "metadata_checked",
+      "fulltext_status": "not_checked",
+      "figure_status": "not_checked",
+      "open_source": null,
+      "review_locked": true,
+      "publish_web": false,
+      "publish_feishu": false,
+      "notes": "本地正式版首页与 Crossref 的题名、五位作者、DOI 和 2023-06-27 在线日期一致。本轮未核实同工作 arXiv 条目；M4 同平台的其他导航/学位研究不因平台相同而合并。"
+    },
+    {
+      "paper_id": "P-0009",
+      "title": "ATMO: an aerially transforming morphobot for dynamic ground-aerial transition",
+      "authors": [
+        "Ioannis Mandralis",
+        "Reza Nemovi",
+        "Alireza Ramezani",
+        "Richard M. Murray",
+        "Morteza Gharib"
+      ],
+      "year": 2025,
+      "online_year": 2025,
+      "venue": "Communications Engineering",
+      "doi": "10.1038/s44172-025-00413-6",
+      "arxiv_id": "2503.00609",
+      "sources": [
+        {
+          "kind": "local_pdf",
+          "path": "E:\\检索论文汇总\\ATMO an aerially transforming morphobot for dynamic ground-aerial transition.pdf",
+          "version": null,
+          "version_kind": "published",
+          "evidence": "logs/g0/P-0009-first-page.txt",
+          "authority": "publisher_original"
+        },
+        {
+          "kind": "web_metadata",
+          "url": "https://arxiv.org/abs/2503.00609v1",
+          "version": "v1",
+          "version_kind": "preprint",
+          "evidence": "logs/g2/metadata/P-0009-arxiv.json",
+          "authority": "metadata_only"
+        },
+        {
+          "kind": "web_metadata",
+          "url": "https://doi.org/10.1038/s44172-025-00413-6",
+          "version": null,
+          "version_kind": "published",
+          "evidence": "logs/g2/metadata/P-0009-crossref.json",
+          "authority": "metadata_only"
+        }
+      ],
+      "review_source_ids": [],
+      "review_path": null,
+      "tags": [
+        "platform_design",
+        "mode_transition"
+      ],
+      "tag_basis": "题名及 PDF 首页；标签用于检索，方法细节待全文核对",
+      "reading_status": "not_read",
+      "review_quality": "not_assessed",
+      "bibliography_status": "metadata_checked",
+      "fulltext_status": "not_checked",
+      "figure_status": "not_checked",
+      "open_source": null,
+      "review_locked": true,
+      "publish_web": false,
+      "publish_feishu": false,
+      "notes": "本地正式版与 Crossref、arXiv:2503.00609v1 的题名（大小写差异）及五位作者一致，登记同一工作。正式在线日期 2025-04-19；版本内容差异待核查。"
+    },
+    {
+      "paper_id": "P-0010",
+      "title": "Duawlfin: A Drone With Unified Actuation for Wheeled Locomotion and Flight Operation",
+      "authors": [
+        "Jerry Tang",
+        "Ruiqi Zhang",
+        "Kaan Beyduz",
+        "Yiwei Jiang",
+        "Cody Wiebe",
+        "Haoyu Zhang",
+        "Osaruese Asoro",
+        "Mark W. Mueller"
+      ],
+      "year": 2025,
+      "online_year": 2025,
+      "venue": "IEEE Robotics and Automation Letters",
+      "doi": "10.1109/lra.2025.3623018",
+      "arxiv_id": "2505.13836",
+      "sources": [
+        {
+          "kind": "local_pdf",
+          "path": "E:\\检索论文汇总\\Duawlfin_A_Drone_With_Unified_Actuation_for_Wheeled_Locomotion_and_Flight_Operation.pdf",
+          "version": null,
+          "version_kind": "published",
+          "evidence": "logs/g0/P-0010-first-page.txt",
+          "authority": "publisher_original"
+        },
+        {
+          "kind": "web_metadata",
+          "url": "https://arxiv.org/abs/2505.13836v1",
+          "version": "v1",
+          "version_kind": "preprint",
+          "evidence": "logs/g2/metadata/P-0010-arxiv.json",
+          "authority": "metadata_only"
+        },
+        {
+          "kind": "web_metadata",
+          "url": "https://doi.org/10.1109/lra.2025.3623018",
+          "version": null,
+          "version_kind": "published",
+          "evidence": "logs/g2/metadata/P-0010-crossref.json",
+          "authority": "metadata_only"
+        }
+      ],
+      "review_source_ids": [],
+      "review_path": null,
+      "tags": [
+        "platform_design",
+        "actuation_coordination"
+      ],
+      "tag_basis": "题名及 PDF 首页；标签用于检索，方法细节待全文核对",
+      "reading_status": "not_read",
+      "review_quality": "not_assessed",
+      "bibliography_status": "metadata_checked",
+      "fulltext_status": "not_checked",
+      "figure_status": "not_checked",
+      "open_source": null,
+      "review_locked": true,
+      "publish_web": false,
+      "publish_feishu": false,
+      "notes": "本地正式版与 Crossref、arXiv:2505.13836v1 的题名（大小写差异）及八位作者一致。首页在线发表 2025-10-17、卷期 2025 年 12 月；不把卷期月份当成在线日期。版本内容差异待核查。"
     },
     {
       "paper_id": "P-0011",
       "title": "AGRNav: Efficient and Energy-Saving Autonomous Navigation for Air-Ground Robots in Occlusion-Prone Environments",
+      "authors": [
+        "Junming Wang",
+        "Zekai Sun",
+        "Xiuxian Guan",
+        "Tianxiang Shen",
+        "Zongyuan Zhang",
+        "Tianyang Duan",
+        "Dong Huang",
+        "Shixiong Zhao",
+        "Heming Cui"
+      ],
       "year": 2024,
       "online_year": null,
-      "venue": null,
-      "doi": null,
+      "venue": "IEEE ICRA",
+      "doi": "10.1109/icra57147.2024.10610829",
       "arxiv_id": "2403.11607",
       "sources": [
         {
@@ -409,6 +635,22 @@
           "version_kind": "preprint",
           "evidence": "logs/g0/P-0011-first-page.txt",
           "authority": "author_original"
+        },
+        {
+          "kind": "web_metadata",
+          "url": "https://arxiv.org/abs/2403.11607v1",
+          "version": "v1",
+          "version_kind": "preprint",
+          "evidence": "logs/g2/metadata/P-0011-arxiv.json",
+          "authority": "metadata_only"
+        },
+        {
+          "kind": "web_metadata",
+          "url": "https://doi.org/10.1109/icra57147.2024.10610829",
+          "version": null,
+          "version_kind": "published",
+          "evidence": "logs/g2/metadata/P-0011-published-crossref.json",
+          "authority": "metadata_only"
         }
       ],
       "review_source_ids": [],
@@ -426,11 +668,17 @@
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
-      "notes": ""
+      "notes": "补全 ICRA 2024 正式 DOI；Crossref 的题名与九位作者匹配 arXiv v1 及本地首页，arXiv 明注 Accepted to ICRA 2024。正式版仅取得元数据，本地 PDF 仍为 2024-03-18 的 v1；不与同作者的 OMEGA 后续工作合并。版本内容差异待核查。"
     },
     {
       "paper_id": "P-0012",
       "title": "Trajectory Planning and Tracking of Hybrid Flying-Crawling Quadrotors",
+      "authors": [
+        "Dongnan Hu",
+        "Ruihao Xia",
+        "Xin Jin",
+        "Yang Tang"
+      ],
       "year": 2024,
       "online_year": null,
       "venue": null,
@@ -444,6 +692,22 @@
           "version_kind": "preprint",
           "evidence": "logs/g0/P-0012-first-page.txt",
           "authority": "author_original"
+        },
+        {
+          "kind": "web_metadata",
+          "url": "https://arxiv.org/abs/2312.08718v2",
+          "version": "v2",
+          "version_kind": "preprint",
+          "evidence": "logs/g2/metadata/P-0012-arxiv.json",
+          "authority": "metadata_only"
+        },
+        {
+          "kind": "web_metadata",
+          "url": "https://arxiv.org/abs/2312.08718v1",
+          "version": "v1",
+          "version_kind": "preprint",
+          "evidence": "logs/g2/metadata/P-0012-v1-arxiv.json",
+          "authority": "metadata_only"
         }
       ],
       "review_source_ids": [],
@@ -462,7 +726,8 @@
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
-      "notes": ""
+      "notes": "arXiv:2312.08718v1（2023-12-14）题名为 Motion Planning and Control of Hybrid Flying-Crawling Quadrotors；v2（2024-05-14）改为当前题名，四位作者相同。由同一 arXiv 版本历史确认同一工作，year 保留本地 v2 年 2024。本轮未核实正式版。"
     }
-  ]
+  ],
+  "identity_audit": "catalog/g2-identity-audit.json"
 }

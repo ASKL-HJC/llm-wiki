@@ -1,0 +1,106 @@
+{
+  "checked_at": "2026-11-30T12:45:55.163Z",
+  "scope": "G2-01/02 metadata and provenance only",
+  "result": "pass",
+  "counts": {
+    "work_count": 12,
+    "published_metadata_confirmed": 10,
+    "formal_publication_not_verified": 2,
+    "local_published_pdfs": 8,
+    "local_preprint_pdfs": 4,
+    "arxiv_linked_works": 10,
+    "existing_ai_reviews": 2,
+    "pdf_only_reading_depth_pending": 10,
+    "nonpaper_sources": 6
+  },
+  "checks": [
+    "12 stable work IDs, normalized unique DOI/arXiv IDs, schema, source paths, selected authors and publication years match primary metadata",
+    "Validation rejects duplicate identity, wrong author and false local published-version mutations in memory; workspace not mutated",
+    "Six nonpaper source types and evidence roles remain separate from 12-work count; archives locked and unpublished",
+    "All baseline protected files outside the two intended catalog/schema changes are byte-for-byte unchanged",
+    "Local report, sample list and topic-card links resolve",
+    "git diff --check passes"
+  ],
+  "mutation_checks": [
+    {
+      "case": "duplicate DOI",
+      "rejected": true
+    },
+    {
+      "case": "wrong author",
+      "rejected": true
+    },
+    {
+      "case": "local preprint mislabeled as published",
+      "rejected": true
+    }
+  ],
+  "protected_files_checked": 115,
+  "protected_files_unchanged": 113,
+  "intended_changes_within_baseline": [
+    "catalog/sources.json",
+    "config/schema.yaml"
+  ],
+  "local_links_checked": 10,
+  "remaining_checks": [
+    {
+      "paper_ids": [
+        "P-0001",
+        "P-0012"
+      ],
+      "item": "正式出版关系尚未核实；null 不表示尚未发表。"
+    },
+    {
+      "paper_ids": [
+        "P-0006",
+        "P-0008"
+      ],
+      "item": "本轮未核实同工作 arXiv ID；null 不表示不存在作者稿。"
+    },
+    {
+      "paper_ids": [
+        "P-0007",
+        "P-0011"
+      ],
+      "item": "正式版目前仅有出版元数据，本地仍为 v1；全文使用时注明版本并核查差异。"
+    },
+    {
+      "paper_ids": [
+        "P-0001",
+        "P-0002",
+        "P-0003",
+        "P-0004",
+        "P-0005",
+        "P-0007",
+        "P-0009",
+        "P-0010",
+        "P-0011",
+        "P-0012"
+      ],
+      "item": "仅确认身份与版本书目关系，未比对不同版本全文、实验与图表。"
+    },
+    {
+      "source_ids": [
+        "S-0001",
+        "S-0002"
+      ],
+      "item": "解读使用的论文版本、模型版本及原始生成日期未知，保留原稿与 null。"
+    },
+    {
+      "source_ids": [
+        "S-0003",
+        "S-0004",
+        "S-0005"
+      ],
+      "item": "历史 README 快照未固定提交；不以当前默认分支替代采集时版本。"
+    },
+    {
+      "source_ids": [
+        "S-0006"
+      ],
+      "item": "用户研究文档不计论文数，科学事实与视觉保真待核验。"
+    }
+  ],
+  "code_or_runtime_changed": false,
+  "build_and_browser_regression": "not rerun: no runtime, build-input or reading-content changes"
+}

@@ -1,0 +1,468 @@
+{
+  "source_url": "https://api.crossref.org/works/10.1109/ICRA55743.2025.11128779",
+  "retrieved_at": "2026-11-30T12:36:11.990Z",
+  "response": {
+    "status": "ok",
+    "message-type": "work",
+    "message-version": "1.0.0",
+    "message": {
+      "indexed": {
+        "date-parts": [
+          [
+            2025,
+            9,
+            11
+          ]
+        ],
+        "date-time": "2025-09-11T16:36:56Z",
+        "timestamp": 1757608616677,
+        "version": "3.44.0"
+      },
+      "reference-count": 25,
+      "publisher": "IEEE",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2025,
+                5,
+                19
+              ]
+            ],
+            "date-time": "2025-05-19T00:00:00Z",
+            "timestamp": 1747612800000
+          },
+          "content-version": "stm-asf",
+          "delay-in-days": 0,
+          "URL": "https://doi.org/10.15223/policy-029"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2025,
+                5,
+                19
+              ]
+            ],
+            "date-time": "2025-05-19T00:00:00Z",
+            "timestamp": 1747612800000
+          },
+          "content-version": "stm-asf",
+          "delay-in-days": 0,
+          "URL": "https://doi.org/10.15223/policy-037"
+        }
+      ],
+      "funder": [
+        {
+          "DOI": "10.13039/501100001809",
+          "name": "National Nature Science Foundation of China",
+          "doi-asserted-by": "publisher",
+          "award": [
+            "62103368"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "62103368"
+              ]
+            }
+          ],
+          "id": [
+            {
+              "id": "10.13039/501100001809",
+              "id-type": "DOI",
+              "asserted-by": "publisher"
+            }
+          ]
+        }
+      ],
+      "content-domain": {
+        "domain": [],
+        "crossmark-restriction": false
+      },
+      "short-container-title": [],
+      "published-print": {
+        "date-parts": [
+          [
+            2025,
+            5,
+            19
+          ]
+        ]
+      },
+      "DOI": "10.1109/icra55743.2025.11128779",
+      "type": "proceedings-article",
+      "created": {
+        "date-parts": [
+          [
+            2025,
+            9,
+            2
+          ]
+        ],
+        "date-time": "2025-09-02T17:28:56Z",
+        "timestamp": 1756834136000
+      },
+      "page": "4989-4995",
+      "source": "Crossref",
+      "is-referenced-by-count": 0,
+      "title": [
+        "TrofyBot: A Transformable Rolling and Flying Robot with High Energy Efficiency"
+      ],
+      "prefix": "10.1109",
+      "author": [
+        {
+          "given": "Mingwei",
+          "family": "Lai",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "Huzhou Institute of Zhejiang University,Huzhou,China,313000"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Yuqian",
+          "family": "Ye",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Huzhou Institute of Zhejiang University,Huzhou,China,313000"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Hanyu",
+          "family": "Wu",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Huzhou Institute of Zhejiang University,Huzhou,China,313000"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Chice",
+          "family": "Xuan",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Huzhou Institute of Zhejiang University,Huzhou,China,313000"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Ruibin",
+          "family": "Zhang",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Huzhou Institute of Zhejiang University,Huzhou,China,313000"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Qiuyu",
+          "family": "Ren",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Huzhou Institute of Zhejiang University,Huzhou,China,313000"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Chao",
+          "family": "Xu",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Huzhou Institute of Zhejiang University,Huzhou,China,313000"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Fei",
+          "family": "Gao",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Huzhou Institute of Zhejiang University,Huzhou,China,313000"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Yanjun",
+          "family": "Cao",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Huzhou Institute of Zhejiang University,Huzhou,China,313000"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        }
+      ],
+      "member": "263",
+      "reference": [
+        {
+          "key": "ref1",
+          "article-title": "A multimodal hovering and terrestrial robot with adaptive morphology",
+          "volume-title": "Proceedings of the 2nd International Symposium on Aerial Robotics",
+          "author": "Mintchev",
+          "year": "2018"
+        },
+        {
+          "key": "ref2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TMECH.2021.3056095"
+        },
+        {
+          "key": "ref3",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/AERO47225.2020.9172782"
+        },
+        {
+          "key": "ref4",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/IROS55552.2023.10341984"
+        },
+        {
+          "key": "ref5",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/ICUAS.2017.7991308"
+        },
+        {
+          "key": "ref6",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/LRA.2021.3077851"
+        },
+        {
+          "key": "ref7",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/IROS.2017.8206402"
+        },
+        {
+          "key": "ref8",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TCST.2020.3001117"
+        },
+        {
+          "key": "ref9",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/LRA.2023.3256920"
+        },
+        {
+          "key": "ref10",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/LRA.2022.3190099"
+        },
+        {
+          "key": "ref11",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/LRA.2024.3405391"
+        },
+        {
+          "key": "ref12",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/ICRA.2013.6631208"
+        },
+        {
+          "key": "ref13",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/IROS.2014.6942808"
+        },
+        {
+          "key": "ref14",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/LRA.2022.3145505"
+        },
+        {
+          "key": "ref15",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/IROS55552.2023.10342188"
+        },
+        {
+          "key": "ref16",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TRO.2022.3160022"
+        },
+        {
+          "key": "ref17",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/IROS40897.2019.8968276"
+        },
+        {
+          "key": "ref18",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1016/j.ifacol.2019.08.042"
+        },
+        {
+          "key": "ref19",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TRO.2022.3177279"
+        },
+        {
+          "key": "ref20",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/ICRA.2011.5980409"
+        },
+        {
+          "key": "ref21",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/LRA.2017.2776353"
+        },
+        {
+          "key": "ref22",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/978-3-030-28619-4_20"
+        },
+        {
+          "key": "ref23",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/IROS47612.2022.9982032"
+        },
+        {
+          "key": "ref24",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1002/oca.939"
+        },
+        {
+          "key": "ref25",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/s12532-014-0071-1"
+        }
+      ],
+      "event": {
+        "name": "2025 IEEE International Conference on Robotics and Automation (ICRA)",
+        "start": {
+          "date-parts": [
+            [
+              2025,
+              5,
+              19
+            ]
+          ]
+        },
+        "location": "Atlanta, GA, USA",
+        "end": {
+          "date-parts": [
+            [
+              2025,
+              5,
+              23
+            ]
+          ]
+        }
+      },
+      "container-title": [
+        "2025 IEEE International Conference on Robotics and Automation (ICRA)"
+      ],
+      "original-title": [],
+      "link": [
+        {
+          "URL": "http://xplorestaging.ieee.org/ielx8/11127273/11127223/11128779.pdf?arnumber=11128779",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2025,
+            9,
+            3
+          ]
+        ],
+        "date-time": "2025-09-03T06:03:44Z",
+        "timestamp": 1756879424000
+      },
+      "score": 1,
+      "resource": {
+        "primary": {
+          "URL": "https://ieeexplore.ieee.org/document/11128779/"
+        }
+      },
+      "subtitle": [],
+      "short-title": [],
+      "issued": {
+        "date-parts": [
+          [
+            2025,
+            5,
+            19
+          ]
+        ]
+      },
+      "references-count": 25,
+      "URL": "https://doi.org/10.1109/icra55743.2025.11128779",
+      "relation": {},
+      "subject": [],
+      "published": {
+        "date-parts": [
+          [
+            2025,
+            5,
+            19
+          ]
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "source_url": "https://arxiv.org/abs/2603.26687",
+  "retrieved_at": "2026-11-30T12:36:06.164Z",
+  "citation_metadata": {
+    "citation_title": [
+      "Learning Energy-Efficient Air--Ground Actuation for Hybrid Robots on Stair-Like Terrain"
+    ],
+    "citation_author": [
+      "Li, Jiaxing",
+      "Bhimwal, Ishaan",
+      "Tian, Wen",
+      "Xu, Xinhang",
+      "Yuan, Junbin",
+      "Guo, Yuxin",
+      "Scherer, Sebastian",
+      "Cao, Muqing"
+    ],
+    "citation_date": [
+      "2026/03/13"
+    ],
+    "citation_online_date": [
+      "2026/09/19"
+    ],
+    "citation_pdf_url": [
+      "https://arxiv.org/pdf/2603.26687"
+    ],
+    "citation_arxiv_id": [
+      "2603.26687"
+    ],
+    "citation_abstract": [
+      "Hybrid aerial--ground robots can use thrust to cross obstacles that impede wheel-driven motion, but deciding how much thrust to apply during contact remains challenging. We present an energy-aware reinforcement learning framework that jointly commands wheels, tilt servos and propellers through a single continuous policy, without prescribing locomotion modes. Hardware-calibrated power models penalise estimated electrical energy, while a terrain curriculum and a terminal reward for upright, settled arrivals support learning of thrust-assisted climbing. In simulation, continuous thrust allocation improves single-step clearance over fixed-thrust and mode-switching baselines as steps become taller. At the wheel-radius step height, it draws approximately 27 percent less mean power than the best fixed allocation. An energy-weight ablation shows the accompanying trade-off between efficiency and reliability. On a physical DoubleBee prototype, the unchanged network with a deployment interface clears two 6 centimetre steps in 8 of 10 trials. Additional hardware tests show both the potential for transfer to different terrain geometries and the remaining limitations in heading control, contact robustness and recovery."
+    ]
+  },
+  "dateline": "[Submitted on 13 Mar 2026 ( v1 ), last revised 19 Sep 2026 (this version, v2)]",
+  "submission_history": "Submission history From: Muqing Cao Dr [ view email ] [v1] Fri, 13 Mar 2026 14:55:01 UTC (6,249 KB) [v2] Sat, 19 Sep 2026 08:52:20 UTC (1,532 KB)",
+  "comments": "",
+  "journal_reference": "",
+  "related_doi": ""
+}

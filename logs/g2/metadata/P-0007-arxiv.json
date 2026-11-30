@@ -1,0 +1,35 @@
+{
+  "source_url": "https://arxiv.org/abs/2403.15805",
+  "retrieved_at": "2026-11-30T12:36:19.387Z",
+  "citation_metadata": {
+    "citation_title": [
+      "AirCrab: A Hybrid Aerial-Ground Manipulator with An Active Wheel"
+    ],
+    "citation_author": [
+      "Cao, Muqing",
+      "Zhao, Jiayan",
+      "Xu, Xinhang",
+      "Xie, Lihua"
+    ],
+    "citation_date": [
+      "2024/03/23"
+    ],
+    "citation_online_date": [
+      "2024/03/23"
+    ],
+    "citation_pdf_url": [
+      "https://arxiv.org/pdf/2403.15805"
+    ],
+    "citation_arxiv_id": [
+      "2403.15805"
+    ],
+    "citation_abstract": [
+      "Inspired by the behavior of birds, we present AirCrab, a hybrid aerial ground manipulator (HAGM) with a single active wheel and a 3-degree of freedom (3-DoF) manipulator. AirCrab leverages a single point of contact with the ground to reduce position drift and improve manipulation accuracy. The single active wheel enables locomotion on narrow surfaces without adding significant weight to the robot. To realize accurate attitude maintenance using propellers on the ground, we design a control allocation method for AirCrab that prioritizes attitude control and dynamically adjusts the thrust input to reduce energy consumption. Experiments verify the effectiveness of the proposed control method and the gain in manipulation accuracy with ground contact. A series of operations to complete the letters 'NTU' demonstrates the capability of the robot to perform challenging hybrid aerial-ground manipulation missions."
+    ]
+  },
+  "dateline": "[Submitted on 23 Mar 2024]",
+  "submission_history": "Submission history From: Muqing Cao Mr [ view email ] [v1] Sat, 23 Mar 2024 11:30:44 UTC (7,747 KB)",
+  "comments": "",
+  "journal_reference": "",
+  "related_doi": ""
+}

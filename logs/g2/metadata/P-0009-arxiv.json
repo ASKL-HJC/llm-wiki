@@ -1,0 +1,36 @@
+{
+  "source_url": "https://arxiv.org/abs/2503.00609",
+  "retrieved_at": "2026-11-30T12:37:48.267Z",
+  "citation_metadata": {
+    "citation_title": [
+      "ATMO: An Aerially Transforming Morphobot for Dynamic Ground-Aerial Transition"
+    ],
+    "citation_author": [
+      "Mandralis, Ioannis",
+      "Nemovi, Reza",
+      "Ramezani, Alireza",
+      "Murray, Richard M.",
+      "Gharib, Morteza"
+    ],
+    "citation_date": [
+      "2025/03/01"
+    ],
+    "citation_online_date": [
+      "2025/03/01"
+    ],
+    "citation_pdf_url": [
+      "https://arxiv.org/pdf/2503.00609"
+    ],
+    "citation_arxiv_id": [
+      "2503.00609"
+    ],
+    "citation_abstract": [
+      "Designing ground-aerial robots is challenging due to the increased actuation requirements which can lead to added weight and reduced locomotion efficiency. Morphobots mitigate this by combining actuators into multi-functional groups and leveraging ground transformation to achieve different locomotion modes. However, transforming on the ground requires dealing with the complexity of ground-vehicle interactions during morphing, limiting applicability on rough terrain. Mid-air transformation offers a solution to this issue but demands operating near or beyond actuator limits while managing complex aerodynamic forces. We address this problem by introducing the Aerially Transforming Morphobot (ATMO), a robot which transforms near the ground achieving smooth transition between aerial and ground modes. To achieve this, we leverage the near ground aerodynamics, uncovered by experimental load cell testing, and stabilize the system using a model-predictive controller that adapts to ground proximity and body shape. The system is validated through numerous experimental demonstrations. We find that ATMO can land smoothly at body postures past its actuator saturation limits by virtue of the uncovered ground-effect."
+    ]
+  },
+  "dateline": "[Submitted on 1 Mar 2025]",
+  "submission_history": "Submission history From: Ioannis Mandralis [ view email ] [v1] Sat, 1 Mar 2025 20:31:34 UTC (38,534 KB)",
+  "comments": "",
+  "journal_reference": "",
+  "related_doi": ""
+}

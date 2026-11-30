@@ -1,0 +1,39 @@
+{
+  "source_url": "https://arxiv.org/abs/2403.00322",
+  "retrieved_at": "2026-11-30T12:37:40.916Z",
+  "citation_metadata": {
+    "citation_title": [
+      "Model-Based Planning and Control for Terrestrial-Aerial Bimodal Vehicles with Passive Wheels"
+    ],
+    "citation_author": [
+      "Zhang, Ruibin",
+      "Lin, Junxiao",
+      "Wu, Yuze",
+      "Gao, Yuman",
+      "Wang, Chi",
+      "Xu, Chao",
+      "Cao, Yanjun",
+      "Gao, Fei"
+    ],
+    "citation_date": [
+      "2024/03/01"
+    ],
+    "citation_online_date": [
+      "2024/03/01"
+    ],
+    "citation_pdf_url": [
+      "https://arxiv.org/pdf/2403.00322"
+    ],
+    "citation_arxiv_id": [
+      "2403.00322"
+    ],
+    "citation_abstract": [
+      "Terrestrial and aerial bimodal vehicles have gained widespread attention due to their cross-domain maneuverability. Nevertheless, their bimodal dynamics significantly increase the complexity of motion planning and control, thus hindering robust and efficient autonomous navigation in unknown environments. To resolve this issue, we develop a model-based planning and control framework for terrestrial aerial bi-modal vehicles. This work begins by deriving a unified dynamic model and the corresponding differential flatness. Leveraging differential flatness, an optimization-based trajectory planner is proposed, which takes into account both solution quality and computational efficiency. Moreover, we design a tracking controller using nonlinear model predictive control based on the proposed unified dynamic model to achieve accurate trajectory tracking and smooth mode transition. We validate our framework through extensive benchmark comparisons and experiments, demonstrating its effectiveness in terms of planning quality and control performance."
+    ]
+  },
+  "dateline": "[Submitted on 1 Mar 2024]",
+  "submission_history": "Submission history From: Ruibin Zhang [ view email ] [v1] Fri, 1 Mar 2024 06:55:55 UTC (3,981 KB)",
+  "comments": "Accepted at IROS 2023",
+  "journal_reference": "",
+  "related_doi": ""
+}

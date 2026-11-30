@@ -1,0 +1,743 @@
+{
+  "source_url": "https://api.crossref.org/works?query.title=Learning%20Energy-Efficient%20Air%E2%80%93Ground%20Actuation%20for%20Hybrid%20Robots%20on%20Stair-Like%20Terrain&rows=3",
+  "retrieved_at": "2026-11-30T12:36:08.548Z",
+  "response": {
+    "status": "ok",
+    "message-type": "work-list",
+    "message-version": "1.0.0",
+    "message": {
+      "facets": {},
+      "total-results": 6348160,
+      "items": [
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                9,
+                12
+              ]
+            ],
+            "date-time": "2026-09-12T17:49:17Z",
+            "timestamp": 1789235357030,
+            "version": "build-2803163510"
+          },
+          "reference-count": 18,
+          "publisher": "IEEE",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2019,
+                    11,
+                    1
+                  ]
+                ],
+                "date-time": "2019-11-01T00:00:00Z",
+                "timestamp": 1572566400000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-029"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2019,
+                    11,
+                    1
+                  ]
+                ],
+                "date-time": "2019-11-01T00:00:00Z",
+                "timestamp": 1572566400000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-037"
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "published-print": {
+            "date-parts": [
+              [
+                2019,
+                11
+              ]
+            ]
+          },
+          "DOI": "10.1109/iros40897.2019.8967963",
+          "type": "proceedings-article",
+          "created": {
+            "date-parts": [
+              [
+                2020,
+                1,
+                30
+              ]
+            ],
+            "date-time": "2020-01-30T23:53:51Z",
+            "timestamp": 1580428431000
+          },
+          "page": "1949-1954",
+          "source": "Crossref",
+          "is-referenced-by-count": 16,
+          "title": [
+            "Air To Ground Collaboration For Energy-efficient Path Planning For Ground Robots"
+          ],
+          "prefix": "10.1109",
+          "author": [
+            {
+              "given": "Minghan",
+              "family": "Wei",
+              "sequence": "first",
+              "affiliation": [
+                {
+                  "name": "University of Minnesota,Department of Computer Science and Engineering,United States"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Volkan",
+              "family": "Isler",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "University of Minnesota,Department of Computer Science and Engineering,United States"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "263",
+          "reference": [
+            {
+              "key": "ref10",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/TMECH.2013.2241777"
+            },
+            {
+              "key": "ref11",
+              "first-page": "4344",
+              "article-title": "Energy-efficient motion planning for mobile robots",
+              "volume": "5",
+              "author": "mei",
+              "year": "2004",
+              "journal-title": "Robotics and Automation 2004 Proceedings ICRA '04 2004 IEEE International Conference on"
+            },
+            {
+              "key": "ref12",
+              "first-page": "492",
+              "article-title": "A case study of mobile robot&#x2019;s energy consumption and conservation techniques",
+              "author": "mei",
+              "year": "2005",
+              "journal-title": "Proceedings 12th International Conference on Advanced Robotics ICAR 2005"
+            },
+            {
+              "key": "ref13",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1002/rob.21459"
+            },
+            {
+              "key": "ref14",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/TRO.2015.2501924"
+            },
+            {
+              "key": "ref15",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1007/s11263-015-0816-y"
+            },
+            {
+              "key": "ref16",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/TRO.2004.837232"
+            },
+            {
+              "key": "ref17",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/IROS.2018.8593845"
+            },
+            {
+              "key": "ref18",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1007/s10514-014-9390-3"
+            },
+            {
+              "key": "ref4",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/LRA.2017.2651163"
+            },
+            {
+              "key": "ref3",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1023/A:1016639210559"
+            },
+            {
+              "key": "ref6",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/TII.2015.2413355"
+            },
+            {
+              "key": "ref5",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1016/j.robot.2013.09.004"
+            },
+            {
+              "key": "ref8",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/TASE.2016.2533418"
+            },
+            {
+              "key": "ref7",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.2307/1403192"
+            },
+            {
+              "key": "ref2",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/LRA.2018.2801794"
+            },
+            {
+              "key": "ref1",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ICRA.2018.8460566"
+            },
+            {
+              "key": "ref9",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/LRA.2016.2519946"
+            }
+          ],
+          "event": {
+            "name": "2019 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+            "location": "Macau, China",
+            "start": {
+              "date-parts": [
+                [
+                  2019,
+                  11,
+                  3
+                ]
+              ]
+            },
+            "end": {
+              "date-parts": [
+                [
+                  2019,
+                  11,
+                  8
+                ]
+              ]
+            }
+          },
+          "container-title": [
+            "2019 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"
+          ],
+          "link": [
+            {
+              "URL": "http://xplorestaging.ieee.org/ielx7/8957008/8967518/08967963.pdf?arnumber=8967963",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2025,
+                9,
+                5
+              ]
+            ],
+            "date-time": "2025-09-05T18:08:27Z",
+            "timestamp": 1757095707000
+          },
+          "score": 31.858566,
+          "resource": {
+            "primary": {
+              "URL": "https://ieeexplore.ieee.org/document/8967963/"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2019,
+                11
+              ]
+            ]
+          },
+          "references-count": 18,
+          "URL": "https://doi.org/10.1109/iros40897.2019.8967963",
+          "published": {
+            "date-parts": [
+              [
+                2019,
+                11
+              ]
+            ]
+          }
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                7,
+                27
+              ]
+            ],
+            "date-time": "2026-07-27T10:07:05Z",
+            "timestamp": 1785146825399,
+            "version": "3.55.0"
+          },
+          "reference-count": 0,
+          "publisher": "World Comet Research Group",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "short-container-title": [
+            "IJIARE"
+          ],
+          "abstract": "<jats:p>Industrial robotics plays a vital role in modern manufacturing by improving productivity, precision, repeatability, and safety. However, the growing use of robots in industries such as automotive, aerospace, electronics, pharmaceuticals, logistics, and heavy engineering has increased industrial energy consumption. Actuation systems are the major energy-consuming components in robots because they generate motion. Conventional actuators often experience inefficiencies such as friction losses, thermal dissipation, inefficient motors, and poor control strategies, resulting in excessive power usage. This paper reviews energy-efficient actuation systems for industrial robots before 2019, focusing on actuator designs, architectures, optimization techniques, and technological advancements. It examines electric, hydraulic, pneumatic, servo, harmonic drive, and hybrid actuators, highlighting the importance of energy-efficient motors, lightweight materials, regenerative braking, intelligent motion control, and adaptive drive systems in reducing energy consumption while maintaining performance. The study also discusses actuator efficiency optimization, trajectory planning, friction compensation, regenerative energy recovery, and AI-based predictive control methods. A systematic framework for designing energy-efficient actuators is presented, including modular architectures, optimized transmissions, intelligent servo control, and real-time energy monitoring. Mathematical models for actuator dynamics, torque, power consumption, and efficiency evaluation are also included. The review concludes that optimized actuation systems can significantly reduce energy usage while improving accuracy, reliability, thermal stability, and lifespan, making them essential for sustainable industrial automation and future smart robotic systems.</jats:p>",
+          "DOI": "10.67228/30715725/ijiare-2019pii7t2w",
+          "type": "journal-article",
+          "created": {
+            "date-parts": [
+              [
+                2026,
+                7,
+                27
+              ]
+            ],
+            "date-time": "2026-07-27T09:36:14Z",
+            "timestamp": 1785144974000
+          },
+          "page": "01-18",
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "Design of Energy-Efficient Actuation Systems for Industrial Robots"
+          ],
+          "prefix": "10.67228",
+          "volume": "2",
+          "author": [
+            {
+              "given": "Amanda",
+              "family": "Davis",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Kevin",
+              "family": "Taylor",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "56960",
+          "published-online": {
+            "date-parts": [
+              [
+                2019
+              ]
+            ]
+          },
+          "container-title": [
+            "International Journal of Intelligent Automation &amp; Robotics Engineering"
+          ],
+          "link": [
+            {
+              "URL": "https://worldcometresearchgroup.com/index.php/ijiare/article/view/494/474",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                7,
+                27
+              ]
+            ],
+            "date-time": "2026-07-27T09:36:16Z",
+            "timestamp": 1785144976000
+          },
+          "score": 29.426376,
+          "resource": {
+            "primary": {
+              "URL": "https://worldcometresearchgroup.com/index.php/ijiare/article/view/494"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2019
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.67228/30715725/ijiare-2019pii7t2w",
+          "ISSN": [
+            "3071-5725"
+          ],
+          "issn-type": [
+            {
+              "value": "3071-5725",
+              "type": "electronic"
+            }
+          ],
+          "published": {
+            "date-parts": [
+              [
+                2019
+              ]
+            ]
+          }
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                10,
+                21
+              ]
+            ],
+            "date-time": "2026-10-21T16:18:26Z",
+            "timestamp": 1792599506055,
+            "version": "4.5.0"
+          },
+          "reference-count": 11,
+          "publisher": "IEEE",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2022,
+                    4,
+                    10
+                  ]
+                ],
+                "date-time": "2022-04-10T00:00:00Z",
+                "timestamp": 1649548800000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-029"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2022,
+                    4,
+                    10
+                  ]
+                ],
+                "date-time": "2022-04-10T00:00:00Z",
+                "timestamp": 1649548800000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-037"
+            }
+          ],
+          "funder": [
+            {
+              "DOI": "10.13039/501100001809",
+              "name": "National Natural Science Foundation of China",
+              "doi-asserted-by": "publisher",
+              "id": [
+                {
+                  "id": "10.13039/501100001809",
+                  "id-type": "DOI",
+                  "asserted-by": "publisher"
+                }
+              ]
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "published-print": {
+            "date-parts": [
+              [
+                2022,
+                4,
+                10
+              ]
+            ]
+          },
+          "DOI": "10.1109/wcnc51071.2022.9771798",
+          "type": "proceedings-article",
+          "created": {
+            "date-parts": [
+              [
+                2022,
+                5,
+                16
+              ]
+            ],
+            "date-time": "2022-05-16T16:45:39Z",
+            "timestamp": 1652719539000
+          },
+          "page": "1319-1324",
+          "source": "Crossref",
+          "is-referenced-by-count": 28,
+          "title": [
+            "Energy Efficient Hybrid Offloading in Space-Air-Ground Integrated Networks"
+          ],
+          "prefix": "10.1109",
+          "author": [
+            {
+              "given": "Bingchang",
+              "family": "Chen",
+              "sequence": "first",
+              "affiliation": [
+                {
+                  "name": "Beijing University of Posts and Telecommunications,Beijing,China,100876"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Na",
+              "family": "Li",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "Beijing University of Posts and Telecommunications,Beijing,China,100876"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Yan",
+              "family": "Li",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "China Satellite Communications Co.,Ltd."
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Xiaofeng",
+              "family": "Tao",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "Beijing University of Posts and Telecommunications,Beijing,China,100876"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Guen",
+              "family": "Sun",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "Beijing University of Posts and Telecommunications,Beijing,China,100876"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "263",
+          "reference": [
+            {
+              "key": "ref4",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/TCOMM.2020.2966715"
+            },
+            {
+              "key": "ref3",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ICET51757.2021.9450928"
+            },
+            {
+              "key": "ref10",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ACCESS.2018.2803788"
+            },
+            {
+              "key": "ref6",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/LCOMM.2020.3029144"
+            },
+            {
+              "key": "ref11",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/TVT.2020.2964659"
+            },
+            {
+              "key": "ref5",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/MNET.011.1900369"
+            },
+            {
+              "key": "ref8",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/JSAC.2019.2906789"
+            },
+            {
+              "key": "ref7",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/JIOT.2020.2965898"
+            },
+            {
+              "key": "ref2",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/COMST.2018.2841996"
+            },
+            {
+              "key": "ref9",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/MNET.2018.1800172"
+            },
+            {
+              "key": "ref1",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/TWC.2020.3017170"
+            }
+          ],
+          "event": {
+            "name": "2022 IEEE Wireless Communications and Networking Conference (WCNC)",
+            "location": "Austin, TX, USA",
+            "start": {
+              "date-parts": [
+                [
+                  2022,
+                  4,
+                  10
+                ]
+              ]
+            },
+            "end": {
+              "date-parts": [
+                [
+                  2022,
+                  4,
+                  13
+                ]
+              ]
+            }
+          },
+          "container-title": [
+            "2022 IEEE Wireless Communications and Networking Conference (WCNC)"
+          ],
+          "link": [
+            {
+              "URL": "http://xplorestaging.ieee.org/ielx7/9771381/9771540/09771798.pdf?arnumber=9771798",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2022,
+                6,
+                13
+              ]
+            ],
+            "date-time": "2022-06-13T17:10:08Z",
+            "timestamp": 1655140208000
+          },
+          "score": 29.350727,
+          "resource": {
+            "primary": {
+              "URL": "https://ieeexplore.ieee.org/document/9771798/"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2022,
+                4,
+                10
+              ]
+            ]
+          },
+          "references-count": 11,
+          "URL": "https://doi.org/10.1109/wcnc51071.2022.9771798",
+          "published": {
+            "date-parts": [
+              [
+                2022,
+                4,
+                10
+              ]
+            ]
+          }
+        }
+      ],
+      "items-per-page": 3,
+      "query": {
+        "start-index": 0,
+        "search-terms": null
+      }
+    }
+  }
+}

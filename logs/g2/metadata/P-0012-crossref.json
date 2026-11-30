@@ -1,0 +1,968 @@
+{
+  "source_url": "https://api.crossref.org/works?query.title=Trajectory%20Planning%20and%20Tracking%20of%20Hybrid%20Flying-Crawling%20Quadrotors&rows=3",
+  "retrieved_at": "2026-11-30T12:36:20.598Z",
+  "response": {
+    "status": "ok",
+    "message-type": "work-list",
+    "message-version": "1.0.0",
+    "message": {
+      "facets": {},
+      "total-results": 1472653,
+      "items": [
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2024,
+                9,
+                7
+              ]
+            ],
+            "date-time": "2024-09-07T08:48:41Z",
+            "timestamp": 1725698921083
+          },
+          "reference-count": 10,
+          "publisher": "IEEE",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "published-print": {
+            "date-parts": [
+              [
+                2018,
+                6
+              ]
+            ]
+          },
+          "DOI": "10.1109/ccdc.2018.8407620",
+          "type": "proceedings-article",
+          "created": {
+            "date-parts": [
+              [
+                2018,
+                7,
+                30
+              ]
+            ],
+            "date-time": "2018-07-30T18:38:13Z",
+            "timestamp": 1532975893000
+          },
+          "page": "2900-2905",
+          "source": "Crossref",
+          "is-referenced-by-count": 3,
+          "title": [
+            "Trajectory planning and tracking for maneuverable quadrotors"
+          ],
+          "prefix": "10.1109",
+          "author": [
+            {
+              "given": "Zhiping",
+              "family": "Liu",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "given": "Yawen",
+              "family": "Wang",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            }
+          ],
+          "member": "263",
+          "reference": [
+            {
+              "key": "ref4",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1515/9781400828739",
+              "author": "astrom",
+              "year": "2008",
+              "journal-title": "Feedback Systems An Introduction for Scientists and Engineers"
+            },
+            {
+              "journal-title": "Design and Control of an Autonomous Variable-Pitch Quad rotor Helicopter",
+              "year": "2012",
+              "author": "cutler",
+              "key": "ref3"
+            },
+            {
+              "key": "ref10",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1016/j.ast.2015.11.040"
+            },
+            {
+              "journal-title": "Vision-Based Guidance and Control of a Hovering Vehicle in Unknown Environments",
+              "year": "2008",
+              "author": "ahrens",
+              "key": "ref6"
+            },
+            {
+              "key": "ref5",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CCDC.2016.7531543"
+            },
+            {
+              "journal-title": "Fundamentals of Inertial Navigation and Integrated Navigation",
+              "year": "2013",
+              "author": "liu",
+              "key": "ref8"
+            },
+            {
+              "key": "ref7",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1007/978-1-4471-4399-4"
+            },
+            {
+              "journal-title": "Navigation Guidance and Control of Small Unmanned Aircraft",
+              "year": "2008",
+              "author": "beard",
+              "key": "ref2"
+            },
+            {
+              "key": "ref9",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/TRO.2012.2187095"
+            },
+            {
+              "key": "ref1",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1177/0278364911434236"
+            }
+          ],
+          "event": {
+            "name": "2018 Chinese Control And Decision Conference (CCDC)",
+            "start": {
+              "date-parts": [
+                [
+                  2018,
+                  6,
+                  9
+                ]
+              ]
+            },
+            "location": "Shenyang",
+            "end": {
+              "date-parts": [
+                [
+                  2018,
+                  6,
+                  11
+                ]
+              ]
+            }
+          },
+          "container-title": [
+            "2018 Chinese Control And Decision Conference (CCDC)"
+          ],
+          "link": [
+            {
+              "URL": "http://xplorestaging.ieee.org/ielx7/8396318/8407034/08407620.pdf?arnumber=8407620",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2020,
+                11,
+                7
+              ]
+            ],
+            "date-time": "2020-11-07T01:21:05Z",
+            "timestamp": 1604712065000
+          },
+          "score": 37.770065,
+          "resource": {
+            "primary": {
+              "URL": "https://ieeexplore.ieee.org/document/8407620/"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2018,
+                6
+              ]
+            ]
+          },
+          "references-count": 10,
+          "URL": "https://doi.org/10.1109/ccdc.2018.8407620",
+          "published": {
+            "date-parts": [
+              [
+                2018,
+                6
+              ]
+            ]
+          }
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2025,
+                4,
+                25
+              ]
+            ],
+            "date-time": "2025-04-25T04:22:23Z",
+            "timestamp": 1745554943081,
+            "version": "3.40.4"
+          },
+          "reference-count": 28,
+          "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+          "issue": "2",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2025,
+                    4,
+                    1
+                  ]
+                ],
+                "date-time": "2025-04-01T00:00:00Z",
+                "timestamp": 1743465600000
+              },
+              "content-version": "vor",
+              "delay-in-days": 0,
+              "URL": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2025,
+                    4,
+                    1
+                  ]
+                ],
+                "date-time": "2025-04-01T00:00:00Z",
+                "timestamp": 1743465600000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-029"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2025,
+                    4,
+                    1
+                  ]
+                ],
+                "date-time": "2025-04-01T00:00:00Z",
+                "timestamp": 1743465600000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-037"
+            }
+          ],
+          "funder": [
+            {
+              "DOI": "10.13039/501100001809",
+              "name": "National Nature Science Foundation of China",
+              "doi-asserted-by": "crossref",
+              "award": [
+                "52471336",
+                "52127813",
+                "62033009"
+              ],
+              "award-info": [
+                {
+                  "award-number": [
+                    "52471336",
+                    "52127813",
+                    "62033009"
+                  ]
+                }
+              ],
+              "id": [
+                {
+                  "id": "10.13039/501100001809",
+                  "id-type": "DOI",
+                  "asserted-by": "crossref"
+                }
+              ]
+            },
+            {
+              "DOI": "10.13039/501100018625",
+              "name": "Science and Technology Innovation Plan of Shanghai Science and Technology Commission",
+              "doi-asserted-by": "crossref",
+              "award": [
+                "20DZ1206700"
+              ],
+              "award-info": [
+                {
+                  "award-number": [
+                    "20DZ1206700"
+                  ]
+                }
+              ],
+              "id": [
+                {
+                  "id": "10.13039/501100018625",
+                  "id-type": "DOI",
+                  "asserted-by": "crossref"
+                }
+              ]
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "short-container-title": [
+            "IEEE J. Oceanic Eng."
+          ],
+          "published-print": {
+            "date-parts": [
+              [
+                2025,
+                4
+              ]
+            ]
+          },
+          "DOI": "10.1109/joe.2024.3519679",
+          "type": "journal-article",
+          "created": {
+            "date-parts": [
+              [
+                2025,
+                3,
+                11
+              ]
+            ],
+            "date-time": "2025-03-11T17:39:34Z",
+            "timestamp": 1741714774000
+          },
+          "page": "1001-1014",
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "Trajectory Tracking Control for a Hybrid Underwater Vehicle in Free-Flying and Crawling Operation Modes"
+          ],
+          "prefix": "10.1109",
+          "volume": "50",
+          "author": [
+            {
+              "ORCID": "https://orcid.org/0000-0003-4576-535X",
+              "authenticated-orcid": false,
+              "given": "Qi",
+              "family": "Chen",
+              "sequence": "first",
+              "affiliation": [
+                {
+                  "name": "School of Mechanical Engineering, University of Shanghai for Science and Technology, Shanghai, China"
+                }
+              ],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "given": "Chengjun",
+              "family": "Ming",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "School of Mechanical Engineering, University of Shanghai for Science and Technology, Shanghai, China"
+                }
+              ],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "given": "Guoyang",
+              "family": "Qin",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "College of Logistics Engineering, Shanghai Maritime University, Shanghai, China"
+                }
+              ],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "ORCID": "https://orcid.org/0000-0001-7252-4952",
+              "authenticated-orcid": false,
+              "given": "Daqi",
+              "family": "Zhu",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "School of Mechanical Engineering, University of Shanghai for Science and Technology, Shanghai, China"
+                }
+              ],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            }
+          ],
+          "member": "263",
+          "reference": [
+            {
+              "key": "ref1",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/joe.2019.2953015"
+            },
+            {
+              "key": "ref2",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/joe.2022.3219129"
+            },
+            {
+              "key": "ref3",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1016/j.oceaneng.2023.114024"
+            },
+            {
+              "key": "ref4",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/tro.2022.3182880"
+            },
+            {
+              "key": "ref5",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1016/j.oceaneng.2017.12.032"
+            },
+            {
+              "key": "ref6",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/access.2020.3007881"
+            },
+            {
+              "key": "ref7",
+              "first-page": "20",
+              "article-title": "Underwater robotic vehicle for ship hull inspection: Control system architecture",
+              "volume-title": "Proc. Int. Congr. Mech. Eng.",
+              "author": "Ferreira",
+              "year": "2013"
+            },
+            {
+              "key": "ref8",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1007/s12206-012-0810-2"
+            },
+            {
+              "key": "ref9",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/LRA.2022.3216233"
+            },
+            {
+              "key": "ref10",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/TCST.2024.3377949"
+            },
+            {
+              "key": "ref11",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/TIE.2017.2694410"
+            },
+            {
+              "key": "ref12",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ROBIO.2017.8324404"
+            },
+            {
+              "key": "ref13",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1016/j.oceaneng.2021.109991"
+            },
+            {
+              "key": "ref14",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ICCPCT.2014.7054923"
+            },
+            {
+              "key": "ref15",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1038/s41586-022-05188-w"
+            },
+            {
+              "key": "ref16",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/TMECH.2020.3012502"
+            },
+            {
+              "key": "ref17",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1049/cth2.12045"
+            },
+            {
+              "key": "ref18",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/TASE.2020.3001183"
+            },
+            {
+              "key": "ref19",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1016/j.oceaneng.2018.03.078"
+            },
+            {
+              "volume-title": "Guidance and Control of Ocean Vehicles",
+              "year": "1994",
+              "author": "Fossen",
+              "key": "ref20"
+            },
+            {
+              "key": "ref21",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1016/j.knosys.2022.108320"
+            },
+            {
+              "key": "ref22",
+              "first-page": "1",
+              "article-title": "Bi-directional search optimization: A search strategy to the optimal placement and sizing of distributed generation",
+              "volume-title": "Proc. IEEE Conf. Delhi Sect.",
+              "author": "S.",
+              "year": "2022"
+            },
+            {
+              "key": "ref23",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CIMCA.2005.1631345"
+            },
+            {
+              "key": "ref24",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1016/j.eswa.2022.119246"
+            },
+            {
+              "key": "ref25",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1016/j.eswa.2020.113612"
+            },
+            {
+              "key": "ref26",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1002/asjc.1322"
+            },
+            {
+              "key": "ref27",
+              "first-page": "1864",
+              "article-title": "Tracking control of mobile robots based on improved RBF neural networks",
+              "volume-title": "Proc. IEEE/RSJ Conf. Intell. Robots Syst.",
+              "author": "Yang"
+            },
+            {
+              "key": "ref28",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1016/j.advengsoft.2013.12.007"
+            }
+          ],
+          "container-title": [
+            "IEEE Journal of Oceanic Engineering"
+          ],
+          "link": [
+            {
+              "URL": "http://xplorestaging.ieee.org/ielx8/48/10969851/10923650.pdf?arnumber=10923650",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2025,
+                4,
+                24
+              ]
+            ],
+            "date-time": "2025-04-24T18:38:36Z",
+            "timestamp": 1745519916000
+          },
+          "score": 34.371464,
+          "resource": {
+            "primary": {
+              "URL": "https://ieeexplore.ieee.org/document/10923650/"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2025,
+                4
+              ]
+            ]
+          },
+          "references-count": 28,
+          "journal-issue": {
+            "issue": "2"
+          },
+          "URL": "https://doi.org/10.1109/joe.2024.3519679",
+          "ISSN": [
+            "0364-9059",
+            "1558-1691",
+            "2373-7786"
+          ],
+          "issn-type": [
+            {
+              "type": "print",
+              "value": "0364-9059"
+            },
+            {
+              "type": "electronic",
+              "value": "1558-1691"
+            },
+            {
+              "type": "electronic",
+              "value": "2373-7786"
+            }
+          ],
+          "published": {
+            "date-parts": [
+              [
+                2025,
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2025,
+                8,
+                30
+              ]
+            ],
+            "date-time": "2025-08-30T16:36:49Z",
+            "timestamp": 1756571809362,
+            "version": "3.28.0"
+          },
+          "reference-count": 18,
+          "publisher": "IEEE",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2021,
+                    12,
+                    14
+                  ]
+                ],
+                "date-time": "2021-12-14T00:00:00Z",
+                "timestamp": 1639440000000
+              },
+              "content-version": "vor",
+              "delay-in-days": 0,
+              "URL": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2021,
+                    12,
+                    14
+                  ]
+                ],
+                "date-time": "2021-12-14T00:00:00Z",
+                "timestamp": 1639440000000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-029"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2021,
+                    12,
+                    14
+                  ]
+                ],
+                "date-time": "2021-12-14T00:00:00Z",
+                "timestamp": 1639440000000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-037"
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "published-print": {
+            "date-parts": [
+              [
+                2021,
+                12,
+                14
+              ]
+            ]
+          },
+          "DOI": "10.1109/cdc45484.2021.9683107",
+          "type": "proceedings-article",
+          "created": {
+            "date-parts": [
+              [
+                2022,
+                2,
+                1
+              ]
+            ],
+            "date-time": "2022-02-01T20:50:18Z",
+            "timestamp": 1643748618000
+          },
+          "page": "5759-5764",
+          "source": "Crossref",
+          "is-referenced-by-count": 4,
+          "title": [
+            "Global trajectory tracking for quadrotors: An MRP-based hybrid backstepping strategy"
+          ],
+          "prefix": "10.1109",
+          "author": [
+            {
+              "given": "Luis",
+              "family": "Martins",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "given": "Carlos",
+              "family": "Cardeira",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "given": "Paulo",
+              "family": "Oliveira",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            }
+          ],
+          "member": "263",
+          "reference": [
+            {
+              "key": "ref10",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/TAC.2012.2235731"
+            },
+            {
+              "key": "ref11",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/TAC.2016.2557967"
+            },
+            {
+              "key": "ref12",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/MCS.2008.931718"
+            },
+            {
+              "journal-title": "Hybrid Dynamical Systems Modeling Stability and Robustness",
+              "year": "2012",
+              "author": "goebel",
+              "key": "ref13"
+            },
+            {
+              "key": "ref14",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/MRA.2012.2206474"
+            },
+            {
+              "key": "ref15",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1016/0167-6911(92)90001-9"
+            },
+            {
+              "key": "ref16",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1016/j.automatica.2011.11.012"
+            },
+            {
+              "key": "ref17",
+              "volume": "3",
+              "author": "khalil",
+              "year": "2002",
+              "journal-title": "Nonlinear Systems"
+            },
+            {
+              "key": "ref18",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1007/s10846-020-01265-2"
+            },
+            {
+              "key": "ref4",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.2514/1.G002339"
+            },
+            {
+              "journal-title": "Analytical Mechanics of Space Systems",
+              "year": "2009",
+              "author": "junkins",
+              "key": "ref3"
+            },
+            {
+              "key": "ref6",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CDC.2017.8263815"
+            },
+            {
+              "key": "ref5",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ACC.2000.876993"
+            },
+            {
+              "key": "ref8",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1016/S0167-6911(99)00090-0"
+            },
+            {
+              "key": "ref7",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/TCST.2018.2872462"
+            },
+            {
+              "key": "ref2",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/TAC.2015.2407452"
+            },
+            {
+              "key": "ref1",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/TAC.2011.2108490"
+            },
+            {
+              "key": "ref9",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1016/j.automatica.2015.05.011"
+            }
+          ],
+          "event": {
+            "name": "2021 60th IEEE Conference on Decision and Control (CDC)",
+            "start": {
+              "date-parts": [
+                [
+                  2021,
+                  12,
+                  14
+                ]
+              ]
+            },
+            "location": "Austin, TX, USA",
+            "end": {
+              "date-parts": [
+                [
+                  2021,
+                  12,
+                  17
+                ]
+              ]
+            }
+          },
+          "container-title": [
+            "2021 60th IEEE Conference on Decision and Control (CDC)"
+          ],
+          "link": [
+            {
+              "URL": "http://xplorestaging.ieee.org/ielx7/9682670/9682776/09683107.pdf?arnumber=9683107",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2022,
+                5,
+                10
+              ]
+            ],
+            "date-time": "2022-05-10T16:58:12Z",
+            "timestamp": 1652201892000
+          },
+          "score": 31.272303,
+          "resource": {
+            "primary": {
+              "URL": "https://ieeexplore.ieee.org/document/9683107/"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2021,
+                12,
+                14
+              ]
+            ]
+          },
+          "references-count": 18,
+          "URL": "https://doi.org/10.1109/cdc45484.2021.9683107",
+          "published": {
+            "date-parts": [
+              [
+                2021,
+                12,
+                14
+              ]
+            ]
+          }
+        }
+      ],
+      "items-per-page": 3,
+      "query": {
+        "start-index": 0,
+        "search-terms": null
+      }
+    }
+  }
+}

@@ -5,13 +5,21 @@
       "source_id": "S-0001",
       "source_type": "ai_review",
       "paper_id": "P-0001",
-      "archive": "raw/ai-reviews/S-0001/source.json"
+      "archive": "raw/ai-reviews/S-0001/source.json",
+      "evidence_role": "AI 二手解读；不能替代原文事实证据",
+      "paper_count_contribution": 0,
+      "paper_version_used": null,
+      "verification": "needs_fulltext_check"
     },
     {
       "source_id": "S-0002",
       "source_type": "ai_review",
       "paper_id": "P-0002",
-      "archive": "raw/ai-reviews/S-0002/source.json"
+      "archive": "raw/ai-reviews/S-0002/source.json",
+      "evidence_role": "AI 二手解读；不能替代原文事实证据",
+      "paper_count_contribution": 0,
+      "paper_version_used": null,
+      "verification": "needs_fulltext_check"
     },
     {
       "source_id": "S-0003",
@@ -22,7 +30,12 @@
       "role": "TAN 软件实现来源",
       "paper_count_contribution": 0,
       "publish_web": false,
-      "publish_feishu": false
+      "publish_feishu": false,
+      "evidence_role": "作者团队工程仓库；实现与部署说明，非独立论文证据",
+      "paper_ids": [
+        "P-0002"
+      ],
+      "version_status": "historical_readme_commit_not_pinned"
     },
     {
       "source_id": "S-0004",
@@ -33,7 +46,12 @@
       "role": "TAN 硬件工程来源",
       "paper_count_contribution": 0,
       "publish_web": false,
-      "publish_feishu": false
+      "publish_feishu": false,
+      "evidence_role": "作者团队工程仓库；结构/PCB/BOM，非独立论文证据",
+      "paper_ids": [
+        "P-0002"
+      ],
+      "version_status": "historical_readme_commit_not_pinned"
     },
     {
       "source_id": "S-0005",
@@ -44,7 +62,9 @@
       "role": "G1 飞书写入工具参考",
       "paper_count_contribution": 0,
       "publish_web": false,
-      "publish_feishu": false
+      "publish_feishu": false,
+      "evidence_role": "工具维护方文档；仅支持工具能力与用法",
+      "version_status": "historical_readme_commit_not_pinned"
     },
     {
       "source_id": "S-0006",
@@ -55,7 +75,10 @@
       "role": "G1 比较维度与研究问题的部分支撑；结论与指标待核验",
       "paper_count_contribution": 0,
       "publish_web": false,
-      "publish_feishu": false
+      "publish_feishu": false,
+      "evidence_role": "用户提供的研究支撑文档；结论与指标待原始证据核对",
+      "verification": "needs_fulltext_check"
     }
-  ]
+  ],
+  "identity_audit": "catalog/g2-identity-audit.json"
 }

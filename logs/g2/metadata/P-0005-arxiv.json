@@ -1,0 +1,43 @@
+{
+  "source_url": "https://arxiv.org/abs/2309.09224",
+  "retrieved_at": "2026-11-30T12:36:14.403Z",
+  "citation_metadata": {
+    "citation_title": [
+      "CapsuleBot: A Novel Hybrid Aerial-Ground Bi-Copter Robot With Two Actuated-Wheel-Rotors"
+    ],
+    "citation_author": [
+      "Zheng, Zhi",
+      "Cai, Qifeng",
+      "Wang, Jin",
+      "Xu, Xinhang",
+      "Cao, Muqing",
+      "Yu, Huan",
+      "Li, Jihao",
+      "Meng, Jun",
+      "Lu, Guodong"
+    ],
+    "citation_doi": [
+      "10.1109/LRA.2024.3504232"
+    ],
+    "citation_date": [
+      "2023/09/17"
+    ],
+    "citation_online_date": [
+      "2024/12/13"
+    ],
+    "citation_pdf_url": [
+      "https://arxiv.org/pdf/2309.09224"
+    ],
+    "citation_arxiv_id": [
+      "2309.09224"
+    ],
+    "citation_abstract": [
+      "This paper presents the design, modeling, and experimental validation of CapsuleBot, a novel hybrid aerial-ground bi-copter robot designed for long-endurance and low-noise operations. CapsuleBot combines the maneuverability of a bi-copter in the air with the low power consumption and low noise of a two-wheel self-balancing robot on the ground. To achieve this, we design an innovative mechanical structure named the actuated-wheel-rotor, which uses a servo motor and a brushless motor to function as both a tilting rotor in the air and an actuated wheel on the ground. CapsuleBot is equipped with two actuated-wheel-rotors, enabling it to achieve hybrid aerial-ground propulsion using only four motors, with no additional motors required compared to a bi-copter. Additionally, we develop comprehensive dynamics and control systems for both air and wheel mode, based on the bi-copter model and the two-wheel self-balancing robot model. A prototype of CapsuleBot is constructed, and its performance in terms of low power consumption and low noise is validated through experiments. Challenging tasks demonstrate CapsuleBot's capability to climb steep, fly over cliffs, and traverse rough terrains."
+    ]
+  },
+  "dateline": "[Submitted on 17 Sep 2023 ( v1 ), last revised 13 Dec 2024 (this version, v2)]",
+  "submission_history": "Submission history From: Zhi Zheng [ view email ] [v1] Sun, 17 Sep 2023 09:34:00 UTC (5,040 KB) [v2] Fri, 13 Dec 2024 03:35:39 UTC (7,635 KB)",
+  "comments": "Accepted by IEEE Robotics and Automation Letters (RA-L)",
+  "journal_reference": "IEEE Robotics and Automation Letters, vol. 10, no. 1, pp. 120-127, Jan. 2025",
+  "related_doi": "https://doi.org/10.1109/LRA.2024.3504232 Focus to learn more DOI(s) linking to related resources"
+}

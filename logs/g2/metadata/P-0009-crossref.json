@@ -1,0 +1,680 @@
+{
+  "source_url": "https://api.crossref.org/works/10.1038/s44172-025-00413-6",
+  "retrieved_at": "2026-11-30T12:36:16.183Z",
+  "response": {
+    "status": "ok",
+    "message-type": "work",
+    "message-version": "1.0.0",
+    "message": {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            11,
+            24
+          ]
+        ],
+        "date-time": "2026-11-24T19:39:34Z",
+        "timestamp": 1795549174421,
+        "version": "4.11.0"
+      },
+      "reference-count": 47,
+      "publisher": "Springer Science and Business Media LLC",
+      "issue": "1",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2025,
+                4,
+                19
+              ]
+            ],
+            "date-time": "2025-04-19T00:00:00Z",
+            "timestamp": 1745020800000
+          },
+          "content-version": "tdm",
+          "delay-in-days": 0,
+          "URL": "https://creativecommons.org/licenses/by-nc-nd/4.0"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2025,
+                4,
+                19
+              ]
+            ],
+            "date-time": "2025-04-19T00:00:00Z",
+            "timestamp": 1745020800000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "https://creativecommons.org/licenses/by-nc-nd/4.0"
+        }
+      ],
+      "content-domain": {
+        "domain": [
+          "link.springer.com"
+        ],
+        "crossmark-restriction": false
+      },
+      "short-container-title": [
+        "Commun Eng"
+      ],
+      "DOI": "10.1038/s44172-025-00413-6",
+      "type": "journal-article",
+      "created": {
+        "date-parts": [
+          [
+            2025,
+            4,
+            19
+          ]
+        ],
+        "date-time": "2025-04-19T11:09:32Z",
+        "timestamp": 1745060972000
+      },
+      "update-policy": "https://doi.org/10.1007/springer_crossmark_policy",
+      "source": "Crossref",
+      "is-referenced-by-count": 10,
+      "title": [
+        "ATMO: an aerially transforming morphobot for dynamic ground-aerial transition"
+      ],
+      "prefix": "10.1038",
+      "volume": "4",
+      "author": [
+        {
+          "ORCID": "https://orcid.org/0000-0001-5270-0672",
+          "authenticated-orcid": false,
+          "given": "Ioannis",
+          "family": "Mandralis",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Reza",
+          "family": "Nemovi",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0002-3391-5288",
+          "authenticated-orcid": false,
+          "given": "Alireza",
+          "family": "Ramezani",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0002-5785-7481",
+          "authenticated-orcid": false,
+          "given": "Richard M.",
+          "family": "Murray",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Morteza",
+          "family": "Gharib",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "member": "297",
+      "published-online": {
+        "date-parts": [
+          [
+            2025,
+            4,
+            19
+          ]
+        ]
+      },
+      "reference": [
+        {
+          "key": "413_CR1",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Grubesic, T. H., Nelson, J. R. & Wei, R.Drones and Their Future Applications, 149–167 (Springer International Publishing, 2024).",
+          "DOI": "10.1007/978-3-031-54114-8_9"
+        },
+        {
+          "key": "413_CR2",
+          "doi-asserted-by": "publisher",
+          "first-page": "102325",
+          "DOI": "10.1016/j.tre.2021.102325",
+          "volume": "149",
+          "author": "C Lemardelé",
+          "year": "2021",
+          "unstructured": "Lemardelé, C., Estrada, M., Pagès, L. & Bachofner, M. Potentialities of drones and ground autonomous delivery devices for last-mile logistics. Transp. Res. Part E Logist. Transp. Rev. 149, 102325 (2021).",
+          "journal-title": "Transp. Res. Part E Logist. Transp. Rev."
+        },
+        {
+          "key": "413_CR3",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Ayele, W. et al. Conceptual design of a robotic ground-aerial vehicle for mars planetary exploration. In: AIAA AVIATION 2022 Forum (American Institute of Aeronautics and Astronautics, 2022).",
+          "DOI": "10.2514/6.2022-3285"
+        },
+        {
+          "key": "413_CR4",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Young, L., Pisanich, G. & Ippolito, C. Aerial explorers. In: 43rd AIAA Aerospace Sciences Meeting and Exhibit (American Institute of Aeronautics and Astronautics, 2005).",
+          "DOI": "10.2514/6.2005-912"
+        },
+        {
+          "key": "413_CR5",
+          "doi-asserted-by": "publisher",
+          "first-page": "460",
+          "DOI": "10.1038/nature14542",
+          "volume": "521",
+          "author": "D Floreano",
+          "year": "2015",
+          "unstructured": "Floreano, D. & Wood, R. J. Science, technology and the future of small autonomous drones. Nature 521, 460–466 (2015).",
+          "journal-title": "Nature"
+        },
+        {
+          "key": "413_CR6",
+          "doi-asserted-by": "publisher",
+          "unstructured": "Ramirez, J. P. & Hamaza, S. Multimodal locomotion: Next generation aerial-terrestrial mobile robotics. Adv. Intell. Syst. https://doi.org/10.1002/aisy.202300327, 2300327 (2023).",
+          "DOI": "10.1002/aisy.202300327"
+        },
+        {
+          "key": "413_CR7",
+          "doi-asserted-by": "publisher",
+          "first-page": "071016",
+          "DOI": "10.1115/1.4065159",
+          "volume": "16",
+          "author": "J Weakly",
+          "year": "2024",
+          "unstructured": "Weakly, J. et al. Bistable aerial transformer: A quadrotor fixed-wing hybrid that morphs dynamically via passive soft mechanism. J. Mechanisms Robot. 16, 071016 (2024).",
+          "journal-title": "J. Mechanisms Robot."
+        },
+        {
+          "key": "413_CR8",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Zhang, D. et al. The design of an aerial/ground dual-modal mobile robot for exploring complex environments. In: 2021 IEEE International Conference on Real-time Computing and Robotics (RCAR), 393–398 (IEEE, 2021).",
+          "DOI": "10.1109/RCAR52367.2021.9517607"
+        },
+        {
+          "key": "413_CR9",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Wang, Y., Zhang, N., Pan, B., Su, B. & Li, S. Multi-mode motion control system design and implementation for an air-ground amphibious robot. In: 2021 China Automation Congress (CAC), 7751–7756 (CAC, 2021).",
+          "DOI": "10.1109/CAC53003.2021.9727502"
+        },
+        {
+          "key": "413_CR10",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Tanaka, K. et al. A design of a small mobile robot with a hybrid locomotion mechanism of wheels and multi-rotors. In: 2017 IEEE International Conference on Mechatronics and Automation (ICMA), 1503–1508 (IEEE, 2017).",
+          "DOI": "10.1109/ICMA.2017.8016039"
+        },
+        {
+          "key": "413_CR11",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Meiri, N. & Zarrouk, D. Flying star, a hybrid crawling and flying sprawl tuned robot. In: 2019 International Conference on Robotics and Automation (ICRA), 5302–5308 (ICRA, 2019).",
+          "DOI": "10.1109/ICRA.2019.8794260"
+        },
+        {
+          "key": "413_CR12",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Kalantari, A. et al. Drivocopter: A concept hybrid aerial/ground vehicle for long-endurance mobility. In: 2020 IEEE Aerospace Conference, 1–10 (IEEE, 2020).",
+          "DOI": "10.1109/AERO47225.2020.9172782"
+        },
+        {
+          "key": "413_CR13",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Choi, H. C. et al. BAXTER: Bi-Modal Aerial-Terrestrial Hybrid Vehicle for Long-Endurance Versatile Mobility, 60-72 (Springer International Publishing, 2021).",
+          "DOI": "10.1007/978-3-030-71151-1_6"
+        },
+        {
+          "key": "413_CR14",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Sihite, E., Kalantari, A., Nemovi, R., Ramezani, A. & Gharib, M. Multi-modal mobility morphobot (m4) with appendage repurposing for locomotion plasticity enhancement. Nat. Commun. 14, 3323 (2023).",
+          "DOI": "10.1038/s41467-023-39018-y"
+        },
+        {
+          "key": "413_CR15",
+          "doi-asserted-by": "publisher",
+          "first-page": "283",
+          "DOI": "10.1038/s41586-022-05188-w",
+          "volume": "610",
+          "author": "R Baines",
+          "year": "2022",
+          "unstructured": "Baines, R. et al. Multi-environment robotic transitions through adaptive morphogenesis. Nature 610, 283–289 (2022).",
+          "journal-title": "Nature"
+        },
+        {
+          "key": "413_CR16",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1038/s41467-023-41708-6",
+          "volume": "14",
+          "author": "J Sun",
+          "year": "2023",
+          "unstructured": "Sun, J., Lerner, E., Tighe, B., Middlemist, C. & Zhao, J. Embedded shape morphing for morphologically adaptive robots. Nat. Commun. 14, 6023 (2023).",
+          "journal-title": "Nat. Commun."
+        },
+        {
+          "key": "413_CR17",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Baines, R., Fish, F., Bongard, J. & Kramer-Bottiglio, R. Robots that evolve on demand. Nat. Rev. Mater. 9, 822–835 (2024).",
+          "DOI": "10.1038/s41578-024-00711-z"
+        },
+        {
+          "key": "413_CR18",
+          "doi-asserted-by": "publisher",
+          "first-page": "6845",
+          "DOI": "10.1109/LRA.2020.3010460",
+          "volume": "5",
+          "author": "P Zheng",
+          "year": "2020",
+          "unstructured": "Zheng, P., Tan, X., Kocer, B. B., Yang, E. & Kovac, M. Tiltdrone: A fully-actuated tilting quadrotor platform. IEEE Robot. Autom. Lett. 5, 6845–6852 (2020).",
+          "journal-title": "IEEE Robot. Autom. Lett."
+        },
+        {
+          "key": "413_CR19",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Ruiz, F., Arrue, B. C. & Ollero, A. Aeroelastics-aware compensation system for soft aerial vehicle stabilization. Front. Robot. AI 9, 1005620 (2022).",
+          "DOI": "10.3389/frobt.2022.1005620"
+        },
+        {
+          "key": "413_CR20",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Gautam, A., Sujit, P. & Saripalli, S. A survey of autonomous landing techniques for uavs. In: 2014 International Conference on Unmanned Aircraft Systems (ICUAS), 1210–1218 (ICUAS, 2014).",
+          "DOI": "10.1109/ICUAS.2014.6842377"
+        },
+        {
+          "key": "413_CR21",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Shi, G. et al. Neural lander: Stable drone landing control using learned dynamics. In: 2019 International Conference on Robotics and Automation (ICRA) (IEEE, 2019).",
+          "DOI": "10.1109/ICRA.2019.8794351"
+        },
+        {
+          "key": "413_CR22",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Nonaka, K. & Sugizaki, H. Integral sliding mode altitude control for a small model helicopter with ground effect compensation. In: Proceedings of the 2011 American Control Conference, 202–207 (ACC, 2011).",
+          "DOI": "10.1109/ACC.2011.5991016"
+        },
+        {
+          "key": "413_CR23",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Danjun, L., Yan, Z., Zongying, S. & Geng, L. Autonomous landing of quadrotor based on ground effect modelling. In: 2015 34th Chinese Control Conference (CCC), 5647–5652 (CCC, 2015).",
+          "DOI": "10.1109/ChiCC.2015.7260521"
+        },
+        {
+          "key": "413_CR24",
+          "doi-asserted-by": "publisher",
+          "first-page": "105495",
+          "DOI": "10.1016/j.ast.2019.105495",
+          "volume": "95",
+          "author": "M Habibnia",
+          "year": "2019",
+          "unstructured": "Habibnia, M. & Pascoa, J. Ann assisted flow modeling and analysis for a cyclorotor in ground effect. Aerosp. Sci. Technol. 95, 105495 (2019).",
+          "journal-title": "Aerosp. Sci. Technol."
+        },
+        {
+          "key": "413_CR25",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Macenski, S., Foote, T., Gerkey, B., Lalancette, C. & Woodall, W. Robot operating system 2: Design, architecture, and uses in the wild. Sci. Robot. 7 (2022).",
+          "DOI": "10.1126/scirobotics.abm6074"
+        },
+        {
+          "key": "413_CR26",
+          "doi-asserted-by": "publisher",
+          "first-page": "99",
+          "DOI": "10.1007/s11370-020-00344-5",
+          "volume": "14",
+          "author": "A Matus-Vargas",
+          "year": "2021",
+          "unstructured": "Matus-Vargas, A., Rodriguez-Gomez, G. & Martinez-Carranza, J. Ground effect on rotorcraft unmanned aerial vehicles: a review. Intell. Serv. Robot. 14, 99–118 (2021).",
+          "journal-title": "Intell. Serv. Robot."
+        },
+        {
+          "key": "413_CR27",
+          "doi-asserted-by": "publisher",
+          "first-page": "1",
+          "DOI": "10.1155/2017/1823056",
+          "volume": "2017",
+          "author": "P Sanchez-Cuevas",
+          "year": "2017",
+          "unstructured": "Sanchez-Cuevas, P., Heredia, G. & Ollero, A. Characterization of the aerodynamic ground effect and its influence in multirotor control. Int. J. Aerosp. Eng. 2017, 1–17 (2017).",
+          "journal-title": "Int. J. Aerosp. Eng."
+        },
+        {
+          "key": "413_CR28",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Aich, S., Ahuja, C., Gupta, T. & Arulmozhivarman, P. Analysis of ground effect on multi-rotors. In: 2014 International Conference on Electronics, Communication and Computational Engineering (ICECCE), 236–241 (IEEE, 2014).",
+          "DOI": "10.1109/ICECCE.2014.7086619"
+        },
+        {
+          "key": "413_CR29",
+          "doi-asserted-by": "publisher",
+          "first-page": "5318",
+          "DOI": "10.2514/1.J059223",
+          "volume": "58",
+          "author": "X He",
+          "year": "2020",
+          "unstructured": "He, X. & Leang, K. K. Quasi-steady in-ground-effect model for single and multirotor aerial vehicles. AIAA J. 58, 5318–5331 (2020).",
+          "journal-title": "AIAA J."
+        },
+        {
+          "key": "413_CR30",
+          "doi-asserted-by": "publisher",
+          "first-page": "209",
+          "DOI": "10.1109/LRA.2018.2885575",
+          "volume": "4",
+          "author": "D Falanga",
+          "year": "2019",
+          "unstructured": "Falanga, D., Kleber, K., Mintchev, S., Floreano, D. & Scaramuzza, D. The foldable drone: A morphing quadrotor that can squeeze and fly. IEEE Robot. Autom. Lett. 4, 209–216 (2019).",
+          "journal-title": "IEEE Robot. Autom. Lett."
+        },
+        {
+          "key": "413_CR31",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Zhao, N., Luo, Y., Deng, H. & Shen, Y. The deformable quad-rotor: Design, kinematics and dynamics characterization, and flight performance validation. In: 2017 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2391–2396 (IEEE, 2017).",
+          "DOI": "10.1109/IROS.2017.8206052"
+        },
+        {
+          "key": "413_CR32",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Desbiez, A. et al. X-morf: A crash-separable quadrotor that morfs its x-geometry in flight. In: 2017 Workshop on Research, Education and Development of Unmanned Aerial Systems (RED-UAS), 222–227 (IEEE, 2017).",
+          "DOI": "10.1109/RED-UAS.2017.8101670"
+        },
+        {
+          "key": "413_CR33",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Bucki, N. & Mueller, M. W. Design and control of a passively morphing quadcopter. In: 2019 International Conference on Robotics and Automation (ICRA), 9116–9122 (IEEE, 2019).",
+          "DOI": "10.1109/ICRA.2019.8794373"
+        },
+        {
+          "key": "413_CR34",
+          "doi-asserted-by": "publisher",
+          "first-page": "539",
+          "DOI": "10.1109/TRO.2022.3193792",
+          "volume": "39",
+          "author": "N Bucki",
+          "year": "2023",
+          "unstructured": "Bucki, N., Tang, J. & Mueller, M. W. Design and control of a midair-reconfigurable quadcopter using unactuated hinges. IEEE Trans. Robot. 39, 539–557 (2023).",
+          "journal-title": "IEEE Trans. Robot."
+        },
+        {
+          "key": "413_CR35",
+          "doi-asserted-by": "publisher",
+          "first-page": "8770",
+          "DOI": "10.1109/LRA.2024.3451391",
+          "volume": "9",
+          "author": "J Li",
+          "year": "2024",
+          "unstructured": "Li, J., Sugihara, J. & Zhao, M. Servo integrated nonlinear model predictive control for overactuated tiltable-quadrotors. IEEE Robot. Autom. Lett. 9, 8770–8777 (2024).",
+          "journal-title": "IEEE Robot. Autom. Lett."
+        },
+        {
+          "key": "413_CR36",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Ryll, M. & Katzschmann, R. K. Smors: A soft multirotor uav for multimodal locomotion and robust interaction. In: 2022 International Conference on Robotics and Automation (ICRA), 2010-2016 (IEEE, 2022).",
+          "DOI": "10.1109/ICRA46639.2022.9812044"
+        },
+        {
+          "key": "413_CR37",
+          "doi-asserted-by": "publisher",
+          "first-page": "3923",
+          "DOI": "10.1109/LRA.2023.3272285",
+          "volume": "8",
+          "author": "M Zhao",
+          "year": "2023",
+          "unstructured": "Zhao, M., Anzai, T. & Nishio, T. Design, modeling, and control of a quadruped robot spidar: Spherically vectorable and distributed rotors assisted air-ground quadruped robot. IEEE Robot. Autom. Lett. 8, 3923–3930 (2023).",
+          "journal-title": "IEEE Robot. Autom. Lett."
+        },
+        {
+          "key": "413_CR38",
+          "doi-asserted-by": "publisher",
+          "first-page": "1907",
+          "DOI": "10.1109/LRA.2024.3350975",
+          "volume": "9",
+          "author": "A Garofano-Soldado",
+          "year": "2024",
+          "unstructured": "Garofano-Soldado, A., Gonzalez-Morgado, A., Heredia, G. & Ollero, A. Assessment and modeling of the aerodynamic ground effect of a fully-actuated hexarotor with tilted propellers. IEEE Robot. Autom. Lett. 9, 1907–1914 (2024).",
+          "journal-title": "IEEE Robot. Autom. Lett."
+        },
+        {
+          "key": "413_CR39",
+          "doi-asserted-by": "publisher",
+          "first-page": "107625",
+          "DOI": "10.1016/j.ast.2022.107625",
+          "volume": "126",
+          "author": "A Garofano-Soldado",
+          "year": "2022",
+          "unstructured": "Garofano-Soldado, A., Sanchez-Cuevas, P. J., Heredia, G. & Ollero, A. Numerical-experimental evaluation and modelling of aerodynamic ground effect for small-scale tilted propellers at low reynolds numbers. Aerosp. Sci. Technol. 126, 107625 (2022).",
+          "journal-title": "Aerosp. Sci. Technol."
+        },
+        {
+          "key": "413_CR40",
+          "doi-asserted-by": "publisher",
+          "first-page": "1581",
+          "DOI": "10.1109/LRA.2022.3140821",
+          "volume": "7",
+          "author": "R Ding",
+          "year": "2022",
+          "unstructured": "Ding, R., Hsiao, Y.-H., Jia, H., Bai, S. & Chirarattananon, P. Passive wall tracking for a rotorcraft with tilted and ducted propellers using proximity effects. IEEE Robot. Autom. Lett. 7, 1581–1588 (2022).",
+          "journal-title": "IEEE Robot. Autom. Lett."
+        },
+        {
+          "key": "413_CR41",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Ding, R., Bai, S., Dong, K. & Chirarattananon, P. Aerodynamic effect for collision-free reactive navigation of a small quadcopter. npj Robot. 1, 2 (2023).",
+          "DOI": "10.1038/s44182-023-00002-9"
+        },
+        {
+          "key": "413_CR42",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Hsiao, Y. H. & Chirarattananon, P. Ceiling effects for surface locomotion of small rotorcraft. In: 2018 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 6214–6219 (IEEE, 2018).",
+          "DOI": "10.1109/IROS.2018.8593726"
+        },
+        {
+          "key": "413_CR43",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Hsiao, Y.-H. et al. Energy efficient perching and takeoff of a miniature rotorcraft. Commun. Eng. 2, 38 (2023).",
+          "DOI": "10.1038/s44172-023-00087-y"
+        },
+        {
+          "key": "413_CR44",
+          "doi-asserted-by": "publisher",
+          "first-page": "109038",
+          "DOI": "10.1016/j.ast.2024.109038",
+          "volume": "147",
+          "author": "Y Liu",
+          "year": "2024",
+          "unstructured": "Liu, Y. et al. Analysis and modeling of the aerodynamic ceiling effect on small-scale propellers with tilted angles. Aerosp. Sci. Technol. 147, 109038 (2024).",
+          "journal-title": "Aerosp. Sci. Technol."
+        },
+        {
+          "key": "413_CR45",
+          "doi-asserted-by": "publisher",
+          "first-page": "1603",
+          "DOI": "10.1016/S1474-6670(17)61205-9",
+          "volume": "17",
+          "author": "H Bock",
+          "year": "1984",
+          "unstructured": "Bock, H. & Plitt, K. A multiple shooting algorithm for direct solution of optimal control problems. IFAC Proc. Volumes 17, 1603–1608 (1984).",
+          "journal-title": "IFAC Proc. Volumes"
+        },
+        {
+          "key": "413_CR46",
+          "doi-asserted-by": "publisher",
+          "first-page": "147",
+          "DOI": "10.1007/s12532-021-00208-8",
+          "volume": "14",
+          "author": "R Verschueren",
+          "year": "2019",
+          "unstructured": "Verschueren, R. et al. acados-\"a modular open-source framework for fast embedded optimal control. Math. Program. Comput. 14, 147–183 (2019).",
+          "journal-title": "Math. Program. Comput."
+        },
+        {
+          "key": "413_CR47",
+          "unstructured": "Hutter, M., Gehring, C. & Siegwart, R. proneu: Derivation of analytical kinematics and dynamics. Tech. Rep. (Autonomous Systems Lab, ETHZ, 2011)."
+        }
+      ],
+      "container-title": [
+        "Communications Engineering"
+      ],
+      "original-title": [],
+      "language": "en",
+      "link": [
+        {
+          "URL": "https://www.nature.com/articles/s44172-025-00413-6.pdf",
+          "content-type": "application/pdf",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        },
+        {
+          "URL": "https://www.nature.com/articles/s44172-025-00413-6",
+          "content-type": "text/html",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        },
+        {
+          "URL": "https://www.nature.com/articles/s44172-025-00413-6.pdf",
+          "content-type": "application/pdf",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2025,
+            4,
+            19
+          ]
+        ],
+        "date-time": "2025-04-19T11:09:48Z",
+        "timestamp": 1745060988000
+      },
+      "score": 1,
+      "resource": {
+        "primary": {
+          "URL": "https://www.nature.com/articles/s44172-025-00413-6"
+        }
+      },
+      "subtitle": [],
+      "short-title": [],
+      "issued": {
+        "date-parts": [
+          [
+            2025,
+            4,
+            19
+          ]
+        ]
+      },
+      "references-count": 47,
+      "journal-issue": {
+        "issue": "1",
+        "published-online": {
+          "date-parts": [
+            [
+              2025,
+              12
+            ]
+          ]
+        }
+      },
+      "alternative-id": [
+        "413"
+      ],
+      "URL": "https://doi.org/10.1038/s44172-025-00413-6",
+      "relation": {},
+      "ISSN": [
+        "2731-3395"
+      ],
+      "issn-type": [
+        {
+          "value": "2731-3395",
+          "type": "electronic"
+        }
+      ],
+      "subject": [],
+      "published": {
+        "date-parts": [
+          [
+            2025,
+            4,
+            19
+          ]
+        ]
+      },
+      "assertion": [
+        {
+          "value": "18 October 2024",
+          "order": 1,
+          "name": "received",
+          "label": "Received",
+          "group": {
+            "name": "ArticleHistory",
+            "label": "Article History"
+          }
+        },
+        {
+          "value": "8 April 2025",
+          "order": 2,
+          "name": "accepted",
+          "label": "Accepted",
+          "group": {
+            "name": "ArticleHistory",
+            "label": "Article History"
+          }
+        },
+        {
+          "value": "19 April 2025",
+          "order": 3,
+          "name": "first_online",
+          "label": "First Online",
+          "group": {
+            "name": "ArticleHistory",
+            "label": "Article History"
+          }
+        },
+        {
+          "value": "The authors declare no competing interests.",
+          "order": 1,
+          "name": "Ethics",
+          "group": {
+            "name": "EthicsHeading",
+            "label": "Competing interests"
+          }
+        }
+      ],
+      "article-number": "74"
+    }
+  }
+}

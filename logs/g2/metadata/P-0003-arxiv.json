@@ -1,0 +1,37 @@
+{
+  "source_url": "https://arxiv.org/abs/2303.05075",
+  "retrieved_at": "2026-11-30T12:36:10.402Z",
+  "citation_metadata": {
+    "citation_title": [
+      "DoubleBee: A Hybrid Aerial-Ground Robot with Two Active Wheels"
+    ],
+    "citation_author": [
+      "Cao, Muqing",
+      "Xu, Xinhang",
+      "Yuan, Shenghai",
+      "Cao, Kun",
+      "Liu, Kangcheng",
+      "Xie, Lihua"
+    ],
+    "citation_date": [
+      "2023/03/09"
+    ],
+    "citation_online_date": [
+      "2023/03/20"
+    ],
+    "citation_pdf_url": [
+      "https://arxiv.org/pdf/2303.05075"
+    ],
+    "citation_arxiv_id": [
+      "2303.05075"
+    ],
+    "citation_abstract": [
+      "We present the dynamic model and control of DoubleBee, a novel hybrid aerial-ground vehicle consisting of two propellers mounted on tilting servo motors and two motor-driven wheels. DoubleBee exploits the high energy efficiency of a bicopter configuration in aerial mode, and enjoys the low power consumption of a two-wheel self-balancing robot on the ground. Furthermore, the propeller thrusts act as additional control inputs on the ground, enabling a novel decoupled control scheme where the attitude of the robot is controlled using thrusts and the translational motion is realized using wheels. A prototype of DoubleBee is constructed using commercially available components. The power efficiency and the control performance of the robot are verified through comprehensive experiments. Challenging tasks in indoor and outdoor environments demonstrate the capability of DoubleBee to traverse unstructured environments, fly over and move under barriers, and climb steep and rough terrains."
+    ]
+  },
+  "dateline": "[Submitted on 9 Mar 2023 ( v1 ), last revised 20 Mar 2023 (this version, v2)]",
+  "submission_history": "Submission history From: Muqing Cao Mr [ view email ] [v1] Thu, 9 Mar 2023 07:16:07 UTC (4,755 KB) [v2] Mon, 20 Mar 2023 07:06:07 UTC (4,755 KB)",
+  "comments": "",
+  "journal_reference": "",
+  "related_doi": ""
+}
