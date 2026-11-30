@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "selected_on": "2026-11-30",
   "topic_id": "T-0001",
   "paper_count": 12,
@@ -66,7 +66,8 @@
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
-      "notes": "DoubleBee 是平台简称；本工作与 P-0003 的原始平台论文分别计数。本地 arXiv v2（2026-09-19）与在线 v2 的题名及八位作者一致；v1 为六位作者。本轮未核实正式版；S-0001 解读所用原文版本未知，版本内容差异待全文核对。"
+      "notes": "DoubleBee 是平台简称；本工作与 P-0003 的原始平台论文分别计数。本地 arXiv v2（2026-09-19）与在线 v2 的题名及八位作者一致；v1 为六位作者。本轮未核实正式版；S-0001 解读所用原文版本未知，版本内容差异待全文核对。",
+      "wiki_path": "wiki/papers/P-0001.md"
     },
     {
       "paper_id": "P-0002",
@@ -127,7 +128,8 @@
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
-      "notes": "正式版与 arXiv:2109.04706v2 的题名和五位作者一致；arXiv 记录注明 RA-L/ICRA2022 接收，保留为同一工作。主书目使用 RA-L 2022，不能据 ICRA 展示信息再计一篇；版本内容差异待核查。"
+      "notes": "正式版与 arXiv:2109.04706v2 的题名和五位作者一致；arXiv 记录注明 RA-L/ICRA2022 接收，保留为同一工作。主书目使用 RA-L 2022，不能据 ICRA 展示信息再计一篇；版本内容差异待核查。",
+      "wiki_path": "wiki/papers/P-0002.md"
     },
     {
       "paper_id": "P-0003",
@@ -196,7 +198,8 @@
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
-      "notes": "arXiv:2303.05075v2 与正式版首页、Crossref 的题名和六位作者一致，登记为同一工作；译文仅辅助阅读。版本内容差异待核查，合计一篇。"
+      "notes": "arXiv:2303.05075v2 与正式版首页、Crossref 的题名和六位作者一致，登记为同一工作；译文仅辅助阅读。版本内容差异待核查，合计一篇。",
+      "wiki_path": "wiki/papers/P-0003.md"
     },
     {
       "paper_id": "P-0004",
@@ -258,7 +261,8 @@
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
-      "notes": "正式 DOI 与 arXiv:2403.00322v1 的题名和八位作者一致；arXiv 注明 Accepted at IROS 2023，但于 2024-03-01 才上传。保留 2023 会议年，arXiv 稿不推断为会前版本；内容差异待核查。"
+      "notes": "正式 DOI 与 arXiv:2403.00322v1 的题名和八位作者一致；arXiv 注明 Accepted at IROS 2023，但于 2024-03-01 才上传。保留 2023 会议年，arXiv 稿不推断为会前版本；内容差异待核查。",
+      "wiki_path": "wiki/papers/P-0004.md"
     },
     {
       "paper_id": "P-0005",
@@ -321,7 +325,8 @@
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
-      "notes": "文件名前缀写 2024；首页在线发表 2024-11-21，卷期为 2025 年 1 月。year 使用卷期年，online_year 单列。arXiv v2（2024-12-13）直接给出相同期刊 DOI，九位作者一致；共用 P-0005，版本内容差异待核对。"
+      "notes": "文件名前缀写 2024；首页在线发表 2024-11-21，卷期为 2025 年 1 月。year 使用卷期年，online_year 单列。arXiv v2（2024-12-13）直接给出相同期刊 DOI，九位作者一致；共用 P-0005，版本内容差异待核对。",
+      "wiki_path": "wiki/papers/P-0005.md"
     },
     {
       "paper_id": "P-0006",
@@ -376,7 +381,8 @@
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
-      "notes": "本地正式版首页与 Crossref 的题名、九位作者、DOI 和 ICRA 2025 会议年一致。本轮定向检索未核实同工作 arXiv 条目，arxiv_id 保持 null。"
+      "notes": "本地正式版首页与 Crossref 的题名、九位作者、DOI 和 ICRA 2025 会议年一致。本轮定向检索未核实同工作 arXiv 条目，arxiv_id 保持 null。",
+      "wiki_path": "wiki/papers/P-0006.md"
     },
     {
       "paper_id": "P-0007",
@@ -434,7 +440,8 @@
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
-      "notes": "补全 IROS 2024 正式 DOI；Crossref 的题名与四位作者匹配 arXiv v1 和本地首页，作者 IROS 2024 页面直接链接同一 arXiv ID。正式版仅取得元数据，本地 PDF 仍为 2024-03-23 的 v1；版本内容差异待核查。"
+      "notes": "补全 IROS 2024 正式 DOI；Crossref 的题名与四位作者匹配 arXiv v1 和本地首页，作者 IROS 2024 页面直接链接同一 arXiv ID。正式版仅取得元数据，本地 PDF 仍为 2024-03-23 的 v1；版本内容差异待核查。",
+      "wiki_path": "wiki/papers/P-0007.md"
     },
     {
       "paper_id": "P-0008",
@@ -485,7 +492,8 @@
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
-      "notes": "本地正式版首页与 Crossref 的题名、五位作者、DOI 和 2023-06-27 在线日期一致。本轮未核实同工作 arXiv 条目；M4 同平台的其他导航/学位研究不因平台相同而合并。"
+      "notes": "本地正式版首页与 Crossref 的题名、五位作者、DOI 和 2023-06-27 在线日期一致。本轮未核实同工作 arXiv 条目；M4 同平台的其他导航/学位研究不因平台相同而合并。",
+      "wiki_path": "wiki/papers/P-0008.md"
     },
     {
       "paper_id": "P-0009",
@@ -544,7 +552,8 @@
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
-      "notes": "本地正式版与 Crossref、arXiv:2503.00609v1 的题名（大小写差异）及五位作者一致，登记同一工作。正式在线日期 2025-04-19；版本内容差异待核查。"
+      "notes": "本地正式版与 Crossref、arXiv:2503.00609v1 的题名（大小写差异）及五位作者一致，登记同一工作。正式在线日期 2025-04-19；版本内容差异待核查。",
+      "wiki_path": "wiki/papers/P-0009.md"
     },
     {
       "paper_id": "P-0010",
@@ -606,7 +615,8 @@
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
-      "notes": "本地正式版与 Crossref、arXiv:2505.13836v1 的题名（大小写差异）及八位作者一致。首页在线发表 2025-10-17、卷期 2025 年 12 月；不把卷期月份当成在线日期。版本内容差异待核查。"
+      "notes": "本地正式版与 Crossref、arXiv:2505.13836v1 的题名（大小写差异）及八位作者一致。首页在线发表 2025-10-17、卷期 2025 年 12 月；不把卷期月份当成在线日期。版本内容差异待核查。",
+      "wiki_path": "wiki/papers/P-0010.md"
     },
     {
       "paper_id": "P-0011",
@@ -668,7 +678,8 @@
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
-      "notes": "补全 ICRA 2024 正式 DOI；Crossref 的题名与九位作者匹配 arXiv v1 及本地首页，arXiv 明注 Accepted to ICRA 2024。正式版仅取得元数据，本地 PDF 仍为 2024-03-18 的 v1；不与同作者的 OMEGA 后续工作合并。版本内容差异待核查。"
+      "notes": "补全 ICRA 2024 正式 DOI；Crossref 的题名与九位作者匹配 arXiv v1 及本地首页，arXiv 明注 Accepted to ICRA 2024。正式版仅取得元数据，本地 PDF 仍为 2024-03-18 的 v1；不与同作者的 OMEGA 后续工作合并。版本内容差异待核查。",
+      "wiki_path": "wiki/papers/P-0011.md"
     },
     {
       "paper_id": "P-0012",
@@ -726,8 +737,11 @@
       "review_locked": true,
       "publish_web": false,
       "publish_feishu": false,
-      "notes": "arXiv:2312.08718v1（2023-12-14）题名为 Motion Planning and Control of Hybrid Flying-Crawling Quadrotors；v2（2024-05-14）改为当前题名，四位作者相同。由同一 arXiv 版本历史确认同一工作，year 保留本地 v2 年 2024。本轮未核实正式版。"
+      "notes": "arXiv:2312.08718v1（2023-12-14）题名为 Motion Planning and Control of Hybrid Flying-Crawling Quadrotors；v2（2024-05-14）改为当前题名，四位作者相同。由同一 arXiv 版本历史确认同一工作，year 保留本地 v2 年 2024。本轮未核实正式版。",
+      "wiki_path": "wiki/papers/P-0012.md"
     }
   ],
-  "identity_audit": "catalog/g2-identity-audit.json"
+  "identity_audit": "catalog/g2-identity-audit.json",
+  "page_catalog": "catalog/pages.json",
+  "figure_catalog": "catalog/figure-sources.json"
 }

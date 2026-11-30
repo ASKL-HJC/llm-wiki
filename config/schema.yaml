@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "format": "YAML 1.2 / JSON subset",
   "catalog": "catalog/papers.json",
   "record": "papers[]",
@@ -157,6 +157,11 @@
     "notes": {
       "type": "string",
       "required": true
+    },
+    "wiki_path": {
+      "type": "string",
+      "required": true,
+      "description": "稳定论文主页面；review_path 继续指向已有阅读正文，不重复维护正文"
     }
   },
   "source_fields": {

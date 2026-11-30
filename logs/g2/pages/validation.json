@@ -1,0 +1,66 @@
+{
+  "checked_at": "2026-11-30T13:11:09.206Z",
+  "scope": "G2-03/04 page organization and quality-state registration",
+  "result": "pass",
+  "page_types": {
+    "paper": 12,
+    "concept": 1,
+    "comparison": 1,
+    "topic": 1
+  },
+  "navigation_pages": 6,
+  "canonical_markdown_links": 167,
+  "source_bodies": [
+    {
+      "paper_id": "P-0001",
+      "formulas": 10,
+      "source_tables": 8,
+      "text_preserved": true,
+      "table_data_preserved": true
+    },
+    {
+      "paper_id": "P-0002",
+      "formulas": 34,
+      "source_tables": 6,
+      "text_preserved": true,
+      "table_data_preserved": true
+    }
+  ],
+  "figure_counts": {
+    "redraws": 5,
+    "external_source_items": 7,
+    "table_display_positions": 25,
+    "figure_mentions": 14
+  },
+  "checks": [
+    "15 unique stable content pages and 6 navigation/state pages, with false publication switches and unsanctioned research frameworks clearly marked",
+    "All 12 bibliographic records and five quality dimensions are unchanged; only wiki_path and catalog-level page/figure pointers are added",
+    "All canonical Markdown navigation and source-reading links resolve",
+    "Both reused reading bodies preserve all text, formulas and table data after display-only link/title/redraw-label adaptation",
+    "Five redraws, seven external-source items, 25 display-table positions and 14 figure mentions preserve unverified paper locators and unknown original captions",
+    "Independent Quartz build and 21-page browser/link/image checks pass; desktop has no overflow and mobile remains at the pre-existing 406px boundary",
+    "Both affected reading pages retain the original reading title in the rendered body",
+    "All baseline files except the six declared catalog/progress/schema documents are byte-identical; original bodies and G1 inputs/configuration are preserved"
+  ],
+  "baseline_files": 246,
+  "baseline_files_unchanged": 240,
+  "protected_files_unchanged": 111,
+  "changed_baseline_files": [
+    "README.md",
+    "catalog/papers.json",
+    "catalog/topics/T-0001-brief.md",
+    "config/schema.yaml",
+    "docs/字段与标签规范.md",
+    "科研型_LLM_Wiki_本地执行清单_V1.0.md"
+  ],
+  "fulltext_or_figure_verification_promoted": false,
+  "feishu_writes": 0,
+  "long_running_preview_started": false,
+  "remaining": [
+    "G2-05 evidence matrix",
+    "G2-06/07 complete topic and researcher review",
+    "G2-08 complete reading acceptance",
+    "G2-09 isolation drill",
+    "G2-10 independent restoration"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "checked_at": "2026-11-30T13:10:22.406Z",
+  "scope": "Original-title preservation on the two affected reading pages; not G2-08 acceptance",
+  "result": "pass",
+  "local_only": true,
+  "temporary_server_closed": true,
+  "rows": [
+    {
+      "file": "wiki/papers/P-0001.md",
+      "math": 10,
+      "tables": 9,
+      "images": 2,
+      "local_links": 42,
+      "desktop_overflow": false,
+      "mobile": {
+        "width": 390,
+        "scrollWidth": 406
+      }
+    },
+    {
+      "file": "wiki/papers/P-0002.md",
+      "math": 34,
+      "tables": 7,
+      "images": 3,
+      "local_links": 88,
+      "desktop_overflow": false,
+      "mobile": {
+        "width": 390,
+        "scrollWidth": 406
+      }
+    }
+  ],
+  "click_path": [
+    "home",
+    "T-0001",
+    "P-0002",
+    "M-0001",
+    "C-0001"
+  ],
+  "failed_responses": [],
+  "page_errors": []
+}

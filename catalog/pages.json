@@ -1,0 +1,241 @@
+{
+  "schema_version": "1.0",
+  "updated_on": "2026-11-30",
+  "stage": "G2-03/04",
+  "publication": {
+    "publish_web": false,
+    "publish_feishu": false
+  },
+  "content_authority": "Markdown + Git；已有精读引用装配，原稿与已确认排版保持原位",
+  "pages": [
+    {
+      "page_id": "P-0001",
+      "page_type": "paper",
+      "path": "wiki/papers/P-0001.md",
+      "title": "P-0001 · 能耗学习",
+      "content_status": "existing_review_linked",
+      "related_topics": [
+        "T-0001"
+      ],
+      "reading_body": {
+        "source": "reading/S-0001/review.md",
+        "body_policy": "reuse_after_first_h1",
+        "asset_directory": "papers/assets/P-0001"
+      }
+    },
+    {
+      "page_id": "P-0002",
+      "page_type": "paper",
+      "path": "wiki/papers/P-0002.md",
+      "title": "P-0002 · TAN",
+      "content_status": "existing_review_linked",
+      "related_topics": [
+        "T-0001"
+      ],
+      "reading_body": {
+        "source": "inbox/g1-inputs/P-0002.md",
+        "body_policy": "reuse_after_first_h1",
+        "asset_directory": "papers/assets/P-0002"
+      }
+    },
+    {
+      "page_id": "P-0003",
+      "page_type": "paper",
+      "path": "wiki/papers/P-0003.md",
+      "title": "P-0003 · DoubleBee",
+      "content_status": "unread_card",
+      "related_topics": [
+        "T-0001"
+      ]
+    },
+    {
+      "page_id": "P-0004",
+      "page_type": "paper",
+      "path": "wiki/papers/P-0004.md",
+      "title": "P-0004 · 被动轮规划与控制",
+      "content_status": "unread_card",
+      "related_topics": [
+        "T-0001"
+      ]
+    },
+    {
+      "page_id": "P-0005",
+      "page_type": "paper",
+      "path": "wiki/papers/P-0005.md",
+      "title": "P-0005 · CapsuleBot",
+      "content_status": "unread_card",
+      "related_topics": [
+        "T-0001"
+      ]
+    },
+    {
+      "page_id": "P-0006",
+      "page_type": "paper",
+      "path": "wiki/papers/P-0006.md",
+      "title": "P-0006 · TrofyBot",
+      "content_status": "unread_card",
+      "related_topics": [
+        "T-0001"
+      ]
+    },
+    {
+      "page_id": "P-0007",
+      "page_type": "paper",
+      "path": "wiki/papers/P-0007.md",
+      "title": "P-0007 · AirCrab",
+      "content_status": "unread_card",
+      "related_topics": [
+        "T-0001"
+      ]
+    },
+    {
+      "page_id": "P-0008",
+      "page_type": "paper",
+      "path": "wiki/papers/P-0008.md",
+      "title": "P-0008 · M4",
+      "content_status": "unread_card",
+      "related_topics": [
+        "T-0001"
+      ]
+    },
+    {
+      "page_id": "P-0009",
+      "page_type": "paper",
+      "path": "wiki/papers/P-0009.md",
+      "title": "P-0009 · ATMO",
+      "content_status": "unread_card",
+      "related_topics": [
+        "T-0001"
+      ]
+    },
+    {
+      "page_id": "P-0010",
+      "page_type": "paper",
+      "path": "wiki/papers/P-0010.md",
+      "title": "P-0010 · Duawlfin",
+      "content_status": "unread_card",
+      "related_topics": [
+        "T-0001"
+      ]
+    },
+    {
+      "page_id": "P-0011",
+      "page_type": "paper",
+      "path": "wiki/papers/P-0011.md",
+      "title": "P-0011 · AGRNav",
+      "content_status": "unread_card",
+      "related_topics": [
+        "T-0001"
+      ]
+    },
+    {
+      "page_id": "P-0012",
+      "page_type": "paper",
+      "path": "wiki/papers/P-0012.md",
+      "title": "P-0012 · 飞行爬行轨迹",
+      "content_status": "unread_card",
+      "related_topics": [
+        "T-0001"
+      ]
+    },
+    {
+      "page_id": "C-0001",
+      "page_type": "concept",
+      "path": "wiki/concepts/C-0001.md",
+      "title": "模式、规划与动力协调：专题术语口径",
+      "content_status": "editorial_framework",
+      "related_papers": [
+        "P-0001",
+        "P-0002",
+        "P-0003",
+        "P-0004",
+        "P-0005",
+        "P-0006",
+        "P-0007",
+        "P-0008",
+        "P-0009",
+        "P-0010",
+        "P-0011",
+        "P-0012"
+      ],
+      "review_status": "not_reviewed"
+    },
+    {
+      "page_id": "M-0001",
+      "page_type": "comparison",
+      "path": "wiki/comparisons/M-0001.md",
+      "title": "陆空平台方法比较：维度与证据要求",
+      "content_status": "editorial_framework",
+      "related_papers": [
+        "P-0001",
+        "P-0002",
+        "P-0003",
+        "P-0004",
+        "P-0005",
+        "P-0006",
+        "P-0007",
+        "P-0008",
+        "P-0009",
+        "P-0010",
+        "P-0011",
+        "P-0012"
+      ],
+      "review_status": "not_reviewed"
+    },
+    {
+      "page_id": "T-0001",
+      "page_type": "topic",
+      "path": "wiki/topics/T-0001.md",
+      "title": "陆空两栖平台的现有工作",
+      "content_status": "editorial_framework",
+      "related_papers": [
+        "P-0001",
+        "P-0002",
+        "P-0003",
+        "P-0004",
+        "P-0005",
+        "P-0006",
+        "P-0007",
+        "P-0008",
+        "P-0009",
+        "P-0010",
+        "P-0011",
+        "P-0012"
+      ],
+      "review_status": "not_reviewed"
+    }
+  ],
+  "navigation": [
+    "wiki/index.md",
+    "wiki/quality.md",
+    "wiki/papers/index.md",
+    "wiki/concepts/index.md",
+    "wiki/comparisons/index.md",
+    "wiki/topics/index.md"
+  ],
+  "local_build_assets": [
+    {
+      "source": "reading/S-0001/assets/chart-1.svg",
+      "destination": "papers/assets/P-0001/chart-1.svg"
+    },
+    {
+      "source": "reading/S-0001/assets/chart-2.svg",
+      "destination": "papers/assets/P-0001/chart-2.svg"
+    },
+    {
+      "source": "inbox/g1-inputs/assets/chart-1.svg",
+      "destination": "papers/assets/P-0002/chart-1.svg"
+    },
+    {
+      "source": "inbox/g1-inputs/assets/chart-2.svg",
+      "destination": "papers/assets/P-0002/chart-2.svg"
+    },
+    {
+      "source": "inbox/g1-inputs/assets/tan-technical-flow.svg",
+      "destination": "papers/assets/P-0002/tan-technical-flow.svg"
+    }
+  ],
+  "quality_catalog": "catalog/papers.json",
+  "figure_catalog": "catalog/figure-sources.json",
+  "topic_completion": "pending_G2-05_06_07"
+}

@@ -1,0 +1,19 @@
+{
+  "scope": "G2 nested-page links",
+  "initial_failure": {
+    "configuration": "G1 shortest resolution reused with source-relative nested paths",
+    "image_src": "../assets/P-0001/chart-1.svg",
+    "copied_asset": "papers/assets/P-0001/chart-1.svg",
+    "result": "browser image-load assertion failed"
+  },
+  "fix": {
+    "preparation": "resolve each source-relative Markdown destination to an explicit vault-root path",
+    "isolated_quartz_config": "absolute Markdown link resolution; root-relative KaTeX stylesheet"
+  },
+  "regression_checks": [
+    "all article-local links on 21 pages return 200",
+    "5 rendered images load",
+    "directory-index links and four-type click path work"
+  ],
+  "production_sources_changed": false
+}
