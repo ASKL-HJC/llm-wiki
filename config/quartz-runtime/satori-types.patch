@@ -1,0 +1,10 @@
+diff --git a/quartz/util/og.tsx b/quartz/util/og.tsx
+--- a/quartz/util/og.tsx
++++ b/quartz/util/og.tsx
+@@ -1,5 +1,5 @@
+ import { promises as fs } from "fs"
+-import { FontWeight, SatoriOptions } from "satori/wasm"
++import type { FontWeight, SatoriOptions } from "satori"
+ import { GlobalConfiguration } from "../cfg"
+ import { QuartzPluginData } from "../plugins/vfile"
+ import { JSXInternal } from "preact/src/jsx"

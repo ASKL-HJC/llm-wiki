@@ -1,0 +1,298 @@
+{
+  "date": "2026-11-30",
+  "scope": "Quartz dependencies only; G1 remains in progress",
+  "source": {
+    "repository": "liangdabiao/llm-wiki",
+    "commit": "a877b1ac37b8e75c65c821c1983f9fb57df15c8b",
+    "quartz": "4.5.2"
+  },
+  "environment": {
+    "node": "24.14.1",
+    "npm": "11.16.0",
+    "os": "Windows x64"
+  },
+  "audit_command": "npm audit --include=dev --include=optional --json",
+  "before": {
+    "info": 0,
+    "low": 4,
+    "moderate": 2,
+    "high": 12,
+    "critical": 0,
+    "total": 18
+  },
+  "after": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "group_checks": [
+    {
+      "stage": 0,
+      "tests": 69,
+      "failed": 0,
+      "typescript": "passed",
+      "g1_build": "passed"
+    },
+    {
+      "stage": 1,
+      "tests": 69,
+      "failed": 0,
+      "typescript": "passed",
+      "g1_build": "passed"
+    },
+    {
+      "stage": 2,
+      "tests": 69,
+      "failed": 0,
+      "typescript": "passed",
+      "g1_build": "passed"
+    },
+    {
+      "stage": 3,
+      "tests": 69,
+      "failed": 0,
+      "typescript": "passed",
+      "g1_build": "passed"
+    },
+    {
+      "stage": 4,
+      "tests": 69,
+      "failed": 0,
+      "typescript": "passed",
+      "g1_build": "passed"
+    }
+  ],
+  "affected_chains": "passed",
+  "offline_docxxml": [
+    {
+      "id": "P-0002",
+      "formulas": 34,
+      "tables": 6,
+      "cells": 120,
+      "images": 3,
+      "sourceLinks": 18,
+      "sourceNotes": 12,
+      "mutualLink": "example.invalid",
+      "status": "passed"
+    },
+    {
+      "id": "T-0001",
+      "formulas": 4,
+      "tables": 3,
+      "cells": 69,
+      "images": 1,
+      "sourceLinks": 3,
+      "sourceNotes": 1,
+      "mutualLink": "example.invalid",
+      "status": "passed"
+    }
+  ],
+  "browser": [
+    {
+      "id": "P-0002",
+      "math": 34,
+      "tables": 6,
+      "images": 3,
+      "toc": 44,
+      "graph": 1,
+      "globalGraph": true,
+      "searchResults": 3,
+      "mutualLink": true,
+      "desktopOverflow": false,
+      "mobileWidth": 390,
+      "beforeMobileScrollWidth": 406,
+      "afterMobileScrollWidth": 406,
+      "errors": [],
+      "failedRequests": []
+    },
+    {
+      "id": "T-0001",
+      "math": 4,
+      "tables": 3,
+      "images": 1,
+      "toc": 8,
+      "graph": 1,
+      "globalGraph": true,
+      "searchResults": 3,
+      "mutualLink": true,
+      "desktopOverflow": false,
+      "mobileWidth": 390,
+      "beforeMobileScrollWidth": 406,
+      "afterMobileScrollWidth": 406,
+      "errors": [],
+      "failedRequests": []
+    }
+  ],
+  "inputs_body_unchanged": true,
+  "real_feishu_mapping_copied": false,
+  "feishu_writes": false,
+  "restoration": {
+    "audit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "old_node_modules_used": false,
+    "g1_build": "passed",
+    "runtime": "E:\\科研\\vibe_reading\\quartz-dependency-restore-20261130",
+    "tests": 69,
+    "typescript": "passed",
+    "source_download": "fresh pinned commit archive",
+    "status": "passed"
+  },
+  "runtime": {
+    "status": "passed",
+    "tests": 69,
+    "typescript": "passed",
+    "g1_build": "passed",
+    "proposal_build": "passed",
+    "audit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  },
+  "rollback": "E:\\科研\\vibe_reading\\quartz-dependency-fix-20261130\\rollback",
+  "review": {
+    "skills": [
+      "karpathy-guidelines",
+      "code-review-and-quality",
+      "code-simplification",
+      "debugging-and-error-recovery"
+    ],
+    "setup_existing_directory_guard": "passed",
+    "inverted_guard_detected": true,
+    "satori_without_patch_typecheck": "passed via typesVersions",
+    "findings": "No unresolved correctness, security or unnecessary-complexity findings in the task scope.",
+    "patch_checkout": {
+      "core_autocrlf": true,
+      "without_lf_attribute": "git apply rejected CRLF patch",
+      "with_lf_attribute": "fresh checkout is LF and git apply --check passed"
+    }
+  },
+  "preview_processes": [
+    {
+      "script": "tools/g1/serve.cjs",
+      "port": 8731,
+      "pid": 13172
+    },
+    {
+      "script": "tmp/tan-reading-preview-server.cjs",
+      "port": 8732,
+      "pid": 60528
+    }
+  ],
+  "source_input_checks": {
+    "checked": 209,
+    "changes": []
+  },
+  "bundled_static_assets": {
+    "cause": "Quartz internal static glob respects ancestor gitignore; runtime is ignored",
+    "before_missing": [
+      "static/icon.png",
+      "static/og-image.png",
+      "static/giscus/dark.css",
+      "static/giscus/light.css"
+    ],
+    "resolution": "Copied bundled static files unchanged from pinned runtime after build",
+    "records": [
+      {
+        "path": "build/g1/quartz-output/static/icon.png",
+        "byte_equal_to_pinned_baseline_source": true,
+        "old_output_had_file": false
+      },
+      {
+        "path": "build/tan-reading-preview/static/icon.png",
+        "byte_equal_to_pinned_baseline_source": true,
+        "old_output_had_file": false
+      },
+      {
+        "path": "build/g1/quartz-output/static/og-image.png",
+        "byte_equal_to_pinned_baseline_source": true,
+        "old_output_had_file": false
+      },
+      {
+        "path": "build/tan-reading-preview/static/og-image.png",
+        "byte_equal_to_pinned_baseline_source": true,
+        "old_output_had_file": false
+      },
+      {
+        "path": "build/g1/quartz-output/static/giscus/dark.css",
+        "byte_equal_to_pinned_baseline_source": true,
+        "old_output_had_file": false
+      },
+      {
+        "path": "build/tan-reading-preview/static/giscus/dark.css",
+        "byte_equal_to_pinned_baseline_source": true,
+        "old_output_had_file": false
+      },
+      {
+        "path": "build/g1/quartz-output/static/giscus/light.css",
+        "byte_equal_to_pinned_baseline_source": true,
+        "old_output_had_file": false
+      },
+      {
+        "path": "build/tan-reading-preview/static/giscus/light.css",
+        "byte_equal_to_pinned_baseline_source": true,
+        "old_output_had_file": false
+      }
+    ]
+  },
+  "browser_runtime": [
+    {
+      "id": "P-0002",
+      "math": 34,
+      "tables": 6,
+      "images": 3,
+      "searchResults": 3,
+      "graph": 1,
+      "globalGraph": true,
+      "mutualLink": true,
+      "errors": [],
+      "failedRequests": [],
+      "failedResponses": [],
+      "mobileScrollWidth": 406
+    },
+    {
+      "id": "T-0001",
+      "math": 4,
+      "tables": 3,
+      "images": 1,
+      "searchResults": 3,
+      "graph": 1,
+      "globalGraph": true,
+      "mutualLink": true,
+      "errors": [],
+      "failedRequests": [],
+      "failedResponses": [],
+      "mobileScrollWidth": 406
+    }
+  ],
+  "proposal_runtime": [
+    {
+      "id": "P-0002",
+      "math": 34,
+      "tables": 6,
+      "images": 3,
+      "failedResponses": [],
+      "errors": []
+    },
+    {
+      "id": "T-0001",
+      "math": 4,
+      "tables": 3,
+      "images": 1,
+      "failedResponses": [],
+      "errors": []
+    }
+  ]
+}

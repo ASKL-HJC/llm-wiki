@@ -1,0 +1,17 @@
+{
+  "audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "old_node_modules_used": false,
+  "g1_build": "passed",
+  "runtime": "E:\\科研\\vibe_reading\\quartz-dependency-restore-20261130",
+  "tests": 69,
+  "typescript": "passed",
+  "source_download": "fresh pinned commit archive",
+  "status": "passed"
+}

@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/liangdabiao/llm-wiki",
+  "commit": "a877b1ac37b8e75c65c821c1983f9fb57df15c8b",
+  "subdirectory": "quartz",
+  "quartz_version": "4.5.2",
+  "archive_url": "https://codeload.github.com/liangdabiao/llm-wiki/tar.gz/a877b1ac37b8e75c65c821c1983f9fb57df15c8b",
+  "archive_root": "llm-wiki-a877b1ac37b8e75c65c821c1983f9fb57df15c8b",
+  "environment": { "node_major": 24, "npm_major": 11 },
+  "patches": ["satori-types.patch"],
+  "scope": "Quartz runtime; upstream example content/ and docs/ are not copied. G1 content and config are staged separately by tools/g1/prepare.mjs."
+}

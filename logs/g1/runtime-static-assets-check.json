@@ -1,0 +1,52 @@
+{
+  "cause": "Quartz internal static glob respects ancestor gitignore; runtime is ignored",
+  "before_missing": [
+    "static/icon.png",
+    "static/og-image.png",
+    "static/giscus/dark.css",
+    "static/giscus/light.css"
+  ],
+  "resolution": "Copied bundled static files unchanged from pinned runtime after build",
+  "records": [
+    {
+      "path": "build/g1/quartz-output/static/icon.png",
+      "byte_equal_to_pinned_baseline_source": true,
+      "old_output_had_file": false
+    },
+    {
+      "path": "build/tan-reading-preview/static/icon.png",
+      "byte_equal_to_pinned_baseline_source": true,
+      "old_output_had_file": false
+    },
+    {
+      "path": "build/g1/quartz-output/static/og-image.png",
+      "byte_equal_to_pinned_baseline_source": true,
+      "old_output_had_file": false
+    },
+    {
+      "path": "build/tan-reading-preview/static/og-image.png",
+      "byte_equal_to_pinned_baseline_source": true,
+      "old_output_had_file": false
+    },
+    {
+      "path": "build/g1/quartz-output/static/giscus/dark.css",
+      "byte_equal_to_pinned_baseline_source": true,
+      "old_output_had_file": false
+    },
+    {
+      "path": "build/tan-reading-preview/static/giscus/dark.css",
+      "byte_equal_to_pinned_baseline_source": true,
+      "old_output_had_file": false
+    },
+    {
+      "path": "build/g1/quartz-output/static/giscus/light.css",
+      "byte_equal_to_pinned_baseline_source": true,
+      "old_output_had_file": false
+    },
+    {
+      "path": "build/tan-reading-preview/static/giscus/light.css",
+      "byte_equal_to_pinned_baseline_source": true,
+      "old_output_had_file": false
+    }
+  ]
+}

@@ -48,5 +48,33 @@
     "脚注/附件页码和网页互链需要在所选版本实际测试"
   ],
   "publish_web": false,
-  "publish_feishu": false
+  "publish_feishu": false,
+  "dependency_audit": {
+    "raw": "logs/g1/npm-audit.json",
+    "before_fix": "logs/g1/npm-audit-before-fix.json",
+    "after_fix": "logs/g1/npm-audit-runtime.json",
+    "restore_audit": "logs/g1/npm-audit-restored.json",
+    "summary": "docs/G1依赖审计说明_2026-11-30.md",
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "before_counts": {
+      "info": 0,
+      "low": 4,
+      "moderate": 2,
+      "high": 12,
+      "critical": 0,
+      "total": 18
+    },
+    "status": "fixed",
+    "fixed_on": "2026-11-30",
+    "reproducible_manifest": "config/quartz-runtime/package-lock.json",
+    "verification": "logs/g1/dependency-fix-verification.json",
+    "g1_acceptance": "still_in_progress"
+  }
 }
