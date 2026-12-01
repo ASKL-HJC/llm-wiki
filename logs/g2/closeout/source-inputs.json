@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T08:14:26.183Z",
+  "generated_at": "2026-12-01T08:25:23.812Z",
   "files": {
     "catalog/pages.json": "019bbc7c36bffa631c473e7dcbf5a370db80b9d856f8d4251e39c12aeee6dab3",
     "config/quartz-runtime/package-lock.json": "8e1188f012d508fa15bf1d14e600123957b95d651bc4b2f0a8f5ef67e8ec9648",
@@ -14,7 +14,7 @@
     "reading/S-0001/assets/chart-1.svg": "212c286818b214ec5e89e658f29b2cc8d497e56d30aea159c9f4a78116a5df7d",
     "reading/S-0001/assets/chart-2.svg": "53d844bb81e06990d9a652010955bb8757df055de0cdee65874565d396543795",
     "reading/S-0001/review.md": "d7e507d54e9b7b8b295543aae7ba8ebfedd6e03b77401530e878fdc9b19a4f27",
-    "tools/g1/setup-quartz.ps1": "12c1289004e4ef9869c2d9cd93b352416558f7a393f3b74571075731eafcf235",
+    "tools/g1/setup-quartz.ps1": "f286de9593757bbcf852a1ffdd144edb768e72310e82be9a956124fa81a14401",
     "tools/g2/build.mjs": "e1fc9fbf3f8484e0a873fbcb68edb5dc325a4a3cc1fec8cf8eb395f9bb9a2d5e",
     "tools/g2/prepare.mjs": "0b94b4348c0aefb344f8d36bfb30d2e79a55c7f4604a41e4b17dd6c23d4eb3ff",
     "wiki/comparisons/M-0001.md": "72c56a4698f22f0ff95eb884cd23322fc9f769277090a95004d6b73fc15a3710",

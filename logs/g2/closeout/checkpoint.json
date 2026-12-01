@@ -1,0 +1,15 @@
+{
+  "saved_at": "2026-12-01T08:14:30.407Z",
+  "source_commit": "c7317d8391a6552a49c8b0bad3dc1503a0361159",
+  "staged_files": 149,
+  "protected_source_files_unchanged": 101,
+  "source_manifest": "logs/g2/closeout/source-inputs.json",
+  "backup": "E:\\科研\\vibe_reading\\llm-wiki-backups\\g2-closeout-20261201-c7317d83",
+  "bundle": "E:\\科研\\vibe_reading\\llm-wiki-backups\\g2-closeout-20261201-c7317d83\\g2-source-c7317d8391a6.bundle",
+  "bundle_verified": true,
+  "restore": "E:\\科研\\vibe_reading\\llm-wiki-backups\\g2-closeout-20261201-c7317d83\\restore",
+  "cloned_from_bundle": true,
+  "dependencies_present_in_clone": false,
+  "original_workspace_dependencies_to_be_reused": false,
+  "remote_writes": false
+}

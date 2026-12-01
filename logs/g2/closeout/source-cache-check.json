@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-12-01T08:24:33.7570217Z",
+  "result": "pass",
+  "archive": "E:\\科研\\vibe_reading\\llm-wiki-backups\\workspace-cleanup-2026-12-01T07-33-20-593Z\\retired\\tmp\\g1\\upstream.zip",
+  "archive_sha256": "0638c0951e60c06eacbc4931cef2660bcaa0a6547f1334dfe0b5769cba6e49be",
+  "commit": "a877b1ac37b8e75c65c821c1983f9fb57df15c8b",
+  "pinned_source_blobs_verified": 363,
+  "comparison": "Git blob SHA1 from the retained pinned upstream tree; archive SHA256 from the cleanup receipt",
+  "original_runtime_dependencies_reused": false
+}

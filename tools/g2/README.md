@@ -29,3 +29,5 @@ node quartz/bootstrap-cli.mjs build -d $g2Prepared.content -o $g2Prepared.output
 在新检出中先执行 `./tools/g1/setup-quartz.ps1`，按固定上游版本和受管锁文件恢复 tools/quartz-runtime。随后运行 `node tools/g2/build.mjs`，默认输出 build/g2/accepted-output，日志 logs/g2/build；三个可选位置参数依次是独立 runtime、输出目录和日志目录。输出必须位于当前检出的 build/ 下。该入口会恢复历史 prepared.json，不覆写旧阶段记录。
 
 `node tools/g2/verify-isolation.mjs` 在临时副本执行当前页面/附件白名单的私有探针检查，结果保存 logs/g2/isolation。它只操作虚构探针，正常站点的 sitemap 与发布开关不变。
+
+固定源码归档可用于离线源码恢复：先按归档清单校验版本与哈希，再执行 ./tools/g1/setup-quartz.ps1 -SourceArchive <已校验的ZIP或tar.gz绝对路径>。安装器仍校验归档根目录、Quartz 版本及补丁适用性，依赖按锁文件在新目录安装；未指定归档时仍从固定上游 URL 下载。
