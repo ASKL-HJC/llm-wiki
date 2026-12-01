@@ -1,4 +1,7 @@
-param([string]$RuntimePath = (Join-Path $PSScriptRoot '../quartz-runtime'))
+param(
+    [string]$RuntimePath = (Join-Path $PSScriptRoot '../quartz-runtime'),
+    [string]$SourceArchive
+)
 
 $ErrorActionPreference = 'Stop'
 $managed = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../config/quartz-runtime'))
@@ -21,10 +24,14 @@ if ($LASTEXITCODE -or $npmVersion -notmatch "^$($source.environment.npm_major)\.
 $scratch = Join-Path ([IO.Path]::GetTempPath()) ('quartz-setup-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $scratch | Out-Null
 try {
-    $archive = Join-Path $scratch 'source.tar.gz'
-    & curl.exe --fail --location --retry 2 --retry-all-errors --retry-delay 1 --output $archive $source.archive_url
-    if ($LASTEXITCODE) { throw 'Could not download the pinned Quartz source.' }
-    & tar -xzf $archive -C $scratch "$($source.archive_root)/$($source.subdirectory)"
+    $archive = Join-Path $scratch 'source.archive'
+    if ($SourceArchive) {
+        Copy-Item -LiteralPath ([IO.Path]::GetFullPath($SourceArchive)) -Destination $archive
+    } else {
+        & curl.exe --fail --location --retry 2 --retry-all-errors --retry-delay 1 --output $archive $source.archive_url
+        if ($LASTEXITCODE) { throw 'Could not download the pinned Quartz source.' }
+    }
+    & tar -xf $archive -C $scratch "$($source.archive_root)/$($source.subdirectory)"
     if ($LASTEXITCODE) { throw 'Could not extract the pinned Quartz source.' }
     $extracted = Join-Path $scratch "$($source.archive_root)/$($source.subdirectory)"
     $package = Get-Content -LiteralPath (Join-Path $extracted 'package.json') -Raw | ConvertFrom-Json
@@ -47,7 +54,7 @@ try {
         if ($LASTEXITCODE) { throw 'npm ci failed; the incomplete runtime is retained for diagnosis.' }
     } finally { Pop-Location }
     Write-Output "Quartz $($source.quartz_version) installed at $target"
-    Write-Output 'Stage G1 inputs and config with tools/g1/prepare.mjs before building.'
+    Write-Output 'Build G1 with tools/g1/prepare.mjs, or build G2 with tools/g2/build.mjs.'
 } finally {
     $resolvedScratch = [IO.Path]::GetFullPath($scratch)
     $tempBoundary = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar
