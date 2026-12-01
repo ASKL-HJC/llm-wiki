@@ -3,7 +3,7 @@ page_id: concepts-index
 page_type: navigation
 title: "概念目录"
 review_locked: false
-publish_web: false
+publish_web: true
 publish_feishu: false
 ---
 

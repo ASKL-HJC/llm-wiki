@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-12-01T12:55:47.798Z",
+  "result": "pass",
+  "mutation": "Removed publish_web eligibility condition in isolated copy only",
+  "tests_detected_mutation": true,
+  "production_source_modified": false,
+  "skills": [
+    "karpathy-guidelines",
+    "hero-anti-overdefense",
+    "code-review-and-quality",
+    "code-simplification",
+    "debugging-and-error-recovery"
+  ],
+  "verdict": "approve_for_preparation",
+  "correctness": "Explicit public policy, per-page flags and fixed allowlists; manual trigger; project subpath verified",
+  "simplicity": "Reuse pinned Quartz and existing assembly/build commands; no additional dependency or publishing framework",
+  "security": "Only staged static output uploaded; local source locations omitted; protected sources/configuration retained locally",
+  "performance": "One public build; two focused tests; no deployment performed",
+  "validation": {
+    "public_build": "pass",
+    "input_tests": 2,
+    "output_verification": "pass; 24 registered pages, 26 HTML files, 1217 local references",
+    "maintenance_lint": "pass; 0 issues; existing 18 warnings",
+    "source_bodies": "unchanged; publication metadata only"
+  },
+  "remote_push": false,
+  "deployed": false
+}

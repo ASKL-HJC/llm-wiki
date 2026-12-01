@@ -3,7 +3,7 @@ page_id: papers-index
 page_type: navigation
 title: "论文目录"
 review_locked: false
-publish_web: false
+publish_web: true
 publish_feishu: false
 ---
 

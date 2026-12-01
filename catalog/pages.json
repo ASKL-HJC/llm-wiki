@@ -3,7 +3,7 @@
   "updated_on": "2026-12-01",
   "stage": "G2",
   "publication": {
-    "publish_web": false,
+    "publish_web": true,
     "publish_feishu": false
   },
   "content_authority": "Markdown + Git；已有精读引用装配，原稿与已确认排版保持原位",

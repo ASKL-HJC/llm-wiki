@@ -1,0 +1,18 @@
+{
+  "built_at": "2026-12-01T12:54:14.463Z",
+  "result": "pass",
+  "runtime": "E:\\科研\\vibe_reading\\llm-wiki\\tools\\quartz-runtime",
+  "output": "E:\\科研\\vibe_reading\\llm-wiki\\build\\pages\\quartz-output",
+  "content": "C:\\Users\\25891\\AppData\\Local\\Temp\\llm-wiki-g2-esvUkl\\content",
+  "target": "pages",
+  "base_url": "https://askl-hjc.github.io/llm-wiki/",
+  "node": "v24.14.1",
+  "historical_prepared_preserved": true,
+  "bundled_static_assets": [
+    "icon.png",
+    "og-image.png",
+    "giscus/dark.css",
+    "giscus/light.css"
+  ],
+  "deployment": false
+}

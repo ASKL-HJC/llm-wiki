@@ -1,0 +1,47 @@
+name: Deploy public Wiki to Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Install pinned Quartz runtime
+        shell: pwsh
+        run: ./tools/g1/setup-quartz.ps1
+      - name: Check public input policy
+        run: node --test tools/pages/prepare.test.mjs
+      - name: Build approved pages
+        run: node tools/g2/build.mjs tools/quartz-runtime build/pages/quartz-output logs/pages/build pages
+      - name: Verify public output and project paths
+        run: node tools/pages/verify.mjs
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: build/pages/quartz-output
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

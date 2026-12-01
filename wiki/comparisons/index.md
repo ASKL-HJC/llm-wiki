@@ -3,7 +3,7 @@ page_id: comparisons-index
 page_type: navigation
 title: "方法对比目录"
 review_locked: false
-publish_web: false
+publish_web: true
 publish_feishu: false
 ---
 

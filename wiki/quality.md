@@ -3,7 +3,7 @@ page_id: quality
 page_type: navigation
 title: "阅读与证据核验看板"
 review_locked: false
-publish_web: false
+publish_web: true
 publish_feishu: false
 ---
 

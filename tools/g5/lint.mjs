@@ -43,14 +43,15 @@ const protectedChanges = execFileSync('git', ['diff', '--name-only', '--', 'raw'
 check(!protectedChanges, 'Protected source directories changed: ' + protectedChanges)
 const figures = readJSON(path.join(root, 'catalog/figure-sources.json'))
 check(Boolean(figures), 'Missing figure provenance register')
+const policy = readJSON(path.join(root, 'config/publish.yaml'))
 for (const id of ['P-0013', 'P-0014', 'P-0015']) {
   const paper = papers.find(paper => paper.paper_id === id)
-  check(paper.publish_web === false && paper.publish_feishu === false, id + ': unexpected body publication')
+  const webAllowed = policy.web.enabled === true && policy.web.page_allowlist.includes(paper.wiki_path)
+  check((paper.publish_web === false || (paper.publish_web === true && webAllowed)) && paper.publish_feishu === false, id + ': unexpected body publication')
   const page = fs.readFileSync(path.join(root, paper.wiki_path), 'utf8')
   check(!/!\[/.test(page), id + ': new unregistered image')
 }
-const policy = readJSON(path.join(root, 'config/publish.yaml'))
-check(policy.web.enabled === false, 'Unexpected website deployment')
+check(policy.web.enabled === false || (policy.web.mode === 'github_pages' && policy.web.visibility === 'public' && policy.web.require_authentication === false), 'Unsupported website publication policy')
 check(JSON.stringify(policy.g3_inputs.feishu_page_allowlist) === JSON.stringify(['P-0002', 'C-0001', 'M-0001', 'T-0001']), 'Document publish scope changed')
 const report = { checked_at: new Date().toISOString(), result: issues.length ? 'failed' : 'pass', papers: papers.length,
   pages: registry.pages.length, local_links_checked: links, issues, warnings,

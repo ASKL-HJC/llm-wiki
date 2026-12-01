@@ -1,0 +1,45 @@
+{
+  "prepared_at": "2026-12-01T12:54:10.523Z",
+  "content": "C:\\Users\\25891\\AppData\\Local\\Temp\\llm-wiki-g2-esvUkl\\content",
+  "output": "E:\\科研\\vibe_reading\\llm-wiki\\build\\pages\\quartz-output",
+  "config": "C:\\Users\\25891\\AppData\\Local\\Temp\\llm-wiki-g2-esvUkl\\quartz.config.ts",
+  "pages": [
+    "P-0001",
+    "P-0002",
+    "P-0003",
+    "P-0004",
+    "P-0005",
+    "P-0006",
+    "P-0007",
+    "P-0008",
+    "P-0009",
+    "P-0010",
+    "P-0011",
+    "P-0012",
+    "C-0001",
+    "M-0001",
+    "T-0001",
+    "P-0013",
+    "P-0014",
+    "P-0015"
+  ],
+  "navigation": [
+    "wiki/index.md",
+    "wiki/quality.md",
+    "wiki/papers/index.md",
+    "wiki/concepts/index.md",
+    "wiki/comparisons/index.md",
+    "wiki/topics/index.md"
+  ],
+  "assets": [
+    "papers/assets/P-0001/chart-1.svg",
+    "papers/assets/P-0001/chart-2.svg",
+    "papers/assets/P-0002/chart-1.svg",
+    "papers/assets/P-0002/chart-2.svg",
+    "papers/assets/P-0002/tan-technical-flow.svg"
+  ],
+  "target": "pages",
+  "base_url": "https://askl-hjc.github.io/llm-wiki/",
+  "local_only": false,
+  "remote_writes": false
+}

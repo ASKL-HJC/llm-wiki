@@ -3,7 +3,7 @@ page_id: home
 page_type: navigation
 title: "科研型 LLM Wiki"
 review_locked: false
-publish_web: false
+publish_web: true
 publish_feishu: false
 ---
 
