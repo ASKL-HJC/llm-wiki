@@ -1,0 +1,11 @@
+
+ Quartz v4.5.2  
+
+Cleaned output directory `E:\科研\vibe_reading\llm-wiki\build\g2\energy-policy-output` in 4ms
+Found 21 input files from `C:\Users\25891\AppData\Local\Temp\llm-wiki-g2-T59Ukc\content` in 32ms
+Parsing input files using 1 threads
+Parsed 21 Markdown files in 1s
+Filtered out 0 files in 129μs
+Emitting files
+Emitted 98 files to `E:\科研\vibe_reading\llm-wiki\build\g2\energy-policy-output` in 432ms
+Done processing 21 files in 1s

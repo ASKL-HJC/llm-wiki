@@ -1,0 +1,13 @@
+
+ Quartz v4.5.2  
+
+(node:74444) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Cleaned output directory `C:\Users\25891\AppData\Local\Temp\llm-wiki-g2-isolation-4u95mX\candidate\build\isolation-output` in 28ms
+Found 21 input files from `C:\Users\25891\AppData\Local\Temp\llm-wiki-g2-qsEe1S\content` in 75ms
+Parsing input files using 1 threads
+Parsed 21 Markdown files in 2s
+Filtered out 0 files in 244μs
+Emitting files
+Emitted 99 files to `C:\Users\25891\AppData\Local\Temp\llm-wiki-g2-isolation-4u95mX\candidate\build\isolation-output` in 1s
+Done processing 21 files in 4s

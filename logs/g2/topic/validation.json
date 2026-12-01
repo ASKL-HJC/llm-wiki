@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-12-01T05:21:24.631Z",
+  "result": "pass",
+  "scope": "G2-06 topic structure, claim references, states and preserved prior work; not researcher review or full G2 acceptance",
+  "papers": 12,
+  "claims_linked": 45,
+  "main_sections": 9,
+  "ai_synthesis_blocks": 5,
+  "markdown_local_links": 112,
+  "preexisting_files_unchanged_outside_scope": 329,
+  "baseline_files": 339,
+  "topic_previous_sha256": "81461daf2ef4508e45871a24040e66ad8d153dacbf2f975b658109a2002cccb8",
+  "topic_sha256": "60d9ec0a7e0fe656aeac5a83ef672e35711839f6c7f3b276ac54b36cfa33cb19",
+  "researcher_review": "pending_G2-07",
+  "remote_writes": false
+}

@@ -1,0 +1,16 @@
+{
+  "recorded_at": "2026-12-01T08:05:38.344Z",
+  "stage": "G2-08",
+  "result": "passed_by_researcher_manual_acceptance",
+  "decided_by": "researcher_current_user",
+  "verbatim": "哦我是pro啊那没事。G2-08我已经人工验证了，直接开始09和10任务吧",
+  "acceptance_basis": "User reports manual reading acceptance; prior automatic checks remain separately scoped",
+  "device_and_network_details": null,
+  "authorizes": [
+    "G2-09 isolation verification",
+    "G2-10 local acceptance commit, independent reconstruction and backup"
+  ],
+  "external_publication_authorized": false,
+  "github_plan_reported": "GitHub Pro",
+  "prior_restricted_site_preference": "Retained while deployment is off; this run does not resolve site visibility or publish a website"
+}

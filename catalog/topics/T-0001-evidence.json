@@ -3,7 +3,7 @@
   "topic_id": "T-0001",
   "created_on": "2026-11-30",
   "reading_depth": "researcher_selected_topic_targeted_check",
-  "researcher_review": "pending_G2-07",
+  "researcher_review": "G2-07_key_judgments_adopted_with_authorization",
   "source_scope": "12 selected local primary PDFs; fixed versions; no translations or AI reviews as primary support",
   "sections": [
     {
@@ -28,12 +28,13 @@
     },
     {
       "section_id": "synthesis",
-      "title": "跨论文综合（待审定）"
+      "title": "跨论文综合与记录口径",
+      "legacy_anchor": "跨论文综合待审定"
     }
   ],
   "claim_origin_policy": {
     "author_interpretation": "作者在选定原文中的方法/结果陈述；中文转述",
-    "agent_inference": "执行者据多篇原文的综合判断；待研究者审定",
+    "agent_inference": "执行者据原文提出的综合判断；是否在专题采用由 review_status 与授权记录表明。",
     "researcher_opinion": "仅在研究者明确给出后登记；当前为 0"
   },
   "caution_policy": "conditions 为被核对的来源条件；caution 为执行者的解释边界，不冒充作者原话",
@@ -335,7 +336,7 @@
       "claim_id": "CL-T0001-004",
       "topic_id": "T-0001",
       "section_id": "allocation",
-      "statement": "Table IV 的低推力规则切换策略平均功率 264 W，低于连续策略的 286 W，但 6 cm 单台阶跨越率为 28.8%，低于连续策略的 39.8%。",
+      "statement": "6 cm 仿真中，低推力规则切换的平均功率为 264 W、至少跨越一个台阶的比例为 28.8%；连续策略为 286 W、39.8%。按原文 one-step episodes 口径筛选时，连续策略平均能量为 658 J，两种切换策略分别为 707 J、794 J。",
       "claim_origin": "author_interpretation",
       "verification": "source_passage_checked",
       "review_status": "pending_researcher",
@@ -344,27 +345,81 @@
           "paper_id": "P-0001",
           "source_locator": {
             "pdf_pages": [
-              6
+              5,
+              6,
+              7
             ],
-            "section": "V-B；Table IV",
+            "section": "V 评估口径；V-B；Table IV；V-E.1 功率范围说明",
             "tables": [
               "IV"
             ]
           },
-          "evidence_anchor": "Power (W)",
+          "evidence_anchor": "Mean power and energy conditioned",
           "relationship": "supports",
           "verification": "source_passage_checked"
         }
       ],
-      "conditions": "功率为 6 cm 工况；表中跨越率是至少跨越一个台阶，不等于完整稳定到达。",
-      "caution": "这是“连续控制在所有指标上均更优”的反例；平均功率与条件化单次跨越能量也要分开。",
+      "conditions": "Table IV 的 ± 为跨 checkpoint 的一个标准误：连续策略 39.8±2.5%，低推力切换 28.8±5.0%；每个 run 只训练一次，未测量训练随机种子层变异。仿真功率/能量范围为旋翼和轮驱；条件能量按完成一个 6 cm 台阶的 episode 子集统计，与完整稳定到达和总体尝试平均能量分开。",
+      "caution": "平均功率、跨越比例和按完成攀爬筛选的能量回答不同问题；后者受持续时间与样本选择影响。保留观察到的指标差异，不据 checkpoint 标准误宣称独立训练重复的统计显著性。",
       "caution_origin": "agent_inference",
       "measurements": {
         "switch_power_W": 264,
         "learned_power_W": 286,
         "switch_clearance_pct": 28.8,
-        "learned_clearance_pct": 39.8
-      }
+        "learned_clearance_pct": 39.8,
+        "step_height_cm": 6,
+        "learned_clearance_checkpoint_SE_pct_points": 2.5,
+        "switch_clearance_checkpoint_SE_pct_points": 5,
+        "energy_condition": "one-step episodes at 6 cm, per source wording",
+        "learned_conditional_energy_J": 658,
+        "low_switch_conditional_energy_J": 707,
+        "high_switch_conditional_energy_J": 794,
+        "scope": "simulation propeller and wheel-drive model; not hardware total battery power"
+      },
+      "history": [
+        {
+          "recorded_at": "2026-12-01T06:49:27.393Z",
+          "stage": "G2-07",
+          "reason": "Applied the reviewed remaining proposal under researcher execution authorization",
+          "previous": {
+            "claim_id": "CL-T0001-004",
+            "topic_id": "T-0001",
+            "section_id": "allocation",
+            "statement": "Table IV 的低推力规则切换策略平均功率 264 W，低于连续策略的 286 W，但 6 cm 单台阶跨越率为 28.8%，低于连续策略的 39.8%。",
+            "claim_origin": "author_interpretation",
+            "verification": "source_passage_checked",
+            "review_status": "pending_researcher",
+            "evidence": [
+              {
+                "paper_id": "P-0001",
+                "source_locator": {
+                  "pdf_pages": [
+                    6
+                  ],
+                  "section": "V-B；Table IV",
+                  "tables": [
+                    "IV"
+                  ]
+                },
+                "evidence_anchor": "Power (W)",
+                "relationship": "supports",
+                "verification": "source_passage_checked"
+              }
+            ],
+            "conditions": "功率为 6 cm 工况；表中跨越率是至少跨越一个台阶，不等于完整稳定到达。",
+            "caution": "这是“连续控制在所有指标上均更优”的反例；平均功率与条件化单次跨越能量也要分开。",
+            "caution_origin": "agent_inference",
+            "measurements": {
+              "switch_power_W": 264,
+              "learned_power_W": 286,
+              "switch_clearance_pct": 28.8,
+              "learned_clearance_pct": 39.8
+            }
+          },
+          "decision_record": "logs/g2/adjudication-application/decision.json",
+          "patch": "proposals/T-0001-G2-07-2026-12-01/changes.diff"
+        }
+      ]
     },
     {
       "claim_id": "CL-T0001-005",
@@ -1060,7 +1115,7 @@
       "claim_id": "CL-T0001-027",
       "topic_id": "T-0001",
       "section_id": "configuration",
-      "statement": "ATMO 将 wheel-thruster 附肢在飞行与轮行间重用，但地面差速运动仍由两侧带轮传动和驾驶电机实现。",
+      "statement": "ATMO 将 wheel-thruster 附肢在飞行与轮行间重用，地面差速仍由两侧带轮传动和驾驶电机实现；作者明示复用 M4 的部分设计原则，并用单一变形机构替换姿态操纵执行器。",
       "claim_origin": "author_interpretation",
       "verification": "source_passage_checked",
       "review_status": "pending_researcher",
@@ -1071,19 +1126,57 @@
             "pdf_pages": [
               2
             ],
-            "section": "Results / Robotic platform overview；Fig. 2",
+            "section": "Results / Robotic platform overview；Fig. 2；M4 设计原则沿用说明",
             "figures": [
               "2"
             ]
           },
-          "evidence_anchor": "driving motors",
+          "evidence_anchor": "re-used some design principles",
           "relationship": "supports",
           "verification": "source_passage_checked"
         }
       ],
-      "conditions": "空中形变由专门机构实现；驱动链与推力器控制分别描述。",
-      "caution": "附肢复用不应自动写为“没有额外地面驱动电机”。",
-      "caution_origin": "agent_inference"
+      "conditions": "作者所述沿用关系限于部分设计原则，关键改动为变形机构；飞行推力器、地面驱动链和机构控制分别描述。References [14] 的 M4 身份已核对。",
+      "caution": "附肢复用不等于没有额外地面驱动电机；设计原则的沿用不自动扩大为整套规划或控制算法继承。",
+      "caution_origin": "agent_inference",
+      "history": [
+        {
+          "recorded_at": "2026-12-01T06:49:27.393Z",
+          "stage": "G2-07",
+          "reason": "Applied the reviewed remaining proposal under researcher execution authorization",
+          "previous": {
+            "claim_id": "CL-T0001-027",
+            "topic_id": "T-0001",
+            "section_id": "configuration",
+            "statement": "ATMO 将 wheel-thruster 附肢在飞行与轮行间重用，但地面差速运动仍由两侧带轮传动和驾驶电机实现。",
+            "claim_origin": "author_interpretation",
+            "verification": "source_passage_checked",
+            "review_status": "pending_researcher",
+            "evidence": [
+              {
+                "paper_id": "P-0009",
+                "source_locator": {
+                  "pdf_pages": [
+                    2
+                  ],
+                  "section": "Results / Robotic platform overview；Fig. 2",
+                  "figures": [
+                    "2"
+                  ]
+                },
+                "evidence_anchor": "driving motors",
+                "relationship": "supports",
+                "verification": "source_passage_checked"
+              }
+            ],
+            "conditions": "空中形变由专门机构实现；驱动链与推力器控制分别描述。",
+            "caution": "附肢复用不应自动写为“没有额外地面驱动电机”。",
+            "caution_origin": "agent_inference"
+          },
+          "decision_record": "logs/g2/adjudication-application/decision.json",
+          "patch": "proposals/T-0001-G2-07-2026-12-01/changes.diff"
+        }
+      ]
     },
     {
       "claim_id": "CL-T0001-028",
@@ -1501,10 +1594,10 @@
       "claim_id": "CL-T0001-041",
       "topic_id": "T-0001",
       "section_id": "synthesis",
-      "statement": "本轮样本的“复用”对象不同：独立轮驱、倾转/轮驱复用、飞行电机经传动复用、附肢复用应分别登记，不能仅按“统一驱动”一词归为同类。",
+      "statement": "本轮构型比较分别登记“地面驱动来源”和“复用对象”：主动轮独立驱动、倾转/轮驱功能复用、飞行电机经传动复用和附肢复用属于不同维度，允许一项工作具有多个属性。",
       "claim_origin": "agent_inference",
       "verification": "inference_with_checked_sources",
-      "review_status": "pending_researcher",
+      "review_status": "adopted_with_researcher_authorization",
       "evidence": [
         {
           "paper_id": "P-0003",
@@ -1580,7 +1673,7 @@
         }
       ],
       "conditions": "仅限本轮 12 篇选定版本的定向证据；不是全领域穷尽判断。",
-      "caution": "分类是执行者的比较框架，仍待 G2-07 审定，不代表作者使用同一术语体系。",
+      "caution": "地面驱动来源与复用对象分别描述，属性可以共存；这是本专题的比较框架，各论文的原有术语仍分别保留。",
       "caution_origin": "agent_inference",
       "derived_from": [
         "CL-T0001-009",
@@ -1588,7 +1681,116 @@
         "CL-T0001-027",
         "CL-T0001-030",
         "CL-T0001-036"
-      ]
+      ],
+      "history": [
+        {
+          "recorded_at": "2026-12-01T06:49:27.393Z",
+          "stage": "G2-07",
+          "reason": "Applied the reviewed remaining proposal under researcher execution authorization",
+          "previous": {
+            "claim_id": "CL-T0001-041",
+            "topic_id": "T-0001",
+            "section_id": "synthesis",
+            "statement": "本轮样本的“复用”对象不同：独立轮驱、倾转/轮驱复用、飞行电机经传动复用、附肢复用应分别登记，不能仅按“统一驱动”一词归为同类。",
+            "claim_origin": "agent_inference",
+            "verification": "inference_with_checked_sources",
+            "review_status": "pending_researcher",
+            "evidence": [
+              {
+                "paper_id": "P-0003",
+                "source_locator": {
+                  "pdf_pages": [
+                    2
+                  ],
+                  "section": "I；贡献段"
+                },
+                "evidence_anchor": "two active wheels",
+                "relationship": "partial_support",
+                "verification": "source_passage_checked"
+              },
+              {
+                "paper_id": "P-0005",
+                "source_locator": {
+                  "pdf_pages": [
+                    2,
+                    3
+                  ],
+                  "section": "II-A；Fig. 3",
+                  "figures": [
+                    "3"
+                  ]
+                },
+                "evidence_anchor": "four motors",
+                "relationship": "partial_support",
+                "verification": "source_passage_checked"
+              },
+              {
+                "paper_id": "P-0009",
+                "source_locator": {
+                  "pdf_pages": [
+                    2
+                  ],
+                  "section": "Results / Robotic platform overview；Fig. 2",
+                  "figures": [
+                    "2"
+                  ]
+                },
+                "evidence_anchor": "driving motors",
+                "relationship": "partial_support",
+                "verification": "source_passage_checked"
+              },
+              {
+                "paper_id": "P-0010",
+                "source_locator": {
+                  "pdf_pages": [
+                    2,
+                    3
+                  ],
+                  "section": "II-A / II-B；Fig. 2-3",
+                  "figures": [
+                    "2",
+                    "3"
+                  ]
+                },
+                "evidence_anchor": "one-way bearing",
+                "relationship": "partial_support",
+                "verification": "source_passage_checked"
+              },
+              {
+                "paper_id": "P-0012",
+                "source_locator": {
+                  "pdf_pages": [
+                    2
+                  ],
+                  "section": "III / Brief overview of the quadrotor"
+                },
+                "evidence_anchor": "rear active motors",
+                "relationship": "partial_support",
+                "verification": "source_passage_checked"
+              }
+            ],
+            "conditions": "仅限本轮 12 篇选定版本的定向证据；不是全领域穷尽判断。",
+            "caution": "分类是执行者的比较框架，仍待 G2-07 审定，不代表作者使用同一术语体系。",
+            "caution_origin": "agent_inference",
+            "derived_from": [
+              "CL-T0001-009",
+              "CL-T0001-015",
+              "CL-T0001-027",
+              "CL-T0001-030",
+              "CL-T0001-036"
+            ]
+          },
+          "decision_record": "logs/g2/adjudication-application/decision.json",
+          "patch": "proposals/T-0001-G2-07-2026-12-01/changes.diff"
+        }
+      ],
+      "adoption": {
+        "authorized_at": "2026-12-01T06:49:27.393Z",
+        "authorization_record": "logs/g2/adjudication-application/decision.json",
+        "previous_review_status": "pending_researcher",
+        "scope": "Use this scoped AI synthesis in T-0001",
+        "origin_unchanged": true
+      }
     },
     {
       "claim_id": "CL-T0001-042",
@@ -1597,7 +1799,7 @@
       "statement": "比较时宜分开模式选择、过渡执行与接触期指令分配：输入缩放、停跟踪重规划、目标函数混合和无模式变量策略解决的层次不同。",
       "claim_origin": "agent_inference",
       "verification": "inference_with_checked_sources",
-      "review_status": "pending_researcher",
+      "review_status": "adopted_with_researcher_authorization",
       "evidence": [
         {
           "paper_id": "P-0001",
@@ -1664,7 +1866,14 @@
         "CL-T0001-011",
         "CL-T0001-028",
         "CL-T0001-038"
-      ]
+      ],
+      "adoption": {
+        "authorized_at": "2026-12-01T06:49:27.393Z",
+        "authorization_record": "logs/g2/adjudication-application/decision.json",
+        "previous_review_status": "pending_researcher",
+        "scope": "Use this scoped AI synthesis in T-0001",
+        "origin_unchanged": true
+      }
     },
     {
       "claim_id": "CL-T0001-043",
@@ -1673,7 +1882,7 @@
       "statement": "学习方法必须标明作用层：P-0001 的策略直接协调执行器，而 AGRNav 的学习模块用于场景补全、随后仍由地图和规划接口形成参考。",
       "claim_origin": "agent_inference",
       "verification": "inference_with_checked_sources",
-      "review_status": "pending_researcher",
+      "review_status": "adopted_with_researcher_authorization",
       "evidence": [
         {
           "paper_id": "P-0001",
@@ -1729,7 +1938,14 @@
         "CL-T0001-001",
         "CL-T0001-033",
         "CL-T0001-034"
-      ]
+      ],
+      "adoption": {
+        "authorized_at": "2026-12-01T06:49:27.393Z",
+        "authorization_record": "logs/g2/adjudication-application/decision.json",
+        "previous_review_status": "pending_researcher",
+        "scope": "Use this scoped AI synthesis in T-0001",
+        "origin_unchanged": true
+      }
     },
     {
       "claim_id": "CL-T0001-044",
@@ -1738,7 +1954,7 @@
       "statement": "构型或控制演示的丰富程度不能替代自主任务范围的证据；需逐项登记遥操作、外部定位、参考生成与自主模式选择。",
       "claim_origin": "agent_inference",
       "verification": "inference_with_checked_sources",
-      "review_status": "pending_researcher",
+      "review_status": "adopted_with_researcher_authorization",
       "evidence": [
         {
           "paper_id": "P-0001",
@@ -1800,16 +2016,23 @@
         "CL-T0001-020",
         "CL-T0001-026",
         "CL-T0001-029"
-      ]
+      ],
+      "adoption": {
+        "authorized_at": "2026-12-01T06:49:27.393Z",
+        "authorization_record": "logs/g2/adjudication-application/decision.json",
+        "previous_review_status": "pending_researcher",
+        "scope": "Use this scoped AI synthesis in T-0001",
+        "origin_unchanged": true
+      }
     },
     {
       "claim_id": "CL-T0001-045",
       "topic_id": "T-0001",
       "section_id": "synthesis",
-      "statement": "本轮先并列展示同文献内的受控比较，不用各论文的节能百分比或瓦数直接做跨平台排名，因为基线、任务、统计窗口和功率范围不同。",
+      "statement": "本轮按论文/平台分别记录测试任务、能耗测量或估算手段及统计范围、原文报告指标和单位。",
       "claim_origin": "agent_inference",
       "verification": "inference_with_checked_sources",
-      "review_status": "pending_researcher",
+      "review_status": "recording_policy_confirmed",
       "evidence": [
         {
           "paper_id": "P-0001",
@@ -1890,8 +2113,8 @@
           "verification": "source_passage_checked"
         }
       ],
-      "conditions": "仅限本轮 12 篇选定版本的定向证据；不是全领域穷尽判断。",
-      "caution": "源文内部的参数冲突与阅读版转录错误须先隔离；条件不足时保留比较空缺。",
+      "conditions": "用于本轮选定版本的能耗资料整理；论文中的仿真模型、实机测量、模式数据估算和轨迹代理指标分别标注。",
+      "caution": "研究者已确定记录口径，不组织统一换算或跨平台能效排名；未核实的设备与范围保留未知，来源冲突和阅读版转录错误另记。",
       "caution_origin": "agent_inference",
       "derived_from": [
         "CL-T0001-002",
@@ -1899,7 +2122,42 @@
         "CL-T0001-017",
         "CL-T0001-032",
         "CL-T0001-035"
-      ]
+      ],
+      "history": [
+        {
+          "recorded_at": "2026-12-01T06:16:25.541Z",
+          "stage": "G2-07",
+          "reason": "Researcher replaced comparability framing with a per-platform recording policy",
+          "previous": {
+            "statement": "本轮先并列展示同文献内的受控比较，不用各论文的节能百分比或瓦数直接做跨平台排名，因为基线、任务、统计窗口和功率范围不同。",
+            "conditions": "仅限本轮 12 篇选定版本的定向证据；不是全领域穷尽判断。",
+            "caution": "源文内部的参数冲突与阅读版转录错误须先隔离；条件不足时保留比较空缺。",
+            "review_status": "pending_researcher",
+            "claim_origin": "agent_inference"
+          },
+          "decision_record": "catalog/topics/T-0001-adjudication-2026-12-01.json"
+        }
+      ],
+      "recording_policy": {
+        "status": "confirmed",
+        "decided_by": "researcher_current_user",
+        "decided_at": "2026-12-01T06:12:04.097Z",
+        "verbatim": "能耗可比性一项，不同平台采用能耗统计手段不同，难以统一对比，所以只记录各自的测试任务、能耗测量手段的指标即可。",
+        "decision_record": "catalog/topics/T-0001-adjudication-2026-12-01.json",
+        "implementation_status": "applied",
+        "scope": [
+          "CL-T0001-045 recording policy",
+          "Section 6.2 organization"
+        ],
+        "research_judgment_approval": false
+      },
+      "adoption": {
+        "authorized_at": "2026-12-01T06:49:27.393Z",
+        "authorization_record": "logs/g2/adjudication-application/decision.json",
+        "previous_review_status": "pending_researcher",
+        "scope": "Recording policy only",
+        "origin_unchanged": true
+      }
     }
   ],
   "open_issue_ids": [

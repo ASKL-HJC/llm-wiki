@@ -1,0 +1,35 @@
+{
+  "checked_at": "2026-11-30T17:48:03.016Z",
+  "stage": "G2-05",
+  "result": "complete_with_documented_mobile_limitations",
+  "initial_anchor_failure": {
+    "script": "tmp/g2-evidence/browser.mjs",
+    "assertion": "isVisible() on an empty claim span",
+    "cause": "The span has zero width, and URL changes precede smooth-scroll completion.",
+    "evidence": "logs/g2/evidence/anchor-diagnosis.json",
+    "correction": "Temporary verifier waits for anchor geometry within the viewport and checks the containing table row.",
+    "rerun": "12 paper-to-claim clicks passed"
+  },
+  "initial_image_capture_failure": {
+    "cause": "Quartz content-visibility:auto gives offscreen chart images zero layout size even though their resources are loaded.",
+    "correction": "Scroll the enclosing paragraph into view, then wait for nonzero image geometry before taking each screenshot.",
+    "evidence": "logs/g2/evidence/visual.json",
+    "rerun": "All five images rendered and were visually inspected"
+  },
+  "local_scripts": [
+    "tmp/g2-evidence/verify-browser.mjs",
+    "tmp/g2-evidence/visual-check.mjs"
+  ],
+  "protected_baseline_files_unchanged": 134,
+  "product_source_changed": false,
+  "build_reused": "Previously passed G2-05 build; wiki content, matrix JSON, Quartz source and dependencies unchanged",
+  "review_guidance": [
+    "karpathy-guidelines",
+    "code-review-and-quality",
+    "code-simplification",
+    "debugging-and-error-recovery"
+  ],
+  "review_result": "Temporary verification corrections reviewed; no unresolved blocker within G2-05 scope",
+  "remote_writes": false,
+  "g2_acceptance": "not_passed"
+}

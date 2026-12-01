@@ -1,0 +1,33 @@
+{
+  "saved_at": "2026-12-01T06:12:04.097Z",
+  "stage": "G2-07",
+  "evidence_review": "complete",
+  "recommendations": {
+    "retain": [
+      "CL-T0001-042",
+      "CL-T0001-043",
+      "CL-T0001-044"
+    ],
+    "revise": [
+      "CL-T0001-041",
+      "CL-T0001-045"
+    ],
+    "section_6_2": "record_tasks_methods_and_reported_metrics",
+    "section_6_3": "retain",
+    "section_5": "add_explicit_M4_ATMO_design_relation"
+  },
+  "proposal_validation": "old_bundle_passed_before_new_decision_requires_rebase",
+  "workspace_applied": false,
+  "researcher_decision": "partial_045_recording_policy_confirmed",
+  "g2_07_acceptance": "not_passed",
+  "g2_acceptance": "not_passed",
+  "next_step": "implement_confirmed_energy_policy_then_rebase_remaining_proposal",
+  "protected_bodies_changed": false,
+  "publish_web": false,
+  "publish_feishu": false,
+  "researcher_confirmed_scope": [
+    "CL-T0001-045 recording policy",
+    "Section 6.2 organization"
+  ],
+  "handoff": "docs/交接_G2-07_能耗口径_2026-12-01.md"
+}

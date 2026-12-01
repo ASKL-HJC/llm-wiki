@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-01T08:10:53.082Z",
+  "result": "pass",
+  "skills": [
+    "karpathy-guidelines",
+    "code-review-and-quality",
+    "code-simplification",
+    "debugging-and-error-recovery"
+  ],
+  "scope": [
+    "tools/g2/build.mjs",
+    "tools/g2/verify-isolation.mjs"
+  ],
+  "material_findings": [],
+  "mutation": "Dropped actual leakage assertion in a disposable copied verifier; negative control detected the missing rejection",
+  "mutation_detected": true,
+  "isolated_directory": "C:\\Users\\25891\\AppData\\Local\\Temp\\llm-wiki-isolation-mutation-DS02TF",
+  "source_changed_by_mutation": false,
+  "new_dependencies": false,
+  "review_notes": "Output cleanup is bounded to checkout/build; previous stage preparation log is restored in finally; isolated fixtures never touch original sources; failures propagate; dependencies are reused only for isolation, with cold reconstruction tested separately in G2-10"
+}

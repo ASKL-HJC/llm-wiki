@@ -1,0 +1,54 @@
+{
+  "reviewed_at": "2026-12-01T05:21:24.302Z",
+  "scope": "G2-06 new prose, metadata and local rendered reading; no researcher judgement sign-off",
+  "content_result": "ready_for_G2-07_researcher_review",
+  "coverage": {
+    "papers": 12,
+    "linked_claims": 45,
+    "existing_ai_syntheses": 5,
+    "proposed_research_questions": 3,
+    "new_experimental_results": 0
+  },
+  "content_checks": [
+    "Narrative groups methods by mechanism and execution role instead of concatenating paper abstracts",
+    "All 45 existing claim anchors are linked; 12 bibliography entries use catalog titles, first authors, years and selected versions",
+    "Five AI syntheses stay pending_researcher; proposed experiments are labelled AI proposals, with no new observed outcome",
+    "Power-success counterexample retained; trajectory proxy, average power, power ratio and energy estimation remain distinct",
+    "TAN-to-AGRNav relationship limited to explicitly documented reference interface; shared platform and parallel lines are labelled accordingly",
+    "TAN correction remains a proposal; Duawlfin radius remains unknown; source and reading bodies are preserved"
+  ],
+  "terminology": "Reused C-0001 vocabulary; HNMPC expansion checked in the existing private P-0006 primary-source cache",
+  "visual_result": "pass_with_mobile_reading_limits",
+  "screenshots_reviewed": [
+    "metrics-desktop.png",
+    "section-1-desktop.png",
+    "section-2-desktop.png",
+    "section-3-desktop.png",
+    "section-4-desktop.png",
+    "section-5-desktop.png",
+    "section-6-desktop.png",
+    "section-7-desktop.png",
+    "section-8-desktop.png",
+    "section-9-desktop.png",
+    "table-1-mobile.png",
+    "table-2-mobile.png",
+    "topic-top-desktop.png",
+    "topic-top-mobile.png"
+  ],
+  "visual_notes": "Desktop prose, chapter hierarchy, conditions, tables, formula, source discrepancies and references are readable. At 390px the text columns in long tables are narrow; G2-08 remains pending.",
+  "technical_guidance": [
+    "karpathy-guidelines",
+    "code-review-and-quality",
+    "code-simplification",
+    "debugging-and-error-recovery"
+  ],
+  "technical_review": "No persistent runtime source or dependency change; reused the canonical preparer and a separate output/runtime. Temporary checks validate sources and anchors, not implementation details. Previous preparation log restored in finally.",
+  "resolved_verifier_issue": {
+    "evidence": "logs/g2/topic/anchor-diagnosis.json",
+    "cause": "Claim 045 is near the end of the page. It is visible at y=252.0625 with its row at y=51.375, while scrollY already equals maxScrollY=16029.",
+    "correction": "Accept the visible anchor when the page has reached its end; retain target-row visibility checks."
+  },
+  "unresolved_blockers_within_G2_06": [],
+  "next_stage": "G2-07_researcher_review",
+  "g2_acceptance": "not_passed"
+}

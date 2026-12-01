@@ -1,0 +1,13 @@
+
+ Quartz v4.5.2  
+
+(node:57520) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Cleaned output directory `E:/科研/vibe_reading/llm-wiki/build/g1/quartz-output` in 24ms
+Found 3 input files from `C:/Users/25891/AppData/Local/Temp/llm-wiki-g1-Gt2RUR/content` in 15ms
+Parsing input files using 1 threads
+Parsed 3 Markdown files in 292ms
+Filtered out 0 files in 44μs
+Emitting files
+Emitted 74 files to `E:/科研/vibe_reading/llm-wiki/build/g1/quartz-output` in 207ms
+Done processing 3 files in 540ms

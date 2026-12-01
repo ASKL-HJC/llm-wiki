@@ -1,0 +1,26 @@
+{
+  "id": "cl-t0001-045",
+  "url": "http://127.0.0.1:56392/comparisons/M-0001#cl-t0001-045",
+  "anchor_rect": {
+    "x": 352.1875,
+    "y": 252.0625,
+    "width": 0,
+    "height": 21,
+    "top": 252.0625,
+    "right": 352.1875,
+    "bottom": 273.0625,
+    "left": 352.1875
+  },
+  "row_rect": {
+    "x": 341,
+    "y": 51.375,
+    "width": 758,
+    "height": 454.875,
+    "top": 51.375,
+    "right": 1099,
+    "bottom": 506.25,
+    "left": 341
+  },
+  "scroll_y": 16029,
+  "max_scroll_y": 16029
+}

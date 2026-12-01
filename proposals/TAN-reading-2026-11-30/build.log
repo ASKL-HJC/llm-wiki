@@ -1,0 +1,13 @@
+
+ Quartz v4.5.2  
+
+(node:54136) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Cleaned output directory `E:/科研/vibe_reading/llm-wiki/build/tan-reading-preview` in 8ms
+Found 3 input files from `C:/Users/25891/AppData/Local/Temp/llm-wiki-tan-preview-vMfWG1/content` in 15ms
+Parsing input files using 1 threads
+Parsed 3 Markdown files in 309ms
+Filtered out 0 files in 51μs
+Emitting files
+Emitted 74 files to `E:/科研/vibe_reading/llm-wiki/build/tan-reading-preview` in 212ms
+Done processing 3 files in 547ms

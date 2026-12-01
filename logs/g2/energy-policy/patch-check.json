@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-12-01T06:16:26.086Z",
+  "result": "pass",
+  "changed_files": [
+    "wiki/topics/T-0001.md",
+    "catalog/topics/T-0001-evidence.json",
+    "tools/g2/render-evidence.mjs",
+    "wiki/comparisons/M-0001.md"
+  ],
+  "original_sha256": {
+    "wiki/topics/T-0001.md": "60d9ec0a7e0fe656aeac5a83ef672e35711839f6c7f3b276ac54b36cfa33cb19",
+    "catalog/topics/T-0001-evidence.json": "fd4a6fdcb87da7b7666a98030132d99c918c126e4c9aecb92b26381c24bf07ce",
+    "tools/g2/render-evidence.mjs": "e4a41aa005a245143409e56a3c19b5e705a63540d8b9d070ec9d2a0469e42ece",
+    "wiki/comparisons/M-0001.md": "130fc80fbc2162debe4f85aacfeb014ef747257039bace376888a4b685ebc815"
+  },
+  "proposed_sha256": {
+    "wiki/topics/T-0001.md": "c6eb134080ef2f7fa47524057a30aa2580bc12252af9620e38f25b545d832e37",
+    "catalog/topics/T-0001-evidence.json": "7f647a249956246649e9897b0fea9c620f36d9f821077d06f96cad08f80e82b0",
+    "tools/g2/render-evidence.mjs": "e8e6e4036364acdb61210adef6cd598727fcb08a7816955f86dea956fac4c08a",
+    "wiki/comparisons/M-0001.md": "1ab373c3dd6c5f2fd2d074748e1b90fbdb083db8c93560ec8080ef3a883954ba"
+  },
+  "isolated": "E:/科研/vibe_reading/llm-wiki-g2-energy-policy-20261201/apply-check",
+  "patch": "proposals/T-0001-energy-policy-2026-12-01/changes.diff",
+  "isolated_patch_applied": true,
+  "renderer_idempotent": true,
+  "other_claims_unchanged": true,
+  "claims": 45,
+  "evidence_links": 68,
+  "workspace_applied": false
+}

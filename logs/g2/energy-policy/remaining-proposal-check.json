@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-12-01T06:18:24.575Z",
+  "result": "pass",
+  "changed_files": [
+    "wiki/topics/T-0001.md",
+    "catalog/topics/T-0001-evidence.json",
+    "wiki/comparisons/M-0001.md"
+  ],
+  "proposed_claim_changes": [
+    "CL-T0001-004",
+    "CL-T0001-027",
+    "CL-T0001-041"
+  ],
+  "original_sha256": {
+    "wiki/topics/T-0001.md": "c6eb134080ef2f7fa47524057a30aa2580bc12252af9620e38f25b545d832e37",
+    "catalog/topics/T-0001-evidence.json": "68edb7a206c08876948fb22aa248b26c3f59bbfacfdd5a19f0f1bb7d097e0e21",
+    "wiki/comparisons/M-0001.md": "50df4daee06485e7ea5e08cd9495cea9bf5b9fbe3fb293f00c77c6a267f49c82"
+  },
+  "proposed_sha256": {
+    "wiki/topics/T-0001.md": "5cbb73b5dff860e0f8df6edf750128c2998bc59312dc987df889057f1af3f235",
+    "catalog/topics/T-0001-evidence.json": "d05bfd99e0a65b41704e7715c7549a68fcff743003705184d52a49c34b838f06",
+    "wiki/comparisons/M-0001.md": "4acb8111280c90a3eb1d33e7be51be7ba537abdccc80ea22302cfc5303d9e536"
+  },
+  "isolated": "E:/科研/vibe_reading/llm-wiki-g2-energy-policy-20261201/remaining-proposal",
+  "patch_apply_check": true,
+  "isolated_patch_applied": true,
+  "workspace_applied": false,
+  "confirmed_energy_scope_unchanged": true,
+  "section_6_2_unchanged": true,
+  "claims": 45,
+  "evidence_links": 68,
+  "approval_statuses_unchanged": true
+}

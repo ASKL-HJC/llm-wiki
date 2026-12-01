@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-12-01T05:45:41.150Z",
+  "result": "pass",
+  "scope": "G2-07 evidence review, proposal integrity and decision-role separation; not researcher approval",
+  "baseline_files": 363,
+  "existing_files_unchanged_outside_status_docs": 360,
+  "canonical_topic_matrix_and_reading_unchanged": true,
+  "changed_claims_in_proposal": [
+    "CL-T0001-004",
+    "CL-T0001-027",
+    "CL-T0001-041",
+    "CL-T0001-045"
+  ],
+  "original_measurement_fields_preserved": true,
+  "claim_origins_and_review_statuses_unchanged": true,
+  "changed_claim_source_anchors_found": true,
+  "section_6_3_unchanged_in_proposal": true,
+  "proposal_links_checked": 130,
+  "workspace_read_only_apply_check": "pass",
+  "researcher_decision": "pending",
+  "remote_writes": false
+}

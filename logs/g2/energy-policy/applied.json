@@ -1,0 +1,22 @@
+{
+  "applied_at": "2026-12-01T06:17:10.457Z",
+  "result": "pass",
+  "changed_files": [
+    "wiki/topics/T-0001.md",
+    "catalog/topics/T-0001-evidence.json",
+    "tools/g2/render-evidence.mjs",
+    "wiki/comparisons/M-0001.md"
+  ],
+  "patch": "proposals/T-0001-energy-policy-2026-12-01/changes.diff",
+  "workspace_applied": true,
+  "permission": "Explicit current-user recording-policy instruction, recorded before context handoff",
+  "confirmed_scope": [
+    "CL-T0001-045 recording policy",
+    "Section 6.2 organization"
+  ],
+  "other_claims_changed": false,
+  "research_judgments_approved": false,
+  "isolated_mutation_detected": true,
+  "renderer_review": "Correctness, simplicity, architecture, security and performance reviewed; status display derives only from recording_policy, existing review_status preserved; no dependencies added",
+  "remote_writes": false
+}

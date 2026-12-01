@@ -1,0 +1,206 @@
+diff --git a/catalog/topics/T-0001-evidence.json b/catalog/topics/T-0001-evidence.json
+index 68016f8..55ed8d2 100644
+--- a/catalog/topics/T-0001-evidence.json
++++ b/catalog/topics/T-0001-evidence.json
+@@ -335,7 +335,7 @@
+       "claim_id": "CL-T0001-004",
+       "topic_id": "T-0001",
+       "section_id": "allocation",
+-      "statement": "Table IV 的低推力规则切换策略平均功率 264 W，低于连续策略的 286 W，但 6 cm 单台阶跨越率为 28.8%，低于连续策略的 39.8%。",
++      "statement": "6 cm 仿真中，低推力规则切换的平均功率为 264 W、至少跨越一个台阶的比例为 28.8%；连续策略为 286 W、39.8%。按原文 one-step episodes 口径筛选时，连续策略平均能量为 658 J，两种切换策略分别为 707 J、794 J。",
+       "claim_origin": "author_interpretation",
+       "verification": "source_passage_checked",
+       "review_status": "pending_researcher",
+@@ -344,26 +344,36 @@
+           "paper_id": "P-0001",
+           "source_locator": {
+             "pdf_pages": [
+-              6
++              5,
++              6,
++              7
+             ],
+-            "section": "V-B；Table IV",
++            "section": "V 评估口径；V-B；Table IV；V-E.1 功率范围说明",
+             "tables": [
+               "IV"
+             ]
+           },
+-          "evidence_anchor": "Power (W)",
++          "evidence_anchor": "Mean power and energy conditioned",
+           "relationship": "supports",
+           "verification": "source_passage_checked"
+         }
+       ],
+-      "conditions": "功率为 6 cm 工况；表中跨越率是至少跨越一个台阶，不等于完整稳定到达。",
+-      "caution": "这是“连续控制在所有指标上均更优”的反例；平均功率与条件化单次跨越能量也要分开。",
++      "conditions": "Table IV 的 ± 为跨 checkpoint 的一个标准误：连续策略 39.8±2.5%，低推力切换 28.8±5.0%；每个 run 只训练一次，未测量训练随机种子层变异。仿真功率/能量范围为旋翼和轮驱；条件能量按完成一个 6 cm 台阶的 episode 子集统计，与完整稳定到达和总体尝试平均能量分开。",
++      "caution": "平均功率、跨越比例和按完成攀爬筛选的能量回答不同问题；后者受持续时间与样本选择影响。保留观察到的指标差异，不据 checkpoint 标准误宣称独立训练重复的统计显著性。",
+       "caution_origin": "agent_inference",
+       "measurements": {
+         "switch_power_W": 264,
+         "learned_power_W": 286,
+         "switch_clearance_pct": 28.8,
+-        "learned_clearance_pct": 39.8
++        "learned_clearance_pct": 39.8,
++        "step_height_cm": 6,
++        "learned_clearance_checkpoint_SE_pct_points": 2.5,
++        "switch_clearance_checkpoint_SE_pct_points": 5,
++        "energy_condition": "one-step episodes at 6 cm, per source wording",
++        "learned_conditional_energy_J": 658,
++        "low_switch_conditional_energy_J": 707,
++        "high_switch_conditional_energy_J": 794,
++        "scope": "simulation propeller and wheel-drive model; not hardware total battery power"
+       }
+     },
+     {
+@@ -1060,7 +1070,7 @@
+       "claim_id": "CL-T0001-027",
+       "topic_id": "T-0001",
+       "section_id": "configuration",
+-      "statement": "ATMO 将 wheel-thruster 附肢在飞行与轮行间重用，但地面差速运动仍由两侧带轮传动和驾驶电机实现。",
++      "statement": "ATMO 将 wheel-thruster 附肢在飞行与轮行间重用，地面差速仍由两侧带轮传动和驾驶电机实现；作者明示复用 M4 的部分设计原则，并用单一变形机构替换姿态操纵执行器。",
+       "claim_origin": "author_interpretation",
+       "verification": "source_passage_checked",
+       "review_status": "pending_researcher",
+@@ -1071,18 +1081,18 @@
+             "pdf_pages": [
+               2
+             ],
+-            "section": "Results / Robotic platform overview；Fig. 2",
++            "section": "Results / Robotic platform overview；Fig. 2；M4 设计原则沿用说明",
+             "figures": [
+               "2"
+             ]
+           },
+-          "evidence_anchor": "driving motors",
++          "evidence_anchor": "re-used some design principles",
+           "relationship": "supports",
+           "verification": "source_passage_checked"
+         }
+       ],
+-      "conditions": "空中形变由专门机构实现；驱动链与推力器控制分别描述。",
+-      "caution": "附肢复用不应自动写为“没有额外地面驱动电机”。",
++      "conditions": "作者所述沿用关系限于部分设计原则，关键改动为变形机构；飞行推力器、地面驱动链和机构控制分别描述。References [14] 的 M4 身份已核对。",
++      "caution": "附肢复用不等于没有额外地面驱动电机；设计原则的沿用不自动扩大为整套规划或控制算法继承。",
+       "caution_origin": "agent_inference"
+     },
+     {
+@@ -1501,7 +1511,7 @@
+       "claim_id": "CL-T0001-041",
+       "topic_id": "T-0001",
+       "section_id": "synthesis",
+-      "statement": "本轮样本的“复用”对象不同：独立轮驱、倾转/轮驱复用、飞行电机经传动复用、附肢复用应分别登记，不能仅按“统一驱动”一词归为同类。",
++      "statement": "本轮构型比较分别登记“地面驱动来源”和“复用对象”：主动轮独立驱动、倾转/轮驱功能复用、飞行电机经传动复用和附肢复用属于不同维度，允许一项工作具有多个属性。",
+       "claim_origin": "agent_inference",
+       "verification": "inference_with_checked_sources",
+       "review_status": "pending_researcher",
+@@ -1580,7 +1590,7 @@
+         }
+       ],
+       "conditions": "仅限本轮 12 篇选定版本的定向证据；不是全领域穷尽判断。",
+-      "caution": "分类是执行者的比较框架，仍待 G2-07 审定，不代表作者使用同一术语体系。",
++      "caution": "这是执行者提出的比较属性，不是四个互斥类别，也不代表各论文采用同一术语体系；关键解释待研究者审定。",
+       "caution_origin": "agent_inference",
+       "derived_from": [
+         "CL-T0001-009",
+@@ -1806,7 +1816,7 @@
+       "claim_id": "CL-T0001-045",
+       "topic_id": "T-0001",
+       "section_id": "synthesis",
+-      "statement": "本轮先并列展示同文献内的受控比较，不用各论文的节能百分比或瓦数直接做跨平台排名，因为基线、任务、统计窗口和功率范围不同。",
++      "statement": "本轮比较先核对任务、控制方式、计量范围、统计窗口和成功判据；同一论文内也按匹配条件和具体指标解释结果，跨论文的节能百分比或瓦数不直接用于平台排名。",
+       "claim_origin": "agent_inference",
+       "verification": "inference_with_checked_sources",
+       "review_status": "pending_researcher",
+@@ -1891,10 +1901,11 @@
+         }
+       ],
+       "conditions": "仅限本轮 12 篇选定版本的定向证据；不是全领域穷尽判断。",
+-      "caution": "源文内部的参数冲突与阅读版转录错误须先隔离；条件不足时保留比较空缺。",
++      "caution": "“同一论文”本身不足以保证可比；平均功率、条件能量和轨迹代理量分别记录。来源参数冲突与阅读版转录错误继续单列。",
+       "caution_origin": "agent_inference",
+       "derived_from": [
+         "CL-T0001-002",
++        "CL-T0001-004",
+         "CL-T0001-007",
+         "CL-T0001-017",
+         "CL-T0001-032",
+diff --git a/wiki/comparisons/M-0001.md b/wiki/comparisons/M-0001.md
+index f01e131..68a79bf 100644
+--- a/wiki/comparisons/M-0001.md
++++ b/wiki/comparisons/M-0001.md
+@@ -69,7 +69,7 @@ PDF 页码从文件第一页起计，表格/段落核对不代表实验复现或
+ | <span id="cl-t0001-018"></span>CL-T0001-018 | TrofyBot 是被动轮平台，以单舵机的平行四边形连杆同步调整四个电机方向，并通过双向转子控制产生双向推力。<br>条件：TPLM 用于调整推力方向，BFGM 用于双向推力；并非额外主动轮驱。<br>注：被动轮不意味着所有样本都必须保留同样的向上推力或地面控制结构。 | [P-0006](../papers/P-0006.md)，PDF p.2、3，III-A / III-B；Fig. 3-4；定位短语：“single servo motor”（支持） | 作者陈述<br>原文段落已核对<br>待研究者审定 |
+ | <span id="cl-t0001-021"></span>CL-T0001-021 | AirCrab 在四旋翼下配置一个舵机驱动主动轮和三自由度机械臂，轮驱动平移、旋翼用于姿态维持。<br>条件：使用本地 arXiv v1；三自由度机械臂末端另带抓手。<br>注：已有 IROS 正式元数据不代表本轮核查的是正式版全文。 | [P-0007](../papers/P-0007.md)，PDF p.2，II；Fig. 1-2；定位短语：“3-DoF”（支持） | 作者陈述<br>原文段落已核对<br>待研究者审定 |
+ | <span id="cl-t0001-024"></span>CL-T0001-024 | M4 将同一组附肢在轮、腿、推力器等用途之间重构，原文列举四足、飞行、推力辅助、翻越、操作、倒立摆、四轮及下蹲等八种组合。<br>条件：八种组合是论文列举的构型/运动用途，不全是同一类自主导航模式。<br>注：不从模式数量推断上层决策或全部模式均自主。 | [P-0008](../papers/P-0008.md)，PDF p.4，附肢复用列表；Fig. 1/4 相关说明；定位短语：“four legs into”（支持） | 作者陈述<br>原文段落已核对<br>待研究者审定 |
+-| <span id="cl-t0001-027"></span>CL-T0001-027 | ATMO 将 wheel-thruster 附肢在飞行与轮行间重用，但地面差速运动仍由两侧带轮传动和驾驶电机实现。<br>条件：空中形变由专门机构实现；驱动链与推力器控制分别描述。<br>注：附肢复用不应自动写为“没有额外地面驱动电机”。 | [P-0009](../papers/P-0009.md)，PDF p.2，Results / Robotic platform overview；Fig. 2；定位短语：“driving motors”（支持） | 作者陈述<br>原文段落已核对<br>待研究者审定 |
++| <span id="cl-t0001-027"></span>CL-T0001-027 | ATMO 将 wheel-thruster 附肢在飞行与轮行间重用，地面差速仍由两侧带轮传动和驾驶电机实现；作者明示复用 M4 的部分设计原则，并用单一变形机构替换姿态操纵执行器。<br>条件：作者所述沿用关系限于部分设计原则，关键改动为变形机构；飞行推力器、地面驱动链和机构控制分别描述。References [14] 的 M4 身份已核对。<br>注：附肢复用不等于没有额外地面驱动电机；设计原则的沿用不自动扩大为整套规划或控制算法继承。 | [P-0009](../papers/P-0009.md)，PDF p.2，Results / Robotic platform overview；Fig. 2；M4 设计原则沿用说明；定位短语：“re-used some design principles”（支持） | 作者陈述<br>原文段落已核对<br>待研究者审定 |
+ | <span id="cl-t0001-030"></span>CL-T0001-030 | Duawlfin 以现有四个飞行电机通过单向轴承、带传动与差速机构实现飞行和双向地面轮驱，不增加地面执行器。<br>条件：电机反转时桨叶自由转动，差速机构利用相对转速形成双向轮速。<br>注：复用电机不等于地面仍靠桨叶气动力推进。 | [P-0010](../papers/P-0010.md)，PDF p.2、3，II-A / II-B；Fig. 2-3；定位短语：“one-way bearing”（支持） | 作者陈述<br>原文段落已核对<br>待研究者审定 |
+ | <span id="cl-t0001-036"></span>CL-T0001-036 | HyFCQ 在爬行模式使用后部主动电机，经减速齿轮和同步带将转矩传到前后轮，伺服变形机构切换飞行/爬行构型。<br>条件：本地 arXiv v2；地面驱动包含 20:1 减速传动。<br>注：这是复用飞行相关驱动和变形机构的具体实现，不能直接视为被动轮平台。 | [P-0012](../papers/P-0012.md)，PDF p.2，III / Brief overview of the quadrotor；定位短语：“rear active motors”（支持） | 作者陈述<br>原文段落已核对<br>待研究者审定 |
+ 
+@@ -101,7 +101,7 @@ PDF 页码从文件第一页起计，表格/段落核对不代表实验复现或
+ |---|---|---|---|
+ | <span id="cl-t0001-001"></span>CL-T0001-001 | P-0001 用连续策略联合命令车轮、倾转舵机和螺旋桨，不显式输入运动模式变量；四维策略动作映射到六个底层通道。<br>条件：DoubleBee 平台；轮地接触与旋翼推力耦合。<br>注：不能由“无模式变量”推断其已完成任意环境的自主导航。 | [P-0001](../papers/P-0001.md)，PDF p.2，II-A；Fig. 2；引言贡献段；定位短语：“without a mode variable”（支持） | 作者陈述<br>原文段落已核对<br>待研究者审定 |
+ | <span id="cl-t0001-002"></span>CL-T0001-002 | 6 cm 台阶仿真中，连续策略平均功率为 286 W，最佳被测固定推力分配为 391 W；约 27% 的降低针对该固定分配比较。<br>条件：固定与连续策略的轮/舵机仍由学习控制，评估协议匹配但固定策略分别训练。<br>注：不得把 27% 改写为相对所有规则切换基线的节能比例。 | [P-0001](../papers/P-0001.md)，PDF p.6，V-A；Table IV；定位短语：“approximately 27”（支持） | 作者陈述<br>原文段落已核对<br>待研究者审定 |
+-| <span id="cl-t0001-004"></span>CL-T0001-004 | Table IV 的低推力规则切换策略平均功率 264 W，低于连续策略的 286 W，但 6 cm 单台阶跨越率为 28.8%，低于连续策略的 39.8%。<br>条件：功率为 6 cm 工况；表中跨越率是至少跨越一个台阶，不等于完整稳定到达。<br>注：这是“连续控制在所有指标上均更优”的反例；平均功率与条件化单次跨越能量也要分开。 | [P-0001](../papers/P-0001.md)，PDF p.6，V-B；Table IV；定位短语：“Power (W)”（支持） | 作者陈述<br>原文段落已核对<br>待研究者审定 |
++| <span id="cl-t0001-004"></span>CL-T0001-004 | 6 cm 仿真中，低推力规则切换的平均功率为 264 W、至少跨越一个台阶的比例为 28.8%；连续策略为 286 W、39.8%。按原文 one-step episodes 口径筛选时，连续策略平均能量为 658 J，两种切换策略分别为 707 J、794 J。<br>条件：Table IV 的 ± 为跨 checkpoint 的一个标准误：连续策略 39.8±2.5%，低推力切换 28.8±5.0%；每个 run 只训练一次，未测量训练随机种子层变异。仿真功率/能量范围为旋翼和轮驱；条件能量按完成一个 6 cm 台阶的 episode 子集统计，与完整稳定到达和总体尝试平均能量分开。<br>注：平均功率、跨越比例和按完成攀爬筛选的能量回答不同问题；后者受持续时间与样本选择影响。保留观察到的指标差异，不据 checkpoint 标准误宣称独立训练重复的统计显著性。 | [P-0001](../papers/P-0001.md)，PDF p.5、6、7，V 评估口径；V-B；Table IV；V-E.1 功率范围说明；定位短语：“Mean power and energy conditioned”（支持） | 作者陈述<br>原文段落已核对<br>待研究者审定 |
+ | <span id="cl-t0001-006"></span>CL-T0001-006 | TAN 地面控制依据期望转向角动态调整总推力，并通过实验拟合总推力与最大偏航加速度的关系。<br>条件：推力为归一化量，受低于悬停推力的限制；地面采用被动轮。<br>注：它不是主动轮电机与旋翼两套动力源之间的联合指令分配。 | [P-0002](../papers/P-0002.md)，PDF p.5，IV-B.2；Eq. (6)-(7)；定位短语：“Adaptive Thrust Control”（支持） | 作者陈述<br>原文段落已核对<br>待研究者审定 |
+ | <span id="cl-t0001-010"></span>CL-T0001-010 | DoubleBee 解耦模式用螺旋桨推力调节俯仰、用车轮实现平移；该模式由驾驶员命令切入或退出。<br>条件：模型分析中倾转角接近负俯仰角，以减小推力对水平平移的影响。<br>注：“解耦”应按该工作模式和近似条件理解，不扩展为任意状态下的全动力学解耦。 | [P-0003](../papers/P-0003.md)，PDF p.5，III-D；Eq. (22)-(23)；定位短语：“pilot command”（支持） | 作者陈述<br>原文段落已核对<br>待研究者审定 |
+ | <span id="cl-t0001-016"></span>CL-T0001-016 | CapsuleBot 的旋翼在地面轮模式保持停用；滚行到飞行的过渡状态以平衡和轮位置级联控制使旋翼竖直向上。<br>条件：地面轮驱来自舵机，过渡包含使轮编码器回到零位的控制。<br>注：低地面功耗路线不必依赖持续旋翼辅助，与 P-0001 的接触期连续推力分配要分开比较。 | [P-0005](../papers/P-0005.md)，PDF p.3，II-A；定位短语：“remains inactive”（支持）<br>[P-0005](../papers/P-0005.md)，PDF p.5，III-B.2；Eq. (8)-(10)；定位短语：“Transitional State”（支持） | 作者陈述<br>原文段落已核对<br>待研究者审定 |
+@@ -129,11 +129,11 @@ PDF 页码从文件第一页起计，表格/段落核对不代表实验复现或
+ 
+ | 观点 | 命题与适用条件 | 原文定位 | 来源与核查 |
+ |---|---|---|---|
+-| <span id="cl-t0001-041"></span>CL-T0001-041 | 本轮样本的“复用”对象不同：独立轮驱、倾转/轮驱复用、飞行电机经传动复用、附肢复用应分别登记，不能仅按“统一驱动”一词归为同类。<br>条件：仅限本轮 12 篇选定版本的定向证据；不是全领域穷尽判断。<br>注：分类是执行者的比较框架，仍待 G2-07 审定，不代表作者使用同一术语体系。 | [P-0003](../papers/P-0003.md)，PDF p.2，I；贡献段；定位短语：“two active wheels”（部分支持综合）<br>[P-0005](../papers/P-0005.md)，PDF p.2、3，II-A；Fig. 3；定位短语：“four motors”（部分支持综合）<br>[P-0009](../papers/P-0009.md)，PDF p.2，Results / Robotic platform overview；Fig. 2；定位短语：“driving motors”（部分支持综合）<br>[P-0010](../papers/P-0010.md)，PDF p.2、3，II-A / II-B；Fig. 2-3；定位短语：“one-way bearing”（部分支持综合）<br>[P-0012](../papers/P-0012.md)，PDF p.2，III / Brief overview of the quadrotor；定位短语：“rear active motors”（部分支持综合） | AI 综合<br>依据已核对，综合待审定<br>待研究者审定 |
++| <span id="cl-t0001-041"></span>CL-T0001-041 | 本轮构型比较分别登记“地面驱动来源”和“复用对象”：主动轮独立驱动、倾转/轮驱功能复用、飞行电机经传动复用和附肢复用属于不同维度，允许一项工作具有多个属性。<br>条件：仅限本轮 12 篇选定版本的定向证据；不是全领域穷尽判断。<br>注：这是执行者提出的比较属性，不是四个互斥类别，也不代表各论文采用同一术语体系；关键解释待研究者审定。 | [P-0003](../papers/P-0003.md)，PDF p.2，I；贡献段；定位短语：“two active wheels”（部分支持综合）<br>[P-0005](../papers/P-0005.md)，PDF p.2、3，II-A；Fig. 3；定位短语：“four motors”（部分支持综合）<br>[P-0009](../papers/P-0009.md)，PDF p.2，Results / Robotic platform overview；Fig. 2；定位短语：“driving motors”（部分支持综合）<br>[P-0010](../papers/P-0010.md)，PDF p.2、3，II-A / II-B；Fig. 2-3；定位短语：“one-way bearing”（部分支持综合）<br>[P-0012](../papers/P-0012.md)，PDF p.2，III / Brief overview of the quadrotor；定位短语：“rear active motors”（部分支持综合） | AI 综合<br>依据已核对，综合待审定<br>待研究者审定 |
+ | <span id="cl-t0001-042"></span>CL-T0001-042 | 比较时宜分开模式选择、过渡执行与接触期指令分配：输入缩放、停跟踪重规划、目标函数混合和无模式变量策略解决的层次不同。<br>条件：仅限本轮 12 篇选定版本的定向证据；不是全领域穷尽判断。<br>注：不能只依据是否出现“统一/混合/连续”字样判断方法等价或创新强弱。 | [P-0001](../papers/P-0001.md)，PDF p.2，II-A；Fig. 2；引言贡献段；定位短语：“without a mode variable”（部分支持综合）<br>[P-0003](../papers/P-0003.md)，PDF p.5，III-C；Eq. (17)-(18)；定位短语：“input scaling”（部分支持综合）<br>[P-0009](../papers/P-0009.md)，PDF p.7，Methods / Controller description / Objective function；定位短语：“blending factor”（部分支持综合）<br>[P-0012](../papers/P-0012.md)，PDF p.4、5，V-C；Algorithm 2；定位短语：“TrajectoryReplan”（部分支持综合） | AI 综合<br>依据已核对，综合待审定<br>待研究者审定 |
+ | <span id="cl-t0001-043"></span>CL-T0001-043 | 学习方法必须标明作用层：P-0001 的策略直接协调执行器，而 AGRNav 的学习模块用于场景补全、随后仍由地图和规划接口形成参考。<br>条件：仅限本轮 12 篇选定版本的定向证据；不是全领域穷尽判断。<br>注：本轮只支持这两项工作的层级差别，不外推为学习方法的一般优劣。 | [P-0001](../papers/P-0001.md)，PDF p.2，II-A；Fig. 2；引言贡献段；定位短语：“without a mode variable”（部分支持综合）<br>[P-0011](../papers/P-0011.md)，PDF p.3，III；IV-A；Fig. 2-3；定位短语：“predicted obstacles”（部分支持综合）<br>[P-0011](../papers/P-0011.md)，PDF p.4，V-A / V-B；Eq. (4)-(9)；定位短语：“same as in [4]”（部分支持综合） | AI 综合<br>依据已核对，综合待审定<br>待研究者审定 |
+ | <span id="cl-t0001-044"></span>CL-T0001-044 | 构型或控制演示的丰富程度不能替代自主任务范围的证据；需逐项登记遥操作、外部定位、参考生成与自主模式选择。<br>条件：仅限本轮 12 篇选定版本的定向证据；不是全领域穷尽判断。<br>注：有动捕不自动等于没有自主控制；应准确写明被外部提供的状态/参考与自主完成的模块。 | [P-0001](../papers/P-0001.md)，PDF p.7，V-E.1；Table V；定位短语：“8 of 10 trials”（部分支持综合）<br>[P-0006](../papers/P-0006.md)，PDF p.5，V；Table II；定位短语：“NOKOV”（部分支持综合）<br>[P-0008](../papers/P-0008.md)，PDF p.9，Discussion 末段；定位短语：“all modes”（部分支持综合）<br>[P-0009](../papers/P-0009.md)，PDF p.7，Discussion；Methods / Trajectory generator；定位短语：“motion capture”（部分支持综合） | AI 综合<br>依据已核对，综合待审定<br>待研究者审定 |
+-| <span id="cl-t0001-045"></span>CL-T0001-045 | 本轮先并列展示同文献内的受控比较，不用各论文的节能百分比或瓦数直接做跨平台排名，因为基线、任务、统计窗口和功率范围不同。<br>条件：仅限本轮 12 篇选定版本的定向证据；不是全领域穷尽判断。<br>注：源文内部的参数冲突与阅读版转录错误须先隔离；条件不足时保留比较空缺。 | [P-0001](../papers/P-0001.md)，PDF p.6，V-A；Table IV；定位短语：“approximately 27”（部分支持综合）<br>[P-0002](../papers/P-0002.md)，PDF p.6，VI-A.1 / VI-A.2；Table I-II；定位短语：“do not include”（部分支持综合）<br>[P-0005](../papers/P-0005.md)，PDF p.5，IV-A；Eq. (11)；定位短语：“98.9”（部分支持综合）<br>[P-0010](../papers/P-0010.md)，PDF p.6，IV-A；Table III；印刷页 12697；定位短语：“DIAMETER”（部分支持综合）<br>[P-0011](../papers/P-0011.md)，PDF p.5、6，VI-A / VI-B；Table I-II；定位短语：“calculated using”（部分支持综合） | AI 综合<br>依据已核对，综合待审定<br>待研究者审定 |
++| <span id="cl-t0001-045"></span>CL-T0001-045 | 本轮比较先核对任务、控制方式、计量范围、统计窗口和成功判据；同一论文内也按匹配条件和具体指标解释结果，跨论文的节能百分比或瓦数不直接用于平台排名。<br>条件：仅限本轮 12 篇选定版本的定向证据；不是全领域穷尽判断。<br>注：“同一论文”本身不足以保证可比；平均功率、条件能量和轨迹代理量分别记录。来源参数冲突与阅读版转录错误继续单列。 | [P-0001](../papers/P-0001.md)，PDF p.6，V-A；Table IV；定位短语：“approximately 27”（部分支持综合）<br>[P-0002](../papers/P-0002.md)，PDF p.6，VI-A.1 / VI-A.2；Table I-II；定位短语：“do not include”（部分支持综合）<br>[P-0005](../papers/P-0005.md)，PDF p.5，IV-A；Eq. (11)；定位短语：“98.9”（部分支持综合）<br>[P-0010](../papers/P-0010.md)，PDF p.6，IV-A；Table III；印刷页 12697；定位短语：“DIAMETER”（部分支持综合）<br>[P-0011](../papers/P-0011.md)，PDF p.5、6，VI-A / VI-B；Table I-II；定位短语：“calculated using”（部分支持综合） | AI 综合<br>依据已核对，综合待审定<br>待研究者审定 |
+ 
+ ## 来源差异与写作约束
+ 
+diff --git a/wiki/topics/T-0001.md b/wiki/topics/T-0001.md
+index 0d50a2a..d7e511d 100644
+--- a/wiki/topics/T-0001.md
++++ b/wiki/topics/T-0001.md
+@@ -77,7 +77,9 @@ AGRNav 把学习模块放在感知侧：SCONet 预测遮挡区障碍，占据图
+ 
+ 另一条可比较的线索是同一平台上的问题变化：DoubleBee 原平台工作（2023）讨论主动轮、倾转旋翼与多种控制模式的组合；2026 年能耗学习工作在该平台上研究台阶接触中的连续协调和能耗权衡。两项工作的关联来自共同平台，而控制结构分别由各自证据界定。这条线索帮助定位“从平台能力到特定接触任务优化”的问题变化。[009](../comparisons/M-0001.md#cl-t0001-009)、[001](../comparisons/M-0001.md#cl-t0001-001)
+ 
+-其余样本更适合看作并行展开的问题线索。被动轮模型规划控制和 TrofyBot 关注接触模型、参考恢复及跟踪；CapsuleBot、Duawlfin 与 HyFCQ 探索不同驱动复用及构型约束；M4 和 ATMO 分别突出附肢用途与动态过渡。这些联系是基于前述机制的整理，不登记为相互继承。发表先后用于定位材料，不能单独建立技术因果链。
++构型设计线上，ATMO 原文明示复用 M4 的部分设计原则，并以单一变形机构替换姿态操纵执行器。这是一条由作者说明的设计沿用与机构改动关系，范围限于相应设计原则；整套规划和控制算法是否沿用仍需各自证据。[027](../comparisons/M-0001.md#cl-t0001-027)
++
++其余样本按并行问题线索比较：被动轮模型规划控制和 TrofyBot 关注接触模型、参考恢复及跟踪，CapsuleBot、Duawlfin 与 HyFCQ 探索不同驱动复用及构型约束。发表先后用于定位材料，具体技术关系由正文与引用支持。
+ 
+ ## 6 横向比较：先匹配研究层级，再比较结果
+ 
+@@ -102,20 +104,22 @@ AGRNav 把学习模块放在感知侧：SCONet 预测遮挡区障碍，占据图
+ 
+ ### 6.2 数值比较的对象和统计口径
+ 
+-能耗相关结果首先需要识别测量对象。平均功率以 W 表示；轨迹能量需要结合时间；加速度平方积分是轨迹指标，其单位和物理含义不同于电能。下表保留论文内部的比较条件，供判断某个结果能支持什么结论。
++能耗相关结果首先需要识别测量对象与可比条件。平均功率以 W 表示，轨迹能量以 J 表示；加速度平方积分是另一类轨迹指标。即使出自同一论文，任务、控制方式、计量范围与样本筛选仍需分别核对。下表保留这些条件，供判断具体结果支持的比较。
+ 
+ | 工作与结果 | 原文条件 | 能支持的比较与证据 |
+ |---|---|---|
+ | 能耗学习：连续策略 286 W，最佳被测固定推力分配 391 W，约降低 27% | 6 cm 台阶仿真；固定与连续方案的轮/舵机仍由学习控制，固定策略分别训练 | 这组固定分配与连续分配的平均功率比较；[002](../comparisons/M-0001.md#cl-t0001-002) |
+-| 同文献反例：低推力规则切换 264 W，单台阶跨越率 28.8%；连续策略为 286 W、39.8% | 6 cm 工况；跨越率表示至少跨越一个台阶 | 连续策略提高该跨越率，同时平均功率更高；[004](../comparisons/M-0001.md#cl-t0001-004) |
++| 同文献反例：低推力规则切换 264 W，跨越比例 28.8±5.0%；连续策略为 286 W、39.8±2.5% | 6 cm 仿真；至少跨越一个台阶；± 是跨 checkpoint 的一个标准误，未测训练种子层变异 | 这组样本中连续策略跨越比例更高，平均功率也更高；[004](../comparisons/M-0001.md#cl-t0001-004) |
+ | TAN：加速度平方积分 Std 为 Proposed 20.50、Fan 46.69，单位 m²/s³ | 每算法 50 次规划仿真；规划比较不包含陆空控制器 | 规划轨迹统计；实机控制的相同平均归一化推力另行解释；[007](../comparisons/M-0001.md#cl-t0001-007)、[008](../comparisons/M-0001.md#cl-t0001-008) |
+ | CapsuleBot：地面 5.2 W、空中 480.6 W，文中综合效率约 98.9% | 约 0.5 m/s；轮模式约 1 m 半径圆轨迹，空中手动控制并取近似速度 | 定义为 $\eta=(1-P_g/P_a)\times100\%$ 的地空功率比指标；[017](../comparisons/M-0001.md#cl-t0001-017) |
+ | Duawlfin：地面 3.9 W、飞行 124.6 W | 1.0 m/s；平均功率取 5 s 窗口；圆轨迹尺寸在表题与正文中冲突 | 保留作者报告值和尺寸冲突；[032](../comparisons/M-0001.md#cl-t0001-032) |
+ | AGRNav：仿真能耗由实机不同模式的平均耗能/功率数据估算 | Table I 列单位为 W；Table II 按模式给出平均功率与持续时间 | 基于模式数据的估算，与逐时电池功率测量分开；[035](../comparisons/M-0001.md#cl-t0001-035) |
+ 
+-反例改变了对“更节能”的解读：在能耗学习论文中，低推力规则切换以较低平均功率换来较低跨越率。评价任务效率时，应同时保留通过能力、功率与完成判据；只取一个节能百分比会丢失这项权衡。CapsuleBot 的 98.9% 则依赖论文给定的地空功率比定义，不能当作电机或传动装置的能量转换效率。
++功率与条件能量呈现不同的比较结果：低推力规则切换的平均功率和跨越比例均较低；另按原文 one-step episodes 口径筛选时，连续策略平均能量为 658 J，两种切换策略分别为 707 J、794 J。这组条件能量受持续时间与样本选择影响，应与总体平均功率及完整稳定到达判据分别解释。上述仿真功率模型只覆盖旋翼和轮驱，不包含实机整电池的全部用电。[004](../comparisons/M-0001.md#cl-t0001-004)
++
++评价任务效率时，应同时保留通过能力、功率、能量和测量窗口。CapsuleBot 的 98.9% 依赖论文给定的地空功率比定义；其地面程序轮行与空中手动飞行采用近似速度，不能据此视为完全匹配的轨迹实验，也不能将该指标改写为传动装置的能量转换效率。
+ 
+-**AI 综合，待审定：** 本轮证据支持在同论文条件内辨认具体权衡，跨平台能效排名仍缺少共同任务、功率计量范围、统计窗口和成功判据。将这些条件与数值一起保存，才能决定后续哪些工作值得在同一平台或协议下复测。[045](../comparisons/M-0001.md#cl-t0001-045)
++**AI 综合，待审定：** 本轮按匹配条件与具体指标解释各项结果，论文内部比较也保留控制方式、计量范围和样本口径。当前跨平台结果缺少共同任务、计量范围、统计窗口和成功判据，因此先并列报告，再据所需条件设计复测。[045](../comparisons/M-0001.md#cl-t0001-045)
+ 
+ ### 6.3 自主性按模块和试验条件描述
+ 

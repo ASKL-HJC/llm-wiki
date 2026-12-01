@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-12-01T06:21:33.117Z",
+  "result": "pass",
+  "runtime": "E:/科研/vibe_reading/llm-wiki-g2-energy-policy-20261201/runtime",
+  "output": "E:\\科研\\vibe_reading\\llm-wiki\\build\\g2\\energy-policy-output",
+  "historical_prepared_log_preserved": true,
+  "dependencies": "Existing dependencies reused by junction; no install or upgrade",
+  "local_only": true
+}

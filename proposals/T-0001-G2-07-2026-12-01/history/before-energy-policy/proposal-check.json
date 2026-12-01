@@ -1,0 +1,36 @@
+{
+  "checked_at": "2026-12-01T05:44:21.253Z",
+  "result": "pass",
+  "isolated_directory": "E:/科研/vibe_reading/llm-wiki-g2-adjudication-20261201/proposal-check",
+  "changed_files": [
+    "wiki/topics/T-0001.md",
+    "catalog/topics/T-0001-evidence.json",
+    "wiki/comparisons/M-0001.md"
+  ],
+  "original_sha256": {
+    "wiki/topics/T-0001.md": "60d9ec0a7e0fe656aeac5a83ef672e35711839f6c7f3b276ac54b36cfa33cb19",
+    "catalog/topics/T-0001-evidence.json": "fd4a6fdcb87da7b7666a98030132d99c918c126e4c9aecb92b26381c24bf07ce",
+    "wiki/comparisons/M-0001.md": "130fc80fbc2162debe4f85aacfeb014ef747257039bace376888a4b685ebc815"
+  },
+  "proposed_sha256": {
+    "wiki/topics/T-0001.md": "976b4b878e89946b3d423d749359ebfe32a7a091d94f4f4e17012e9c98b5af44",
+    "catalog/topics/T-0001-evidence.json": "117e5d9c3bc4679a2e89bef56f340e15b9366f23d5dcd6fff9b6f84af873dd33",
+    "wiki/comparisons/M-0001.md": "0ca977e7f8737b6ecd1e3ed7424d6b5c3a84f5efa639b0d350be83c8035327e8"
+  },
+  "claims": 45,
+  "evidence_links": 68,
+  "researcher_statuses_unchanged": true,
+  "renderer_idempotent": true,
+  "patch_apply_check": true,
+  "patch_applied_in_isolation": true,
+  "workspace_applied": false,
+  "protected_reading_changed": false,
+  "remote_writes": false,
+  "workspace_read_only_apply_check": "pass",
+  "line_ending_policy": "Git text normalization; isolation checks compare normalized content, original workspace bytes are unchanged",
+  "proposed_normalized_sha256": {
+    "wiki/topics/T-0001.md": "d61bf3b3ce26918643e0496a9403a1fe515e903bcc7f741d61121863080c9855",
+    "catalog/topics/T-0001-evidence.json": "117e5d9c3bc4679a2e89bef56f340e15b9366f23d5dcd6fff9b6f84af873dd33",
+    "wiki/comparisons/M-0001.md": "0ca977e7f8737b6ecd1e3ed7424d6b5c3a84f5efa639b0d350be83c8035327e8"
+  }
+}

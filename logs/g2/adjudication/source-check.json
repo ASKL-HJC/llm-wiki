@@ -1,0 +1,161 @@
+{
+  "checked_at": "2026-12-01T05:31:52.095Z",
+  "result": "pass",
+  "scope": "Versions and page selection for G2-07; facts reviewed separately in the adjudication report",
+  "pdf_copied": false,
+  "primary_text_copied_to_git": false,
+  "private_render_directory": "E:/科研/vibe_reading/llm-wiki-g2-adjudication-20261201",
+  "records": [
+    {
+      "paper_id": "P-0001",
+      "source_path": "E:\\检索论文汇总\\【2026Arxiv CMU曹慕青】Learning Energy-Efficient Air–Ground Actuation for Hybrid Robots on Stair-Like Terrain.pdf",
+      "source_sha256": "e56945e4f8dafb3a202740d9d57450bfa9ac6b28e62d4469081aa29bc63055e9",
+      "version": "v2",
+      "version_kind": "preprint",
+      "targeted_pdf_pages": [
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "screenshots_private": [
+        "E:\\科研\\vibe_reading\\llm-wiki-g2-adjudication-20261201\\screenshots\\P-0001-p2.png",
+        "E:\\科研\\vibe_reading\\llm-wiki-g2-adjudication-20261201\\screenshots\\P-0001-p6.png",
+        "E:\\科研\\vibe_reading\\llm-wiki-g2-adjudication-20261201\\screenshots\\P-0001-p7.png"
+      ]
+    },
+    {
+      "paper_id": "P-0002",
+      "source_path": "E:\\检索论文汇总\\【2022RAL 高飞】Autonomous_and_Adaptive_Navigation_for_Terrestrial-Aerial_Bimodal_Vehicles.pdf",
+      "source_sha256": "e5580741c64ed95f801d92e24cb2d75585e078f18f2da571d44b08b60b603ca7",
+      "version": null,
+      "version_kind": "published",
+      "targeted_pdf_pages": [
+        6
+      ],
+      "screenshots_private": [
+        "E:\\科研\\vibe_reading\\llm-wiki-g2-adjudication-20261201\\screenshots\\P-0002-p6.png"
+      ]
+    },
+    {
+      "paper_id": "P-0003",
+      "source_path": "E:\\检索论文汇总\\DoubleBee_A_Hybrid_Aerial-Ground_Robot_with_Two_Active_Wheels.pdf",
+      "source_sha256": "f4f321b6898d7723ff0898f5de8101a6d144ab820e7e5752bb304e6ed7a203f1",
+      "version": null,
+      "version_kind": "published",
+      "targeted_pdf_pages": [
+        2,
+        5
+      ],
+      "screenshots_private": []
+    },
+    {
+      "paper_id": "P-0005",
+      "source_path": "E:\\检索论文汇总\\【2024 RAL 浙大孟俊】CapsuleBot_A_Novel_Hybrid_Aerial-Ground_Bi-Copter_Robot_With_Two_Actuated-Wheel-Rotors.pdf",
+      "source_sha256": "384889bc11b6ba3bd3341ef0d39e685dab268daa3c02b45743b9f91edd24c7ea",
+      "version": null,
+      "version_kind": "published",
+      "targeted_pdf_pages": [
+        2,
+        3,
+        5
+      ],
+      "screenshots_private": [
+        "E:\\科研\\vibe_reading\\llm-wiki-g2-adjudication-20261201\\screenshots\\P-0005-p5.png"
+      ]
+    },
+    {
+      "paper_id": "P-0006",
+      "source_path": "E:\\检索论文汇总\\【2025ICRA 高飞】TrofyBot_A_Transformable_Rolling_and_Flying_Robot_with_High_Energy_Efficiency.pdf",
+      "source_sha256": "dddfe1398297a77c09c734effd92d5ce5efd2aed9d8d8a99c171092224a79e58",
+      "version": null,
+      "version_kind": "published",
+      "targeted_pdf_pages": [
+        5
+      ],
+      "screenshots_private": []
+    },
+    {
+      "paper_id": "P-0008",
+      "source_path": "E:\\检索论文汇总\\Multi-Modal Mobility Morphobot (M4) with appendage repurposing for locomotion plasticity enhancement.pdf",
+      "source_sha256": "419f25c1dc59609f10a2a272cda737d0e3eedb929c7e53128bf6fb065f05d384",
+      "version": null,
+      "version_kind": "published",
+      "targeted_pdf_pages": [
+        4,
+        6,
+        7,
+        9
+      ],
+      "screenshots_private": [
+        "E:\\科研\\vibe_reading\\llm-wiki-g2-adjudication-20261201\\screenshots\\P-0008-p7.png",
+        "E:\\科研\\vibe_reading\\llm-wiki-g2-adjudication-20261201\\screenshots\\P-0008-p9.png"
+      ]
+    },
+    {
+      "paper_id": "P-0009",
+      "source_path": "E:\\检索论文汇总\\ATMO an aerially transforming morphobot for dynamic ground-aerial transition.pdf",
+      "source_sha256": "f8aada3f3815cca8bab0e8b200eab16a844b5ef67ce303b15f5ccfcdaeeded2b",
+      "version": null,
+      "version_kind": "published",
+      "targeted_pdf_pages": [
+        2,
+        6,
+        7,
+        9
+      ],
+      "screenshots_private": [
+        "E:\\科研\\vibe_reading\\llm-wiki-g2-adjudication-20261201\\screenshots\\P-0009-p7.png"
+      ]
+    },
+    {
+      "paper_id": "P-0010",
+      "source_path": "E:\\检索论文汇总\\Duawlfin_A_Drone_With_Unified_Actuation_for_Wheeled_Locomotion_and_Flight_Operation.pdf",
+      "source_sha256": "102ec3d1a171aefda54cb6da8ccdb65797aef93b0cdb35d9061e3e696afb823b",
+      "version": null,
+      "version_kind": "published",
+      "targeted_pdf_pages": [
+        2,
+        3,
+        6
+      ],
+      "screenshots_private": [
+        "E:\\科研\\vibe_reading\\llm-wiki-g2-adjudication-20261201\\screenshots\\P-0010-p6.png"
+      ]
+    },
+    {
+      "paper_id": "P-0011",
+      "source_path": "E:\\检索论文汇总\\陆空双模态合集\\【2024 港大崔鹤鸣】AGRNav Efficient and Energy-Saving Autonomous Navigation for Air-Ground Robots in Occlusion-Prone Environments.pdf",
+      "source_sha256": "5caf78fc679f6d1a0b109902b95578b92a11bcff502d2f549d80e26fc989110a",
+      "version": "v1",
+      "version_kind": "preprint",
+      "targeted_pdf_pages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "screenshots_private": [
+        "E:\\科研\\vibe_reading\\llm-wiki-g2-adjudication-20261201\\screenshots\\P-0011-p3.png",
+        "E:\\科研\\vibe_reading\\llm-wiki-g2-adjudication-20261201\\screenshots\\P-0011-p5.png",
+        "E:\\科研\\vibe_reading\\llm-wiki-g2-adjudication-20261201\\screenshots\\P-0011-p6.png"
+      ]
+    },
+    {
+      "paper_id": "P-0012",
+      "source_path": "E:\\检索论文汇总\\陆空双模态合集\\【2024Arxiv 华东理工-唐漾】Trajectory Planning and Tracking of Hybrid Flying-Crawling Quadrotors.pdf",
+      "source_sha256": "6ae34c596d51c64af04f0d979804ff6d2151ce0b044d47930a8659733ce97d6a",
+      "version": "v2",
+      "version_kind": "preprint",
+      "targeted_pdf_pages": [
+        2,
+        4,
+        5
+      ],
+      "screenshots_private": []
+    }
+  ],
+  "visual_pages_reviewed": 12,
+  "notes": "References [14] on ATMO PDF p.9 confirms M4 identity; PDF originals and rendered pages remain outside Git."
+}

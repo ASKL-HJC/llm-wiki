@@ -1,0 +1,8 @@
+{
+  "prepared_at": "2026-12-01T05:11:32.135Z",
+  "runtime": "E:/科研/vibe_reading/llm-wiki-g2-topic-20261201/runtime",
+  "output": "E:/科研/vibe_reading/llm-wiki/build/g2/topic-output",
+  "node_modules": "Read-only reuse of existing repaired dependencies via junction; no install or upgrade",
+  "historical_prepared_log_preserved": true,
+  "remote_writes": false
+}

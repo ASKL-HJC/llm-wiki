@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-12-01T06:54:08.142Z",
+  "result": "pass",
+  "runtime": "E:/科研/vibe_reading/llm-wiki-g2-adjudication-application-20261201/runtime",
+  "output": "E:\\科研\\vibe_reading\\llm-wiki\\build\\g2\\adjudication-application-output",
+  "historical_prepared_log_preserved": true,
+  "dependencies": "Existing dependencies reused by junction; no install or upgrade",
+  "local_only": true
+}

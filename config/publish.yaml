@@ -10,7 +10,10 @@
     "enabled": false,
     "page_allowlist": [],
     "asset_allowlist": [],
-    "input_policy": "后续用独立构建输入；不以仓库根目录构建"
+    "input_policy": "后续用独立构建输入；不以仓库根目录构建",
+    "visibility": "restricted",
+    "require_authentication": true,
+    "hosting": "undecided_authenticated_host"
   },
   "feishu": {
     "enabled": false,

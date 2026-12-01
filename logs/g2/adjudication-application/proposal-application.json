@@ -1,0 +1,20 @@
+{
+  "applied_at": "2026-12-01T06:49:27.393Z",
+  "result": "pass",
+  "patch": "proposals/T-0001-G2-07-2026-12-01/changes.diff",
+  "baseline_check": true,
+  "workspace_applied": true,
+  "textual_claim_changes": [
+    "CL-T0001-004",
+    "CL-T0001-027",
+    "CL-T0001-041"
+  ],
+  "synthesis_adopted": 4,
+  "recording_policy_confirmed": 1,
+  "source_claim_statuses_unchanged": 40,
+  "section_6_2_unchanged": true,
+  "section_6_3_substance_unchanged": true,
+  "claims": 45,
+  "evidence_links": 68,
+  "remote_writes": false
+}

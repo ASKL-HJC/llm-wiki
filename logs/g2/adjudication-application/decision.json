@@ -1,0 +1,16 @@
+{
+  "decided_at": "2026-12-01T06:49:27.393Z",
+  "decided_by": "researcher_current_user",
+  "verbatim": "既然已经压缩上下文，那就直接执行吧",
+  "scope": [
+    "Apply the rebased G2-07 remaining proposal for claims 004/027/041 and section 5",
+    "Adopt scoped syntheses 041-044 and retain section 6.3 based on completed source review",
+    "Retain previously confirmed 045 and section 6.2 recording policy"
+  ],
+  "interpretation": "Authorization to execute the reviewed proposal and use the scoped conclusions in this topic; does not change claim authorship, imply independent researcher rechecking of every source fact, or authorize publication",
+  "excluded": [
+    "Locked TAN reading corrections",
+    "G2-08–10 acceptance",
+    "Publication, commit or remote writes"
+  ]
+}

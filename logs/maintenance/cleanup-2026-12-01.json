@@ -1,0 +1,76 @@
+{
+  "checked_at": "2026-12-01T07:37:26.352Z",
+  "result": "pass",
+  "archive": "E:\\科研\\vibe_reading\\llm-wiki-backups\\workspace-cleanup-2026-12-01T07-33-20-593Z",
+  "archived_generated_directories": 14,
+  "archived_generated_files": 386,
+  "archived_generated_bytes": 28913744,
+  "archived_generated_MiB": 27.57,
+  "archived_file_hashes": "All match plan.json in the private archive",
+  "document_moves": [
+    {
+      "from": "docs/G0验收报告_2026-11-30.md",
+      "to": "docs/archive/g0-g1/G0验收报告_2026-11-30.md"
+    },
+    {
+      "from": "docs/G1验收报告_2026-11-30.md",
+      "to": "docs/archive/g0-g1/G1验收报告_2026-11-30.md"
+    },
+    {
+      "from": "docs/G1依赖审计说明_2026-11-30.md",
+      "to": "docs/archive/g0-g1/G1依赖审计说明_2026-11-30.md"
+    },
+    {
+      "from": "docs/G1文档支撑说明_2026-11-30.md",
+      "to": "docs/archive/g0-g1/G1文档支撑说明_2026-11-30.md"
+    },
+    {
+      "from": "docs/精读格式保真核验_2026-11-30.md",
+      "to": "docs/archive/g0-g1/精读格式保真核验_2026-11-30.md"
+    }
+  ],
+  "document_fact_text_preserved": true,
+  "baseline_files": 418,
+  "unchanged_existing_files": 403,
+  "modified_existing_files": [
+    ".gitignore",
+    "README.md",
+    "catalog/format-audit.json",
+    "catalog/g0-state.json",
+    "catalog/g1-inputs.json",
+    "config/publish.yaml",
+    "docs/G2证据矩阵_2026-11-30.md",
+    "docs/备份与恢复.md",
+    "启动记录_第1节_2026-11-29.md",
+    "科研型_LLM_Wiki_本地执行清单_V1.0.md"
+  ],
+  "unexpected_modifications": [],
+  "raw_reading_inbox_and_wiki_unchanged": true,
+  "prior_audit_logs_and_proposals_preserved": true,
+  "markdown_links_examined": 1306,
+  "new_broken_links": 0,
+  "current_catalog_references_valid": true,
+  "private_config_and_runtime_ignored": true,
+  "git_history_bundle_verified": true,
+  "existing_previews": [
+    {
+      "url": "http://127.0.0.1:8731/",
+      "http_status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8732/",
+      "http_status": 200
+    },
+    {
+      "url": "http://10.63.100.102:8733/topics/T-0001",
+      "http_status": 200
+    }
+  ],
+  "access_preference": "Only researcher or designated users; authenticated hosting required; ordinary public GitHub Pages does not meet requirement",
+  "deployment_enabled": false,
+  "commits_created": false,
+  "remote_writes": false,
+  "stage_acceptance_changed": false,
+  "cleanup_scripts_archive": "E:\\科研\\vibe_reading\\llm-wiki-backups\\workspace-cleanup-2026-12-01T07-33-20-593Z\\maintenance-scripts",
+  "cleanup_script_files": 5
+}

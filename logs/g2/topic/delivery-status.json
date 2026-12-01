@@ -1,0 +1,17 @@
+{
+  "saved_at": "2026-12-01T05:21:24.302Z",
+  "stage": "G2-06",
+  "content": "complete_draft",
+  "topic": "wiki/topics/T-0001.md",
+  "structural_validation": "pass",
+  "isolated_build": "pass",
+  "browser_validation": "pass_with_mobile_reading_limits",
+  "visual_review": "pass_with_mobile_reading_limits",
+  "researcher_review": "pending_G2-07",
+  "g2_acceptance": "not_passed",
+  "next_stage": "G2-07_researcher_review",
+  "protected_bodies_changed": false,
+  "publish_web": false,
+  "publish_feishu": false,
+  "remote_writes": false
+}

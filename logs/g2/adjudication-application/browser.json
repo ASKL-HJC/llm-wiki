@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-12-01T06:55:34.590Z",
+  "result": "pass_with_existing_mobile_reading_limits",
+  "scope": "G2-07 applied revisions, state display, navigation and legacy anchor; not G2-08 acceptance",
+  "pages": [
+    {
+      "route": "/",
+      "links_checked": 9,
+      "document_width": 1440,
+      "viewport_width": 1440
+    },
+    {
+      "route": "topics",
+      "links_checked": 3,
+      "document_width": 1440,
+      "viewport_width": 1440
+    },
+    {
+      "route": "quality",
+      "links_checked": 18,
+      "document_width": 1440,
+      "viewport_width": 1440
+    },
+    {
+      "route": "topics/T-0001",
+      "links_checked": 86,
+      "document_width": 1440,
+      "viewport_width": 1440
+    },
+    {
+      "route": "comparisons/M-0001",
+      "links_checked": 29,
+      "document_width": 1440,
+      "viewport_width": 1440
+    }
+  ],
+  "actual_clicks": [
+    {
+      "claim": "cl-t0001-004",
+      "row_visible": true
+    },
+    {
+      "claim": "cl-t0001-027",
+      "row_visible": true
+    },
+    {
+      "claim": "cl-t0001-041",
+      "row_visible": true
+    },
+    {
+      "claim": "cl-t0001-044",
+      "row_visible": true
+    },
+    {
+      "claim": "cl-t0001-045",
+      "row_visible": true
+    }
+  ],
+  "all_topic_claims_resolved": 45,
+  "adopted_syntheses": 4,
+  "confirmed_recording_policies": 1,
+  "source_claims_individually_pending": 40,
+  "legacy_anchor_click": true,
+  "topic_table_rows": [
+    13,
+    6
+  ],
+  "mobile": {
+    "viewport_width": 390,
+    "document_width": 390,
+    "client_width": 358,
+    "scroll_width": 506,
+    "scrollable": true
+  },
+  "page_errors": [],
+  "failed_responses": [],
+  "temporary_server_closed": true,
+  "local_only": true
+}

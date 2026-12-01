@@ -1,6 +1,6 @@
 {
   "date": "2026-11-30",
-  "report": "docs/精读格式保真核验_2026-11-30.md",
+  "report": "docs/archive/g0-g1/精读格式保真核验_2026-11-30.md",
   "records": [
     {
       "source_id": "S-0001",
@@ -32,7 +32,7 @@
         "formulas": 34,
         "tables": 6,
         "images": 3,
-        "report": "docs/G1验收报告_2026-11-30.md"
+        "report": "docs/archive/g0-g1/G1验收报告_2026-11-30.md"
       }
     }
   ]

@@ -1,0 +1,33 @@
+{
+  "prepared_at": "2026-12-01T08:09:46.674Z",
+  "content": "C:\\Users\\25891\\AppData\\Local\\Temp\\llm-wiki-g2-oyArIK\\content",
+  "output": "E:\\科研\\vibe_reading\\llm-wiki\\build\\g2\\accepted-output",
+  "config": "C:\\Users\\25891\\AppData\\Local\\Temp\\llm-wiki-g2-oyArIK\\quartz.config.ts",
+  "pages": [
+    "P-0001",
+    "P-0002",
+    "P-0003",
+    "P-0004",
+    "P-0005",
+    "P-0006",
+    "P-0007",
+    "P-0008",
+    "P-0009",
+    "P-0010",
+    "P-0011",
+    "P-0012",
+    "C-0001",
+    "M-0001",
+    "T-0001"
+  ],
+  "navigation": [
+    "wiki/index.md",
+    "wiki/quality.md",
+    "wiki/papers/index.md",
+    "wiki/concepts/index.md",
+    "wiki/comparisons/index.md",
+    "wiki/topics/index.md"
+  ],
+  "local_only": true,
+  "remote_writes": false
+}

@@ -1,0 +1,20 @@
+{
+  "url": "http://127.0.0.1:56999/comparisons/M-0001#cl-t0001-001",
+  "anchor": "<span id=\"cl-t0001-001\"></span>",
+  "anchor_rect": {
+    "x": 352.1875,
+    "y": 23.71875,
+    "width": 0,
+    "height": 21
+  },
+  "row_rect": {
+    "x": 341,
+    "y": -81.46875,
+    "width": 758,
+    "height": 263.875
+  },
+  "row_text": "CL-T0001-001\tP-0001 用连续策略联合命令车轮、倾转舵机和螺旋桨，不显式输入运动模式变量；四维策略动作映射到六个底层通道。\n条件：DoubleBee 平台；轮地接触与旋翼推力耦合。\n注：不能由“无模式变量”推断其已完成任意环境的自主导航。\tP-0001，PDF p.2，II-A；Fig. 2；引言贡献段；定位短语：“without a mode variable”（支持）\t作者陈述\n原文段落已核对\n待研究者审定",
+  "scroll_y": 8284,
+  "anchor_visible": false,
+  "row_visible": true
+}

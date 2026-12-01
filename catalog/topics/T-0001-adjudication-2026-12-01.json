@@ -1,0 +1,260 @@
+{
+  "schema_version": "1.0",
+  "topic_id": "T-0001",
+  "stage": "G2-07",
+  "reviewed_on": "2026-12-01",
+  "reviewer_role": "assistant",
+  "status": "completed_with_researcher_execution_authorization",
+  "report": "docs/G2关键判断审定_2026-12-01.md",
+  "source_check": "logs/g2/adjudication/source-check.json",
+  "researcher_decision": {
+    "status": "execution_authorized",
+    "decided_by": "researcher_current_user",
+    "decided_at": "2026-12-01T06:49:27.393Z",
+    "verbatim": "既然已经压缩上下文，那就直接执行吧",
+    "decision_source": "logs/g2/adjudication-application/decision.json",
+    "basis": "Existing source review and the rebased proposal; authorization to implement and use in T-0001",
+    "implementation_status": "applied",
+    "independent_source_recheck_by_researcher": false,
+    "confirmed_scope": [
+      "Apply the rebased G2-07 remaining proposal for claims 004/027/041 and section 5",
+      "Adopt scoped syntheses 041-044 and retain section 6.3 based on completed source review",
+      "Retain previously confirmed 045 and section 6.2 recording policy"
+    ],
+    "pending_scope": [],
+    "implementation_record": "logs/g2/adjudication-application/proposal-application.json"
+  },
+  "recommendations": [
+    {
+      "claim_id": "CL-T0001-041",
+      "recommendation": "adopt_with_rewording",
+      "reason": "地面驱动来源与复用对象是不同属性；ATMO 同时有附肢复用和独立地面驱动链，不能作为四个互斥类别。",
+      "proposed_change": "矩阵措辞与专题现有多属性口径对齐。",
+      "researcher_decision": {
+        "status": "authorized_for_topic_use",
+        "decided_by": "researcher_current_user",
+        "decided_at": "2026-12-01T06:49:27.393Z",
+        "verbatim": "既然已经压缩上下文，那就直接执行吧",
+        "decision_source": "logs/g2/adjudication-application/decision.json",
+        "basis": "Existing source review and the rebased proposal; authorization to implement and use in T-0001",
+        "implementation_status": "applied",
+        "independent_source_recheck_by_researcher": false
+      }
+    },
+    {
+      "claim_id": "CL-T0001-042",
+      "recommendation": "retain_with_existing_scope",
+      "reason": "输入缩放、停跟踪重规划、目标混合与无模式变量策略作用对象不同；按执行职责比较，同时允许跨层协调。",
+      "proposed_change": null,
+      "researcher_decision": {
+        "status": "authorized_for_topic_use",
+        "decided_by": "researcher_current_user",
+        "decided_at": "2026-12-01T06:49:27.393Z",
+        "verbatim": "既然已经压缩上下文，那就直接执行吧",
+        "decision_source": "logs/g2/adjudication-application/decision.json",
+        "basis": "Existing source review and the rebased proposal; authorization to implement and use in T-0001",
+        "implementation_status": "applied",
+        "independent_source_recheck_by_researcher": false
+      }
+    },
+    {
+      "claim_id": "CL-T0001-043",
+      "recommendation": "retain_with_existing_scope",
+      "reason": "P-0001 的学习策略直接协调执行器，AGRNav 的学习模块用于场景补全并经规划形成参考；结论限定于两项工作。",
+      "proposed_change": null,
+      "researcher_decision": {
+        "status": "authorized_for_topic_use",
+        "decided_by": "researcher_current_user",
+        "decided_at": "2026-12-01T06:49:27.393Z",
+        "verbatim": "既然已经压缩上下文，那就直接执行吧",
+        "decision_source": "logs/g2/adjudication-application/decision.json",
+        "basis": "Existing source review and the rebased proposal; authorization to implement and use in T-0001",
+        "implementation_status": "applied",
+        "independent_source_recheck_by_researcher": false
+      }
+    },
+    {
+      "claim_id": "CL-T0001-044",
+      "recommendation": "retain_with_existing_scope",
+      "reason": "原文支持分别记录外部状态、参考来源、自主模式范围；保留 M4 机载地空自主能力的正面证据，不把动捕等同于没有自主控制。",
+      "proposed_change": null,
+      "researcher_decision": {
+        "status": "authorized_for_topic_use",
+        "decided_by": "researcher_current_user",
+        "decided_at": "2026-12-01T06:49:27.393Z",
+        "verbatim": "既然已经压缩上下文，那就直接执行吧",
+        "decision_source": "logs/g2/adjudication-application/decision.json",
+        "basis": "Existing source review and the rebased proposal; authorization to implement and use in T-0001",
+        "implementation_status": "applied",
+        "independent_source_recheck_by_researcher": false
+      }
+    },
+    {
+      "claim_id": "CL-T0001-045",
+      "recommendation": "replace_with_researcher_recording_policy",
+      "reason": "研究者指出平台间能耗统计手段不同，难以统一对比，决定只记录测试任务、统计手段和各自指标。",
+      "proposed_change": "按论文/平台记录测试任务、能耗测量或估算手段及统计范围、原文报告指标和单位；各自列示，不组织统一换算或跨平台能效排名。",
+      "researcher_decision": {
+        "status": "confirmed_recording_policy",
+        "decided_by": "researcher_current_user",
+        "decided_at": "2026-12-01T06:12:04.097Z",
+        "decision_source": "Current conversation user message",
+        "verbatim": "能耗可比性一项，不同平台采用能耗统计手段不同，难以统一对比，所以只记录各自的测试任务、能耗测量手段的指标即可。",
+        "recording_policy": "按论文/平台记录测试任务、能耗测量或估算手段及统计范围、原文报告指标和单位；各自列示，不组织统一换算或跨平台能效排名。",
+        "implementation_status": "applied",
+        "scope": [
+          "CL-T0001-045 recording policy",
+          "Section 6.2 organization"
+        ],
+        "approval_of_other_items": false,
+        "implemented_at": "2026-12-01T06:20:53.148Z",
+        "implementation_record": "logs/g2/energy-policy/applied.json"
+      },
+      "previous_assistant_recommendation": {
+        "recommendation": "adopt_with_narrowed_comparison_rule",
+        "reason": "跨平台直接排名缺少匹配条件；论文内部也需检查控制方式、计量范围、窗口和样本口径。",
+        "proposed_change": "收窄比较规则，并在 derived_from 中加入补充了条件能量与统计边界的 CL-T0001-004。"
+      }
+    }
+  ],
+  "section_reviews": [
+    {
+      "section": "6.2",
+      "recommendation": "record_tasks_methods_and_reported_metrics",
+      "findings": [
+        "正式正文按平台列出测试任务、测量或估算手段及统计范围、原文报告指标与单位。",
+        "保留 P-0001 平均功率和至少跨越一台阶比例；TAN 单列为轨迹代理指标。",
+        "设备或统计范围未核实时保持未知；Duawlfin 半径冲突保留。",
+        "条件能量与 checkpoint 标准误已补入 004 证据记录；§6.2 保持研究者确定的各平台任务、统计手段和指标列示。"
+      ],
+      "researcher_decision": {
+        "status": "confirmed_recording_policy",
+        "decided_by": "researcher_current_user",
+        "decided_at": "2026-12-01T06:12:04.097Z",
+        "decision_source": "Current conversation user message",
+        "verbatim": "能耗可比性一项，不同平台采用能耗统计手段不同，难以统一对比，所以只记录各自的测试任务、能耗测量手段的指标即可。",
+        "recording_policy": "按论文/平台记录测试任务、能耗测量或估算手段及统计范围、原文报告指标和单位；各自列示，不组织统一换算或跨平台能效排名。",
+        "implementation_status": "applied",
+        "scope": [
+          "Section 6.2 organization only; previous detailed additions not blanket-approved"
+        ],
+        "approval_of_other_items": false,
+        "implemented_at": "2026-12-01T06:20:53.148Z",
+        "implementation_record": "logs/g2/energy-policy/applied.json"
+      },
+      "previous_assistant_recommendation": "revise_with_verified_context",
+      "previous_assistant_findings": [
+        "平均功率和至少跨越一台阶比例的数值及权衡保留。",
+        "补充原文 one-step episodes 条件能量；与总体平均功率和完整稳定到达判据分开。",
+        "补充跨 checkpoint 标准误及未测训练随机种子层变异。",
+        "明确仿真旋翼/轮驱范围；同论文内部也检查匹配条件。"
+      ]
+    },
+    {
+      "section": "6.3",
+      "recommendation": "retain_with_existing_scope",
+      "findings": [
+        "P-0001 主实机 8/10、外部状态、固定轮差速与主试验接口边界相符。",
+        "TrofyBot 外部定位不否定其闭环控制；M4 的机载地空自主与全模式决策缺口并列。",
+        "ATMO 动捕、手动速度参考与未来自主落点/构型选择的边界相符。"
+      ],
+      "researcher_decision": {
+        "status": "authorized_retention",
+        "decided_by": "researcher_current_user",
+        "decided_at": "2026-12-01T06:49:27.393Z",
+        "verbatim": "既然已经压缩上下文，那就直接执行吧",
+        "decision_source": "logs/g2/adjudication-application/decision.json",
+        "basis": "Existing source review and the rebased proposal; authorization to implement and use in T-0001",
+        "implementation_status": "applied",
+        "independent_source_recheck_by_researcher": false
+      }
+    }
+  ],
+  "additional_finding": {
+    "section": "5",
+    "claim_id": "CL-T0001-027",
+    "recommendation": "add_explicit_design_reuse_relation",
+    "primary_source": "P-0009 PDF p.2 Robotic platform overview; p.9 References [14]",
+    "relation": "M4 -> ATMO, reuse of some design principles and replacement by a single morphing mechanism",
+    "boundary": "不扩大为整套规划或控制算法继承。",
+    "researcher_decision": {
+      "status": "authorized_application",
+      "decided_by": "researcher_current_user",
+      "decided_at": "2026-12-01T06:49:27.393Z",
+      "verbatim": "既然已经压缩上下文，那就直接执行吧",
+      "decision_source": "logs/g2/adjudication-application/decision.json",
+      "basis": "Existing source review and the rebased proposal; authorization to implement and use in T-0001",
+      "implementation_status": "applied",
+      "independent_source_recheck_by_researcher": false
+    }
+  },
+  "proposal": {
+    "readme": "proposals/T-0001-G2-07-2026-12-01/README.md",
+    "patch": "proposals/T-0001-G2-07-2026-12-01/changes.diff",
+    "proposed_topic": "proposals/T-0001-G2-07-2026-12-01/T-0001.proposed.md",
+    "validation": "logs/g2/energy-policy/remaining-proposal-check.json",
+    "workspace_applied": true,
+    "claims_after_proposal": 45,
+    "evidence_links_after_proposal": 68,
+    "researcher_statuses_unchanged_in_patch": true,
+    "status": "applied_with_researcher_authorization",
+    "superseded_parts": [],
+    "rebased_after": "logs/g2/energy-policy/applied.json",
+    "excluded_applied_scope": [
+      "CL-T0001-045",
+      "Section 6.2"
+    ],
+    "historical_bundle": "proposals/T-0001-G2-07-2026-12-01/history/before-energy-policy",
+    "application_record": "logs/g2/adjudication-application/proposal-application.json"
+  },
+  "g2_acceptance": "not_passed",
+  "publish_web": false,
+  "publish_feishu": false,
+  "updated_at": "2026-12-01T06:58:22.489Z",
+  "handoff": "docs/交接_G2-07_能耗口径_2026-12-01.md",
+  "decision_history": [
+    {
+      "researcher_decision": {
+        "status": "partial",
+        "decided_by": "researcher_current_user",
+        "decided_at": "2026-12-01T06:12:04.097Z",
+        "decision_source": "Current conversation user message",
+        "confirmed_scope": [
+          "CL-T0001-045 recording policy",
+          "Section 6.2 organization"
+        ],
+        "pending_scope": [
+          "CL-T0001-041",
+          "CL-T0001-042",
+          "CL-T0001-043",
+          "CL-T0001-044",
+          "Section 6.3",
+          "Section 5 M4-to-ATMO proposal"
+        ],
+        "implementation_status": "confirmed_scope_applied",
+        "implementation_record": "logs/g2/energy-policy/applied.json"
+      },
+      "previous_status": "partial_researcher_decision_implemented",
+      "recorded_at": "2026-12-01T06:49:27.393Z"
+    }
+  ],
+  "additional_claim_reviews": [
+    {
+      "claim_id": "CL-T0001-004",
+      "action": "Apply conditional energy, checkpoint standard errors and measurement scope to evidence record",
+      "researcher_decision": {
+        "status": "authorized_application",
+        "decided_by": "researcher_current_user",
+        "decided_at": "2026-12-01T06:49:27.393Z",
+        "verbatim": "既然已经压缩上下文，那就直接执行吧",
+        "decision_source": "logs/g2/adjudication-application/decision.json",
+        "basis": "Existing source review and the rebased proposal; authorization to implement and use in T-0001",
+        "implementation_status": "applied",
+        "independent_source_recheck_by_researcher": false
+      }
+    }
+  ],
+  "g2_07_acceptance": "complete_in_key_judgment_scope",
+  "completed_at": "2026-12-01T06:58:22.489Z",
+  "validation": "logs/g2/adjudication-application/verification.json"
+}

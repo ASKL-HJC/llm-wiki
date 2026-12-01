@@ -1,0 +1,10 @@
+{
+  "built_at": "2026-12-01T08:10:07.971Z",
+  "result": "pass",
+  "runtime": "E:\\科研\\vibe_reading\\llm-wiki-g2-closeout-20261201\\runtime",
+  "output": "E:\\科研\\vibe_reading\\llm-wiki\\build\\g2\\accepted-output",
+  "content": "C:\\Users\\25891\\AppData\\Local\\Temp\\llm-wiki-g2-oyArIK\\content",
+  "node": "v24.14.1",
+  "historical_prepared_preserved": true,
+  "deployment": false
+}

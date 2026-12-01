@@ -1,0 +1,115 @@
+{
+  "checked_at": "2026-12-01T05:17:12.701Z",
+  "result": "pass_with_mobile_reading_limits",
+  "scope": "G2-06 topic render, navigation, states, citations, tables and formula; not G2-08 full reading acceptance",
+  "pages": [
+    {
+      "route": "/",
+      "local_links": 9,
+      "document_width": 1440,
+      "viewport_width": 1440
+    },
+    {
+      "route": "topics",
+      "local_links": 3,
+      "document_width": 1440,
+      "viewport_width": 1440
+    },
+    {
+      "route": "topics/T-0001",
+      "local_links": 86,
+      "document_width": 1440,
+      "viewport_width": 1440
+    },
+    {
+      "route": "quality",
+      "local_links": 18,
+      "document_width": 1440,
+      "viewport_width": 1440
+    }
+  ],
+  "claims_resolved": 45,
+  "actual_claim_clicks": [
+    {
+      "claim_id": "cl-t0001-004",
+      "target_row_visible": true,
+      "anchor_scrolled": true
+    },
+    {
+      "claim_id": "cl-t0001-034",
+      "target_row_visible": true,
+      "anchor_scrolled": true
+    },
+    {
+      "claim_id": "cl-t0001-045",
+      "target_row_visible": true,
+      "anchor_scrolled": true
+    }
+  ],
+  "top_level_headings": [
+    {
+      "id": "1-研究问题与材料范围",
+      "text": "1 研究问题与材料范围"
+    },
+    {
+      "id": "2-构型分类先辨认地面驱动与复用对象",
+      "text": "2 构型分类：先辨认地面驱动与复用对象"
+    },
+    {
+      "id": "3-模式协调选择过渡和指令分配各有职责",
+      "text": "3 模式协调：选择、过渡和指令分配各有职责"
+    },
+    {
+      "id": "4-规划控制接口把可行运动变成可跟踪参考",
+      "text": "4 规划—控制接口：把可行运动变成可跟踪参考"
+    },
+    {
+      "id": "5-演进脉络接口沿用与问题分化",
+      "text": "5 演进脉络：接口沿用与问题分化"
+    },
+    {
+      "id": "6-横向比较先匹配研究层级再比较结果",
+      "text": "6 横向比较：先匹配研究层级，再比较结果"
+    },
+    {
+      "id": "7-局限与开放问题",
+      "text": "7 局限与开放问题"
+    },
+    {
+      "id": "8-综合判断与研究使用",
+      "text": "8 综合判断与研究使用"
+    },
+    {
+      "id": "9-参考文献与选定版本",
+      "text": "9 参考文献与选定版本"
+    }
+  ],
+  "toc_links_matched": 9,
+  "toc_click_tested": "5-演进脉络接口沿用与问题分化",
+  "table_rows": [
+    13,
+    7
+  ],
+  "formulas": 1,
+  "mobile": {
+    "viewport_width": 390,
+    "document_width": 390
+  },
+  "mobile_tables": [
+    {
+      "client_width": 358,
+      "scroll_width": 367,
+      "can_scroll_right": true
+    },
+    {
+      "client_width": 358,
+      "scroll_width": 358,
+      "can_scroll_right": true
+    }
+  ],
+  "mobile_limit": "At 390px with explorer collapsed, tables fit or can scroll horizontally; narrow text columns, full reading usability and expanded explorer boundary remain G2-08.",
+  "page_errors": [],
+  "failed_responses": [],
+  "local_only": true,
+  "temporary_server_closed": true
+}

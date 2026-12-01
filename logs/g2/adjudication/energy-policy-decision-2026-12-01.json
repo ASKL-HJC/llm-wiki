@@ -1,0 +1,22 @@
+{
+  "saved_at": "2026-12-01T06:12:04.097Z",
+  "researcher_decision": {
+    "status": "confirmed_recording_policy",
+    "decided_by": "researcher_current_user",
+    "decided_at": "2026-12-01T06:12:04.097Z",
+    "decision_source": "Current conversation user message",
+    "verbatim": "能耗可比性一项，不同平台采用能耗统计手段不同，难以统一对比，所以只记录各自的测试任务、能耗测量手段的指标即可。",
+    "recording_policy": "按论文/平台记录测试任务、能耗测量或估算手段及统计范围、原文报告指标和单位；各自列示，不组织统一换算或跨平台能效排名。",
+    "implementation_status": "pending_handoff",
+    "scope": [
+      "CL-T0001-045 recording policy",
+      "Section 6.2 organization"
+    ],
+    "approval_of_other_items": false
+  },
+  "canonical_content_applied": false,
+  "canonical_content_matches_previous_baseline": true,
+  "old_bundle_status": "requires_rebase",
+  "handoff": "docs/交接_G2-07_能耗口径_2026-12-01.md",
+  "other_decisions_preserved_pending": true
+}
