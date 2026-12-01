@@ -1,0 +1,33 @@
+{
+  "tested_at": "2026-12-01T12:19:55.674Z",
+  "result": "pass",
+  "accepted_commit": "b4f4a522f91e802d0823595bc9d204552ea5ae63",
+  "local_test_copy_restored_from_git": true,
+  "stable_topic_id": "T-0001",
+  "one_test_target_reused": true,
+  "nodes_created_during_version_changes": 0,
+  "final_version": "accepted",
+  "phases": [
+    {
+      "phase": "baseline",
+      "status": "body_written_and_readback_verified",
+      "revision": 4
+    },
+    {
+      "phase": "accepted",
+      "status": "body_written_and_readback_verified",
+      "revision": 7
+    },
+    {
+      "phase": "rollback",
+      "status": "body_written_and_readback_verified",
+      "revision": 10
+    },
+    {
+      "phase": "restore_accepted",
+      "status": "body_written_and_readback_verified",
+      "revision": 13
+    }
+  ],
+  "scope": "Independent local copy and one independent test Wiki node; production topic not rolled back"
+}

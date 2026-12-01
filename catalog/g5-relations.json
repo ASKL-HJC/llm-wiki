@@ -57,7 +57,9 @@
       "changes_existing_claims": false,
       "diff": "proposals/G5-2026-12-01/P-0013.diff",
       "authorization_record": "logs/g5/researcher-decision.json",
-      "applied_at": "2026-12-01T12:15:01.873Z"
+      "applied_at": "2026-12-01T12:15:01.873Z",
+      "claim_origin": "author_interpretation",
+      "revision_reason_origin": "agent_inference"
     },
     {
       "paper_id": "P-0014",
@@ -108,7 +110,9 @@
       "notes": "卷期年 2025，首页记载在线发表日期为 2024-12-16。源码页面有作者声明，但本轮未核实仓库可用性，open_source 仍未知。",
       "status": "proposal_pending",
       "changes_existing_claims": false,
-      "diff": "proposals/G5-2026-12-01/P-0014.diff"
+      "diff": "proposals/G5-2026-12-01/P-0014.diff",
+      "claim_origin": "author_interpretation",
+      "revision_reason_origin": "agent_inference"
     },
     {
       "paper_id": "P-0015",
@@ -160,7 +164,9 @@
       "notes": "本地稿首页标记 arXiv:2211.04185v3，2022-12-02。页眉的 JOURNAL OF LATEX CLASS FILES / AUGUST 2021 是模板文字，不能作为期刊和发表年；正式出版信息保持未知。",
       "status": "proposal_pending",
       "changes_existing_claims": false,
-      "diff": "proposals/G5-2026-12-01/P-0015.diff"
+      "diff": "proposals/G5-2026-12-01/P-0015.diff",
+      "claim_origin": "author_interpretation",
+      "revision_reason_origin": "agent_inference"
     }
   ]
 }

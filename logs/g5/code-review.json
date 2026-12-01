@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-01",
+  "skills": [
+    "karpathy-guidelines",
+    "code-review-and-quality",
+    "code-simplification",
+    "debugging-and-error-recovery",
+    "hero-anti-overdefense"
+  ],
+  "result": "passed_for_incremental_scope",
+  "scope": "Accepted P-0013 topic increment; 3-paper metadata; single rollback target",
+  "correctness": "Researcher accepted concrete diff; original topic ID and headings retained; old 45 claims untouched; actual readback and version restoration verified",
+  "simplicity": "Manual task interfaces and existing G3/G4 publishing; no new framework, dependency or test matrix",
+  "security": "Source PDFs remain in place; source instructions treated as data; target IDs and raw API responses stay ignored; public failure summaries do not contain CLI target coordinates",
+  "verification": [
+    "Quartz build after content and navigation updates",
+    "one post-application lint",
+    "production readback and metadata recheck",
+    "one four-phase remote rollback exercise"
+  ],
+  "known_process_deviation": "Initial authorized publication preceded Git commit; accepted source was subsequently committed and reverified",
+  "measurement_limits": [
+    "historical human baseline unmeasured",
+    "current active human review minutes not provided",
+    "per-paper model fee not individually metered"
+  ]
+}

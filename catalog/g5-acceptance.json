@@ -1,0 +1,45 @@
+{
+  "stage": "G5",
+  "status": "passed_with_cost_measurement_limits",
+  "accepted_at": "2026-12-01T12:25:28.648Z",
+  "checkpoints": {
+    "G5-01": "complete",
+    "G5-02": "complete",
+    "G5-03": "complete",
+    "G5-04": "complete",
+    "G5-05": "complete",
+    "G5-06": "complete",
+    "G5-07": "complete",
+    "G5-08": "complete"
+  },
+  "gates": {
+    "T14": "passed",
+    "T15": "costs_and_gaps_recorded_original_budget_exceeded"
+  },
+  "new_papers": [
+    "P-0013",
+    "P-0014",
+    "P-0015"
+  ],
+  "accepted_proposal": "P-0013",
+  "pending_proposals": [
+    "P-0014",
+    "P-0015"
+  ],
+  "paper_index_count": 15,
+  "topic_baseline_papers": 12,
+  "topic_added_papers": 1,
+  "existing_claims_preserved": 45,
+  "accepted_commit": "b4f4a522f91e802d0823595bc9d204552ea5ae63",
+  "records": {
+    "decision": "logs/g5/researcher-decision.json",
+    "application": "logs/g5/application.json",
+    "rollback": "logs/g5/rollback.json",
+    "lint": "logs/g5/lint.json",
+    "cost": "logs/g5/cost.json",
+    "build": "logs/g5/build-final/build.json"
+  },
+  "report": "docs/G5阶段验收_2026-12-01.md",
+  "functional_mvp": "complete",
+  "cost_budget_met": false
+}

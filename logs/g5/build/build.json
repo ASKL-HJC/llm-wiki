@@ -1,0 +1,16 @@
+{
+  "built_at": "2026-12-01T12:20:55.545Z",
+  "result": "pass",
+  "runtime": "E:\\科研\\vibe_reading\\llm-wiki\\tools\\quartz-runtime",
+  "output": "E:\\科研\\vibe_reading\\llm-wiki\\build\\g5\\quartz-output",
+  "content": "C:\\Users\\25891\\AppData\\Local\\Temp\\llm-wiki-g2-PcJ1Hi\\content",
+  "node": "v24.14.1",
+  "historical_prepared_preserved": true,
+  "bundled_static_assets": [
+    "icon.png",
+    "og-image.png",
+    "giscus/dark.css",
+    "giscus/light.css"
+  ],
+  "deployment": false
+}

@@ -1,5 +1,5 @@
 {
-  "status": "pending_review_and_final_accounting",
+  "status": "recorded_with_measurement_limits",
   "papers": [
     {
       "paper_id": "P-0013",
@@ -69,7 +69,37 @@
   "human_review_minutes": null,
   "model_service": "subscription; no separate fee agreed",
   "budget_reference_minutes": 30,
-  "comparison": "Historical manual baseline unmeasured; no numerical saving ratio claimed",
+  "comparison": "Manual baseline unmeasured; no numerical time-saving or fee-saving claim",
   "full_review_rewrites": 0,
-  "reused_review_paragraphs": "inbox/g1-inputs/P-0002.md:766–786"
+  "reused_review_paragraphs": "inbox/g1-inputs/P-0002.md:766–786",
+  "goal_checkpoint": {
+    "recorded_at": "2026-12-01T12:32:33.000Z",
+    "tokens_used": 96551,
+    "active_time_seconds": 2275,
+    "source": "get_goal checkpoint in this conversation; final usage may be higher"
+  },
+  "human_review_status": "requested_not_provided",
+  "prior_agent_metering": [
+    {
+      "goal": "G3-01–05",
+      "seconds": 1086
+    },
+    {
+      "goal": "remaining_G3",
+      "seconds": 945
+    },
+    {
+      "goal": "G4",
+      "seconds": 793
+    }
+  ],
+  "prior_agent_total_seconds": 2824,
+  "budget_judgment": "original_30_minute_first_round_limit_exceeded",
+  "budget_judgment_basis": "Prior independently completed goals alone total 2824 seconds; G5 is additional",
+  "sync": {
+    "topic_revision": 23,
+    "base_rows": 15,
+    "base_new_rows": 3,
+    "post_commit_repeat": "all unchanged"
+  }
 }

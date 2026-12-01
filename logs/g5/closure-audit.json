@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-12-01T12:36:31.996Z",
+  "result": "pass",
+  "method": "Read existing receipts and final local artifacts; no remote calls or test reruns",
+  "paper_count": 15,
+  "proposal_count": 3,
+  "accepted": [
+    "P-0013"
+  ],
+  "pending": [
+    "P-0014",
+    "P-0015"
+  ],
+  "registered_pages": 24,
+  "html_pages": 26,
+  "generated_pages": [
+    "404.html",
+    "tags/index.html"
+  ],
+  "accepted_text_present": true,
+  "existing_lint": "pass; 0 issues",
+  "protected_sources_and_accepted_topic": "unchanged since accepted commit",
+  "post_commit_base": "15 rows; created 0; updated 0",
+  "rollback": "existing four-phase pass; same test target",
+  "cost": "original budget exceeded; manual baseline unmeasured",
+  "build_record": "logs/g5/build-final/build.json"
+}

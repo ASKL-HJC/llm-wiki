@@ -1,0 +1,11 @@
+{
+  "recorded_at": "2026-12-01T12:18:34.816Z",
+  "researcher_accepted": true,
+  "proposal_id": "P-0013",
+  "commit": "b4f4a522f91e802d0823595bc9d204552ea5ae63",
+  "baseline_topic": "logs/g5/baseline/T-0001.md",
+  "new_topic": "wiki/topics/T-0001.md",
+  "first_remote_publication_preceded_commit": true,
+  "post_commit_verification_pending": false,
+  "post_commit_verification": "Production Wiki and Base both skipped unchanged after trusted body/field checks"
+}
