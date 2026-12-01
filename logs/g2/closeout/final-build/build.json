@@ -1,0 +1,16 @@
+{
+  "built_at": "2026-12-01T08:41:28.681Z",
+  "result": "pass",
+  "runtime": "E:\\科研\\vibe_reading\\llm-wiki-g2-closeout-20261201\\runtime",
+  "output": "E:\\科研\\vibe_reading\\llm-wiki\\build\\g2\\accepted-output",
+  "content": "C:\\Users\\25891\\AppData\\Local\\Temp\\llm-wiki-g2-5RHFfS\\content",
+  "node": "v24.14.1",
+  "historical_prepared_preserved": true,
+  "bundled_static_assets": [
+    "icon.png",
+    "og-image.png",
+    "giscus/dark.css",
+    "giscus/light.css"
+  ],
+  "deployment": false
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated_on": "2026-12-01",
-  "stage": "G2-09",
+  "stage": "G2",
   "publication": {
     "publish_web": false,
     "publish_feishu": false
@@ -241,7 +241,7 @@
   ],
   "quality_catalog": "catalog/papers.json",
   "figure_catalog": "catalog/figure-sources.json",
-  "topic_completion": "reading_accepted_isolation_passed_recovery_pending",
+  "topic_completion": "local_reading_isolation_and_recovery_accepted",
   "evidence_catalog": "catalog/topics/T-0001-evidence.json",
   "reading_acceptance": {
     "stage": "G2-08",
@@ -253,5 +253,10 @@
     "status": "pass",
     "record": "logs/g2/isolation/result.json",
     "scope": "Local preview registry and explicit asset allowlist; no publication approval"
+  },
+  "g2_acceptance": "catalog/g2-acceptance.json",
+  "recovery_acceptance": {
+    "status": "pass",
+    "record": "logs/g2/recovery/result.json"
   }
 }

@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "accepted_at": "2026-12-01T08:41:24.400Z",
+  "stage": "G2",
+  "status": "passed_local_acceptance",
+  "reading": {
+    "result": "passed_by_researcher_manual_acceptance",
+    "record": "logs/g2/reading-acceptance/researcher-decision.json"
+  },
+  "isolation": {
+    "result": "pass",
+    "record": "logs/g2/isolation/result.json",
+    "scope": "Current local-preview registry and attachment allowlist"
+  },
+  "recovery": {
+    "result": "pass",
+    "record": "logs/g2/recovery/result.json",
+    "source_commit": "227814f01fbe6544692dd7b64a6761700deaa9ba",
+    "independent_dependency_installation": true
+  },
+  "scope": {
+    "papers": 12,
+    "claims": 45,
+    "evidence_links": 68,
+    "fulltext_status": "partial",
+    "author_claims_individually_pending": 40
+  },
+  "public_deployment": false,
+  "feishu_deployment": false,
+  "next_stage": "G3, or a separately authorized web deployment task"
+}

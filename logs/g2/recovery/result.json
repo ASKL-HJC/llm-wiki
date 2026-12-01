@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-01T08:40:32.558Z",
+  "result": "pass",
+  "source_commit": "227814f01fbe6544692dd7b64a6761700deaa9ba",
+  "restore": "E:\\科研\\vibe_reading\\llm-wiki-backups\\g2-closeout-20261201-227814f0\\restore",
+  "source_input_files_verified": 37,
+  "article_html_pages_identical": 21,
+  "output_files": 98,
+  "static_resources_byte_identical": 74,
+  "search_index_semantically_identical": true,
+  "generated_dates_excluded_from_semantic_comparison": true,
+  "original_node_modules_reused": false,
+  "restored_dependency_roots_verified": [
+    "katex",
+    "esbuild",
+    "preact",
+    "serve-handler"
+  ],
+  "publication": false,
+  "remote_writes": false
+}

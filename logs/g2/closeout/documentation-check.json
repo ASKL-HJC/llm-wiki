@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-01T08:44:55.846Z",
+  "result": "pass",
+  "active_markdown_files": 43,
+  "local_links_checked": 598,
+  "missing_links": 0,
+  "protected_inputs_and_canonical_claims_unchanged": true,
+  "G2_08_09_10_checked": true,
+  "scientific_statuses_unchanged": true,
+  "external_deployment_enabled": false,
+  "description": "README, execution plan, current handoff, backup instructions, tool documentation, current phase report, document index and historical status pointers maintained together"
+}

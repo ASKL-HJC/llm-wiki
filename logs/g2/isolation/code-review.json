@@ -17,5 +17,15 @@
   "isolated_directory": "C:\\Users\\25891\\AppData\\Local\\Temp\\llm-wiki-isolation-mutation-DS02TF",
   "source_changed_by_mutation": false,
   "new_dependencies": false,
-  "review_notes": "Output cleanup is bounded to checkout/build; previous stage preparation log is restored in finally; isolated fixtures never touch original sources; failures propagate; dependencies are reused only for isolation, with cold reconstruction tested separately in G2-10"
+  "review_notes": "Output cleanup is bounded to checkout/build; previous stage preparation log is restored in finally; isolated fixtures never touch original sources; failures propagate; dependencies are reused only for isolation, with cold reconstruction tested separately in G2-10",
+  "followup": {
+    "reviewed_at": "2026-12-01T08:41:24.400Z",
+    "additional_file": "tools/g1/setup-quartz.ps1",
+    "outcome": "No open material findings",
+    "resolved_defect": "Bundled static assets omitted when runtime is ignored by Git; build entry explicitly restores the four pinned assets",
+    "regression_evidence": "logs/g2/recovery/result.json",
+    "cached_source_archive": "SHA256 and 363 pinned Git blobs verified; cached ZIP installer path and fresh lockfile installation passed",
+    "unchanged_default_installation": "Default download remains pinned; extraction auto-detects gzip or ZIP",
+    "mutation_note": "Leakage rejection mutation remains detected by negative control; no original files mutated"
+  }
 }

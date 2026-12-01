@@ -13,7 +13,8 @@
     "input_policy": "后续用独立构建输入；不以仓库根目录构建",
     "visibility": "restricted",
     "require_authentication": true,
-    "hosting": "undecided_authenticated_host"
+    "hosting": "undecided_authenticated_host",
+    "account_plan_reported": "GitHub Pro"
   },
   "feishu": {
     "enabled": false,

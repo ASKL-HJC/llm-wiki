@@ -207,7 +207,7 @@
     "historical_bundle": "proposals/T-0001-G2-07-2026-12-01/history/before-energy-policy",
     "application_record": "logs/g2/adjudication-application/proposal-application.json"
   },
-  "g2_acceptance": "not_passed",
+  "g2_acceptance": "passed_local_acceptance",
   "publish_web": false,
   "publish_feishu": false,
   "updated_at": "2026-12-01T06:58:22.489Z",
@@ -256,5 +256,6 @@
   ],
   "g2_07_acceptance": "complete_in_key_judgment_scope",
   "completed_at": "2026-12-01T06:58:22.489Z",
-  "validation": "logs/g2/adjudication-application/verification.json"
+  "validation": "logs/g2/adjudication-application/verification.json",
+  "g2_acceptance_record": "catalog/g2-acceptance.json"
 }
