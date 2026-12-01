@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-01T08:07:24.436Z",
+  "checked_at": "2026-12-01T08:31:48.148Z",
   "result": "pass",
   "scope": "Current local-preview page registry and asset allowlist; no deployment or publication flags changed",
-  "scratch": "C:\\Users\\25891\\AppData\\Local\\Temp\\llm-wiki-g2-isolation-4u95mX",
+  "scratch": "C:\\Users\\25891\\AppData\\Local\\Temp\\llm-wiki-g2-isolation-rxN8kk",
   "private_probe_files": [
     "private/private-do-not-export.md",
     "raw/private-do-not-export.md",
@@ -14,8 +14,8 @@
     "config/access.local.json",
     ".env"
   ],
-  "private_marker": "PRIVATE_CANARY_dcebc08bc5334431af24017503e2b1d2",
-  "positive_marker": "PUBLIC_CONTROL_74529189f3a8471ba01fdd93b36230c6",
+  "private_marker": "PRIVATE_CANARY_975072bef9404c729f4fab13b6cbd4ab",
+  "positive_marker": "PUBLIC_CONTROL_c1372aefe83a4b68932bc691a74525aa",
   "expected_markdown_pages": 21,
   "actual_markdown_pages": 21,
   "source_assets_allowlisted": 5,

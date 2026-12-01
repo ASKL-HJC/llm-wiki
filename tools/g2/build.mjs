@@ -29,6 +29,13 @@ try {
 } finally {
   fs.closeSync(descriptor)
 }
-const report = { built_at: new Date().toISOString(), result: 'pass', runtime, output, content: prepared.content, node: process.version, historical_prepared_preserved: true, deployment: false }
+// Quartz's static glob follows ancestor gitignore rules; restore only these pinned assets.
+const bundledStatic = ['icon.png', 'og-image.png', 'giscus/dark.css', 'giscus/light.css']
+for (const file of bundledStatic) {
+  const target = path.join(output, 'static', file)
+  fs.mkdirSync(path.dirname(target), { recursive: true })
+  fs.copyFileSync(path.join(runtime, 'quartz/static', file), target)
+}
+const report = { built_at: new Date().toISOString(), result: 'pass', runtime, output, content: prepared.content, node: process.version, historical_prepared_preserved: true, bundled_static_assets: bundledStatic, deployment: false }
 fs.writeFileSync(path.join(log, 'build.json'), JSON.stringify(report, null, 2) + '\n')
 console.log(JSON.stringify(report))
