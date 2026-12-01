@@ -1,0 +1,75 @@
+{
+  "status": "pending_review_and_final_accounting",
+  "papers": [
+    {
+      "paper_id": "P-0013",
+      "targeted_pages": [
+        2,
+        4,
+        7
+      ],
+      "extraction_seconds": 0.051,
+      "pages_read": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "agent_tokens": null,
+      "agent_cost": null,
+      "manual_minutes": null,
+      "accounting_scope": "Extraction time is measured for the recorded batch; agent processing is shared across this task",
+      "retries": 0
+    },
+    {
+      "paper_id": "P-0014",
+      "targeted_pages": [
+        2,
+        5,
+        8
+      ],
+      "extraction_seconds": 0.036,
+      "pages_read": [
+        1,
+        2,
+        5,
+        8
+      ],
+      "agent_tokens": null,
+      "agent_cost": null,
+      "manual_minutes": null,
+      "accounting_scope": "Extraction time is measured for the recorded batch; agent processing is shared across this task",
+      "retries": 0
+    },
+    {
+      "paper_id": "P-0015",
+      "targeted_pages": [
+        2,
+        8
+      ],
+      "extraction_seconds": 0.02,
+      "pages_read": [
+        1,
+        2,
+        8,
+        9
+      ],
+      "agent_tokens": null,
+      "agent_cost": null,
+      "manual_minutes": null,
+      "accounting_scope": "Extraction time is measured for the recorded batch; agent processing is shared across this task",
+      "retries": 0
+    }
+  ],
+  "historical_manual_baseline": {
+    "value": null,
+    "unit": "minutes_per_paper",
+    "researcher_response": "未计量"
+  },
+  "human_review_minutes": null,
+  "model_service": "subscription; no separate fee agreed",
+  "budget_reference_minutes": 30,
+  "comparison": "Historical manual baseline unmeasured; no numerical saving ratio claimed",
+  "full_review_rewrites": 0,
+  "reused_review_paragraphs": "inbox/g1-inputs/P-0002.md:766–786"
+}

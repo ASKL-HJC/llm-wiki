@@ -1,0 +1,179 @@
+{
+  "fields": [
+    {
+      "name": "paper_id",
+      "type": "text"
+    },
+    {
+      "name": "标题",
+      "type": "text"
+    },
+    {
+      "name": "年份",
+      "type": "number"
+    },
+    {
+      "name": "期刊/会议",
+      "type": "text"
+    },
+    {
+      "name": "方法",
+      "type": "select",
+      "multiple": true,
+      "options": [
+        {
+          "name": "构型设计"
+        },
+        {
+          "name": "模式切换与变形"
+        },
+        {
+          "name": "轨迹规划与导航"
+        },
+        {
+          "name": "执行器/动力协调"
+        },
+        {
+          "name": "操作与任务集成"
+        },
+        {
+          "name": "模型与控制"
+        },
+        {
+          "name": "学习方法"
+        }
+      ]
+    },
+    {
+      "name": "实验类型",
+      "type": "select",
+      "multiple": true,
+      "options": [
+        {
+          "name": "仿真"
+        },
+        {
+          "name": "实机"
+        }
+      ]
+    },
+    {
+      "name": "开源状态",
+      "type": "select",
+      "multiple": false,
+      "options": [
+        {
+          "name": "已开源"
+        },
+        {
+          "name": "未开源"
+        }
+      ]
+    },
+    {
+      "name": "阅读状态",
+      "type": "select",
+      "multiple": false,
+      "options": [
+        {
+          "name": "not_read"
+        },
+        {
+          "name": "targeted_read"
+        },
+        {
+          "name": "review_archived"
+        },
+        {
+          "name": "read"
+        }
+      ]
+    },
+    {
+      "name": "书目核验",
+      "type": "select",
+      "multiple": false,
+      "options": [
+        {
+          "name": "not_checked"
+        },
+        {
+          "name": "metadata_checked"
+        },
+        {
+          "name": "verified"
+        }
+      ]
+    },
+    {
+      "name": "全文核验",
+      "type": "select",
+      "multiple": false,
+      "options": [
+        {
+          "name": "not_checked"
+        },
+        {
+          "name": "partial"
+        },
+        {
+          "name": "verified"
+        }
+      ]
+    },
+    {
+      "name": "图表核验",
+      "type": "select",
+      "multiple": false,
+      "options": [
+        {
+          "name": "not_checked"
+        },
+        {
+          "name": "partial"
+        },
+        {
+          "name": "verified"
+        }
+      ]
+    },
+    {
+      "name": "解读质量",
+      "type": "select",
+      "multiple": false,
+      "options": [
+        {
+          "name": "not_assessed"
+        },
+        {
+          "name": "locally_compatible"
+        },
+        {
+          "name": "researcher_approved"
+        }
+      ]
+    },
+    {
+      "name": "本地相对路径",
+      "type": "text"
+    },
+    {
+      "name": "飞书页面 URL",
+      "type": "text",
+      "style": {
+        "type": "url"
+      }
+    },
+    {
+      "name": "Quartz URL",
+      "type": "text",
+      "style": {
+        "type": "url"
+      }
+    }
+  ],
+  "null_policy": "未知开源、年份、期刊和未配置 URL 为 null；未登记实验为 []",
+  "authoritative_source": "catalog/papers.json",
+  "experiment_source": "catalog/g4-experiments.json",
+  "page_links": "仅采用已成功发布的飞书映射；Quartz 未部署时为空"
+}

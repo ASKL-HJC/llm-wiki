@@ -1,0 +1,68 @@
+{
+  "verified_at": "2026-12-01T10:59:30.640Z",
+  "scope": "G3-01–05",
+  "remote_nodes": 4,
+  "visibility": "private",
+  "open_sharing": "closed",
+  "pages": [
+    {
+      "page_id": "P-0002",
+      "page_type": "paper",
+      "revision": 61,
+      "formulas": 34,
+      "tables": 7,
+      "cells": 132,
+      "images": 3,
+      "links": 30,
+      "headings": 49,
+      "external_access": "closed",
+      "source_hash": "55b0389667fed54ce0a15aafbaf4640e0f0a4efe9faaad26430d5c26bd6f2ff7"
+    },
+    {
+      "page_id": "C-0001",
+      "page_type": "concept",
+      "revision": 5,
+      "formulas": 0,
+      "tables": 0,
+      "cells": 0,
+      "images": 0,
+      "links": 23,
+      "headings": 5,
+      "external_access": "closed",
+      "source_hash": "b4b8fcb2d75f77ca743a8ccfed33e701ab1968e00aa59a6364cd85a96fe8551d"
+    },
+    {
+      "page_id": "M-0001",
+      "page_type": "comparison",
+      "revision": 3,
+      "formulas": 0,
+      "tables": 8,
+      "cells": 280,
+      "images": 0,
+      "links": 86,
+      "headings": 11,
+      "external_access": "closed",
+      "source_hash": "0230f9499c417c3465dac740d8ae27e046b0ff58e20ceef5616dbc9d95d729d2"
+    },
+    {
+      "page_id": "T-0001",
+      "page_type": "topic",
+      "revision": 20,
+      "formulas": 1,
+      "tables": 2,
+      "cells": 63,
+      "images": 0,
+      "links": 110,
+      "headings": 22,
+      "external_access": "closed",
+      "source_hash": "0161ef95e6fb2aa3f202eabee706c15184abb9bea432d60f78ca1ee588bd82df"
+    }
+  ],
+  "checks": {
+    "remote_readback": true,
+    "real_anchor_targets": true,
+    "visual_method": "Feishu server-exported PDF; representative formula, graph, flowchart and topic table pages",
+    "browser_click_verification": "unavailable: browser tool could not reliably identify the current URL"
+  },
+  "test_record": "logs/g3/code-review.json"
+}

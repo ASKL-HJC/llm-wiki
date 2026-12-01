@@ -1,0 +1,95 @@
+Fig. 4: An example for determining the potential children. (a): The
+potential children of the viewpoint B1 of the frontier cluster B. If
+the viewpoint belongs to a cluster that has already been expanded,
+then the viewpoints with the other modality are prohibited from
+selection. (b): The corresponding Monte Carlo tree. Each branch
+represents a viewpoint traversal sequence.
+which means v(T +A)/2,max = (vT ,max + vA,max)/2 and
+P(T +A)/2 = (PT + PA)/2.
+And if the time and energy cost between Gs need to
+be estimated, taking E(Gi
+, Gj , M) for example, we use an
+average viewpoint with the mean position and yaw angle of
+all viewpoints in G for calculation.
+According to existing bimodal vehicle design papers
+[17, 22, 23], the average power in aerial modality is about
+5 ∼ 8× higher (7.2× for ours) than terrestrial modality. And
+the maximum speed in terrestrial modality is about 1m/s.
+However, the maximum speed in aerial modality can not
+be achieved 5 ∼ 8× faster in exploration due to safety
+and perception accuracy. So the terrestrial modality has an
+advantage in energy cost, while the aerial modality results
+in less time cost.
+V. BIMODAL MONTE CARLO TREE SEARCH
+The Monte Carlo Tree Search [24, 25] is a planning
+method for finding the optimal decision within a given hori￾zon under limited computational resources. Based on that,
+we propose an extended MCTS method, called BM-MCTS,
+to select the optimal viewpoint sequence with two potential
+modalities. The BM-MCTS method consists of four key
+steps: selection, expansion, simulation, and backpropagation,
+as shown in Fig. 3. After the required iterations, the best child
+node of the root is selected as the next local goal. And the
+best branch corresponds to the resulting bimodal path. The
+whole algorithm is shown as Alg. 1.
+A. Tree Structure and Reward
+First, we define the structure of the tree. Each tree node v
+corresponds to a viewpoint P, and each branch determines
+a viewpoint traversal sequence, as shown in Fig. 4(b).
+Each node v is associated with several attributes. Specif￾ically, ER(v) and TR(v) denote the estimated remaining
+energy/time when the robot reaches the viewpoint P corre￾sponding to node v, by following the sequence of viewpoints
+along the current search branch. Er(v) and Tr(v) represent
+the estimated remaining energy/time after the robot reaches
+P, completes visiting the remaining selected viewpoints, and
+returns to the departure station.
+Fig. 5: An example of the guidance path generation for a newly
+expanded node. (a): The expanding Monte Carlo tree, where node
+A1 is newly expanded and requires simulation. (b): The guidance
+path generation for node A1. In this case, A1 is chosen in GA
+to cover cluster A, and the path from robot’s position pr to A1
+is determined. Then we solve a grouped TSP to get the whole
+guidance path that traverses all clusters and returns home. (c): The
+cost matrix of grouped TSP. The purple region denotes the infinity
+connection, and the green region denotes the zero connection.
+As for connections between nodes, it is necessary to
+specify the potential children of each node. In the case of
+a viewpoint Pi
+, its potential child Pj should satisfy the
+following conditions: 1). Pj is not already included in the
+branch of Pi
+. 2). The distance between Pi and Pj is smaller
+than the threshold. 3). If the viewpoint group to which Pj
+belongs has been expanded in the branch of Pi
+, Pj should
+maintain the same sampling mode, as shown in Fig. 4. If no
+candidate Pj satisfies all the conditions, we relax the second
+condition to allow feasible selection.
+Second, we define the reward of the nodes for tree search.
+As formulated in (2), the reward function consists of process
+gain, represented by IG, and terminal cost, represented by
+Er and Tr. The process gain is related to all nodes in the
+subtree of this node. While the terminal cost is only related
+to the leaf nodes in the subtree of this node. Each node v
+has reward R(v) = [Rp(v), Rt(v)], where Rp is the process
+gain and Rt is the terminal cost:
+Rp(v) = IG(v)/nIG(v), (5a)
+Rt(v) = κEr
+(Er(v)) + κTr
+(Tr(v)), (5b)
+where nIG(v) denotes the discounted visitation count of
+node v, which is incremented by a fixed weight γIG = 0.8
+during each backpropagation step (Alg. 2). Correspondingly,
+IG(v) accumulates the discounted IG from its child nodes
+during backpropagation. Rp(v) = IG(v)/nIG(v) therefore
+reflects the discounted average IG across the subtree rooted
+at v. This formulation mitigates the bias caused by uneven
+subtree sizes and emphasizes information from nearby nodes.
+κEr
+(Er(v)) and κTr
+(Tr(v)) denote the average terminal
+energy and time cost computed over all leaf nodes in the
+subtree rooted at v. The costs are constructed using the expo￾nential functions defined as κEr
+(x) = exp(−a1·x/Eall+b1),
+κTr
+(x) = exp(−a2 · x/Tall + b2), where ai
+, bi are preset
+hyperparameters.

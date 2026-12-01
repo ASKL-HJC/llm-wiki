@@ -44,6 +44,7 @@
     "partial",
     "verified"
   ],
+  "experiment_types": ["仿真", "实机"],
   "open_source_values": [
     true,
     false,

@@ -22,6 +22,10 @@ docs/飞书启动参数.md
 /tools/quartz-runtime/
 /logs/g1/feishu/
 /config/g1-feishu-map.json
+/logs/g3/feishu/
+/logs/g4/feishu/
+/logs/g5/feishu/
+/config/feishu-base-map.json
 
 # 本机预览状态和进程输出；阶段验收 JSON、截图与构建证据仍按原约定保留。
 /logs/g2/mobile-preview/

@@ -25,7 +25,7 @@
     "mapping_store": "config/feishu-map.json",
     "credential_store": "lark-cli protected configuration",
     "write_validation": "G1_passed_for_two_test_pages",
-    "remote_edit_policy": "G3 前实现冲突拦截；远端人工改动先回收再发布"
+    "remote_edit_policy": "远端正文变化停止覆盖；先回收差异并经研究者确认"
   },
   "source_materials": {
     "raw": "private",
@@ -49,6 +49,23 @@
     ],
     "scope": "G1 only, existing configured test parent; user requested on 2026-11-30"
   },
+  "g3_inputs": {
+    "allow_feishu_write": true,
+    "feishu_page_allowlist": [
+      "P-0002",
+      "C-0001",
+      "M-0001",
+      "T-0001"
+    ],
+    "feishu_asset_allowlist": [
+      "inbox/g1-inputs/assets/tan-technical-flow.svg",
+      "inbox/g1-inputs/assets/chart-1.svg",
+      "inbox/g1-inputs/assets/chart-2.svg"
+    ],
+    "scope": "G3; four explicit DEV pages; G3-DRILL is an independent validation fixture",
+    "visibility": "inherit_existing_private_space",
+    "out_of_scope_paper_links": "DOI/arXiv source URLs; retain paper IDs; no extra paper pages published"
+  },
   "field_mapping": {
     "paper_id": "稳定工作 ID",
     "title": "标题",
@@ -62,5 +79,28 @@
     "review_path": "本地相对路径",
     "feishu_url": "从受保护映射取得；未发布为空",
     "quartz_url": "仅配置实际可用地址后填写"
+  },
+  "g4_inputs": {
+    "allow_base_write": true,
+    "paper_allowlist": [
+      "P-0001",
+      "P-0002",
+      "P-0003",
+      "P-0004",
+      "P-0005",
+      "P-0006",
+      "P-0007",
+      "P-0008",
+      "P-0009",
+      "P-0010",
+      "P-0011",
+      "P-0012",
+      "P-0013",
+      "P-0014",
+      "P-0015"
+    ],
+    "identity": "user",
+    "scope": "G4 metadata pipeline extended by G5 to the 15 explicitly selected papers",
+    "schema": "config/g4-base-schema.json"
   }
 }

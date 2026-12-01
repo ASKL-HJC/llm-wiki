@@ -1,0 +1,72 @@
+{
+  "started_at": "2026-12-01T12:16:32.650Z",
+  "label": "sync",
+  "status": "success",
+  "pages": [
+    {
+      "paper_id": "P-0001",
+      "status": "skipped_unchanged"
+    },
+    {
+      "paper_id": "P-0002",
+      "status": "skipped_unchanged"
+    },
+    {
+      "paper_id": "P-0003",
+      "status": "skipped_unchanged"
+    },
+    {
+      "paper_id": "P-0004",
+      "status": "skipped_unchanged"
+    },
+    {
+      "paper_id": "P-0005",
+      "status": "skipped_unchanged"
+    },
+    {
+      "paper_id": "P-0006",
+      "status": "skipped_unchanged"
+    },
+    {
+      "paper_id": "P-0007",
+      "status": "skipped_unchanged"
+    },
+    {
+      "paper_id": "P-0008",
+      "status": "skipped_unchanged"
+    },
+    {
+      "paper_id": "P-0009",
+      "status": "skipped_unchanged"
+    },
+    {
+      "paper_id": "P-0010",
+      "status": "skipped_unchanged"
+    },
+    {
+      "paper_id": "P-0011",
+      "status": "skipped_unchanged"
+    },
+    {
+      "paper_id": "P-0012",
+      "status": "skipped_unchanged"
+    },
+    {
+      "paper_id": "P-0013",
+      "status": "created"
+    },
+    {
+      "paper_id": "P-0014",
+      "status": "created"
+    },
+    {
+      "paper_id": "P-0015",
+      "status": "created"
+    }
+  ],
+  "finished_at": "2026-12-01T12:16:40.113Z",
+  "total_rows": 15,
+  "paper_rows": 15,
+  "created": 3,
+  "updated_existing_rows": 0
+}

@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-12-01T11:18:12.873Z",
+  "feishu": {
+    "topic_to_paper": "pass_actual_body_link_click",
+    "paper_to_topic": "pass_actual_body_link_click",
+    "observed_titles": [
+      "P-0002 · TAN",
+      "陆空两栖平台的现有工作"
+    ]
+  },
+  "quartz": {
+    "topic_to_paper": "pass_actual_click_and_later_arrival_observed",
+    "paper_to_topic": "passed_by_researcher_manual_confirmation",
+    "observed_paper_title": "P-0002 · TAN",
+    "preview": "http://127.0.0.1:8734"
+  },
+  "result": "pass",
+  "confirmation_record": "logs/g3/researcher-decision.json",
+  "completed_at": "2026-12-01T11:19:33.108Z"
+}

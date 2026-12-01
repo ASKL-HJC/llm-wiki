@@ -1,0 +1,118 @@
+{
+  "scope": "仅将既有定向核验条目中的实验类型用于检索，不扩大全文核验范围",
+  "evidence_catalog": "catalog/topics/T-0001-evidence.json",
+  "papers": {
+    "P-0001": {
+      "types": [
+        "仿真",
+        "实机"
+      ],
+      "claims": [
+        "CL-T0001-002",
+        "CL-T0001-003"
+      ]
+    },
+    "P-0002": {
+      "types": [
+        "仿真",
+        "实机"
+      ],
+      "claims": [
+        "CL-T0001-007"
+      ]
+    },
+    "P-0004": {
+      "types": [
+        "实机"
+      ],
+      "claims": [
+        "CL-T0001-014"
+      ]
+    },
+    "P-0005": {
+      "types": [
+        "实机"
+      ],
+      "claims": [
+        "CL-T0001-017"
+      ]
+    },
+    "P-0006": {
+      "types": [
+        "实机"
+      ],
+      "claims": [
+        "CL-T0001-020"
+      ]
+    },
+    "P-0008": {
+      "types": [
+        "实机"
+      ],
+      "claims": [
+        "CL-T0001-026"
+      ]
+    },
+    "P-0009": {
+      "types": [
+        "实机"
+      ],
+      "claims": [
+        "CL-T0001-029"
+      ]
+    },
+    "P-0010": {
+      "types": [
+        "实机"
+      ],
+      "claims": [
+        "CL-T0001-032"
+      ]
+    },
+    "P-0011": {
+      "types": [
+        "仿真",
+        "实机"
+      ],
+      "claims": [
+        "CL-T0001-035"
+      ]
+    },
+    "P-0013": {
+      "types": [
+        "仿真",
+        "实机"
+      ],
+      "claims": [],
+      "source": "PDF p.1 摘要/贡献；p.4 §V Bimodal Monte Carlo Tree Search",
+      "evidence": "logs/g5/extract/P-0013-p1.txt",
+      "scope": "仅采用选定原文报告的仿真及实机验证类型"
+    },
+    "P-0014": {
+      "types": [
+        "仿真",
+        "实机"
+      ],
+      "claims": [],
+      "source": "PDF p.1 摘要；p.2 系统说明；p.5 §IV-B；p.8 结论及参考文献[4]",
+      "evidence": "logs/g5/extract/P-0014-p1.txt",
+      "scope": "仅采用选定原文报告的仿真及实机验证类型"
+    },
+    "P-0015": {
+      "types": [
+        "仿真",
+        "实机"
+      ],
+      "claims": [],
+      "source": "PDF p.1 摘要；p.2 贡献；p.8 §IV-A/B；p.9 Fig.11及坡地验证说明",
+      "evidence": "logs/g5/extract/P-0015-p1.txt",
+      "scope": "地面行驶实机；坡地过渡为硬件在环，不表示实机自主过渡"
+    }
+  },
+  "unregistered": [
+    "P-0003",
+    "P-0007",
+    "P-0012"
+  ],
+  "empty_policy": "没有登记的实验类型为空；不表示没有实验"
+}

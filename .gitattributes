@@ -4,3 +4,4 @@ raw/** -text
 reading/** -text
 inbox/g1-inputs/** -text
 logs/g0/*first-page.txt -text
+logs/g5/extract/** -text

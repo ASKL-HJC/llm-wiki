@@ -1,0 +1,33 @@
+{
+  "stage": "G4",
+  "status": "passed",
+  "accepted_at": "2026-12-01T11:36:32.329Z",
+  "checkpoints": {
+    "G4-01": "passed",
+    "G4-02": "passed",
+    "G4-03": "passed",
+    "G4-04": "passed",
+    "G4-05": "passed",
+    "G4-06": "passed"
+  },
+  "gate": {
+    "T12": "passed"
+  },
+  "papers": 12,
+  "rows": 12,
+  "fields": 15,
+  "views": [
+    "按方法",
+    "按实验验证",
+    "待阅读",
+    "待核验"
+  ],
+  "records": {
+    "data": "logs/g4/data-acceptance.json",
+    "failure": "logs/g4/failure-acceptance.json",
+    "links": "logs/g4/link-check.json"
+  },
+  "source_authority": "catalog/papers.json",
+  "report": "docs/G4阶段验收_2026-12-01.md",
+  "next_stage": "G5"
+}

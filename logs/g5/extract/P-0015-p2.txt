@@ -1,0 +1,62 @@
+JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021 2
+Fig. 1. The structural design of the proposed robot. (a) With the arms
+deployed, the robot generates a large thrust force and load capacity with a 26-
+inch propeller. (b) Driving flexibility and passage capacity are then improved
+with the arms folded.
+design details, including mechatronics, modeling, and control.
+Specifically, a controller was designed for mode-switching
+tasks by considering slopes and ground effect disturbances.
+The contributions of this study can be summarized as follows:
+• We introduce an innovative mechatronics design for
+variable-structure land-air robots, which taking into ac￾count the balance of flight and ground movement, in￾cluding folding arms, locking mechanisms, and a fixed￾propeller motor.
+• A coupled dynamics model is proposed to describe the
+multi-modal motion of land-air robots. The deformable
+structure is also analyzed dynamically to access its states.
+• Robot dynamics and ground effect models are combined
+and a fusion controller based on Linear–quadratic regu￾lator (LQR) and JLT is proposed for continuous take-off
+and landing tasks in sloped scenes. The results of both
+simulations and experiments provided strong evidence for
+the effectiveness and robustness of this configuration.
+The remainder of this paper is organized as follows. Sec￾tion II describes the specific robot design, including novel
+structures and mechatronics. Section III provides details for
+the kinematic and dynamics models. Section IV presents
+the results of validation experiments and simulations, while
+Section V concludes the study.
+Fig. 2. Self-deforming structures provide an innovative approach to balancing
+the flying and driving capabilities of land-air robots. Here, the blue lines
+indicate fixed arms and the yellow lines represent folding arms. The staggered
+folding method retains larger propellers while minimizing robot size to ensure
+stable movements in driving mode.
+II. MECHATRONICS DESIGN
+Robot design depends on operating context. As such, the
+quadrotor cannot simply be combined with the chassis, as
+robot capabilities must be balanced in multi-modal scenarios.
+For the proposed robot, energy system analysis, power system
+selection, and a lightweight design improved robot duration
+and operating times. The sharing of energy and control systems
+also helped to reduce the robot’s weight, while a deformable
+structure ensured sufficient flight power with flexible ground
+motion. In this section, we primarily introduce and analyze
+the robot design, deformable structure, and mechatronics. The
+key parameters shown in Table I were used in high-fidelity
+model construction.
+TABLE I
+ROBOT SPECIFICATIONS.
+Height Body 552 mm
+Weight Total (excluding payload) 20.62 kg
+Battery 5.74 kg
+Flight Module 7.81 kg
+Chassis 7.07 kg
+Speed Max Flying Speed 7.47 m/s
+Max Driving Speed 15.10 m/s
+Flight Module Flight Motor 5 Nm
+Kv Value 170
+Propeller 26 inches
+Steering Gear 8 Nm
+Chassis Kv Value 800
+Driving Motor 12 Nm
+The proposed power system uses 26-inch propellers to gen￾erate the required thrust. However, in flying mode, the robot
+assumes a standard quadrotor configuration with a maximum
+length and width of 1250 mm. These dimensions make it
+difficult to pass through complex unstructured scenes, both
+outdoors and indoors. In addition, the scattered mass distri￾bution reduces dynamic stability and can induce vibrations in

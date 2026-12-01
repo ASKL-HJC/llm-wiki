@@ -1,0 +1,64 @@
+{
+  "started_at": "2026-12-01T11:30:04.712Z",
+  "checks": {
+    "repeat_syncs": 2,
+    "title_update_same_row": true,
+    "failure_logged_without_success": true,
+    "failure_recovery_without_duplicate": true,
+    "null_open_source_preserved": true,
+    "unconfigured_quartz_urls_empty": true
+  },
+  "filters": [
+    {
+      "name": "方法+年份+期刊+未知开源",
+      "expected": [
+        "P-0005",
+        "P-0010"
+      ],
+      "actual": [
+        "P-0005",
+        "P-0010"
+      ],
+      "result": "pass"
+    },
+    {
+      "name": "仿真+已有精读",
+      "expected": [
+        "P-0001",
+        "P-0002"
+      ],
+      "actual": [
+        "P-0001",
+        "P-0002"
+      ],
+      "result": "pass"
+    }
+  ],
+  "views": [
+    {
+      "name": "按方法",
+      "rows": 12,
+      "result": "pass"
+    },
+    {
+      "name": "按实验验证",
+      "rows": 12,
+      "result": "pass"
+    },
+    {
+      "name": "待阅读",
+      "rows": 10,
+      "result": "pass"
+    },
+    {
+      "name": "待核验",
+      "rows": 12,
+      "result": "pass"
+    }
+  ],
+  "failure_record": "logs/g4/runs/2026-12-01T11-28-55-074Z-sync.json",
+  "total_rows": 12,
+  "paper_rows": 12,
+  "status": "passed_data_checks",
+  "finished_at": "2026-12-01T11:30:31.113Z"
+}

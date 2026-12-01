@@ -1,0 +1,71 @@
+JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021 8
+extended mass dynamic system reached a maximum shaking
+displacement of 25 mm. The vibrations generated during
+driving are then significantly reduced when the arm is folded,
+approaching a maximum of ∼3 mm.
+2) Field Experiments: The robot was programmed to drive
+through a field with steep slopes approaching 28◦
+, as shown
+in Fig. 9. The slope angles were recorded for each 1 m
+segment and used as a reference. Five inertial sensor modules
+(IMU) were mounted to the robot’s center and the four motors.
+Vibrations in the robot, caused by fit tolerances, were evaluated
+by measuring angle changes at key positions (Center of gravity
+and four motors). Loss of control and ground slip during
+movement were also assessed [33] by the trends and shifts
+in results. A global positioning system (GPS) was mounted to
+the robot to acquire location information, as the robot repeated
+10 sets of driving experiments on a slope at a speed of 1 m/s.
+Both extended and folded modes were included in 5 sets of
+experimental data. Fig. 10 shows fitting results for pose angle
+changes at each critical position in the two modes. Front arms,
+rear arms, and center average data are respectively indicated by
+lines, with the standard deviation shaded around the average
+in the figure. As shown, the robot maintained excellent ground
+maneuverability with the arms folded. In the experimental
+comparison of these two states, the unfolded arms caused
+greater amplitude and frequency vibrations, with vibrations of
+the center position similar among the two motion modes. With
+the arms unfolded, the robot speed was often out of control,
+slipping at 3-5 seconds and 11-13 seconds. As such, trajectory
+offsets are evident and the robot is more difficult to control,
+steer in the unfolding mode than during ground driving.
+B. Control Tests for Ramp Mode Switching
+Mode switching on slopes requires motion planning and
+adjusting both speed and attitude before landing. Slopes are
+typically no more than 10 degrees for general urban or road￾way scenes. Furthermore, for rotor-driven robots, a 30-degree
+slope is a challenging scenario for both takeoff and landing.
+If the robot could perform flexible and compliant mode
+switching in these two scenarios, it could also perform tasks in
+unstructured environments such as earthquake ruins and city
+Fig. 8. Vibration amplitude in the folded and unfolded states in simulations.
+Fig. 9. Unstructured scene details for ground motion experiments.
+Fig. 10. The average and standard deviation for angular transformations in
+different modes used to observe vibrations.
+fire scenes. As such, a hardware-in-the-loop (HIL) platform
+was developed to accommodate the high-fidelity robot model
+and the PX4 autopilot hardware. HIL experiments, which
+have been shown to be effective for testing embedded control
+systems, were used for performance evaluation. The robot
+model was established in ADAMS and Matlab/Simulink using
+detailed parameters (Tab.I), as shown in Fig. 11. A normal
+controller with parallel cascade PID modules was included for
+comparison, to verify the robustness and effectiveness of the
+proposed controller. Verification experiments were conducted
+on 10° and 30° slopes as shown in Figs. 12-16. Optimization
+of the proposed controller used for slope mode switching
+was conducted by characterizing the pitch angle, velocity, and
+spring travel, as shown in Figs. 13-15.
+Trends in pitch angle during various landing tasks are shown
+in Figs. 13 and 14. The proposed controller could adjust the
+robot’s pitch angle to be consistent with the slope prior to
+landing. In this process, the robot will not fly backwards or
+oscillate by leaning backward. The section of the graph in the
+green rectangle shows oscillations in the pitch angle during
+landing, an indication of whether the landing process was
+smooth. As the robot with the proposed onboard controller
+landed in the 10° scene, it became stable almost instantly.
+However, the robot with the normal controller exhibited a
+pitch angle of 2° with induced oscillations. In the 30° scene,
+the proposed controller was quickly stable within 0.2 s after
+landing, with a maximum pitch angle of ∼2.5°. The maximum

@@ -1,0 +1,72 @@
+WANG et al.: OMEGA: EFFICIENT OCCLUSION-AWARE NAVIGATION FOR AGRs IN DYNAMIC ENVIRONMENTS VIA STATE SPACE MODEL 1067
+Fig. 1. OMEGA is the first AGR-specific navigation system that enables
+occlusion-aware mapping and pathfinding in dynamic scenarios. It integrates
+OccMamba for real-time obstacle prediction from point clouds and updates local
+maps accordingly, while AGR-Planner rapidly generates reliable paths using the
+updated local map.
+TABLE I
+COMPARISON WITH BASELINE AGR SYSTEMS
+constraints. Consequently, exploring ESDF-free AGR path plan￾ners is crucial to improving overall navigation performance.
+Based on these insights, We introduce OMEGA (Fig. 2), con￾sisting of two key components: OccMamba and AGR-planner.
+OccMamba, the first 3D semantic occupancy network based on
+state-space models (SSMs), departs from previous networks that
+jointly learn semantics and occupancy by separating these pre￾dictions into different branches (Fig. 3). This separation enables
+specialized learning within each domain, improving prediction
+accuracy and fully leveraging the complementary properties of
+semantic and geometric features in the subsequent feature fusion
+stage. We also integrate novel Sem-Mamba and Geo-Mamba
+blocks into these branches to capture long-distance dependen￾cies critical for semantic accuracy and occupancy prediction.
+By projecting features into the bird’s-eye view (BEV) space, we
+reduce fusion latency to achieve real-time inference. Prediction
+results are merged into the local map using a low-latency update
+method from [4], ensuring an up-to-date and accurate map in
+highly dynamic environments.
+During the planning phase, we propose AGR-Planner, which
+builds on EGO-Swarm [14] for aerial-ground hybrid path plan￾ning. To address AGR-specific requirements, particularly en￾ergy efficiency and dynamic constraints, we add additional
+energy costs to motion primitives involving aerial destinations,
+promoting energy efficiency. Simultaneously, we account for
+AGRs’ non-holonomic constraints by limiting ground control
+point curvature. Finally, by integrating the obstacle distance es￾timation method from [14] and backend trajectory optimization,
+AGR-Planner generates ESDF-free, energy-efficient, smooth,
+collision-free, and dynamically feasible trajectories.
+We first assessed OccMamba on the SemanticKITTI bench￾mark, comparing its accuracy and inference speed to some
+leading occupancy networks. Then, we tested OMEGA (Fig. 2)
+in simulated and real dynamic environments, contrasting it with
+two solid and open-source AGR navigation baselines, showcas￾ing its superior efficiency. Our evaluation reveals:  OccMamba is efficient and real-time: OccMamba achieves
+state-of-the-art performance (mIoU = 25.0) on the Se￾manticKITTI benchmark and enables high-speed inference
+(i.e., 22.1 FPS). (§ V-B)  OMEGA is efficient: OMEGA achieved success rates of 98%
+in the simulation scenarios while having the shortest aver￾age movement time (i.e., 16.1s). (§ V-C)  OMEGA is energy-saving: The results of real dynamic envi￾ronment navigation show that OMEGA can save about 18%
+of energy consumption. (§ V-D)
+II. RELATED WORK
+A. Dynamic Navigation System for AGRs
+Researchers have explored various aerial-ground robot con￾figurations, such as incorporating passive wheels [2], [16], [17],
+cylindrical cages [18], or multi-limb [19] onto drones. Recently,
+Fan et al. [1] address ground-aerial motion planning. Their
+approach initially employs the A* algorithm to search for a
+geometric path as guidance, favouring ground paths by adding
+extra energy costs to aerial paths. Zhang et al. [2] proposed a
+path planner and controller capable of path searching, but it
+relies on an ESDF map. The intensive computation and limited
+perception of occluded areas lead to a low success rate in path
+planning and increased energy consumption. Wang et al. [4]
+proposed AGRNav, the first AGR navigation system with occlu￾sion perception capability. Although it performs well in static
+environments, its simple perception network structure design
+and the defects of the path planner make it difficult to operate in
+complex and changing dynamic environments. Our work aims
+to explore new AGR navigation systems for efficient navigation
+in dynamic environments.
+B. 3D Semantic Occupancy Prediction
+3D semantic occupancy prediction is crucial for interpreting
+occluded environments, as it discerns the spatial layout beyond
+visual obstructions by merging geometry with semantic clues.
+This process enables autonomous systems to anticipate hidden
+areas, crucial for safe navigation and decision-making. Research
+on 3D semantic occupancy prediction can be summarized into
+three main streams: Camera-based approaches capitalize on
+visual data, with pioneering works like MonoScene by Cao
+et al. [5] exploiting RGB inputs to infer indoor and outdoor
+occupancy. Another notable work by Li et al. [10] is Vox￾Former, a transformer-based semantic occupancy framework
+capable of generating complete 3D volume semantics using only
+2D images. LiDAR-based approaches like S3CNet by Cheng
+et al. [6], JS3C-Net by Yan et al. [20], and SSA-SC by Yang
+Authorized licensed use limited to: BEIJING INSTITUTE OF TECHNOLOGY. Downloaded on December 16,2025 at 11:07:20 UTC from IEEE Xplore. Restrictions apply. 

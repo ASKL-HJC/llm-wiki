@@ -1,0 +1,72 @@
+Fig. 8: (a)-(b): Performance under different energy/time budgets. (a): The ratio of modality under different budgets, where the value
+represents the ratio of time on the ground to time in the air. (b): The remaining energy/time when exploration is completed. (c):
+The algorithm calculation time and the remaining energy/time when exploration is completed under different iteration times. (d): More
+simulation scenario and exploration result provided in the supplementary material [21].
+Fig. 9: Simulation scenes. (a): A multi-room scene with a 0.5m height partition wall. (b): A scene with a series of viewpoints.
+more information gain along with a shorter time. At t1,
+the TABV gets into the first-floor platform. As the platform
+height is only 2 m, the IG reward is almost the same under
+two modalities. Since a lot of energy is consumed in Phase
+01, energy counts more than time t1, leading the TABV
+to choose the terrestrial modality for the entire first-floor
+platform. At t2, after covering all terrestrial viewpoints, the
+TABV takes off and lands on the second floor at t3, then
+rolls to cover the second-floor platform to save energy. In
+Phase 04, with only aerial viewpoints remaining in the hall,
+the TABV flies to cover them and returns home.
+2) Adaptability to Different Budgets: We show the per￾formance of our method under different energy and time
+budgets. The simulation scene is a 40 m × 16 m × 2 m
+office-like area, which is completely separated by a 1 m
+high partition wall (as shown in Fig. 9(a)). We define the
+modality ratio as the time on the ground divided by the time
+in the air. Experiments are conducted under varying energy
+and time budgets, with five trials for each setting. The results
+are shown in Fig. 8. As the time budget increases and the
+energy budget decreases, TABV tends to favor the terrestrial
+modality. We further analyze the remaining energy and time
+at the end of exploration, as shown in Fig. 8(b). With the
+same energy budget, a larger time budget results in more
+remaining energy; with the same time budget, a larger energy
+budget results in more remaining time. This demonstrates
+that the increasing one provides greater flexibility for more
+efficient use of the other, highlighting the flexibility of
+the BM-MCTS method in balancing energy and time, and
+enabling the TABV to adapt to different budgets.
+3) Solution Quality and Iteration Times: Since the BM￾MCTS method can produce solutions at any time when
+reaching the iteration threshold, we analyze the relationship
+between the iteration times and the quality of the solution.
+We built a one-way scene as Fig. 9(b) is shown to ensure
+consistent exploration direction in the test. The TABV first
+flies along a preset trajectory from the departure station to
+the start point to generate a series of bimodal viewpoints.
+Then the exploration starts with energy and time budget set
+to 400 and 200, respectively. For each preset iteration time,
+we simulate for ten times. As shown in Fig. 8(c), as the
+maximum iteration time increases, the remaining energy and
+time become more balanced. This is because the energy and
+time consumption estimates become more accurate as the
+search tree expands, at the cost of increased calculation time.
+Further simulation tests and comprehensive comparisons
+are presented in Sec. 6-8 of the supplementary material [21].
+B. Real-World Experiment
+To demonstrate and verify the proposed approaches in real￾world environments, we use a customized TABV platform,
+as shown in Fig. 10. The TABV weighs 1.85 kg, equipped
+with a Livox 360 and a Jetson Xavier NX. We use FAST￾LIO2 [27] for real-time localization. All the algorithms are
+running onboard. The TABV consumes 648 W in the aerial
+modality and 90 W in the terrestrial modality, making the
+aerial power consumption 7.2 times higher. We set a 20 Wh
+serve energy budget and a 900 s abundant time budget for
+the TABV to explore an underground parking garage. The
+TABV presents the adaptation to fly across uneven stairs
+and switch to terrestrial modality to explore with low energy
+cost. Finally, the TABV returns home safely when the energy
+budget is used up.
+VIII. CONCLUSION
+In this paper, we develop a hierarchical scheme to drive
+the TABV to explore under given energy and time budget.
+With this scheme, the TABV can flexibly respond to different
+environments and energy/time constraints by changing the
+modality. A detailed analysis of the system’s limitations is
+provided in Sec. 11 of the supplementary material [21]. For
+future work, we will add environment prediction for more
+accurate energy/time consumption estimation.

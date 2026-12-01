@@ -1,0 +1,125 @@
+WANG et al.: OMEGA: EFFICIENT OCCLUSION-AWARE NAVIGATION FOR AGRs IN DYNAMIC ENVIRONMENTS VIA STATE SPACE MODEL 1073
+with OMEGA, exhibiting lower average energy consumption
+relative to competitors (Fig. 7(c)). Specifically, in scenarios
+B and C, OMEGA recorded energy reductions of 22.1% and
+17.28%, respectively, against AGRNav. These improvements
+are largely due to our OccMamba module’s swift computational
+ability to predict obstacle distributions in non-visible areas,
+enabling the AGR system to avoid potential impediments. When
+integrated with the AGR-Planner, this foresight allows for the
+rapid generation of multiple candidate paths, optimizing for
+both energy efficiency and reduced traversal time (Fig. 7(b)).
+Please zoom in on Fig. 7 to see more detailed qualitative and
+quantitative results.
+VI. CONCLUSION
+In this letter, we introduce OMEGA, an advanced system for
+air-ground robot (AGR) navigation in dynamic environments.
+OMEGA features OccMamba, which efficiently generates com￾prehensive, occlusion-free local maps using mamba blocks for
+real-time semantic occupancy mapping. The AGR-Planner com￾ponent then utilizes these maps to produce safe and dynam￾ically feasible trajectories. Our evaluations show OccMamba
+outperforming state-of-the-art methods with 59.9% IoU at 22.1
+FPS. When integrated into OMEGA, the system achieves a 96%
+average success rate in real-world dynamic scenarios.
+REFERENCES
+[1] D. D. Fan et al., “Autonomous hybrid ground/aerial mobility in unknown
+environments,” in Proc. 2019 IEEE/RSJ Int. Conf. Intell. Robots Syst.,
+2019, pp. 3070–3077.
+[2] R. Zhang, Y. Wu, L. Zhang, C. Xu, and F. Gao, “Autonomous and adaptive
+navigation for terrestrial-aerial bimodal vehicles,” IEEE Robot. Automat.
+Lett., vol. 7, no. 2, pp. 3008–3015, Apr. 2022.
+[3] R. Zhang et al., “Model-based planning and control for terrestrial-aerial
+bimodal vehicles with passive wheels,” in Proc. 2023 IEEE/RSJ Int. Conf.
+Intell. Robots Syst., 2023, pp. 1070–1077.
+[4] J. Wang et al., “AGRNav: Efficient and energy-saving autonomous nav￾igation for air-ground robots in occlusion-prone environments,” in Proc.
+2024 IEEE Int. Conf. Robot. Automat., 2024, pp. 11133–11139.
+[5] A.-Q. Cao and R. de Charette, “Monoscene: Monocular 3D semantic scene
+completion,” in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit.,
+2022, pp. 3991–4001.
+[6] R. Cheng, C. Agia, Y. Ren, X. Li, and L. Bingbing, “S3CNet: A sparse
+semantic scene completion network for LiDAR point clouds,” in Proc.
+Conf. Robot Learn., 2021, pp. 2148–2161.
+[7] P. Tang et al., “SparseOcc: Rethinking sparse latent representation for
+vision-based semantic occupancy prediction,” in Proc. IEEE/CVF Conf.
+Comput. Vis. Pattern Recognit., 2024, pp. 15035–15044.
+[8] H. Jiang et al., “Symphonize 3D semantic scene completion with con￾textual instance queries,” in Proc. IEEE/CVF Conf. Comput. Vis. Pattern
+Recognit., 2024, pp. 20258–20267.
+[9] Y. Zhang, Z. Zhu, and D. Du, “Occformer: Dual-path transformer for
+vision-based 3D semantic occupancy prediction,” in Proc. IEEE/CVF Int.
+Conf. Comput. Vis., 2023, pp. 9433–9443.
+[10] Y. Li et al., “Voxformer: Sparse voxel transformer for camera-based
+3D semantic scene completion,” in Proc. IEEE/CVF Conf. Comput. Vis.
+Pattern Recognit., 2023, pp. 9087–9098.
+[11] A. Gu, K. Goel, and C. Ré, “Efficiently modeling long sequences with
+structured state spaces,” 2021, arXiv:2111.00396.
+[12] T. Dao and A. Gu, “Transformers are SSMS: Generalized models and
+efficient algorithms through structured state space duality,” in Proc. 41st
+Int. Conf. Mach. Learn., 2024.
+[13] A. Gu and T. Dao, “Mamba: Linear-time sequence modeling with selective
+state spaces,” in Proc. Conf. Lang. Model., 2024.
+[14] X. Zhou, J. Zhu, H. Zhou, C. Xu, and F. Gao, “Ego-swarm: A fully
+autonomous and decentralized quadrotor swarm system in cluttered envi￾ronments,” in Proc. 2021 IEEE Int. Conf. Robot. Automat., 2021, pp. 4101–
+4107.
+[15] J. Wang et al., “HE-Nav: A high-performance and efficient navigation
+system for aerial-ground robots in cluttered environments,” IEEE Robot.
+Automat. Lett., vol. 9, no. 11, pp. 10383–10390, Nov. 2024.
+[16] T. Wu, Y. Zhu, L. Zhang, J. Yang, and Y. Ding, “Unified terrestrial/aerial
+motion planning for HyTAQs via NMPC,” IEEE Robot. Automat. Lett.,
+vol. 8, no. 2, pp. 1085–1092, Feb. 2023.
+[17] N. Pan, J. Jiang, R. Zhang, C. Xu, and F. Gao, “Skywalker: A compact
+and agile air-ground omnidirectional vehicle,” IEEE Robot. Automat. Lett.,
+vol. 8, no. 5, pp. 2534–2541, May 2023.
+[18] A. Kalantari and M. Spenko, “Design and experimental validation of
+HyTAQ, a hybrid terrestrial and aerial quadrotor,” in Proc. 2013 IEEE
+Int. Conf. Robot. Automat., 2013, pp. 4445–4450.
+[19] M. Martynov, Z. Darush, A. Fedoseev, and D. Tsetserukou, “MorphoGear:
+An UAV with multi-limb morphogenetic gear for rough-terrain locomo￾tion,” in Proc. 2023 IEEE/ASME Int. Conf. Adv. Intell. Mechatron., 2023,
+pp. 11–16.
+[20] X. Yan et al., “Sparse single sweep LiDAR point cloud segmentation via
+learning contextual shape priors from scene completion,” in Proc. AAAI
+Conf. Artif. Intell., 2021, pp. 3101–3109.
+[21] X. Yang et al., “Semantic segmentation-assisted scene completion for
+LiDAR point clouds,” in Proc. 2021 IEEE/RSJ Int. Conf. Intell. Robots
+Syst., 2021, pp. 3555–3562.
+[22] X.Wang et al., “OpenOccupancy: A large scale benchmark for surrounding
+semantic occupancy perception,” in Proc. IEEE/CVF Int. Conf. Comput.
+Vis., 2023, pp. 17850–17859.
+[23] J. Liu et al., “Robomamba: Multimodal state space model for efficient
+robot reasoning and manipulation,” 2024, arXiv:2406.04339.
+[24] D. Liang et al., “Pointmamba: A simple state space model for point cloud
+analysis,” 2024, arXiv:2402.10739.
+[25] L. Zhu, B. Liao, Q. Zhang, X. Wang, W. Liu, and X. Wang, “Vision
+mamba: Efficient visual representation learning with bidirectional state
+space model,” 2024, arXiv:2401.09417.
+[26] K. Li et al., “Videomamba: State space model for efficient video under￾standing,” 2024, arXiv:2403.06977.
+[27] S. Contributors, “Spconv: Spatially sparse convolution library,” 2022.
+[Online]. Available: https://github.com/traveller59/spconv
+[28] J. Mei, Y. Yang, M. Wang, T. Huang, X. Yang, and Y. Liu, “SSC-RS:
+Elevate LiDAR semantic scene completion with representation separation
+and BEV fusion,” in Proc. 2023 IEEE/RSJ Int. Conf. Intell. Robots Syst.,
+2023, pp. 1–8.
+[29] M. Berman, A. R. Triki, and M. B. Blaschko, “The Lovász-softmax loss:
+A tractable surrogate for the optimization of the intersection-over-union
+measure in neural networks,” in Proc. IEEE Conf. Comput. Vis. Pattern
+Recognit., 2018, pp. 4413–4421.
+[30] Z. Zhang and M. R. Sabuncu, “Generalized cross entropy loss for training
+deep neural networks with noisy labels,” in Proc. 32nd Int. Conf. Neural
+Inf. Process. Syst., 2018, pp. 8792–8802.
+[31] Y. Huang, W. Zheng, Y. Zhang, J. Zhou, and J. Lu, “TRI-perspective view
+for vision-based 3D semantic occupancy prediction,” in Proc. IEEE/CVF
+Conf. Comput. Vis. Pattern Recognit., 2023, pp. 9223–9232.
+[32] L. Roldao, R. de Charette, and A. Verroust-Blondet, “LMSCNet:
+Lightweight multiscale 3D semantic completion,” in Proc. 2020 IEEE
+Int. Conf. 3D Vis., 2020, pp. 111–119.
+[33] J. Pan, Z. Wang, and L. Wang, “CO-OCC: Coupling explicit feature
+fusion with volume rendering regularization for multi-modal 3D seman￾tic occupancy prediction,” IEEE Robot. Automat. Lett., vol. 9, no. 6,
+pp. 5687–5694, Jun. 2024.
+[34] J. Behley et al., “Semantickitti: A dataset for semantic scene understanding
+of LiDAR sequences,” in Proc. IEEE/CVF Int. Conf. Comput. Vis., 2019,
+pp. 9297–9307.
+[35] J. Yao et al., “NDC-scene: Boost monocular 3D semantic scene completion
+in normalized device coordinates space,” in Proc. 2023 IEEE/CVF Int.
+Conf. Comput. Vis., 2023, pp. 9421–9431.
+[36] Z. Yu et al., “Context and geometry aware voxel transformer for semantic
+scene completion,” 2024, arXiv:2405.13675.
+[37] D. P. Kingma and J. Ba, “Adam: A method for stochastic optimization,”
+2014, arXiv:1412.6980.
+Authorized licensed use limited to: BEIJING INSTITUTE OF TECHNOLOGY. Downloaded on December 16,2025 at 11:07:20 UTC from IEEE Xplore. Restrictions apply. 

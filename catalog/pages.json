@@ -207,6 +207,36 @@
       "review_status": "key_judgments_adopted_with_authorization",
       "review_scope": "CL-T0001-041–044 adopted for this topic; 045 recording policy confirmed; 40 original-source claims retain individual review status",
       "review_record": "catalog/topics/T-0001-adjudication-2026-12-01.json"
+    },
+    {
+      "page_id": "P-0013",
+      "page_type": "paper",
+      "path": "wiki/papers/P-0013.md",
+      "title": "P-0013 · 自主探索",
+      "content_status": "targeted_read",
+      "related_topics": [
+        "T-0001"
+      ]
+    },
+    {
+      "page_id": "P-0014",
+      "page_type": "paper",
+      "path": "wiki/papers/P-0014.md",
+      "title": "P-0014 · OMEGA",
+      "content_status": "targeted_read",
+      "related_topics": [
+        "T-0001"
+      ]
+    },
+    {
+      "page_id": "P-0015",
+      "page_type": "paper",
+      "path": "wiki/papers/P-0015.md",
+      "title": "P-0015 · 耦合建模与融合控制",
+      "content_status": "targeted_read",
+      "related_topics": [
+        "T-0001"
+      ]
     }
   ],
   "navigation": [

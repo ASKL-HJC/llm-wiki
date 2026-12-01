@@ -1,0 +1,42 @@
+[
+  {
+    "name": "按方法",
+    "group": "方法"
+  },
+  {
+    "name": "按实验验证",
+    "group": "实验类型"
+  },
+  {
+    "name": "待阅读",
+    "filter": {
+      "logic": "and",
+      "conditions": [
+        [
+          "阅读状态",
+          "intersects",
+          [
+            "not_read",
+            "targeted_read"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "name": "待核验",
+    "filter": {
+      "logic": "and",
+      "conditions": [
+        [
+          "全文核验",
+          "intersects",
+          [
+            "not_checked",
+            "partial"
+          ]
+        ]
+      ]
+    }
+  }
+]

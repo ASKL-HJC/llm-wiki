@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-01",
+  "scope": "G4-01–06",
+  "skills": [
+    "karpathy-guidelines",
+    "code-review-and-quality",
+    "code-simplification",
+    "debugging-and-error-recovery",
+    "hero-anti-overdefense"
+  ],
+  "result": "passed",
+  "correctness": "12 unique paper IDs; actual remote field readback; original record retained on title update; failure rows unverified until readback",
+  "simplicity": "Existing official CLI and pinned runtime; no new dependencies, per-row hashes or unit-test matrix",
+  "security": "Metadata allowlist; user identity; mapping and raw responses ignored; no credentials exported",
+  "verification": "Actual batch sync, two unchanged repeats, one title update/restoration, two combined filters, four views, one invalid-number failure/recovery, one configured link click"
+}

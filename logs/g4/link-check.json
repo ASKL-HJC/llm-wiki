@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-12-01T11:36:32.329Z",
+  "result": "pass",
+  "paper_id": "P-0002",
+  "action": "Clicked Feishu page URL in the Base record details",
+  "observed_title": "P-0002 · TAN",
+  "expected_mapping": "config/feishu-map.json:P-0002",
+  "quartz_urls": "not_configured_left_empty"
+}

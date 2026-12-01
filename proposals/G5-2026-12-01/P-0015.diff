@@ -1,0 +1,28 @@
+--- a/wiki/topics/T-0001.md
++++ b/wiki/topics/T-0001.md
+@@ -11,7 +11,9 @@ publish_feishu: true
+ 
+ [首页](../index.md) · [专题目录](index.md) · [论文目录](../papers/index.md) · [术语口径](../concepts/C-0001.md) · [比较框架](../comparisons/M-0001.md) · [核验看板](../quality.md)
+ 
+-**状态：G2-06 完整专题草稿，2026-12-01；G2-07 证据复核与授权修订已完成；G2-08 阅读体验已由研究者人工验证通过。** 本文综合 12 篇选定论文，讨论构型、模式过渡、规划控制与动力协调之间的关系。原文方法和实验描述依据已核对段落；标为“AI 综合”的分类与解释保留证据矩阵中的观点来源与采用状态。
++**状态：G2-06 完整专题草稿，2026-12-01；G2-07 证据复核与授权修订已完成；G2-08 阅读体验已由研究者人工验证通过。** 本文以原 12 篇选定论文为基线，并增补 P-0015，讨论构型、模式过渡、规划控制与动力协调之间的关系。原文方法和实验描述依据已核对段落；标为“AI 综合”的分类与解释保留证据矩阵中的观点来源与采用状态。
++
++资料覆盖更新：2026-12-01。本次新增 P-0015 的定向证据；原 12 项横向比较与 45 项观点保留。
+ 
+ ## 1 研究问题与材料范围
+ 
+@@ -132,6 +134,8 @@ ATMO 的讨论指出，高倾角着陆可以越过部分不平地形，但更高
+ 
+ **AI 提议，尚无新增实验结果：** 可在固定平台、载荷和任务集合下比较模式选择与接触期动力协调，分别记录任务完成率、完成时间、整电池能量及失败原因。该设计用于判断能量改善来自路线选择、执行器协调还是通过能力变化，避免把不同层的收益混在一起。若结果随地形改变，应据此限定方法的适用任务，而不是只报告总体平均值。
+ 
++近地过渡还需要记录耦合模型覆盖的结构和验证层级。Coupled Modeling and Fusion Control 工作把旋翼、底盘、悬架与变形结构纳入模型，结合 LQR 和 JLT 处理坡地起降。其地面行驶报告实机测试，坡地切换则使用 ADAMS/Simulink 与 PX4 构成的硬件在环平台；两类证据应分开记录。[P-0015](../papers/P-0015.md)（本地 arXiv:2211.04185v3，PDF p.1–2、p.8–9）。
++
+ ### 7.2 变形时间与可执行参考
+ 
+ HyFCQ 的停止跟踪—变形—重规划处理了变形期间参考点失配的问题；ATMO 则在动态过渡中以模型和目标混合协调状态变化。**AI 提议：** 后续可在明确变形时长、接触条件和推力约束的任务中，比较这两类执行思路的完成时间、落地误差和恢复行为。这个问题由已观察到的机制差异提出；本轮没有同平台对照数据来选择其中一种。[038](../comparisons/M-0001.md#cl-t0001-038)、[028](../comparisons/M-0001.md#cl-t0001-028)
+@@ -168,3 +172,5 @@ AGRNav 的场景补全、M4 的机载地空规划与 ATMO 的动态过渡分别
+ 10. [P-0010](../papers/P-0010.md). Jerry Tang 等. *Duawlfin: A Drone With Unified Actuation for Wheeled Locomotion and Flight Operation*. IEEE Robotics and Automation Letters, 2025；本地正式版。
+ 11. [P-0011](../papers/P-0011.md). Junming Wang 等. *AGRNav: Efficient and Energy-Saving Autonomous Navigation for Air-Ground Robots in Occlusion-Prone Environments*. 2024；本轮使用本地 arXiv v1，ICRA 正式身份另在论文页登记。
+ 12. [P-0012](../papers/P-0012.md). Dongnan Hu 等. *Trajectory Planning and Tracking of Hybrid Flying-Crawling Quadrotors*. 2024；本地 arXiv v2。
++
++13. [P-0015](../papers/P-0015.md). Xinyu Zhang 等. *Coupled Modeling and Fusion Control for a Multi-modal Deformable Land-air Robot*. 2022；本轮 arXiv v3。

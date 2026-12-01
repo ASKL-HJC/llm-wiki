@@ -1,0 +1,78 @@
+Autonomous Exploration with Terrestrial-Aerial Bimodal Vehicles
+Yuman Gao∗
+, Ruibin Zhang∗
+, Tiancheng Lai∗
+, Yanjun Cao, Chao Xu, and Fei Gao†
+Abstract— Terrestrial-aerial bimodal vehicles, which inte￾grate the high mobility of aerial robots with the long endurance
+of ground robots, offer significant potential for autonomous
+exploration. Given the inherent energy and time constraints in
+practical exploration tasks, we present a hierarchical frame￾work for the bimodal vehicle to utilize its flexible locomotion
+modalities for exploration. Beginning with extracting environ￾mental information to identify informative regions, we generate
+a set of potential bimodal viewpoints. To adaptively manage
+energy and time constraints, we introduce an extended Monte
+Carlo Tree Search approach that strategically optimizes both
+modality selection and viewpoint sequencing. Combined with
+an improved bimodal vehicle motion planner, we present a
+complete bimodal energy- and time-aware exploration system.
+Extensive simulations and deployment on a customized real￾world platform demonstrate the effectiveness of our system.
+I. INTRODUCTION
+Autonomous exploration has gained increasing attention
+in both academia and industry, with applications in search
+and rescue, engineering surveying, and tunnel inspection.
+In recent years, researchers have proposed considerable ex￾ploration strategies and deployed them on unmanned aerial
+vehicles (UAVs) and unmanned ground vehicles (UGVs).
+However, exploration performance is constrained by the kin￾odynamic characteristics of mobile robots. Although aerial
+robots offer high mobility and a broad field of view (FoV),
+their endurance is significantly shorter than that of ground
+robots, limiting their ability to support large-scale and long￾term exploration. Ground robots, especially wheeled vehi￾cles, face challenges when navigating complex and rugged
+terrains, restricting exploration to wide, flat areas. To break
+the above hardware constraints, collaborative aerial-ground
+exploration systems consisting of UAV-UGV robots are pro￾posed [1]–[5]. However, adopting such systems introduces
+issues of multi-robot SLAM, planning, and coordination,
+which greatly increase the complexity of the problem.
+To address the above issues, we propose a hierarchical
+exploration framework making use of a terrestrial-aerial
+bimodal vehicle (TABV) [6]. With this type of vehicle, the
+long endurance of UGVs and high mobility and broad FoV
+of UAVs can be integrated into a single robot system as
+shown in Fig. 1, showcasing great potential in exploration.
+Moreover, in exploration tasks, especially in search and
+rescue scenarios, energy and time constraints should be
+∗Equal contribution. All authors are with the Institute of Cyber￾Systems and Control, College of Control Science and Engineering, Zhejiang
+University, Hangzhou 310027, China, and also with the Huzhou Institute,
+Zhejiang University, Huzhou 313000, China.
+†Corresponding author: Fei Gao.
+Email: {ymgao, fgaoaa}@zju.edu.cn.
+Fig. 1: The TABV integrates two modalities into a single platform,
+offering significant potential for autonomous exploration.
+considered, as robots operate with finite battery capacity
+and are typically expected to complete missions within a
+reasonable time frame. However, these constraints are often
+overlooked in previous studies despite their significance.
+With bimodal capability, TABV exhibits enhanced flexibility
+for these constraints. To leverage the unique characteristics
+of the TABV for exploration, we start by generating bi￾modal viewpoints according to the frontier of the known
+environment. Subsequently, we introduce an adaptive explo￾ration planner that enables the TABV to select a suitable
+modality to complete the exploration under given energy
+and time constraints. We propose the Bimodal Monte Carlo
+Tree Search (BM-MCTS) method to determine the traverse
+sequence of the generated viewpoints. Then, we adopt and
+improve the bimodal motion planner from our previous work
+[6] for trajectory generation. To demonstrate and validate the
+proposed method, we conduct extensive exploration tests in
+various scenes in the simulation. Furthermore, we deploy our
+system into a customized TABV platform to conduct real￾world experiments.
+Contributions of this paper are summarized as follows:
+1) A hierarchical exploration framework for TABV, fea￾turing a bimodal viewpoint generation module based
+on two alternative coverage strategies, and an energy￾and time-aware decision-making mechanism that fully
+exploits the robot’s bimodal locomotion capability.
+2) An adaptive BM-MCTS approach for information￾driven exploration, enabling flexible modality and
+viewpoint selection under energy and time constraints.
+3) Integrating the exploration planner with an enhanced
+bimodal motion planner, featuring terrain perception
+and modality-aware planning, forming a complete au￾tonomous TABV system deployed on the real platform.
+II. RELATED WORK
+Autonomous exploration problem has been tackled using
+various strategies on multiple robot platforms. Among the
+various exploration methods, frontier-based methods make
+arXiv:2507.21338v1 [cs.RO] 28 Jul 2025

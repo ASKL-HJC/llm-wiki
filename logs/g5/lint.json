@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-12-01T12:15:02.181Z",
+  "result": "pass",
+  "papers": 15,
+  "pages": 18,
+  "local_links_checked": 403,
+  "issues": [],
+  "warnings": [
+    "P-0001: formal DOI unknown",
+    "P-0001: fulltext remains partial",
+    "P-0002: fulltext remains partial",
+    "P-0003: fulltext remains partial",
+    "P-0004: fulltext remains partial",
+    "P-0005: fulltext remains partial",
+    "P-0006: fulltext remains partial",
+    "P-0007: fulltext remains partial",
+    "P-0008: fulltext remains partial",
+    "P-0009: fulltext remains partial",
+    "P-0010: fulltext remains partial",
+    "P-0011: fulltext remains partial",
+    "P-0012: formal DOI unknown",
+    "P-0012: fulltext remains partial",
+    "P-0013: fulltext remains partial",
+    "P-0014: fulltext remains partial",
+    "P-0015: formal DOI unknown",
+    "P-0015: fulltext remains partial"
+  ],
+  "protected_sources_unchanged": true,
+  "existing_topic_headings_retained": true,
+  "new_figures": 0,
+  "automatic_repairs": false
+}

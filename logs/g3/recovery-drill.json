@@ -1,0 +1,11 @@
+{
+  "tested_at": "2026-12-01T11:06:54.819Z",
+  "result": "pass",
+  "actual_limited_identity_denial": true,
+  "created_then_process_exited": true,
+  "before_recovery_status": "body_failed",
+  "recovered_status": "body_written_and_readback_verified",
+  "same_target_reused": true,
+  "duplicate_targets": 0,
+  "raw_failure": "logs/g3/feishu/drill-permission-write.json"
+}

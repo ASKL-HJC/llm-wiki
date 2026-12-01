@@ -1,0 +1,8 @@
+{
+  "result": "pass",
+  "failed_row_status": "unverified",
+  "failure_not_success": true,
+  "recovery_rows": 12,
+  "recovery_all_skipped": true,
+  "record": "logs/g4/runs/2026-12-01T11-35-11-298Z-write-failure.json"
+}

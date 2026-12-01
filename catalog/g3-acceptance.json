@@ -1,0 +1,57 @@
+{
+  "stage": "G3",
+  "status": "passed",
+  "updated_at": "2026-12-01T11:18:12.884Z",
+  "checkpoints": {
+    "G3-01": "execution_complete",
+    "G3-02": "execution_complete",
+    "G3-03": "execution_complete",
+    "G3-04": "execution_complete",
+    "G3-05": "execution_complete",
+    "G3-06": "execution_complete",
+    "G3-07": "execution_complete",
+    "G3-08": "execution_complete"
+  },
+  "gates": {
+    "T07": "passed",
+    "T08": "passed",
+    "T09": "passed",
+    "T10": "passed",
+    "T11": "passed"
+  },
+  "published_pages": [
+    {
+      "page_id": "M-0001",
+      "status": "skipped_unchanged",
+      "revision": 3
+    },
+    {
+      "page_id": "C-0001",
+      "status": "skipped_unchanged",
+      "revision": 5
+    },
+    {
+      "page_id": "P-0002",
+      "status": "skipped_unchanged",
+      "revision": 61
+    },
+    {
+      "page_id": "T-0001",
+      "status": "skipped_unchanged",
+      "revision": 20
+    }
+  ],
+  "remote_page_count": 5,
+  "probe_pages": 1,
+  "records": {
+    "content": "logs/g3/acceptance-01-05.json",
+    "recovery": "logs/g3/recovery-drill.json",
+    "conflict": "logs/g3/conflict-drill.json",
+    "links": "logs/g3/browser-links-check.json",
+    "batch": "logs/g3/feishu/2026-12-01T11-08-26-944Z-run.json",
+    "researcher_confirmation": "logs/g3/researcher-decision.json"
+  },
+  "report": "docs/G3阶段验收_2026-12-01.md",
+  "reset_cards_used": 0,
+  "accepted_at": "2026-12-01T11:19:33.108Z"
+}

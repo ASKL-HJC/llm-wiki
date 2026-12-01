@@ -11,7 +11,7 @@ publish_feishu: false
 
 [首页](../index.md) · [核验看板](../quality.md)
 
-12 个不同工作。正式版与 arXiv 版本聚合到同一页面；译文不增加工作数。
+15 个不同工作。正式版与 arXiv 版本聚合到同一页面；译文不增加工作数。
 
 - [P-0001 · 能耗学习](./P-0001.md)：Learning Energy-Efficient Air–Ground Actuation for Hybrid Robots on Stair-Like Terrain（已有解读；选定证据已核对）。
 - [P-0002 · TAN](./P-0002.md)：Autonomous and Adaptive Navigation for Terrestrial-Aerial Bimodal Vehicles（已有解读）。
@@ -25,3 +25,9 @@ publish_feishu: false
 - [P-0010 · Duawlfin](./P-0010.md)：Duawlfin: A Drone With Unified Actuation for Wheeled Locomotion and Flight Operation（专题定向核验卡）。
 - [P-0011 · AGRNav](./P-0011.md)：AGRNav: Efficient and Energy-Saving Autonomous Navigation for Air-Ground Robots in Occlusion-Prone Environments（专题定向核验卡）。
 - [P-0012 · 飞行爬行轨迹](./P-0012.md)：Trajectory Planning and Tracking of Hybrid Flying-Crawling Quadrotors（专题定向核验卡）。
+
+- [P-0013 · 自主探索](./P-0013.md)：Autonomous Exploration With Terrestrial-Aerial Bimodal Vehicles（G5 定向核验卡）。
+
+- [P-0014 · OMEGA](./P-0014.md)：OMEGA: Efficient Occlusion-Aware Navigation for Air-Ground Robots in Dynamic Environments via State Space Model（G5 定向核验卡）。
+
+- [P-0015 · 耦合建模与融合控制](./P-0015.md)：Coupled Modeling and Fusion Control for a Multi-modal Deformable Land-air Robot（G5 定向核验卡）。

@@ -1,0 +1,100 @@
+1070 IEEE ROBOTICS AND AUTOMATION LETTERS, VOL. 10, NO. 2, FEBRUARY 2025
+Fig. 4. AGR-Planner and topological trajectory generation.
+B. Gradient-Based B-Spline Trajectory Optimization
+B-spline Trajectory Formulation: In trajectory optimization
+(Fig. 4(b)), the trajectory is parameterized by a uniform B￾spline curve Θ, which is uniquely determined by its degree pb,
+Nc control points {Q1,Q2,Q3, . . ., QNc }, and a knot vector
+{t1,t2,t3, . . ., tM−1,tM}, where Qi ∈ R3,tm ∈ R,M = N +
+pb. Following the matrix representation of the [4] the value of a
+B-spline can be evaluated as:
+Θ(u) = [1, u, . . ., up] · Mpb+1 · [Qi−pb ,Qi−pb+1, . . ., Qi]
+T
+(9)
+where Mpb+1 is a constant matrix depends only on pb. And u =
+(t − ti)/(ti+1 − ti), for t ∈ [ti,ti+1). In particular, in ground
+mode, we assume that AGR is driving on flat ground so
+that the vertical motion can be omitted and we only need to
+consider the control points in the two-dimensional horizon￾tal plane, denoted as Qground = {Qt0,Qt1, . . ., QtM}, where
+Qti =(xti,yti),i ∈ [0,M]. In aerial mode, the control points
+are denoted as Qaerial. According to the properties of B-spline:
+the kth derivative of a B-spline is still a B-spline with order
+pb,k = pb − k, since t is identical alone Θ, the control points
+of the velocity Vi, acceleration Ai and jerk Ji curves are obtained
+by:
+Vi = Qi+1 − Qi
+t ,Ai = Vi+1 − Vi
+t ,Ji = Ai+1 − Ai
+t (10)
+Collision Avoidance Force Estimation: For each control point on
+the collision trajectory segment, vector v (i.e., a safe direction
+pointing from inside to outside of that obstacle) is generated
+from ι to τ and p is defined at the obstacle surface (in Fig. 4(a)).
+With generated {p, v} pairs, the planner maximizes Dij and
+returns an optimized trajectory. The obstacle distance Dij if ith
+control point Qi to jth obstacle is defined as:
+Dij =(Qi − pij ) × vij (11)
+Because the guide path τ is energy-saving, the generated path
+is also energy efficient (in Fig. 4(a)). Inspired by [14], we
+discover multiple viable paths that navigate through different
+local minima in a dynamic environment. This is achieved by
+generating distance fields in various directions through reversing
+vector v1 to obtain v2 = −v1. Following this, a search process
+identifies a new anchor point p2 on the obstacle’s surface along
+v2, as shown in Fig. 4(a). This approach enables us to evaluate
+alternative trajectories and select the most cost-effective path for
+navigation.
+Air-Ground Hybrid Trajectory Optimization: Based on the
+special properties of AGR bimodal, we first adopt the following
+cost terms designed by Zhou et al. [14]:
+min
+Q
+JAGR = λφJφ (12)
+where φ = {s, c, d, t} and the subscripted λ indicates the corre￾sponding weights. In addition, Js is the smoothness penalty, Jc
+is for collision, Jd is for dynamically feasibility, and Jt is for
+terminal progress. λs, λc, λd, λt are weights for each cost terms.
+Meanwhile, Js and Jt belongs to minimum error which mini￾mize the total error between a linear transformation of decision
+variables L(Q) and a desired value D. Jc and Jd belongs to soft
+barrier constraint which penalize decision variables exceeding
+a specific threshold ζ. Subsequently, based on our observations,
+AGR also faces non-holonomic constraints when driving on the
+ground, which means that the ground velocity vector of AGR
+must be aligned with its yaw angle. Additionally, AGR needs
+to deal with curvature limitations that arise due to minimizing
+tracking errors during sharp turns. Therefore, a cost for curvature
+needs to be added, and Jn can be formulated as:
+Jn =
+M
+−1
+i=1
+Fn(Qti) (13)
+where Fn(Qti) is a differentiable cost function with Cmax
+specifying the curvature threshold:
+Fn(Qti)= 
+(Ci − Cmax)2,Ci >Cmax,
+0,Ci ≤ Cmax
+(14)
+where Ci = βi
+Qti is the curvature at Qti, and the βi =
+|tan−1 yti+1
+xti+1 − tan−1 yti
+xti |. In general, the overall objective
+function is formulated as follows:
+min
+Q
+JAGR = λsJs + λcJc + λdJd + λtJt + λnJn (15)
+The optimization problem is addressed with the NLopt. Mean￾while, the same methods as in [4] are used for trajectory tracking
+and control, as well as additional mode switching.
+V. EVALUATION
+We evaluate OccMamba on the SemanticKITTI benchmark
+and integrate the best pre-trained model with AGR-Planner to
+establish our comprehensive OMEGA system. We then assess
+OMEGA’s autonomous navigation efficiency for AGRs in simu￾lated and real-world dynamic environments, focusing on metrics
+like planning success rate, average movement and planning time,
+and energy consumption. Finally, ablation experiments verify
+the navigation efficiency improvements brought by OMEGA’s
+two key components.
+A. Evaluation Setup
+3D Semantic Occupancy Network: We trained OccMamba on
+the outdoor SemanticKITTI dataset [34] using a single NVIDIA
+3090 GPU. The dataset provides LiDAR point clouds for se￾mantic occupancy prediction, with ground truth represented
+Authorized licensed use limited to: BEIJING INSTITUTE OF TECHNOLOGY. Downloaded on December 16,2025 at 11:07:20 UTC from IEEE Xplore. Restrictions apply. 

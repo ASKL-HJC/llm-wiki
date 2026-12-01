@@ -2,7 +2,7 @@
   "schema_version": "1.3",
   "selected_on": "2026-11-30",
   "topic_id": "T-0001",
-  "paper_count": 12,
+  "paper_count": 15,
   "papers": [
     {
       "paper_id": "P-0001",
@@ -964,6 +964,188 @@
           "CL-T0001-039"
         ],
         "scope": "仅核对证据矩阵所列命题、条件和原文位置；其余全文事实、图表和版本差异未完成核验",
+        "review_status": "pending_researcher"
+      }
+    },
+    {
+      "paper_id": "P-0013",
+      "title": "Autonomous Exploration With Terrestrial-Aerial Bimodal Vehicles",
+      "authors": [
+        "Yuman Gao",
+        "Ruibin Zhang",
+        "Tiancheng Lai",
+        "Yanjun Cao",
+        "Chao Xu",
+        "Fei Gao"
+      ],
+      "year": 2025,
+      "online_year": null,
+      "venue": "IEEE Robotics and Automation Letters",
+      "doi": "10.1109/lra.2025.3597510",
+      "arxiv_id": "2507.21338",
+      "sources": [
+        {
+          "kind": "local_pdf",
+          "path": "E:/检索论文汇总/Autonomous Exploration with Terrestrial-Aerial Bimodal Vehicles.pdf",
+          "version": "v1",
+          "version_kind": "preprint",
+          "authority": "author_original",
+          "evidence": "logs/g5/extract/P-0013-p1.txt"
+        },
+        {
+          "kind": "web_metadata",
+          "url": "https://doi.org/10.1109/lra.2025.3597510",
+          "version": null,
+          "version_kind": "published",
+          "evidence": "logs/g5/P-0013-crossref.json",
+          "authority": "metadata_only"
+        }
+      ],
+      "review_source_ids": [],
+      "review_path": null,
+      "tags": [
+        "motion_planning"
+      ],
+      "tag_basis": "G5 选定原文段落；定位见 evidence_check",
+      "reading_status": "targeted_read",
+      "review_quality": "not_assessed",
+      "bibliography_status": "metadata_checked",
+      "fulltext_status": "partial",
+      "figure_status": "not_checked",
+      "open_source": null,
+      "review_locked": true,
+      "publish_web": false,
+      "publish_feishu": false,
+      "notes": "正式书目由 Crossref 题名、六位作者及 DOI 核对；本轮实际阅读仍为本地 arXiv v1。正式版与该稿的内容差异未核对。",
+      "wiki_path": "wiki/papers/P-0013.md",
+      "evidence_check": {
+        "stage": "G5",
+        "depth": "topic_targeted",
+        "catalog": "catalog/g5-relations.json",
+        "targeted_pdf_pages": [
+          1,
+          4
+        ],
+        "scope": "PDF p.1 摘要/贡献；p.4 §V Bimodal Monte Carlo Tree Search",
+        "review_status": "pending_researcher"
+      }
+    },
+    {
+      "paper_id": "P-0014",
+      "title": "OMEGA: Efficient Occlusion-Aware Navigation for Air-Ground Robots in Dynamic Environments via State Space Model",
+      "authors": [
+        "Junming Wang",
+        "Xiuxian Guan",
+        "Zekai Sun",
+        "Tianxiang Shen",
+        "Dong Huang",
+        "Fangming Liu",
+        "Heming Cui"
+      ],
+      "year": 2025,
+      "online_year": 2024,
+      "venue": "IEEE Robotics and Automation Letters",
+      "doi": "10.1109/lra.2024.3518076",
+      "arxiv_id": null,
+      "sources": [
+        {
+          "kind": "local_pdf",
+          "path": "E:/检索论文汇总/OMEGA_Efficient_Occlusion-Aware_Navigation_for_Air-Ground_Robots_in_Dynamic_Environments_via_State_Space_Model.pdf",
+          "version": null,
+          "version_kind": "published",
+          "authority": "publisher_original",
+          "evidence": "logs/g5/extract/P-0014-p1.txt"
+        }
+      ],
+      "review_source_ids": [],
+      "review_path": null,
+      "tags": [
+        "motion_planning",
+        "learning"
+      ],
+      "tag_basis": "G5 选定原文段落；定位见 evidence_check",
+      "reading_status": "targeted_read",
+      "review_quality": "not_assessed",
+      "bibliography_status": "metadata_checked",
+      "fulltext_status": "partial",
+      "figure_status": "not_checked",
+      "open_source": null,
+      "review_locked": true,
+      "publish_web": false,
+      "publish_feishu": false,
+      "notes": "卷期年 2025，首页记载在线发表日期为 2024-12-16。源码页面有作者声明，但本轮未核实仓库可用性，open_source 仍未知。",
+      "wiki_path": "wiki/papers/P-0014.md",
+      "evidence_check": {
+        "stage": "G5",
+        "depth": "topic_targeted",
+        "catalog": "catalog/g5-relations.json",
+        "targeted_pdf_pages": [
+          1,
+          2,
+          5,
+          8
+        ],
+        "scope": "PDF p.1 摘要；p.2 系统说明；p.5 §IV-B；p.8 结论及参考文献[4]",
+        "review_status": "pending_researcher"
+      }
+    },
+    {
+      "paper_id": "P-0015",
+      "title": "Coupled Modeling and Fusion Control for a Multi-modal Deformable Land-air Robot",
+      "authors": [
+        "Xinyu Zhang",
+        "Yuanhao Huang",
+        "Kangyao Huang",
+        "Ziqi Zhao",
+        "Jingwei Li",
+        "Huaping Liu",
+        "Jun Li"
+      ],
+      "year": 2022,
+      "online_year": null,
+      "venue": null,
+      "doi": null,
+      "arxiv_id": "2211.04185",
+      "sources": [
+        {
+          "kind": "local_pdf",
+          "path": "E:/检索论文汇总/Coupled Modeling and Fusion Control for a Multi-modal Deformable Land-air Robot.pdf",
+          "version": "v3",
+          "version_kind": "preprint",
+          "authority": "author_original",
+          "evidence": "logs/g5/extract/P-0015-p1.txt"
+        }
+      ],
+      "review_source_ids": [],
+      "review_path": null,
+      "tags": [
+        "platform_design",
+        "mode_transition",
+        "model_based"
+      ],
+      "tag_basis": "G5 选定原文段落；定位见 evidence_check",
+      "reading_status": "targeted_read",
+      "review_quality": "not_assessed",
+      "bibliography_status": "metadata_checked",
+      "fulltext_status": "partial",
+      "figure_status": "not_checked",
+      "open_source": null,
+      "review_locked": true,
+      "publish_web": false,
+      "publish_feishu": false,
+      "notes": "本地稿首页标记 arXiv:2211.04185v3，2022-12-02。页眉的 JOURNAL OF LATEX CLASS FILES / AUGUST 2021 是模板文字，不能作为期刊和发表年；正式出版信息保持未知。",
+      "wiki_path": "wiki/papers/P-0015.md",
+      "evidence_check": {
+        "stage": "G5",
+        "depth": "topic_targeted",
+        "catalog": "catalog/g5-relations.json",
+        "targeted_pdf_pages": [
+          1,
+          2,
+          8,
+          9
+        ],
+        "scope": "PDF p.1 摘要；p.2 贡献；p.8 §IV-A/B；p.9 Fig.11及坡地验证说明",
         "review_status": "pending_researcher"
       }
     }

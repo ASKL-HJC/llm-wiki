@@ -1,0 +1,58 @@
+JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021 9
+TABLE II
+UNDISTURBED LANDING TIMES OFFSET FROM THE ROBOT LANDING POINT WITH RANDOM DISTURBANCES.
+Controller Landing Time Offset (40 N) Offset (60 N) Offset (80 N) Mean Variance
+Proposed Controller (10◦) 3.30 s 282.99 mm 343.60 mm 243.15 mm 292.84 mm
+Normal Controller (10◦) 3.77 s 468.76 mm 500.81 mm 576.72 mm 517.41 mm
+Proposed Controller (30◦) 3.00 s 229.30 mm 220.00 mm 372.27 mm 282.59 mm
+Normal Controller (30◦) 3.98 s 391.40 mm 339.26 mm 488.07 mm 410.89 mm
+Fig. 11. The hardware-in-the-loop test platform. Control code was generated
+using Simulink and deployed on the PX4 autopilot hardware. A high-fidelity
+model constructed in ADAMS communicated with the PX4 through Simulink.
+Fig. 12. The simulation environment and motion trajectories for 10° and 30°
+scenes.
+oscillation angle for the normal controller exceeded 4° and
+tended to stabilize after two oscillations, ∼0.5 s after landing.
+Fig. 15 shows velocity curves perpendicular to the direction
+of the descent slope. Similar to the pitch angle, these data
+characterize smoothness during landing. Finally, Fig. 16 shows
+suspension strokes reflecting the magnitude of the impact
+force when landing without optimized control. In the 10°
+scene, the suspension stroke for the robot with the proposed
+controller was ∼34.3% less than that of the normal controller.
+In addition, suspension convergence times were 0.12 s and
+0.31 s, respectively. In the 30° scene, the suspension stroke
+for the robot with the proposed controller was ∼21.7% less
+than with the normal controller. The corresponding suspension
+times were 0.28 s and 0.44 s, respectively.
+We also measured the robot’s landing speed when perturbed
+only by ground effects. In the 10° slope descent task, the
+normal and proposed controllers required 3.77 s and 3.3 s
+to land, respectively, representing a 14.2% increase in speed.
+In the 30° slope landing task, the normal controller required
+3.98 s to land and the proposed controller required 3 s, a
+Fig. 13. Trends in the robot pitch angle for a 10° scene. (a) Variations in the
+pitch angle from hovering to landing. (b) The landing process.
+Fig. 14. Trends in the robot pitch angle for a 30° scene. (a) Variations in the
+pitch angle from hovering to landing. (b) The landing process.
+speed increase of 32.7% with the proposed model. Controller
+robustness was verified by adding forces of 0-40 N, 60 N,
+and 80 N at the robot center of mass to simulate external
+disturbances, the directions and magnitudes of which were
+randomly generated. In this setting, the robot performed 10
+experiments with different controllers in each of the two
+scenarios. Landing accuracy was characterized using the mean
+variance of the landing offsets between the actual landing point
+and the expected landing point, as shown in Table II. Under
+random disturbances, the proposed controller achieved notable
+improvements in speed and landing accuracy compared with
+the normal controller.
+VI. CONCLUSION
+This paper introduced a deformable land-air robot with
+continuous switching capabilities, including the establishment
+of a detailed coupled dynamics model. The design of the
+deformable arms, locking mechanism and limit motors enable
+the robot to move flexibly and stably both in flight and driving.
+A fusion controller based on JLT and LQR was designed to
+focus on unstructured scenes and land-air switching motion.
+The controller considered control assignments, land-air actu￾ators, and ground-effect disturbance, which enabled the robot

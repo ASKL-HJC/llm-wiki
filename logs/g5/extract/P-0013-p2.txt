@@ -1,0 +1,62 @@
+Fig. 2: (a): An overview of the proposed TABV exploration framework. (b): Module details: 1 : A frontier cluster C whose surface
+normal is computed via Principal Component Analysis (PCA) and oriented toward the known space. 2 - 3 : Raw aerial viewpoints Paerial
+and raw terrestrail viewpoints Pground generation. Paerial are generated via cylindrical coordinate sampling within [dmin, dmax] range and
+φ angle around the cluster’s normal at multiple heights. 4 - 5 : Two alternative strategies to select bimodal viewpoints to fully cover C,
+resulting PAS and PHS. 6 : An example of the resulting bimodal path and the next local goal.
+unknown environment information implied in frontiers to
+guide exploration [7]–[10]. Taking a set of frontiers or sam￾pled viewpoints as goals, a global path traversing the goals
+is found through different approaches, such as the shortest
+distance criterion [7], minimum velocity change criterion [8],
+the balanced reward between information gain and path cost
+[11], or the solution of Traveling Salesman Problem (TSP)
+[9, 10]. Meanwhile, some works utilize MCTS to find non￾myopic solutions for more complex such as decentralized,
+long-horizon, and multi-agent exploration tasks [12]–[14].
+To combine the advantages of aerial and ground mobile
+robots, researchers also focus on developing collaborative
+UAV-UGV exploration systems. Butzke et al. [1] mount a
+drone on a ground robot as a backup. When the ground
+robot encounters high, invisible areas, the drone takes off
+to cover them. Wang et al. [2] use a centralized approach to
+plan UAV-UGV exploration trajectories. Ground robots are
+preferable for open areas, while aerial robots are preferable
+for cluttered environments. Ropero et al. [3] propose a path￾planning algorithm for cooperative UGV–UAV exploration.
+Their strategy employs the ground robot as a mobile charging
+station to address the aerial robot’s energy constraints, while
+the aerial robot reaches target points to overcome the ground
+robot’s functionality limits. However, these multi-robot sys￾tems introduce increased system-level complexity, making
+deployment more challenging.
+Not only the joint planning problem and communication
+problem between two platforms need to be solved, but the
+multi-robot SLAM problem also has to be concerned for
+an integrated system. To achieve scalability to multi-robot
+SLAM loop closures, Team CSIRO [5] directly models
+the frontiers on point clouds to avoid dense volumetric
+map representations. Qin et al. [4] implement a two-layered
+exploration strategy, where the ground robot generates a
+coarse environment model, and the aerial robot produces the
+3D fine mapping according to the coarse map.
+Combining the advantages of ground and aerial robots
+without introducing the complexity of multiple platforms,
+TABVs have become a research hotspot [15]–[18]. However,
+the works that use TABVs for exploration are rare. Rollo￾copter, the TABV of the team CoSTAR has been deployed
+for DARPA’s Subterranean Challenge. However, as just one
+among dozens of platforms, they utilize a general exploration
+planner without specifically addressing the schedule of the
+bimodal vehicle [19].
+In this work, we extend the MCTS method to address the
+bimodal, energy- and time-constrained exploration problem.
+By integrating it with the improved bimodal motion planner,
+we form a complete TABV exploration framework.
+III. PROBLEM STATEMENT AND SYSTEM OVERVIEW
+The goal of the proposed method is to explore an initially
+unknown but bounded 3D space using a TABV under a
+given energy budget Eall and time budget Tall. Importantly,
+the objective is not full coverage of the environment, but to
+collect as much informative data as possible and ensure that
+the robot can return to the departure station with the data,
+which is a more reliable approach in practical application
+such as communication-denied post-disaster environments.
+To achieve this, we formulate the exploration task as
+selecting a sequence of viewpoints and their associated
+modalities that maximizes the perception of unknown space,
+while ensuring execution within the available energy and

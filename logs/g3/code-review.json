@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-01",
+  "scope": "G3-01 through G3-08",
+  "skills": [
+    "karpathy-guidelines",
+    "code-review-and-quality",
+    "code-simplification",
+    "debugging-and-error-recovery",
+    "hero-anti-overdefense"
+  ],
+  "result": "passed_for_requested_scope",
+  "tests": {
+    "command": "node --test tools/g3/sync.test.mjs",
+    "passed": 6,
+    "failed": 0
+  },
+  "review": {
+    "correctness": "Four stable targets; real body readback; skip checks remote first; explicit write revision; pending writes recover only after matching content",
+    "simplicity": "One official CLI route; existing pinned dependencies; four explicit pages; no new test matrix or generalized publishing framework",
+    "security": "User identity; existing private space; external access closed; source/asset allowlists; credentials remain in CLI; raw responses and target mappings ignored by Git",
+    "failure_paths": "Returned target IDs saved before body; failure preserves prior successful baseline; changed remote body stops overwrite; actual CLI permission errors persisted before recovery",
+    "performance": "Unchanged pages skip writes; mapped targets reused; source papers are not reread"
+  },
+  "verification_policy": "Six existing focused code cases plus actual permission denial, process interruption recovery, remote-edit conflict and four-page batch; no expanded test matrix",
+  "reset_cards_used": 0,
+  "integration_records": [
+    "logs/g3/recovery-drill.json",
+    "logs/g3/conflict-drill.json",
+    "logs/g3/feishu/2026-12-01T11-08-26-944Z-run.json",
+    "logs/g3/browser-links-check.json"
+  ]
+}

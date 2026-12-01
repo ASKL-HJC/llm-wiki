@@ -1,0 +1,28 @@
+--- a/wiki/topics/T-0001.md
++++ b/wiki/topics/T-0001.md
+@@ -11,7 +11,9 @@ publish_feishu: true
+ 
+ [首页](../index.md) · [专题目录](index.md) · [论文目录](../papers/index.md) · [术语口径](../concepts/C-0001.md) · [比较框架](../comparisons/M-0001.md) · [核验看板](../quality.md)
+ 
+-**状态：G2-06 完整专题草稿，2026-12-01；G2-07 证据复核与授权修订已完成；G2-08 阅读体验已由研究者人工验证通过。** 本文综合 12 篇选定论文，讨论构型、模式过渡、规划控制与动力协调之间的关系。原文方法和实验描述依据已核对段落；标为“AI 综合”的分类与解释保留证据矩阵中的观点来源与采用状态。
++**状态：G2-06 完整专题草稿，2026-12-01；G2-07 证据复核与授权修订已完成；G2-08 阅读体验已由研究者人工验证通过。** 本文以原 12 篇选定论文为基线，并增补 P-0014，讨论构型、模式过渡、规划控制与动力协调之间的关系。原文方法和实验描述依据已核对段落；标为“AI 综合”的分类与解释保留证据矩阵中的观点来源与采用状态。
++
++资料覆盖更新：2026-12-01。本次新增 P-0014 的定向证据；原 12 项横向比较与 45 项观点保留。
+ 
+ ## 1 研究问题与材料范围
+ 
+@@ -71,6 +73,8 @@ HyFCQ 显示了接口迁移时的构型依赖：它在 Fast-Planner 的 hybrid A
+ 
+ AGRNav 把学习模块放在感知侧：SCONet 预测遮挡区障碍，占据图更新与分层规划随后在扫描和预测障碍组成的地图上搜索路径。其规划采用查询式占据更新、kinodynamic 搜索和 spline 优化，正文明确说明地空参考点设置与所引 TAN 工作一致。**AI 综合，已授权采用：** AGRNav 与能耗学习工作的学习模块处在不同层级：前者补全场景并通过规划形成参考，后者直接协调执行器。比较“学习方法”时，输入、输出和所替代模块比单一方法标签更有辨识力。[033](../comparisons/M-0001.md#cl-t0001-033)、[034](../comparisons/M-0001.md#cl-t0001-034)、[043](../comparisons/M-0001.md#cl-t0001-043)
+ 
++动态遮挡环境中的地图与规划接口，可补充 OMEGA 的分层处理。其 OccMamba 将语义与占据预测分支建模，在 BEV 空间融合特征后更新局部地图；AGR-Planner 结合地面曲率约束与 ESDF-free 轨迹优化生成空地参考。作者在仿真与实机动态场景中验证该系统，评价对象仍是导航链路。[P-0014](../papers/P-0014.md)（本地正式版 PDF p.1–2、p.5、p.8）。
++
+ ## 5 演进脉络：接口沿用与问题分化
+ 
+ 本轮可核实的一条接口沿用关系，是 TAN（2022）到 AGRNav（2024）。TAN 建立带地空代价的搜索与轨迹优化流程；AGRNav 在遮挡环境中引入场景补全和地图更新，并明确沿用 TAN 的地空参考点设置。这里有正文及参考文献共同支持的接口关系，能据此说明导航问题由运动规划扩展到遮挡信息处理；整套算法的继承范围仍以作者明确描述为准。[034](../comparisons/M-0001.md#cl-t0001-034)
+@@ -168,3 +172,5 @@ AGRNav 的场景补全、M4 的机载地空规划与 ATMO 的动态过渡分别
+ 10. [P-0010](../papers/P-0010.md). Jerry Tang 等. *Duawlfin: A Drone With Unified Actuation for Wheeled Locomotion and Flight Operation*. IEEE Robotics and Automation Letters, 2025；本地正式版。
+ 11. [P-0011](../papers/P-0011.md). Junming Wang 等. *AGRNav: Efficient and Energy-Saving Autonomous Navigation for Air-Ground Robots in Occlusion-Prone Environments*. 2024；本轮使用本地 arXiv v1，ICRA 正式身份另在论文页登记。
+ 12. [P-0012](../papers/P-0012.md). Dongnan Hu 等. *Trajectory Planning and Tracking of Hybrid Flying-Crawling Quadrotors*. 2024；本地 arXiv v2。
++
++13. [P-0014](../papers/P-0014.md). Junming Wang 等. *OMEGA: Efficient Occlusion-Aware Navigation for Air-Ground Robots in Dynamic Environments via State Space Model*. 2025；本轮 本地正式版。

@@ -1,0 +1,28 @@
+[
+  {
+    "paper_id": "P-0013",
+    "targeted_pages": [
+      2,
+      4,
+      7
+    ],
+    "extraction_seconds": 0.051
+  },
+  {
+    "paper_id": "P-0014",
+    "targeted_pages": [
+      2,
+      5,
+      8
+    ],
+    "extraction_seconds": 0.036
+  },
+  {
+    "paper_id": "P-0015",
+    "targeted_pages": [
+      2,
+      8
+    ],
+    "extraction_seconds": 0.02
+  }
+]

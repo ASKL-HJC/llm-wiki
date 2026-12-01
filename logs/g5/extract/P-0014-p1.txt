@@ -1,0 +1,94 @@
+1066 IEEE ROBOTICS AND AUTOMATION LETTERS, VOL. 10, NO. 2, FEBRUARY 2025
+OMEGA: Efficient Occlusion-Aware Navigation for
+Air-Ground Robots in Dynamic Environments
+via State Space Model
+Junming Wang , Xiuxian Guan , Zekai Sun , Tianxiang Shen , Dong Huang,
+Fangming Liu , Senior Member, IEEE, and Heming Cui , Member, IEEE
+Abstract—Air-ground robots (AGRs) are widely used in
+surveillance and disaster response due to their exceptional mobility
+and versatility (i.e., flying and driving). Current AGR navigation
+systems perform well in static occlusion-prone environments
+(e.g., indoors) by using 3D semantic occupancy networks to
+predict occlusions for complete local mapping and then computing
+Euclidean Signed Distance Field (ESDF) for path planning.
+However, these systems face challenges in dynamic scenes (e.g.,
+crowds) due to limitations in perception networks’ low prediction
+accuracy and path planners’ high computation overhead. In
+this paper, we propose OMEGA, which contains OccMamba
+with an Efficient AGR-plAnner to address the above-mentioned
+problems. OccMamba adopts a novel architecture that separates
+semantic and occupancy prediction into independent branches,
+incorporating the mamba module to efficiently extract semantic
+and geometric features in 3D environments. This ensures the
+network can learn long-distance dependencies and improve
+prediction accuracy. Features are then combined within the Bird’s
+Eye View (BEV) space to minimise computational overhead during
+feature fusion. The resulting semantic occupancy map is integrated
+into the local map, providing occlusion awareness of the dynamic
+environment. Our AGR-Planner utilizes this local map and employs
+Kinodynamic A* search and gradient-based trajectory optimiza￾tion for ESDF-free and energy-efficient planning. Experiments
+demonstrate that OccMamba outperforms the state-of-the-art
+3D semantic occupancy network with 25.0% mIoU. End-to-end
+navigation experiments in dynamic scenes verify OMEGA’s
+efficiency, achieving a 96% average planning success rate.
+Index Terms—Deep learning for visual perception, autonomous
+navigation, 3D semantic occupancy prediction.
+Received 3 July 2024; accepted 2 December 2024. Date of publication 16
+December 2024; date of current version 24 December 2024. This article was
+recommended for publication by Associate Editor F. Rameau and Editor P.
+Vasseur upon evaluation of the reviewers’ comments. This work was supported in
+part by the National Key R&D Program of China under Grant 2022ZD0160201,
+in part by HK RGC RIF under Grant R7030-22, in part by HK ITF under Grant
+GHP/169/20SZ, in part by Huawei Flagship Research under Grant 2023, in
+part by HK RGC GRF under Grant 17208223 and Grant 17204424, and in
+part by the the HKU-CAS Joint Laboratory for Intelligent System Software.
+(Corresponding author: Heming Cui.)
+Junming Wang, Xiuxian Guan, Zekai Sun, Tianxiang Shen, and Dong
+Huang are with the University of Hong Kong, Hong Kong, China (e-mail:
+jmwang@cs.hku.hk).
+Fangming Liu is with the Peng Cheng Laboratory, Huazhong University of
+Science and Technology, Wuhan 430074, China (e-mail: fmliu@hust.edu.cn).
+Heming Cui is with the University of Hong Kong, Hong Kong, China,
+and also with the Shanghai AI Labolatory, Shanghai 200232, China (e-mail:
+heming@cs.hku.hk).
+Code and Video Page: https://jmwang0117.github.io/OMEGA/.
+This letter has supplementary downloadable material available at
+https://doi.org/10.1109/LRA.2024.3518076, provided by the authors.
+Digital Object Identifier 10.1109/LRA.2024.3518076
+I. INTRODUCTION
+I
+N RECENT years, air-ground robots (AGRs) have attracted
+significant attention from both academia [1], [2], [3], [4]
+and industry due to their versatile navigation capabilities in
+the ground and aerial domains. To enhance AGR navigation
+in occlusion-prone environments, existing works employ sen￾sors, such as depth cameras, to collect point clouds. These
+point clouds are then processed by 3D semantic occupancy
+networks [5], [6], [7], [8], which predict occluded areas and
+generate a complete local map. Based on the local map, an Eu￾clidean Signed Distance Field (ESDF) map [2],[4]is constructed
+for hybrid aerial-ground path planning.
+Unfortunately, while these methods have shown success in
+static occlusion-prone environments (e.g., indoor or forest),
+they struggle in dynamic environments with moving obstacles
+(Fig. 1). This limitation can be attributed to two main factors: the
+perception network’s high inference latency and low prediction
+accuracy, and the path planner’s high computational overhead.
+Firstly, despite the improved accuracy of transformer-based 3D
+semantic occupancy prediction networks [9], [10] in simulta￾neously predicting static and dynamic obstacles for occlusion￾free local mapping, their high computational overhead hinders
+deployment on resource-constrained AGR devices (e.g., Jetson
+Xavier NX). Secondly, current AGR path planners [2], [4] allo￾cate nearly 70% of the total local planning time to construct the
+Euclidean Signed Distance Field (ESDF) map. This extensive
+processing time is impractical for dynamic environments with
+rapidly changing scenes, as it heightens the risk of collisions
+(Table I).
+Our key insight to address the above limitations is to pro￾pose an efficient 3D semantic occupancy network that ensures
+real-time inference while improving prediction accuracy. We
+draw inspiration from state space models (SSMs) [11] and their
+improved versions, such as Mamba [12], [13]. By integrating
+mamba blocks into a new 3D semantic occupancy network archi￾tecture, we aim to enable the network to model long-distance de￾pendencies and perform parallel feature learning. This approach
+facilitates real-time occlusion prediction in highly dynamic envi￾ronments, resulting in more complete local maps. Furthermore,
+while Zhou et al. [14] developed an ESDF-free path planner for
+quadcopters, it does not address AGR-specific requirements in
+dynamic scenarios, particularly energy efficiency and dynamic
+2377-3766 © 2024 IEEE. All rights reserved, including rights for text and data mining, and training of artificial intelligence and similar technologies.
+Personal use is permitted, but republication/redistribution requires IEEE permission. See https://www.ieee.org/publications/rights/index.html for more information.
+Authorized licensed use limited to: BEIJING INSTITUTE OF TECHNOLOGY. Downloaded on December 16,2025 at 11:07:20 UTC from IEEE Xplore. Restrictions apply. 

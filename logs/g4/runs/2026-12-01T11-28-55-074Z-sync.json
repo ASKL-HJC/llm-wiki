@@ -1,0 +1,56 @@
+{
+  "started_at": "2026-12-01T11:28:55.078Z",
+  "label": "sync",
+  "status": "failed",
+  "pages": [
+    {
+      "paper_id": "P-0001",
+      "status": "skipped_unchanged"
+    },
+    {
+      "paper_id": "P-0002",
+      "status": "created"
+    },
+    {
+      "paper_id": "P-0003",
+      "status": "created"
+    },
+    {
+      "paper_id": "P-0004",
+      "status": "created"
+    },
+    {
+      "paper_id": "P-0005",
+      "status": "created"
+    },
+    {
+      "paper_id": "P-0006",
+      "status": "created"
+    },
+    {
+      "paper_id": "P-0007",
+      "status": "created"
+    },
+    {
+      "paper_id": "P-0008",
+      "status": "created"
+    },
+    {
+      "paper_id": "P-0009",
+      "status": "created"
+    },
+    {
+      "paper_id": "P-0010",
+      "status": "created"
+    },
+    {
+      "paper_id": "P-0011",
+      "status": "created"
+    },
+    {
+      "paper_id": "P-0012",
+      "status": "created"
+    }
+  ],
+  "error": "Readback mismatch: P-0002 / 飞书页面 URL"
+}
