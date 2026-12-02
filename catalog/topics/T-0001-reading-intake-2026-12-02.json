@@ -1,0 +1,243 @@
+{
+  "topic_id": "T-0001",
+  "screened_on": "2026-12-02",
+  "trigger": "用户提供四条 ChatGPT 论文精读链接，要求先判断相关性并将有联系的材料放入专题",
+  "scope": "四篇逐篇编目、引用既有阅读副本，并将相关内容直接融入 T-0001；原始会话只读",
+  "claim_origin": "agent_inference",
+  "review_status": "initial_screening_not_researcher_adjudication",
+  "supplement_page": null,
+  "paper_count_delta": 4,
+  "core_candidate_sources": [
+    "S-0007"
+  ],
+  "method_background_sources": [
+    "S-0008",
+    "S-0009",
+    "S-0010"
+  ],
+  "existing_claims_modified": false,
+  "publish_web": false,
+  "publish_feishu": false,
+  "entries": [
+    {
+      "source_id": "S-0007",
+      "url": "https://chatgpt.com/s/t_6b0f9589c40c8191a26770cf8515185c",
+      "title": "TASC / ILC：陆空模式建模与显式切换补充讨论",
+      "role": "core_candidate",
+      "decision": "直接相关；作为核心文献候选纳入专题增量，原文身份待闭环",
+      "sections": [
+        "3 模式协调",
+        "7 局限与开放问题"
+      ],
+      "work": {
+        "title": "A Terrain-Interactive Autonomous Switching Control Strategy for the Land-Air Bimodal Robot",
+        "doi": "10.1109/tits.2026.3692811",
+        "year": 2026,
+        "identity_status": "candidate_unconfirmed_from_excerpt"
+      },
+      "related_papers": [
+        "P-0003",
+        "P-0006",
+        "P-0009"
+      ],
+      "unresolved": [
+        "分享仅含一条补充答复，缺少原论文题名和原文",
+        "UUID 附件与候选出版物的同一性待确认",
+        "ILC 控制律、模式逻辑及实验迭代次数待原文定位"
+      ],
+      "source_locators": [
+        {
+          "file": "raw/ai-reviews/S-0007/assistant-01.md",
+          "message_id": "78bd903d-5800-454c-aa2c-32ca34e24209"
+        }
+      ],
+      "primary_review_file": "assistant-01.md",
+      "changes_existing_claims": false,
+      "paper_id": "P-0016",
+      "wiki_path": "wiki/papers/P-0016.md",
+      "reading_path": "reading/S-0007/review.md"
+    },
+    {
+      "source_id": "S-0008",
+      "url": "https://chatgpt.com/share/6b0f95ee-eb24-83ec-83c8-f22f2f0aef16",
+      "title": "Swift：系统精读、技术纠正与阅读方法讨论",
+      "role": "method_background",
+      "decision": "方法相关；以感知—控制接口和实机迁移方法纳入背景参考",
+      "sections": [
+        "4 规划—控制接口",
+        "7 局限与开放问题"
+      ],
+      "work": {
+        "title": "Champion-level drone racing using deep reinforcement learning",
+        "doi": "10.1038/s41586-023-06419-4",
+        "year": 2023,
+        "identity_status": "title_and_local_pdf_first_page_checked"
+      },
+      "related_papers": [
+        "P-0001"
+      ],
+      "unresolved": [
+        "后续技术纠正的细节待逐项核对 Methods",
+        "竞速任务与陆空协调的控制输出和评价条件不同"
+      ],
+      "reading_notes": [
+        "assistant-02.md 为对 assistant-01.md 的后续纠正，必须一起使用",
+        "assistant-03.md 为评价视角讨论，属于阅读方法材料"
+      ],
+      "source_locators": [
+        {
+          "file": "raw/ai-reviews/S-0008/assistant-01.md",
+          "message_id": "33a54487-cc4c-4115-bde0-ef99e468f0c6"
+        },
+        {
+          "file": "raw/ai-reviews/S-0008/assistant-02.md",
+          "message_id": "3e2d5f37-f2b8-446a-9e5a-a2f559fca8ae"
+        },
+        {
+          "file": "raw/ai-reviews/S-0008/assistant-03.md",
+          "message_id": "1dddef52-0ac4-47dc-bf6a-e380b26acacb"
+        }
+      ],
+      "primary_review_file": "assistant-01.md",
+      "changes_existing_claims": false,
+      "paper_id": "P-0017",
+      "wiki_path": "wiki/papers/P-0017.md",
+      "reading_path": "reading/S-0008/review.md"
+    },
+    {
+      "source_id": "S-0009",
+      "url": "https://chatgpt.com/share/6b0f962a-38fc-83ec-a97d-0bd26ad2e441",
+      "title": "AC-MPC 观测讨论与面向陆空动力协调的轨迹跟踪训练建议",
+      "role": "method_background",
+      "decision": "方法相关；AC-MPC 为控制接口参考，后半段训练任务和协调分配讨论优先保留",
+      "sections": [
+        "4 规划—控制接口",
+        "7 局限与开放问题"
+      ],
+      "work": {
+        "title": "Actor-Critic Model Predictive Control",
+        "doi": "10.1109/icra57147.2024.10610381",
+        "arxiv_id": "2306.09852",
+        "version": "v4",
+        "year": 2024,
+        "identity_status": "conversation_arxiv_id_and_local_published_title_checked",
+        "version_note": "对话起始指定 v4；实际定向核对本地 ICRA 2024 正式版；会话提及后续扩展版本，差异待核对"
+      },
+      "related_papers": [
+        "P-0001",
+        "P-0004"
+      ],
+      "unresolved": [
+        "门框相对位置的坐标系未确认",
+        "SimpleFlight 的源码默认参数与采样实现待固定版本核对",
+        "对当前平台的架构、奖励和训练建议属于 AI 候选设计"
+      ],
+      "reading_notes": [
+        "assistant-01.md–assistant-04.md 为 AC-MPC 观测与姿态讨论",
+        "assistant-05.md 为陆空轨迹跟踪/协调分配建议",
+        "assistant-06.md–assistant-07.md 为 SimpleFlight 观测及轨迹生成讨论"
+      ],
+      "related_source_ids": [
+        "S-0010"
+      ],
+      "source_locators": [
+        {
+          "file": "raw/ai-reviews/S-0009/assistant-01.md",
+          "message_id": "c09c7c53-333c-4380-b36a-ed3ff24ff5f9"
+        },
+        {
+          "file": "raw/ai-reviews/S-0009/assistant-02.md",
+          "message_id": "9903c4f5-7385-4eb7-8aa5-7b48af19a4ae"
+        },
+        {
+          "file": "raw/ai-reviews/S-0009/assistant-03.md",
+          "message_id": "3a8ad121-77a9-40a1-abdc-9c882b122b82"
+        },
+        {
+          "file": "raw/ai-reviews/S-0009/assistant-04.md",
+          "message_id": "a4bbf53c-bfea-4d8a-b43d-e1694a4c5a1e"
+        },
+        {
+          "file": "raw/ai-reviews/S-0009/assistant-05.md",
+          "message_id": "ed5bb0d9-e9e2-4aa4-8c3e-f680a54982e7"
+        },
+        {
+          "file": "raw/ai-reviews/S-0009/assistant-06.md",
+          "message_id": "a6f6f96e-bd37-47bb-b7b5-f252438ff76c"
+        },
+        {
+          "file": "raw/ai-reviews/S-0009/assistant-07.md",
+          "message_id": "0acda971-ab3b-470c-84f8-38001f9a6999"
+        }
+      ],
+      "primary_review_file": "assistant-01.md",
+      "changes_existing_claims": false,
+      "paper_id": "P-0018",
+      "wiki_path": "wiki/papers/P-0018.md",
+      "reading_path": "reading/S-0009/review.md"
+    },
+    {
+      "source_id": "S-0010",
+      "url": "https://chatgpt.com/share/6b0f9655-0654-83ec-b705-3d67378d8744",
+      "title": "SimpleFlight：轨迹跟踪强化学习与 Sim-to-Real 设计",
+      "role": "method_background",
+      "decision": "方法相关且优先研读；纳入轨迹预瞄、动作平滑与迁移验证的方法参考",
+      "sections": [
+        "4 规划—控制接口",
+        "7 局限与开放问题"
+      ],
+      "work": {
+        "title": "What Matters in Learning a Zero-Shot Sim-to-Real RL Policy for Quadrotor Control? A Comprehensive Study",
+        "doi": "10.1109/lra.2025.3575011",
+        "arxiv_id": "2412.11764",
+        "version": "v4",
+        "year": 2025,
+        "identity_status": "crossref_and_arxiv_title_checked"
+      },
+      "related_papers": [
+        "P-0001"
+      ],
+      "unresolved": [
+        "方法定向核对 arXiv v4，正式版内容差异待核查",
+        "固定高度的四旋翼基准与陆空接触/起降任务之间需要扩展验证",
+        "源码参数、部署环境兼容性和解读中的实验数值待核验"
+      ],
+      "related_source_ids": [
+        "S-0009"
+      ],
+      "source_locators": [
+        {
+          "file": "raw/ai-reviews/S-0010/assistant-01.md",
+          "message_id": "558aed12-8b05-4ae3-8dcb-3df88d4ee42d"
+        }
+      ],
+      "primary_review_file": "assistant-01.md",
+      "changes_existing_claims": false,
+      "paper_id": "P-0019",
+      "wiki_path": "wiki/papers/P-0019.md",
+      "reading_path": "reading/S-0010/review.md"
+    }
+  ],
+  "primary_checks": "logs/maintenance/intake-2026-12-02/primary-checks.json",
+  "publication": {
+    "requested_on": "2026-12-02",
+    "target": "GitHub Pages",
+    "form": "paper_pages_and_existing_topic_sections",
+    "status": "prepared",
+    "original_archives_published": false
+  },
+  "integration": {
+    "corrected_on": "2026-12-02",
+    "reason": "用户指出必须先逐篇编目并融入既有专题，独立补充页违反设计初衷",
+    "form": "paper_pages_and_existing_topic_sections",
+    "paper_count_after": 19,
+    "supplement_removed": true,
+    "original_claims_modified": false,
+    "paragraphs": {
+      "modes": "**待原文核对的对照项：** [P-0016 TASC](../papers/P-0016.md)补充了地形交互模式切换这一检索方向。已有补充解读将所讨论机制归为统一动力学表达、同构 ILC 控制律与显式陆空切换，并强调利用重复任务误差修正输入；这些机制陈述当前来自 S-0007 片段。候选论文书目已编目，片段与原文的对应及节页仍待核对，使用时与已核实的模式机制分别记录。",
+      "interfaces": "学习也可以进入控制器内部的优化接口。[P-0018 AC-MPC](../papers/P-0018.md)在 Actor-Critic 框架中嵌入可微 MPC，由神经网络给出代价参数，再通过优化形成控制输入。所核对的 ICRA 2024 正式版使用线速度、旋转矩阵和相对门框观测，执行接口为总推力与机体系角速度（CTBR）。它为“学习模块修改哪些优化量、约束由谁处理”提供方法参考；穿门任务的观测和奖励仍需按具体控制目标解释（PDF p.3 §III-D、p.4 §IV/§IV-A）。\n\n[P-0019 SimpleFlight](../papers/P-0019.md)面向给定参考轨迹的跟踪，在 Actor 中使用世界系下的参考点相对位置、线速度与旋转矩阵，并输出 CTBR。论文研究动作变化正则化、系统辨识与选择性域随机化，适合用来设计跟踪观测和迁移消融。其策略处于轨迹跟踪控制层；将这些经验用于陆空动力分配时，还需明确基础控制指令、接触条件与执行器能力之间的接口（arXiv v4 §IV-B–E）。\n\n[P-0017 Swift](../papers/P-0017.md)则把仿真强化学习与真实采集数据结合为自主竞速系统，提供从感知状态到学习控制、再到真实部署的系统参考（正式版 PDF p.1 摘要）。比较这三篇方法背景时，可分别关注优化器内部参数、跟踪策略输入输出和感知—控制系统链路；陆空平台的轮地接触与动力源协调能力继续由对应平台证据支撑。",
+      "experiments": "**AI 提议，面向轨迹跟踪的协调验证：** 可以保留同一基础跟踪控制器，在相同轨迹和执行器约束下比较固定规则、显式模式选择与学习型动力协调；分别记录跟踪误差、能耗和过渡时的控制变化。观测消融可比较当前误差与基础控制指令、加入短时轨迹预瞄、再加入接触和执行器状态。该方案借鉴 [AC-MPC](../papers/P-0018.md) 的学习—优化接口及 [SimpleFlight](../papers/P-0019.md) 的跟踪训练设计，用实验判断哪些信息改善协调效果。",
+      "transfer": "[SimpleFlight](../papers/P-0019.md)所核对的基准轨迹保持固定高度，其跟踪结果提供空中控制参考，陆空任务还需覆盖垂直运动、轮地接触和起降过渡（arXiv v4 §V-A）。**AI 提议：** 在这些任务中分别检验状态估计误差、飞行动力学参数和接触参数对控制表现的影响，并按实际模型误差选择辨识与随机化对象。[Swift](../papers/P-0017.md)关于真实数据参与训练链路的系统思路可用于组织迁移验证，其既有精读中的技术纠正与核验缺口在论文页一起保留。"
+    }
+  }
+}

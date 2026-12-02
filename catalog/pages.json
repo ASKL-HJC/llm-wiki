@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_on": "2026-12-01",
+  "updated_on": "2026-12-02",
   "stage": "G2",
   "publication": {
     "publish_web": true,
@@ -202,14 +202,16 @@
         "P-0009",
         "P-0010",
         "P-0011",
-        "P-0012"
+        "P-0012",
+        "P-0013",
+        "P-0016",
+        "P-0017",
+        "P-0018",
+        "P-0019"
       ],
       "review_status": "key_judgments_adopted_with_authorization",
       "review_scope": "CL-T0001-041–044 adopted for this topic; 045 recording policy confirmed; 40 original-source claims retain individual review status",
-      "review_record": "catalog/topics/T-0001-adjudication-2026-12-01.json",
-      "supplements": [
-        "T-0001-reading-intake-2026-12-02"
-      ]
+      "review_record": "catalog/topics/T-0001-adjudication-2026-12-01.json"
     },
     {
       "page_id": "P-0013",
@@ -242,24 +244,64 @@
       ]
     },
     {
-      "page_id": "T-0001-reading-intake-2026-12-02",
-      "page_type": "topic_supplement",
-      "path": "wiki/topics/T-0001-reading-intake-2026-12-02.md",
-      "title": "陆空两栖研究：四条精读的相关性判断",
-      "topic_id": "T-0001",
+      "page_id": "P-0016",
+      "page_type": "paper",
+      "path": "wiki/papers/P-0016.md",
+      "title": "P-0016 · TASC：地形交互模式切换",
+      "content_status": "existing_review_linked",
       "related_topics": [
         "T-0001"
       ],
-      "related_sources": [
-        "S-0007",
-        "S-0008",
-        "S-0009",
-        "S-0010"
+      "topic_role": "core_candidate",
+      "reading_body": {
+        "source": "reading/S-0007/review.md",
+        "body_policy": "reuse_after_first_h1"
+      }
+    },
+    {
+      "page_id": "P-0017",
+      "page_type": "paper",
+      "path": "wiki/papers/P-0017.md",
+      "title": "P-0017 · Swift",
+      "content_status": "existing_review_linked",
+      "related_topics": [
+        "T-0001"
       ],
-      "content_status": "initial_relevance_screening",
-      "review_status": "not_researcher_adjudication",
-      "publish_web": true,
-      "publish_feishu": false
+      "topic_role": "method_background",
+      "reading_body": {
+        "source": "reading/S-0008/review.md",
+        "body_policy": "reuse_after_first_h1"
+      }
+    },
+    {
+      "page_id": "P-0018",
+      "page_type": "paper",
+      "path": "wiki/papers/P-0018.md",
+      "title": "P-0018 · AC-MPC",
+      "content_status": "existing_review_linked",
+      "related_topics": [
+        "T-0001"
+      ],
+      "topic_role": "method_background",
+      "reading_body": {
+        "source": "reading/S-0009/review.md",
+        "body_policy": "reuse_after_first_h1"
+      }
+    },
+    {
+      "page_id": "P-0019",
+      "page_type": "paper",
+      "path": "wiki/papers/P-0019.md",
+      "title": "P-0019 · SimpleFlight",
+      "content_status": "existing_review_linked",
+      "related_topics": [
+        "T-0001"
+      ],
+      "topic_role": "method_background",
+      "reading_body": {
+        "source": "reading/S-0010/review.md",
+        "body_policy": "reuse_after_first_h1"
+      }
     }
   ],
   "navigation": [

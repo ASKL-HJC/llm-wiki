@@ -34,6 +34,51 @@
         "images": 3,
         "report": "docs/archive/g0-g1/G1验收报告_2026-11-30.md"
       }
+    },
+    {
+      "source_id": "S-0007",
+      "raw_source": "raw/ai-reviews/S-0007",
+      "status": "needs_visual_fidelity_check",
+      "reading_markdown": "reading/S-0007/review.md",
+      "reading_html": null,
+      "wiki_page": "wiki/papers/P-0016.md",
+      "review_quality": "not_assessed",
+      "scientific_verification": "needs_fulltext_check",
+      "note": "阅读副本按消息顺序装配到论文页，调整标题层级及数学定界符；原稿与后续纠正不覆盖，图表和富文本视觉保真待核验"
+    },
+    {
+      "source_id": "S-0008",
+      "raw_source": "raw/ai-reviews/S-0008",
+      "status": "needs_visual_fidelity_check",
+      "reading_markdown": "reading/S-0008/review.md",
+      "reading_html": null,
+      "wiki_page": "wiki/papers/P-0017.md",
+      "review_quality": "not_assessed",
+      "scientific_verification": "needs_fulltext_check",
+      "note": "阅读副本按消息顺序装配到论文页，调整标题层级及数学定界符；原稿与后续纠正不覆盖，图表和富文本视觉保真待核验"
+    },
+    {
+      "source_id": "S-0009",
+      "raw_source": "raw/ai-reviews/S-0009",
+      "status": "needs_visual_fidelity_check",
+      "reading_markdown": "reading/S-0009/review.md",
+      "reading_html": null,
+      "wiki_page": "wiki/papers/P-0018.md",
+      "review_quality": "not_assessed",
+      "scientific_verification": "needs_fulltext_check",
+      "note": "阅读副本按消息顺序装配到论文页，调整标题层级及数学定界符；原稿与后续纠正不覆盖，图表和富文本视觉保真待核验"
+    },
+    {
+      "source_id": "S-0010",
+      "raw_source": "raw/ai-reviews/S-0010",
+      "status": "needs_visual_fidelity_check",
+      "reading_markdown": "reading/S-0010/review.md",
+      "reading_html": null,
+      "wiki_page": "wiki/papers/P-0019.md",
+      "review_quality": "not_assessed",
+      "scientific_verification": "needs_fulltext_check",
+      "note": "阅读副本按消息顺序装配到论文页，调整标题层级及数学定界符；原稿与后续纠正不覆盖，图表和富文本视觉保真待核验"
     }
-  ]
+  ],
+  "updated_on": "2026-12-02"
 }

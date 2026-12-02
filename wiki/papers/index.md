@@ -11,7 +11,7 @@ publish_feishu: false
 
 [首页](../index.md) · [核验看板](../quality.md)
 
-15 个不同工作。正式版与 arXiv 版本聚合到同一页面；译文不增加工作数。
+19 个不同工作，其中 Swift、AC-MPC 和 SimpleFlight 为方法背景。正式版与 arXiv 版本聚合到同一页面；译文不增加工作数。
 
 - [P-0001 · 能耗学习](./P-0001.md)：Learning Energy-Efficient Air–Ground Actuation for Hybrid Robots on Stair-Like Terrain（已有解读；选定证据已核对）。
 - [P-0002 · TAN](./P-0002.md)：Autonomous and Adaptive Navigation for Terrestrial-Aerial Bimodal Vehicles（已有解读）。
@@ -31,3 +31,11 @@ publish_feishu: false
 - [P-0014 · OMEGA](./P-0014.md)：OMEGA: Efficient Occlusion-Aware Navigation for Air-Ground Robots in Dynamic Environments via State Space Model（G5 定向核验卡）。
 
 - [P-0015 · 耦合建模与融合控制](./P-0015.md)：Coupled Modeling and Fusion Control for a Multi-modal Deformable Land-air Robot（G5 定向核验卡）。
+
+- [P-0016 · TASC：地形交互模式切换](./P-0016.md)：A Terrain-Interactive Autonomous Switching Control Strategy for the Land-Air Bimodal Robot（陆空相关候选；分享与论文对应待核验；已有解读与讨论从论文页进入）。
+
+- [P-0017 · Swift](./P-0017.md)：Champion-level drone racing using deep reinforcement learning（方法背景；已有解读与讨论从论文页进入）。
+
+- [P-0018 · AC-MPC](./P-0018.md)：Actor-Critic Model Predictive Control（方法背景；已有解读与讨论从论文页进入）。
+
+- [P-0019 · SimpleFlight](./P-0019.md)：What Matters in Learning a Zero-Shot Sim-to-Real RL Policy for Quadrotor Control? A Comprehensive Study（方法背景；已有解读与讨论从论文页进入）。

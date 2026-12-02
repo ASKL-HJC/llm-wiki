@@ -76,3 +76,30 @@ test('public staging rejects disabled publishing and an unapproved page', t => {
   fs.writeFileSync(topic, fs.readFileSync(topic, 'utf8').replace('publish_web: true', 'publish_web: false'))
   assert.match(prepare().stderr, /Page is not approved for web/)
 })
+
+
+test('new paper pages assemble their reading and corrections without exporting the raw archive', t => {
+  const { prepare } = fixture(t)
+  const run = prepare()
+  assert.equal(run.status, 0, run.stderr)
+  const content = JSON.parse(run.stdout).content
+  const swift = fs.readFileSync(path.join(content, 'papers/P-0017.md'), 'utf8')
+  assert(swift.includes('后续技术纠正：赛道信息、残差辨识与 zero-shot'))
+  assert(swift.includes('原来的表述不够严谨') || swift.includes('重新核对了 Nature'))
+  for (const id of ['P-0016', 'P-0017', 'P-0018', 'P-0019']) {
+    const text = fs.readFileSync(path.join(content, 'papers', id + '.md'), 'utf8')
+    assert(!text.includes('阅读正文由对应来源副本装配'))
+  }
+  assert(!fs.existsSync(path.join(content, 'raw')))
+})
+
+test('reading assembly rejects a raw archive as a reading body', t => {
+  const { candidate, prepare } = fixture(t)
+  const file = path.join(candidate, 'catalog/pages.json')
+  const registry = JSON.parse(fs.readFileSync(file, 'utf8'))
+  registry.pages.find(page => page.page_id === 'P-0017').reading_body.source = 'raw/private-probe.md'
+  fs.writeFileSync(file, JSON.stringify(registry))
+  fs.mkdirSync(path.join(candidate, 'raw'), { recursive: true })
+  fs.writeFileSync(path.join(candidate, 'raw/private-probe.md'), '# Raw archive\nPRIVATE_SOURCE_PROBE')
+  assert.match(prepare().stderr, /Unsupported reading body source/)
+})

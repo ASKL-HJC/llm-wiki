@@ -2,7 +2,7 @@
   "schema_version": "1.3",
   "selected_on": "2026-11-30",
   "topic_id": "T-0001",
-  "paper_count": 15,
+  "paper_count": 19,
   "papers": [
     {
       "paper_id": "P-0001",
@@ -1146,6 +1146,267 @@
           9
         ],
         "scope": "PDF p.1 摘要；p.2 贡献；p.8 §IV-A/B；p.9 Fig.11及坡地验证说明",
+        "review_status": "pending_researcher"
+      }
+    },
+    {
+      "paper_id": "P-0016",
+      "title": "A Terrain-Interactive Autonomous Switching Control Strategy for the Land-Air Bimodal Robot",
+      "authors": [
+        "Song Yang",
+        "Wenshuai Yu",
+        "Shoubin Chen",
+        "Fei Ma",
+        "Zhou Liu",
+        "Qingquan Li"
+      ],
+      "year": 2026,
+      "online_year": null,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems",
+      "doi": "10.1109/tits.2026.3692811",
+      "arxiv_id": null,
+      "sources": [
+        {
+          "kind": "web_metadata",
+          "url": "https://doi.org/10.1109/tits.2026.3692811",
+          "version": null,
+          "version_kind": "published",
+          "authority": "metadata_only",
+          "evidence": "logs/maintenance/intake-2026-12-02/primary-checks.json"
+        }
+      ],
+      "review_source_ids": [
+        "S-0007"
+      ],
+      "review_path": "reading/S-0007/review.md",
+      "tags": [
+        "mode_transition",
+        "model_based"
+      ],
+      "tag_basis": "题名及已列出的书目/定向原文核对",
+      "reading_status": "review_archived",
+      "review_quality": "not_assessed",
+      "bibliography_status": "metadata_checked",
+      "fulltext_status": "not_checked",
+      "figure_status": "not_checked",
+      "open_source": null,
+      "review_locked": true,
+      "publish_web": true,
+      "publish_feishu": false,
+      "notes": "候选论文的书目身份明确；S-0007 未给出题名，UUID 附件与该论文的同一性仍待核对。先保留论文条目与候选关联，片段不等同于完整精读。",
+      "wiki_path": "wiki/papers/P-0016.md",
+      "topic_role": "core_candidate",
+      "evidence_check": {
+        "stage": "maintenance-2026-12-02",
+        "depth": "bibliographic_only",
+        "catalog": "catalog/topics/T-0001-reading-intake-2026-12-02.json",
+        "scope": "书目元数据；S-0007 单条补充答复，原论文节页待补。",
+        "review_status": "pending_researcher"
+      },
+      "review_source_association": {
+        "source_id": "S-0007",
+        "status": "provisional",
+        "reason": "候选论文的书目身份明确；S-0007 未给出题名，UUID 附件与该论文的同一性仍待核对。先保留论文条目与候选关联，片段不等同于完整精读。"
+      }
+    },
+    {
+      "paper_id": "P-0017",
+      "title": "Champion-level drone racing using deep reinforcement learning",
+      "authors": [
+        "Elia Kaufmann",
+        "Leonard Bauersfeld",
+        "Antonio Loquercio",
+        "Matthias Müller",
+        "Vladlen Koltun",
+        "Davide Scaramuzza"
+      ],
+      "year": 2023,
+      "online_year": null,
+      "venue": "Nature",
+      "doi": "10.1038/s41586-023-06419-4",
+      "arxiv_id": null,
+      "sources": [
+        {
+          "kind": "local_pdf",
+          "path": "E:/检索论文汇总/【2023 Nature ETH RPG】Champion-level drone racing using deep reinforcement learning.pdf",
+          "version": null,
+          "version_kind": "published",
+          "authority": "publisher_original",
+          "evidence": "logs/maintenance/intake-2026-12-02/primary-checks.json"
+        },
+        {
+          "kind": "web_metadata",
+          "url": "https://doi.org/10.1038/s41586-023-06419-4",
+          "version": null,
+          "version_kind": "published",
+          "authority": "metadata_only",
+          "evidence": "logs/maintenance/intake-2026-12-02/primary-checks.json"
+        }
+      ],
+      "review_source_ids": [
+        "S-0008"
+      ],
+      "review_path": "reading/S-0008/review.md",
+      "tags": [
+        "learning",
+        "model_based"
+      ],
+      "tag_basis": "题名及已列出的书目/定向原文核对",
+      "reading_status": "review_archived",
+      "review_quality": "not_assessed",
+      "bibliography_status": "metadata_checked",
+      "fulltext_status": "partial",
+      "figure_status": "not_checked",
+      "open_source": null,
+      "review_locked": true,
+      "publish_web": true,
+      "publish_feishu": false,
+      "notes": "纯四旋翼方法背景。初始系统精读、技术纠正和评价视角讨论按顺序保留；赛道信息、残差辨识与 zero-shot 表述须结合后续答复阅读。",
+      "wiki_path": "wiki/papers/P-0017.md",
+      "topic_role": "method_background",
+      "evidence_check": {
+        "stage": "maintenance-2026-12-02",
+        "depth": "topic_targeted",
+        "catalog": "catalog/topics/T-0001-reading-intake-2026-12-02.json",
+        "scope": "正式版 PDF p.1，摘要。残差辨识及后续纠正的细节尚未逐项核对 Methods。",
+        "review_status": "pending_researcher"
+      }
+    },
+    {
+      "paper_id": "P-0018",
+      "title": "Actor-Critic Model Predictive Control",
+      "authors": [
+        "Angel Romero",
+        "Yunlong Song",
+        "Davide Scaramuzza"
+      ],
+      "year": 2024,
+      "online_year": null,
+      "venue": "IEEE International Conference on Robotics and Automation (ICRA)",
+      "doi": "10.1109/icra57147.2024.10610381",
+      "arxiv_id": "2306.09852",
+      "sources": [
+        {
+          "kind": "local_pdf",
+          "path": "E:/检索论文汇总/bulk-download/Actor-Critic Model Predictive Control.pdf",
+          "version": null,
+          "version_kind": "published",
+          "authority": "publisher_original",
+          "evidence": "logs/maintenance/intake-2026-12-02/primary-checks.json"
+        },
+        {
+          "kind": "web_metadata",
+          "url": "https://doi.org/10.1109/icra57147.2024.10610381",
+          "version": null,
+          "version_kind": "published",
+          "authority": "metadata_only",
+          "evidence": "logs/maintenance/intake-2026-12-02/primary-checks.json"
+        },
+        {
+          "kind": "web_metadata",
+          "url": "https://arxiv.org/abs/2306.09852v4",
+          "version": "v4",
+          "version_kind": "preprint",
+          "authority": "metadata_only",
+          "evidence": "logs/maintenance/intake-2026-12-02/primary-checks.json"
+        }
+      ],
+      "review_source_ids": [
+        "S-0009"
+      ],
+      "review_path": "reading/S-0009/review.md",
+      "tags": [
+        "learning",
+        "model_based"
+      ],
+      "tag_basis": "题名及已列出的书目/定向原文核对",
+      "reading_status": "review_archived",
+      "review_quality": "not_assessed",
+      "bibliography_status": "metadata_checked",
+      "fulltext_status": "partial",
+      "figure_status": "not_checked",
+      "open_source": null,
+      "review_locked": true,
+      "publish_web": true,
+      "publish_feishu": false,
+      "notes": "会话起始指定 arXiv v4；本轮核对 ICRA 2024 正式版。会话还提及后续版本，内容差异未逐项比较；门框相对位置的坐标系保持未知。后半段为针对陆空课题的 AI 训练建议，并讨论 SimpleFlight。",
+      "wiki_path": "wiki/papers/P-0018.md",
+      "topic_role": "method_background",
+      "evidence_check": {
+        "stage": "maintenance-2026-12-02",
+        "depth": "topic_targeted",
+        "catalog": "catalog/topics/T-0001-reading-intake-2026-12-02.json",
+        "scope": "PDF p.3 §III-D：neural cost map；p.4 §IV/§IV-A：任务、观测及 collective thrust and body rates。",
+        "review_status": "pending_researcher"
+      }
+    },
+    {
+      "paper_id": "P-0019",
+      "title": "What Matters in Learning a Zero-Shot Sim-to-Real RL Policy for Quadrotor Control? A Comprehensive Study",
+      "authors": [
+        "Jiayu Chen",
+        "Chao Yu",
+        "Yuqing Xie",
+        "Feng Gao",
+        "Yinuo Chen",
+        "Shu'ang Yu",
+        "Wenhao Tang",
+        "Shilong Ji",
+        "Mo Mu",
+        "Yi Wu",
+        "Huazhong Yang",
+        "Yu Wang"
+      ],
+      "year": 2025,
+      "online_year": null,
+      "venue": "IEEE Robotics and Automation Letters",
+      "doi": "10.1109/lra.2025.3575011",
+      "arxiv_id": "2412.11764",
+      "sources": [
+        {
+          "kind": "web_metadata",
+          "url": "https://doi.org/10.1109/lra.2025.3575011",
+          "version": null,
+          "version_kind": "published",
+          "authority": "metadata_only",
+          "evidence": "logs/maintenance/intake-2026-12-02/primary-checks.json"
+        },
+        {
+          "kind": "web_metadata",
+          "url": "https://arxiv.org/abs/2412.11764v4",
+          "version": "v4",
+          "version_kind": "preprint",
+          "authority": "metadata_only",
+          "evidence": "logs/maintenance/intake-2026-12-02/primary-checks.json"
+        }
+      ],
+      "review_source_ids": [
+        "S-0010",
+        "S-0009"
+      ],
+      "review_path": "reading/S-0010/review.md",
+      "tags": [
+        "learning",
+        "model_based"
+      ],
+      "tag_basis": "题名及已列出的书目/定向原文核对",
+      "reading_status": "review_archived",
+      "review_quality": "not_assessed",
+      "bibliography_status": "metadata_checked",
+      "fulltext_status": "partial",
+      "figure_status": "not_checked",
+      "open_source": null,
+      "review_locked": true,
+      "publish_web": true,
+      "publish_feishu": false,
+      "notes": "纯四旋翼轨迹跟踪方法背景。正式出版信息与实际查阅的 arXiv v4 分开记录；完整三维及地面接触/起降能力须由陆空平台实验验证。S-0009 的后续两条答复另提供观测与轨迹生成讨论。",
+      "wiki_path": "wiki/papers/P-0019.md",
+      "topic_role": "method_background",
+      "evidence_check": {
+        "stage": "maintenance-2026-12-02",
+        "depth": "topic_targeted",
+        "catalog": "catalog/topics/T-0001-reading-intake-2026-12-02.json",
+        "scope": "arXiv v4 HTML §IV-B 输入、§IV-C 奖励、§IV-D SysID/DR、§IV-E 训练、§V-A 固定高度基准。",
         "review_status": "pending_researcher"
       }
     }

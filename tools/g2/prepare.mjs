@@ -41,7 +41,7 @@ for (const file of pageFiles) {
   const page = registry.pages.find(page => page.path === file)
   if (page?.reading_body) {
     const source = page.reading_body.source
-    assert(['reading/S-0001/review.md', 'inbox/g1-inputs/P-0002.md'].includes(source))
+    assert(/^reading\/S-\d{4,}\/review\.md$/.test(source) || source === 'inbox/g1-inputs/P-0002.md', 'Unsupported reading body source: ' + source)
     const original = read(source)
     const heading = original.match(/^# .+\r?$/m)
     assert(heading, 'Missing source title: ' + source)
