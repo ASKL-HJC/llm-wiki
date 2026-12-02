@@ -1,0 +1,148 @@
+{
+  "version": "1.0",
+  "authority": "Markdown + Git",
+  "defaults": {
+    "publish_web": false,
+    "publish_feishu": false
+  },
+  "web": {
+    "mode": "github_pages",
+    "enabled": true,
+    "page_allowlist": [
+      "wiki/papers/P-0001.md",
+      "wiki/papers/P-0002.md",
+      "wiki/papers/P-0003.md",
+      "wiki/papers/P-0004.md",
+      "wiki/papers/P-0005.md",
+      "wiki/papers/P-0006.md",
+      "wiki/papers/P-0007.md",
+      "wiki/papers/P-0008.md",
+      "wiki/papers/P-0009.md",
+      "wiki/papers/P-0010.md",
+      "wiki/papers/P-0011.md",
+      "wiki/papers/P-0012.md",
+      "wiki/concepts/C-0001.md",
+      "wiki/comparisons/M-0001.md",
+      "wiki/topics/T-0001.md",
+      "wiki/papers/P-0013.md",
+      "wiki/papers/P-0014.md",
+      "wiki/papers/P-0015.md",
+      "wiki/index.md",
+      "wiki/quality.md",
+      "wiki/papers/index.md",
+      "wiki/concepts/index.md",
+      "wiki/comparisons/index.md",
+      "wiki/topics/index.md",
+      "wiki/topics/T-0001-reading-intake-2026-12-02.md"
+    ],
+    "asset_allowlist": [
+      "reading/S-0001/assets/chart-1.svg",
+      "reading/S-0001/assets/chart-2.svg",
+      "inbox/g1-inputs/assets/chart-1.svg",
+      "inbox/g1-inputs/assets/chart-2.svg",
+      "inbox/g1-inputs/assets/tan-technical-flow.svg",
+      "wiki/topics/assets/T-0001/T-0001-platform-comparison.svg",
+      "wiki/topics/assets/T-0001/T-0001-TAN-architecture.svg",
+      "wiki/topics/assets/T-0001/T-0001-TAN-tracking.svg",
+      "wiki/topics/assets/T-0001/T-0001-energy-tradeoff.svg"
+    ],
+    "input_policy": "只装配登记且 publish_web 为 true 的白名单页面和附件；独立目录构建",
+    "visibility": "public",
+    "require_authentication": false,
+    "hosting": "github_pages",
+    "account_plan_reported": "GitHub Pro",
+    "base_url": "https://askl-hjc.github.io/llm-wiki/",
+    "authorization": "2026-12-01 当前阶段可以用公开 Pages；范围为现有知识库页面与登记附件；2026-12-02 用户要求将本次精读增量发布到 Pages，新增该补充页及专题导航入口，原始会话不在本次发布范围"
+  },
+  "feishu": {
+    "enabled": false,
+    "identity": "user",
+    "page_allowlist": [],
+    "asset_allowlist": [],
+    "target_config": "config/feishu-targets.json",
+    "mapping_store": "config/feishu-map.json",
+    "credential_store": "lark-cli protected configuration",
+    "write_validation": "G1_passed_for_two_test_pages",
+    "remote_edit_policy": "远端正文变化停止覆盖；先回收差异并经研究者确认"
+  },
+  "source_materials": {
+    "raw": "private",
+    "pdf": "private",
+    "private_conversations": "private",
+    "unpublished_data": "private"
+  },
+  "eligibility": "仅布尔 true 表示页面候选；缺失/null/字符串均视为关闭；还需对应阶段通过和显式白名单",
+  "g1_inputs": {
+    "directory": "inbox/g1-inputs",
+    "allow_local_preview": true,
+    "allow_feishu_write": true,
+    "feishu_page_allowlist": [
+      "P-0002",
+      "T-0001"
+    ],
+    "feishu_asset_allowlist": [
+      "chart-1.svg",
+      "chart-2.svg",
+      "tan-technical-flow.svg"
+    ],
+    "scope": "G1 only, existing configured test parent; user requested on 2026-11-30"
+  },
+  "g3_inputs": {
+    "allow_feishu_write": true,
+    "feishu_page_allowlist": [
+      "P-0002",
+      "C-0001",
+      "M-0001",
+      "T-0001"
+    ],
+    "feishu_asset_allowlist": [
+      "inbox/g1-inputs/assets/tan-technical-flow.svg",
+      "inbox/g1-inputs/assets/chart-1.svg",
+      "inbox/g1-inputs/assets/chart-2.svg",
+      "wiki/topics/assets/T-0001/T-0001-platform-comparison.svg",
+      "wiki/topics/assets/T-0001/T-0001-TAN-architecture.svg",
+      "wiki/topics/assets/T-0001/T-0001-TAN-tracking.svg",
+      "wiki/topics/assets/T-0001/T-0001-energy-tradeoff.svg"
+    ],
+    "scope": "G3; four explicit DEV pages; G3-DRILL is an independent validation fixture",
+    "visibility": "inherit_existing_private_space",
+    "out_of_scope_paper_links": "DOI/arXiv source URLs; retain paper IDs; no extra paper pages published"
+  },
+  "field_mapping": {
+    "paper_id": "稳定工作 ID",
+    "title": "标题",
+    "year": "卷期/会议年；预印本版本年",
+    "tags": "方法与研究方向",
+    "reading_status": "阅读状态",
+    "bibliography_status": "书目信息核验",
+    "fulltext_status": "全文事实核验",
+    "figure_status": "图表核验",
+    "open_source": "开源状态；未知为空",
+    "review_path": "本地相对路径",
+    "feishu_url": "从受保护映射取得；未发布为空",
+    "quartz_url": "仅配置实际可用地址后填写"
+  },
+  "g4_inputs": {
+    "allow_base_write": true,
+    "paper_allowlist": [
+      "P-0001",
+      "P-0002",
+      "P-0003",
+      "P-0004",
+      "P-0005",
+      "P-0006",
+      "P-0007",
+      "P-0008",
+      "P-0009",
+      "P-0010",
+      "P-0011",
+      "P-0012",
+      "P-0013",
+      "P-0014",
+      "P-0015"
+    ],
+    "identity": "user",
+    "scope": "G4 metadata pipeline extended by G5 to the 15 explicitly selected papers",
+    "schema": "config/g4-base-schema.json"
+  }
+}

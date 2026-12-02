@@ -1,0 +1,1240 @@
+{
+  "schema_version": "1.1",
+  "registered_on": "2026-11-30",
+  "scope": "既有解读与 TAN 排版的图表来源登记；G2-05 仅推进四幅数据重绘和 TAN Table I 对应，未完成整篇图表盘点",
+  "figures": [
+    {
+      "figure_id": "P-0001-chart-1",
+      "paper_id": "P-0001",
+      "source_id": "S-0001",
+      "kind": "editorial_redraw",
+      "title": "不同控制策略的单台阶跨越率",
+      "source_evidence": "reading/S-0001/audit.json#/charts/0",
+      "local_assets": [
+        "reading/S-0001/assets/chart-1.svg"
+      ],
+      "claimed_paper_locator": "原论文 Table IV，仿真结果。数值为跨越至少一个台阶的比例。",
+      "paper_locator_verified": true,
+      "original_figure_number": null,
+      "original_caption": null,
+      "source_section": "四、Results：实验如何论证核心贡献",
+      "acquisition_method": "归档交互图表的既有 SVG 转换；数值来自原解读",
+      "caption_label": "整理/重绘",
+      "scientific_verification": "partial",
+      "publication_rights": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false,
+      "primary_source_check": {
+        "stage": "G2-05",
+        "pdf_pages": [
+          6
+        ],
+        "tables": [
+          "IV"
+        ],
+        "section": "V-B",
+        "scope": "核对 3–7 cm 的三条均值序列；重绘省略标准误差，不是原论文 Fig.",
+        "source_catalog": "catalog/topics/T-0001-evidence.json"
+      }
+    },
+    {
+      "figure_id": "P-0001-chart-2",
+      "paper_id": "P-0001",
+      "source_id": "S-0001",
+      "kind": "editorial_redraw",
+      "title": "能耗惩罚与成功率的权衡",
+      "source_evidence": "reading/S-0001/audit.json#/charts/1",
+      "local_assets": [
+        "reading/S-0001/assets/chart-2.svg"
+      ],
+      "claimed_paper_locator": "6 cm单台阶跨越率，原论文 V-C。",
+      "paper_locator_verified": true,
+      "original_figure_number": null,
+      "original_caption": null,
+      "source_section": "四、Results：实验如何论证核心贡献",
+      "acquisition_method": "归档交互图表的既有 SVG 转换；数值来自原解读",
+      "caption_label": "整理/重绘",
+      "scientific_verification": "partial",
+      "publication_rights": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false,
+      "primary_source_check": {
+        "stage": "G2-05",
+        "pdf_pages": [
+          6,
+          7
+        ],
+        "section": "V-C",
+        "scope": "核对 6 cm 工况下 wE=0/4/8 的跨越率 52.6/39.8/11.8%；不覆盖全部能耗或可靠性结论",
+        "source_catalog": "catalog/topics/T-0001-evidence.json"
+      }
+    },
+    {
+      "figure_id": "P-0001-external-1",
+      "paper_id": "P-0001",
+      "source_id": "S-0001",
+      "kind": "external_source_link",
+      "title": "Impressive innovation! 🚀 The Double-Bee robot from Nanyang Technological University is a game-changer, combining drone and rover technology to tackle tough terrains with ease. It's fascinating to… | Mohamed Morshedy",
+      "source_url": "https://www.linkedin.com/posts/mohamed-morshedy-b209731a2_impressive-innovation-the-double-bee-activity-7193740304963821569-5k_F",
+      "source_evidence": [
+        "reading/S-0001/audit.json#/media/0",
+        "reading/S-0001/audit.json#/media/1"
+      ],
+      "local_assets": [],
+      "claimed_paper_locator": null,
+      "paper_locator_verified": false,
+      "original_figure_number": null,
+      "original_caption": null,
+      "source_section": "原解读的配图来源段落；出现位置见 source_evidence",
+      "acquisition_method": "仅保留既有署名来源链接；未下载网络配图",
+      "scientific_verification": "not_checked",
+      "publication_rights": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "figure_id": "P-0002-chart-1",
+      "paper_id": "P-0002",
+      "source_id": "S-0002",
+      "kind": "editorial_redraw",
+      "title": "规划成功率对比",
+      "source_evidence": "reading/S-0002/audit.json#/charts/0",
+      "local_assets": [
+        "reading/S-0002/assets/chart-1.svg",
+        "inbox/g1-inputs/assets/chart-1.svg"
+      ],
+      "claimed_paper_locator": "来源：原文 Table I，50 次独立仿真",
+      "paper_locator_verified": true,
+      "original_figure_number": null,
+      "original_caption": null,
+      "source_section": "九、实验设计与论证链路",
+      "acquisition_method": "归档交互图表的既有 SVG 转换；数值来自原解读",
+      "caption_label": "整理/重绘",
+      "scientific_verification": "partial",
+      "publication_rights": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false,
+      "primary_source_check": {
+        "stage": "G2-05",
+        "pdf_pages": [
+          6
+        ],
+        "tables": [
+          "I"
+        ],
+        "section": "VI-A.1",
+        "scope": "核对 50 次规划仿真成功率 98%/74%；仿真不含陆空运动控制器",
+        "source_catalog": "catalog/topics/T-0001-evidence.json"
+      }
+    },
+    {
+      "figure_id": "P-0002-chart-2",
+      "paper_id": "P-0002",
+      "source_id": "S-0002",
+      "kind": "editorial_redraw",
+      "title": "1.2 m/s 八字轨迹跟踪误差",
+      "source_evidence": "reading/S-0002/audit.json#/charts/1",
+      "local_assets": [
+        "reading/S-0002/assets/chart-2.svg",
+        "inbox/g1-inputs/assets/chart-2.svg"
+      ],
+      "claimed_paper_locator": "原文 Table II；三种方法具有相同平均归一化推力 0.171",
+      "paper_locator_verified": true,
+      "original_figure_number": null,
+      "original_caption": null,
+      "source_section": "九、实验设计与论证链路",
+      "acquisition_method": "归档交互图表的既有 SVG 转换；数值来自原解读",
+      "caption_label": "整理/重绘",
+      "scientific_verification": "partial",
+      "publication_rights": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false,
+      "primary_source_check": {
+        "stage": "G2-05",
+        "pdf_pages": [
+          6
+        ],
+        "tables": [
+          "II"
+        ],
+        "section": "VI-A.2",
+        "scope": "核对 1.2 m/s、平均归一化推力 0.171 下的六项平均/最大误差；非实测等电能比较",
+        "source_catalog": "catalog/topics/T-0001-evidence.json"
+      }
+    },
+    {
+      "figure_id": "P-0002-external-1",
+      "paper_id": "P-0002",
+      "source_id": "S-0002",
+      "kind": "external_source_link",
+      "title": "Publication List - Ruibin Zhang’s Homepage",
+      "source_url": "https://roboticszhang.github.io/publications/",
+      "source_evidence": [
+        "reading/S-0002/audit.json#/media/0"
+      ],
+      "local_assets": [],
+      "claimed_paper_locator": null,
+      "paper_locator_verified": false,
+      "original_figure_number": null,
+      "original_caption": null,
+      "source_section": "原解读的配图来源段落；出现位置见 source_evidence",
+      "acquisition_method": "仅保留既有署名来源链接；未下载网络配图",
+      "scientific_verification": "not_checked",
+      "publication_rights": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "figure_id": "P-0002-external-2",
+      "paper_id": "P-0002",
+      "source_id": "S-0002",
+      "kind": "external_source_link",
+      "title": "Rolling HyTAQ robot avoids obstacles by taking to the air",
+      "source_url": "https://newatlas.com/hytaq-rolling-aerial-robot/25220/",
+      "source_evidence": [
+        "reading/S-0002/audit.json#/media/1"
+      ],
+      "local_assets": [],
+      "claimed_paper_locator": null,
+      "paper_locator_verified": false,
+      "original_figure_number": null,
+      "original_caption": null,
+      "source_section": "原解读的配图来源段落；出现位置见 source_evidence",
+      "acquisition_method": "仅保留既有署名来源链接；未下载网络配图",
+      "scientific_verification": "not_checked",
+      "publication_rights": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "figure_id": "P-0002-external-3",
+      "paper_id": "P-0002",
+      "source_id": "S-0002",
+      "kind": "external_source_link",
+      "title": "【空地双模态无人机自主探索系统】Autonomous Exploration with Terrestrial-Aerial Bimodal Vehicles-高飞ZJU-高飞ZJU-哔哩哔哩视频",
+      "source_url": "https://www.bilibili.com/list/257271972?bvid=BV1wgtFz9ErL&oid=114980435268412",
+      "source_evidence": [
+        "reading/S-0002/audit.json#/media/2"
+      ],
+      "local_assets": [],
+      "claimed_paper_locator": null,
+      "paper_locator_verified": false,
+      "original_figure_number": null,
+      "original_caption": null,
+      "source_section": "原解读的配图来源段落；出现位置见 source_evidence",
+      "acquisition_method": "仅保留既有署名来源链接；未下载网络配图",
+      "scientific_verification": "not_checked",
+      "publication_rights": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "figure_id": "P-0002-external-4",
+      "paper_id": "P-0002",
+      "source_id": "S-0002",
+      "kind": "external_source_link",
+      "title": "浙大FAST-Lab高飞团队 IROS 2023公布研究新进展 - 机器人大讲堂",
+      "source_url": "https://www.leaderobot.com/news/2387",
+      "source_evidence": [
+        "reading/S-0002/audit.json#/media/3"
+      ],
+      "local_assets": [],
+      "claimed_paper_locator": null,
+      "paper_locator_verified": false,
+      "original_figure_number": null,
+      "original_caption": null,
+      "source_section": "原解读的配图来源段落；出现位置见 source_evidence",
+      "acquisition_method": "仅保留既有署名来源链接；未下载网络配图",
+      "scientific_verification": "not_checked",
+      "publication_rights": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "figure_id": "P-0002-external-5",
+      "paper_id": "P-0002",
+      "source_id": "S-0002",
+      "kind": "external_source_link",
+      "title": "Autonomous Exploration with Terrestrial-Aerial Bimodal Vehicles | FAST Lab",
+      "source_url": "https://zju-fast-lab.github.io/publication/journal-article/ltc/",
+      "source_evidence": [
+        "reading/S-0002/audit.json#/media/4"
+      ],
+      "local_assets": [],
+      "claimed_paper_locator": null,
+      "paper_locator_verified": false,
+      "original_figure_number": null,
+      "original_caption": null,
+      "source_section": "原解读的配图来源段落；出现位置见 source_evidence",
+      "acquisition_method": "仅保留既有署名来源链接；未下载网络配图",
+      "scientific_verification": "not_checked",
+      "publication_rights": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "figure_id": "P-0002-external-6",
+      "paper_id": "P-0002",
+      "source_id": "S-0002",
+      "kind": "external_source_link",
+      "title": "TrofyBot | CSN-ZJUHI | FAST-FIRE",
+      "source_url": "https://fast-fire.github.io/research/novelrobot/trofybot/",
+      "source_evidence": [
+        "reading/S-0002/audit.json#/media/5"
+      ],
+      "local_assets": [],
+      "claimed_paper_locator": null,
+      "paper_locator_verified": false,
+      "original_figure_number": null,
+      "original_caption": null,
+      "source_section": "原解读的配图来源段落；出现位置见 source_evidence",
+      "acquisition_method": "仅保留既有署名来源链接；未下载网络配图",
+      "scientific_verification": "not_checked",
+      "publication_rights": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "figure_id": "P-0002-technical-flow",
+      "paper_id": "P-0002",
+      "source_id": "S-0002",
+      "kind": "editorial_redraw",
+      "title": "TAN 技术逻辑",
+      "source_evidence": "inbox/g1-inputs/P-0002.md",
+      "local_assets": [
+        "inbox/g1-inputs/assets/tan-technical-flow.svg"
+      ],
+      "claimed_paper_locator": null,
+      "paper_locator_verified": false,
+      "original_figure_number": null,
+      "original_caption": null,
+      "source_section": "一、首先明确：这篇论文究竟做了什么？",
+      "acquisition_method": "按研究者已确认的阅读排版提案整理绘制；非论文原图",
+      "caption_label": "整理/重绘",
+      "scientific_verification": "not_checked",
+      "publication_rights": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "P-0001-compatible_reading-table-1",
+      "paper_id": "P-0001",
+      "presentation": "compatible_reading",
+      "source_file": "reading/S-0001/review.md",
+      "line_start": 125,
+      "line_end": 133,
+      "source_section": "3.3 强化学习观测与任务设计",
+      "header": [
+        "模块",
+        "观测内容",
+        "维度"
+      ],
+      "body_rows": 7,
+      "kind": "review_table",
+      "claimed_paper_locator": [],
+      "original_table_number": null,
+      "original_caption": null,
+      "paper_locator_verified": false,
+      "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
+      "scientific_verification": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "table_id": "P-0001-compatible_reading-table-2",
+      "paper_id": "P-0001",
+      "presentation": "compatible_reading",
+      "source_file": "reading/S-0001/review.md",
+      "line_start": 152,
+      "line_end": 158,
+      "source_section": "3.4 奖励函数：物理先验与能耗目标结合",
+      "header": [
+        "奖励类别",
+        "设计目的"
+      ],
+      "body_rows": 5,
+      "kind": "review_table",
+      "claimed_paper_locator": [],
+      "original_table_number": null,
+      "original_caption": null,
+      "paper_locator_verified": false,
+      "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
+      "scientific_verification": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "table_id": "P-0001-compatible_reading-table-3",
+      "paper_id": "P-0001",
+      "presentation": "compatible_reading",
+      "source_file": "reading/S-0001/review.md",
+      "line_start": 187,
+      "line_end": 197,
+      "source_section": "3.5 训练算法及 Sim-to-Real",
+      "header": [
+        "项目",
+        "具体设置"
+      ],
+      "body_rows": 9,
+      "kind": "review_table",
+      "claimed_paper_locator": [],
+      "original_table_number": null,
+      "original_caption": null,
+      "paper_locator_verified": false,
+      "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
+      "scientific_verification": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "table_id": "P-0001-compatible_reading-table-4",
+      "paper_id": "P-0001",
+      "presentation": "compatible_reading",
+      "source_file": "reading/S-0001/review.md",
+      "line_start": 244,
+      "line_end": 250,
+      "source_section": "实验二：连续分配是否优于模式切换？",
+      "header": [
+        "height",
+        "RL连续推力",
+        "规则切换 0.31",
+        "规则切换 0.46"
+      ],
+      "body_rows": 5,
+      "kind": "review_table",
+      "claimed_paper_locator": [
+        "Table IV"
+      ],
+      "original_table_number": null,
+      "original_caption": null,
+      "paper_locator_verified": false,
+      "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
+      "scientific_verification": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "table_id": "P-0001-compatible_reading-table-5",
+      "paper_id": "P-0001",
+      "presentation": "compatible_reading",
+      "source_file": "reading/S-0001/review.md",
+      "line_start": 270,
+      "line_end": 274,
+      "source_section": "实验三：能耗权重是否真正发挥作用？",
+      "header": [
+        "weight",
+        "跨越率"
+      ],
+      "body_rows": 3,
+      "kind": "review_table",
+      "claimed_paper_locator": [
+        "V-C"
+      ],
+      "original_table_number": null,
+      "original_caption": null,
+      "paper_locator_verified": false,
+      "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
+      "scientific_verification": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "table_id": "P-0001-compatible_reading-table-6",
+      "paper_id": "P-0001",
+      "presentation": "compatible_reading",
+      "source_file": "reading/S-0001/review.md",
+      "line_start": 286,
+      "line_end": 291,
+      "source_section": "实验四：真实机器人验证",
+      "header": [
+        "指标",
+        "结果"
+      ],
+      "body_rows": 4,
+      "kind": "review_table",
+      "claimed_paper_locator": [],
+      "original_table_number": null,
+      "original_caption": null,
+      "paper_locator_verified": false,
+      "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
+      "scientific_verification": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "table_id": "P-0001-compatible_reading-table-7",
+      "paper_id": "P-0001",
+      "presentation": "compatible_reading",
+      "source_file": "reading/S-0001/review.md",
+      "line_start": 323,
+      "line_end": 331,
+      "source_section": "六、从 T-RO / RA-L 审稿视角评价",
+      "header": [
+        "评价方面",
+        "判断"
+      ],
+      "body_rows": 7,
+      "kind": "review_table",
+      "claimed_paper_locator": [],
+      "original_table_number": null,
+      "original_caption": null,
+      "paper_locator_verified": false,
+      "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
+      "scientific_verification": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "table_id": "P-0001-compatible_reading-table-8",
+      "paper_id": "P-0001",
+      "presentation": "compatible_reading",
+      "source_file": "reading/S-0001/review.md",
+      "line_start": 347,
+      "line_end": 354,
+      "source_section": "七、对你的陆空动力分配研究的启发",
+      "header": [
+        "对比",
+        "DoubleBee",
+        "你的研究方向"
+      ],
+      "body_rows": 6,
+      "kind": "review_table",
+      "claimed_paper_locator": [],
+      "original_table_number": null,
+      "original_caption": null,
+      "paper_locator_verified": false,
+      "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
+      "scientific_verification": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "table_id": "P-0002-compatible_reading-table-1",
+      "paper_id": "P-0002",
+      "presentation": "compatible_reading",
+      "source_file": "reading/S-0002/review.md",
+      "line_start": 64,
+      "line_end": 68,
+      "source_section": "一、首先明确：这篇论文究竟做了什么？",
+      "header": [
+        "概念",
+        "本文采用的方法"
+      ],
+      "body_rows": 3,
+      "kind": "review_table",
+      "claimed_paper_locator": [],
+      "original_table_number": null,
+      "original_caption": null,
+      "paper_locator_verified": false,
+      "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
+      "scientific_verification": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "table_id": "P-0002-compatible_reading-table-2",
+      "paper_id": "P-0002",
+      "presentation": "compatible_reading",
+      "source_file": "reading/S-0002/review.md",
+      "line_start": 186,
+      "line_end": 191,
+      "source_section": "四、Related Work：作者如何定位自身创新？",
+      "header": [
+        "研究方向",
+        "代表工作",
+        "作者指出的不足",
+        "本文解决方式"
+      ],
+      "body_rows": 4,
+      "kind": "review_table",
+      "claimed_paper_locator": [],
+      "original_table_number": null,
+      "original_caption": null,
+      "paper_locator_verified": false,
+      "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
+      "scientific_verification": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "table_id": "P-0002-compatible_reading-table-3",
+      "paper_id": "P-0002",
+      "presentation": "compatible_reading",
+      "source_file": "reading/S-0002/review.md",
+      "line_start": 264,
+      "line_end": 270,
+      "source_section": "5.2 第二阶段：B-spline 优化",
+      "header": [
+        "代价项",
+        "物理含义",
+        "优化目的"
+      ],
+      "body_rows": 5,
+      "kind": "review_table",
+      "claimed_paper_locator": [],
+      "original_table_number": null,
+      "original_caption": null,
+      "paper_locator_verified": false,
+      "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
+      "scientific_verification": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "table_id": "P-0002-compatible_reading-table-4",
+      "paper_id": "P-0002",
+      "presentation": "compatible_reading",
+      "source_file": "reading/S-0002/review.md",
+      "line_start": 544,
+      "line_end": 554,
+      "source_section": "8.1 硬件平台",
+      "header": [
+        "模块",
+        "配置"
+      ],
+      "body_rows": 9,
+      "kind": "review_table",
+      "claimed_paper_locator": [],
+      "original_table_number": null,
+      "original_caption": null,
+      "paper_locator_verified": false,
+      "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
+      "scientific_verification": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "table_id": "P-0002-compatible_reading-table-5",
+      "paper_id": "P-0002",
+      "presentation": "compatible_reading",
+      "source_file": "reading/S-0002/review.md",
+      "line_start": 609,
+      "line_end": 615,
+      "source_section": "9.1 实验 A：陆空联合规划性能",
+      "header": [
+        "指标",
+        "TAN",
+        "Fan et al."
+      ],
+      "body_rows": 5,
+      "kind": "review_table",
+      "claimed_paper_locator": [
+        "Table I"
+      ],
+      "original_table_number": "I",
+      "original_caption": "TERRESTRIAL-AERIAL PLANNING COMPARISON",
+      "paper_locator_verified": true,
+      "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
+      "scientific_verification": "source_discrepancy_found",
+      "publish_web": false,
+      "publish_feishu": false,
+      "primary_source_check": {
+        "stage": "G2-05",
+        "pdf_pages": [
+          6
+        ],
+        "section": "VI-A.1",
+        "scope": "原表对应与 Std 行已核对；阅读版的“最小/25.50”错误尚未应用纠正",
+        "issue_id": "D-T0001-001"
+      }
+    },
+    {
+      "table_id": "P-0002-compatible_reading-table-6",
+      "paper_id": "P-0002",
+      "presentation": "compatible_reading",
+      "source_file": "reading/S-0002/review.md",
+      "line_start": 621,
+      "line_end": 624,
+      "source_section": "9.1 实验 A：陆空联合规划性能",
+      "header": [
+        "method",
+        "成功率"
+      ],
+      "body_rows": 2,
+      "kind": "review_table",
+      "claimed_paper_locator": [
+        "Table I"
+      ],
+      "original_table_number": null,
+      "original_caption": null,
+      "paper_locator_verified": false,
+      "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
+      "scientific_verification": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "table_id": "P-0002-compatible_reading-table-7",
+      "paper_id": "P-0002",
+      "presentation": "compatible_reading",
+      "source_file": "reading/S-0002/review.md",
+      "line_start": 650,
+      "line_end": 657,
+      "source_section": "9.2 实验 B：地面自适应推力控制",
+      "header": [
+        "速度",
+        "方法",
+        "平均误差 $E_a$",
+        "最大误差 $E_m$"
+      ],
+      "body_rows": 6,
+      "kind": "review_table",
+      "claimed_paper_locator": [
+        "Table II"
+      ],
+      "original_table_number": null,
+      "original_caption": null,
+      "paper_locator_verified": false,
+      "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
+      "scientific_verification": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "table_id": "P-0002-compatible_reading-table-8",
+      "paper_id": "P-0002",
+      "presentation": "compatible_reading",
+      "source_file": "reading/S-0002/review.md",
+      "line_start": 663,
+      "line_end": 667,
+      "source_section": "9.2 实验 B：地面自适应推力控制",
+      "header": [
+        "method",
+        "平均误差",
+        "最大误差"
+      ],
+      "body_rows": 3,
+      "kind": "review_table",
+      "claimed_paper_locator": [
+        "Table II"
+      ],
+      "original_table_number": null,
+      "original_caption": null,
+      "paper_locator_verified": false,
+      "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
+      "scientific_verification": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "table_id": "P-0002-compatible_reading-table-9",
+      "paper_id": "P-0002",
+      "presentation": "compatible_reading",
+      "source_file": "reading/S-0002/review.md",
+      "line_start": 724,
+      "line_end": 729,
+      "source_section": "9.4 完整系统自主导航实验",
+      "header": [
+        "实验",
+        "结果"
+      ],
+      "body_rows": 4,
+      "kind": "review_table",
+      "claimed_paper_locator": [],
+      "original_table_number": null,
+      "original_caption": null,
+      "paper_locator_verified": false,
+      "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
+      "scientific_verification": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "table_id": "P-0002-compatible_reading-table-10",
+      "paper_id": "P-0002",
+      "presentation": "compatible_reading",
+      "source_file": "reading/S-0002/review.md",
+      "line_start": 745,
+      "line_end": 752,
+      "source_section": "10.1 创新性评价",
+      "header": [
+        "维度",
+        "评价",
+        "理由"
+      ],
+      "body_rows": 6,
+      "kind": "review_table",
+      "claimed_paper_locator": [],
+      "original_table_number": null,
+      "original_caption": null,
+      "paper_locator_verified": false,
+      "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
+      "scientific_verification": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "table_id": "P-0002-compatible_reading-table-11",
+      "paper_id": "P-0002",
+      "presentation": "compatible_reading",
+      "source_file": "reading/S-0002/review.md",
+      "line_start": 851,
+      "line_end": 859,
+      "source_section": "十二、与您的陆空两栖 RL 动力分配研究的联系",
+      "header": [
+        "对比维度",
+        "TAN (2022)",
+        "你的研究"
+      ],
+      "body_rows": 7,
+      "kind": "review_table",
+      "claimed_paper_locator": [],
+      "original_table_number": null,
+      "original_caption": null,
+      "paper_locator_verified": false,
+      "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
+      "scientific_verification": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "table_id": "P-0002-accepted_G1_layout-table-1",
+      "paper_id": "P-0002",
+      "presentation": "accepted_G1_layout",
+      "source_file": "inbox/g1-inputs/P-0002.md",
+      "line_start": 147,
+      "line_end": 152,
+      "source_section": "四、Related Work：作者如何定位自身创新？",
+      "header": [
+        "研究方向",
+        "代表工作",
+        "作者指出的不足",
+        "本文解决方式"
+      ],
+      "body_rows": 4,
+      "kind": "review_table",
+      "claimed_paper_locator": [],
+      "original_table_number": null,
+      "original_caption": null,
+      "paper_locator_verified": false,
+      "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
+      "scientific_verification": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "table_id": "P-0002-accepted_G1_layout-table-2",
+      "paper_id": "P-0002",
+      "presentation": "accepted_G1_layout",
+      "source_file": "inbox/g1-inputs/P-0002.md",
+      "line_start": 225,
+      "line_end": 231,
+      "source_section": "5.2 第二阶段：B-spline 优化",
+      "header": [
+        "代价项",
+        "物理含义",
+        "优化目的"
+      ],
+      "body_rows": 5,
+      "kind": "review_table",
+      "claimed_paper_locator": [],
+      "original_table_number": null,
+      "original_caption": null,
+      "paper_locator_verified": false,
+      "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
+      "scientific_verification": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "table_id": "P-0002-accepted_G1_layout-table-3",
+      "paper_id": "P-0002",
+      "presentation": "accepted_G1_layout",
+      "source_file": "inbox/g1-inputs/P-0002.md",
+      "line_start": 568,
+      "line_end": 574,
+      "source_section": "9.1 实验 A：陆空联合规划性能",
+      "header": [
+        "指标",
+        "TAN",
+        "Fan et al."
+      ],
+      "body_rows": 5,
+      "kind": "review_table",
+      "claimed_paper_locator": [
+        "Table I"
+      ],
+      "original_table_number": "I",
+      "original_caption": "TERRESTRIAL-AERIAL PLANNING COMPARISON",
+      "paper_locator_verified": true,
+      "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
+      "scientific_verification": "source_discrepancy_found",
+      "publish_web": false,
+      "publish_feishu": false,
+      "primary_source_check": {
+        "stage": "G2-05",
+        "pdf_pages": [
+          6
+        ],
+        "section": "VI-A.1",
+        "scope": "原表对应与 Std 行已核对；阅读版的“最小/25.50”错误尚未应用纠正",
+        "issue_id": "D-T0001-001"
+      }
+    },
+    {
+      "table_id": "P-0002-accepted_G1_layout-table-4",
+      "paper_id": "P-0002",
+      "presentation": "accepted_G1_layout",
+      "source_file": "inbox/g1-inputs/P-0002.md",
+      "line_start": 607,
+      "line_end": 614,
+      "source_section": "9.2 实验 B：地面自适应推力控制",
+      "header": [
+        "速度",
+        "方法",
+        "平均误差 $E_a$",
+        "最大误差 $E_m$"
+      ],
+      "body_rows": 6,
+      "kind": "review_table",
+      "claimed_paper_locator": [
+        "Table II"
+      ],
+      "original_table_number": null,
+      "original_caption": null,
+      "paper_locator_verified": false,
+      "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
+      "scientific_verification": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "table_id": "P-0002-accepted_G1_layout-table-5",
+      "paper_id": "P-0002",
+      "presentation": "accepted_G1_layout",
+      "source_file": "inbox/g1-inputs/P-0002.md",
+      "line_start": 620,
+      "line_end": 624,
+      "source_section": "9.2 实验 B：地面自适应推力控制",
+      "header": [
+        "method",
+        "平均误差",
+        "最大误差"
+      ],
+      "body_rows": 3,
+      "kind": "review_table",
+      "claimed_paper_locator": [
+        "Table II"
+      ],
+      "original_table_number": null,
+      "original_caption": null,
+      "paper_locator_verified": false,
+      "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
+      "scientific_verification": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    },
+    {
+      "table_id": "P-0002-accepted_G1_layout-table-6",
+      "paper_id": "P-0002",
+      "presentation": "accepted_G1_layout",
+      "source_file": "inbox/g1-inputs/P-0002.md",
+      "line_start": 804,
+      "line_end": 812,
+      "source_section": "十二、与您的陆空两栖 RL 动力分配研究的联系",
+      "header": [
+        "对比维度",
+        "TAN (2022)",
+        "你的研究"
+      ],
+      "body_rows": 7,
+      "kind": "review_table",
+      "claimed_paper_locator": [],
+      "original_table_number": null,
+      "original_caption": null,
+      "paper_locator_verified": false,
+      "acquisition_method": "既有解读表格登记；尚未逐项与原文表格对照",
+      "scientific_verification": "not_checked",
+      "publish_web": false,
+      "publish_feishu": false
+    }
+  ],
+  "paper_figure_mentions": [
+    {
+      "paper_id": "P-0002",
+      "presentation": "compatible_reading",
+      "source_file": "reading/S-0002/review.md",
+      "line": 213,
+      "claimed_locator": "Fig. 3",
+      "original_caption": null,
+      "paper_figure_extracted": false,
+      "verification": "not_checked"
+    },
+    {
+      "paper_id": "P-0002",
+      "presentation": "compatible_reading",
+      "source_file": "reading/S-0002/review.md",
+      "line": 226,
+      "claimed_locator": "Fig. 3",
+      "original_caption": null,
+      "paper_figure_extracted": false,
+      "verification": "not_checked"
+    },
+    {
+      "paper_id": "P-0002",
+      "presentation": "compatible_reading",
+      "source_file": "reading/S-0002/review.md",
+      "line": 390,
+      "claimed_locator": "Fig. 5–6",
+      "original_caption": null,
+      "paper_figure_extracted": false,
+      "verification": "not_checked"
+    },
+    {
+      "paper_id": "P-0002",
+      "presentation": "compatible_reading",
+      "source_file": "reading/S-0002/review.md",
+      "line": 396,
+      "claimed_locator": "Fig. 5",
+      "original_caption": null,
+      "paper_figure_extracted": false,
+      "verification": "not_checked"
+    },
+    {
+      "paper_id": "P-0002",
+      "presentation": "compatible_reading",
+      "source_file": "reading/S-0002/review.md",
+      "line": 415,
+      "claimed_locator": "Fig. 6",
+      "original_caption": null,
+      "paper_figure_extracted": false,
+      "verification": "not_checked"
+    },
+    {
+      "paper_id": "P-0002",
+      "presentation": "compatible_reading",
+      "source_file": "reading/S-0002/review.md",
+      "line": 540,
+      "claimed_locator": "Fig. 2、Fig. 8",
+      "original_caption": null,
+      "paper_figure_extracted": false,
+      "verification": "not_checked"
+    },
+    {
+      "paper_id": "P-0002",
+      "presentation": "compatible_reading",
+      "source_file": "reading/S-0002/review.md",
+      "line": 586,
+      "claimed_locator": "Fig. 9–13",
+      "original_caption": null,
+      "paper_figure_extracted": false,
+      "verification": "not_checked"
+    },
+    {
+      "paper_id": "P-0002",
+      "presentation": "accepted_G1_layout",
+      "source_file": "inbox/g1-inputs/P-0002.md",
+      "line": 174,
+      "claimed_locator": "Fig. 3",
+      "original_caption": null,
+      "paper_figure_extracted": false,
+      "verification": "not_checked"
+    },
+    {
+      "paper_id": "P-0002",
+      "presentation": "accepted_G1_layout",
+      "source_file": "inbox/g1-inputs/P-0002.md",
+      "line": 187,
+      "claimed_locator": "Fig. 3",
+      "original_caption": null,
+      "paper_figure_extracted": false,
+      "verification": "not_checked"
+    },
+    {
+      "paper_id": "P-0002",
+      "presentation": "accepted_G1_layout",
+      "source_file": "inbox/g1-inputs/P-0002.md",
+      "line": 351,
+      "claimed_locator": "Fig. 5–6",
+      "original_caption": null,
+      "paper_figure_extracted": false,
+      "verification": "not_checked"
+    },
+    {
+      "paper_id": "P-0002",
+      "presentation": "accepted_G1_layout",
+      "source_file": "inbox/g1-inputs/P-0002.md",
+      "line": 357,
+      "claimed_locator": "Fig. 5",
+      "original_caption": null,
+      "paper_figure_extracted": false,
+      "verification": "not_checked"
+    },
+    {
+      "paper_id": "P-0002",
+      "presentation": "accepted_G1_layout",
+      "source_file": "inbox/g1-inputs/P-0002.md",
+      "line": 376,
+      "claimed_locator": "Fig. 6",
+      "original_caption": null,
+      "paper_figure_extracted": false,
+      "verification": "not_checked"
+    },
+    {
+      "paper_id": "P-0002",
+      "presentation": "accepted_G1_layout",
+      "source_file": "inbox/g1-inputs/P-0002.md",
+      "line": 501,
+      "claimed_locator": "Fig. 2、Fig. 8",
+      "original_caption": null,
+      "paper_figure_extracted": false,
+      "verification": "not_checked"
+    },
+    {
+      "paper_id": "P-0002",
+      "presentation": "accepted_G1_layout",
+      "source_file": "inbox/g1-inputs/P-0002.md",
+      "line": 545,
+      "claimed_locator": "Fig. 9–13",
+      "original_caption": null,
+      "paper_figure_extracted": false,
+      "verification": "not_checked"
+    }
+  ],
+  "paper_coverage": [
+    {
+      "paper_id": "P-0001",
+      "figure_status": "partial",
+      "inventory_status": "selected_review_items_checked_original_inventory_incomplete",
+      "original_caption": null
+    },
+    {
+      "paper_id": "P-0002",
+      "figure_status": "partial",
+      "inventory_status": "selected_review_items_checked_original_inventory_incomplete",
+      "original_caption": null
+    },
+    {
+      "paper_id": "P-0003",
+      "figure_status": "not_checked",
+      "inventory_status": "not_started",
+      "original_caption": null
+    },
+    {
+      "paper_id": "P-0004",
+      "figure_status": "not_checked",
+      "inventory_status": "not_started",
+      "original_caption": null
+    },
+    {
+      "paper_id": "P-0005",
+      "figure_status": "not_checked",
+      "inventory_status": "not_started",
+      "original_caption": null
+    },
+    {
+      "paper_id": "P-0006",
+      "figure_status": "not_checked",
+      "inventory_status": "not_started",
+      "original_caption": null
+    },
+    {
+      "paper_id": "P-0007",
+      "figure_status": "not_checked",
+      "inventory_status": "not_started",
+      "original_caption": null
+    },
+    {
+      "paper_id": "P-0008",
+      "figure_status": "not_checked",
+      "inventory_status": "not_started",
+      "original_caption": null
+    },
+    {
+      "paper_id": "P-0009",
+      "figure_status": "not_checked",
+      "inventory_status": "not_started",
+      "original_caption": null
+    },
+    {
+      "paper_id": "P-0010",
+      "figure_status": "not_checked",
+      "inventory_status": "not_started",
+      "original_caption": null
+    },
+    {
+      "paper_id": "P-0011",
+      "figure_status": "not_checked",
+      "inventory_status": "not_started",
+      "original_caption": null
+    },
+    {
+      "paper_id": "P-0012",
+      "figure_status": "not_checked",
+      "inventory_status": "not_started",
+      "original_caption": null
+    }
+  ],
+  "policy": "解读中的图号与章节是来源声称，核实前不写入 original_figure_number/original_table_number/original_caption；未取得原图不以网络配图代替；公开传播前另核查权限",
+  "topic_figures": [
+    {
+      "figure_id": "T-0001-platform-comparison",
+      "topic_id": "T-0001",
+      "figure_number": 1,
+      "local_asset": "wiki/topics/assets/T-0001/T-0001-platform-comparison.svg",
+      "caption_in": "wiki/topics/T-0001.md",
+      "source_locations": [
+        "P-0003 p.1 Fig.1",
+        "P-0002 p.1 Fig.1",
+        "P-0005 p.1 Fig.1",
+        "P-0008 p.2 Fig.1a"
+      ],
+      "kind": "original_figure_montage",
+      "source_location_verified": true,
+      "original_pdf_modified": false,
+      "publish_web": true,
+      "publish_feishu": true,
+      "rights_status": "M4: CC BY 4.0; other excerpts not independently checked"
+    },
+    {
+      "figure_id": "T-0001-TAN-architecture",
+      "topic_id": "T-0001",
+      "figure_number": 2,
+      "local_asset": "wiki/topics/assets/T-0001/T-0001-TAN-architecture.svg",
+      "caption_in": "wiki/topics/T-0001.md",
+      "source_locations": [
+        "P-0002 p.2 Fig.2"
+      ],
+      "kind": "original_figure_excerpt",
+      "source_location_verified": true,
+      "original_pdf_modified": false,
+      "publish_web": true,
+      "publish_feishu": true,
+      "rights_status": "Original excerpt; independent republication rights not checked"
+    },
+    {
+      "figure_id": "T-0001-TAN-tracking",
+      "topic_id": "T-0001",
+      "figure_number": 3,
+      "local_asset": "wiki/topics/assets/T-0001/T-0001-TAN-tracking.svg",
+      "caption_in": "wiki/topics/T-0001.md",
+      "source_locations": [
+        "P-0002 p.6 Fig.10; Table II; VI-A.2"
+      ],
+      "kind": "original_figure_excerpt",
+      "source_location_verified": true,
+      "original_pdf_modified": false,
+      "publish_web": true,
+      "publish_feishu": true,
+      "rights_status": "Original excerpt; independent republication rights not checked"
+    },
+    {
+      "figure_id": "T-0001-energy-tradeoff",
+      "topic_id": "T-0001",
+      "figure_number": 4,
+      "local_asset": "wiki/topics/assets/T-0001/T-0001-energy-tradeoff.svg",
+      "caption_in": "wiki/topics/T-0001.md",
+      "source_locations": [
+        "P-0001 arXiv v2 p.7 V-C; V-A"
+      ],
+      "kind": "editorial_redraw",
+      "source_location_verified": true,
+      "original_pdf_modified": false,
+      "publish_web": true,
+      "publish_feishu": true,
+      "rights_status": "Editorial redraw; numerical source cited"
+    }
+  ]
+}

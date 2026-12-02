@@ -70,7 +70,7 @@ for (const file of pageFiles) {
 }
 
 for (const asset of assets) {
-  assert(/^(reading\/S-0001\/assets|inbox\/g1-inputs\/assets)\/[^/]+\.svg$/.test(asset.source))
+  assert(/^(reading\/S-0001\/assets|inbox\/g1-inputs\/assets|wiki\/topics\/assets\/T-0001)\/[^/]+\.svg$/.test(asset.source))
   copyInput(path.join(root, asset.source), asset.destination)
 }
 

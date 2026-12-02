@@ -332,6 +332,22 @@
     {
       "source": "inbox/g1-inputs/assets/tan-technical-flow.svg",
       "destination": "papers/assets/P-0002/tan-technical-flow.svg"
+    },
+    {
+      "source": "wiki/topics/assets/T-0001/T-0001-platform-comparison.svg",
+      "destination": "topics/assets/T-0001/T-0001-platform-comparison.svg"
+    },
+    {
+      "source": "wiki/topics/assets/T-0001/T-0001-TAN-architecture.svg",
+      "destination": "topics/assets/T-0001/T-0001-TAN-architecture.svg"
+    },
+    {
+      "source": "wiki/topics/assets/T-0001/T-0001-TAN-tracking.svg",
+      "destination": "topics/assets/T-0001/T-0001-TAN-tracking.svg"
+    },
+    {
+      "source": "wiki/topics/assets/T-0001/T-0001-energy-tradeoff.svg",
+      "destination": "topics/assets/T-0001/T-0001-energy-tradeoff.svg"
     }
   ],
   "quality_catalog": "catalog/papers.json",

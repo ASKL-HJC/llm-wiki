@@ -49,7 +49,7 @@ test('public staging includes only approved inputs and keeps the local preview c
   const files = walk(prepared.content)
   const approvedPages = JSON.parse(fs.readFileSync(path.join(candidate, 'config/publish.yaml'), 'utf8')).web.page_allowlist
   assert.equal(files.filter(file => file.endsWith('.md')).length, approvedPages.length)
-  assert.equal(files.filter(file => file.endsWith('.svg')).length, 5)
+  assert.equal(files.filter(file => file.endsWith('.svg')).length, registry.local_build_assets.length)
   assert(!files.some(file => fs.readFileSync(file).includes(Buffer.from('PRIVATE_PAGES_PROBE'))))
   const markdown = files.filter(file => file.endsWith('.md')).map(file => fs.readFileSync(file, 'utf8')).join('\n')
   assert(!/^- (?:本地原文|原文件)：/m.test(markdown))

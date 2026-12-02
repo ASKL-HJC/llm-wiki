@@ -1167,5 +1167,74 @@
       "original_caption": null
     }
   ],
-  "policy": "解读中的图号与章节是来源声称，核实前不写入 original_figure_number/original_table_number/original_caption；未取得原图不以网络配图代替；公开传播前另核查权限"
+  "policy": "解读中的图号与章节是来源声称，核实前不写入 original_figure_number/original_table_number/original_caption；未取得原图不以网络配图代替；公开传播前另核查权限",
+  "topic_figures": [
+    {
+      "figure_id": "T-0001-platform-comparison",
+      "topic_id": "T-0001",
+      "figure_number": 1,
+      "local_asset": "wiki/topics/assets/T-0001/T-0001-platform-comparison.svg",
+      "caption_in": "wiki/topics/T-0001.md",
+      "source_locations": [
+        "P-0003 p.1 Fig.1",
+        "P-0002 p.1 Fig.1",
+        "P-0005 p.1 Fig.1",
+        "P-0008 p.2 Fig.1a"
+      ],
+      "kind": "original_figure_montage",
+      "source_location_verified": true,
+      "original_pdf_modified": false,
+      "publish_web": true,
+      "publish_feishu": true,
+      "rights_status": "M4: CC BY 4.0; other excerpts not independently checked"
+    },
+    {
+      "figure_id": "T-0001-TAN-architecture",
+      "topic_id": "T-0001",
+      "figure_number": 2,
+      "local_asset": "wiki/topics/assets/T-0001/T-0001-TAN-architecture.svg",
+      "caption_in": "wiki/topics/T-0001.md",
+      "source_locations": [
+        "P-0002 p.2 Fig.2"
+      ],
+      "kind": "original_figure_excerpt",
+      "source_location_verified": true,
+      "original_pdf_modified": false,
+      "publish_web": true,
+      "publish_feishu": true,
+      "rights_status": "Original excerpt; independent republication rights not checked"
+    },
+    {
+      "figure_id": "T-0001-TAN-tracking",
+      "topic_id": "T-0001",
+      "figure_number": 3,
+      "local_asset": "wiki/topics/assets/T-0001/T-0001-TAN-tracking.svg",
+      "caption_in": "wiki/topics/T-0001.md",
+      "source_locations": [
+        "P-0002 p.6 Fig.10; Table II; VI-A.2"
+      ],
+      "kind": "original_figure_excerpt",
+      "source_location_verified": true,
+      "original_pdf_modified": false,
+      "publish_web": true,
+      "publish_feishu": true,
+      "rights_status": "Original excerpt; independent republication rights not checked"
+    },
+    {
+      "figure_id": "T-0001-energy-tradeoff",
+      "topic_id": "T-0001",
+      "figure_number": 4,
+      "local_asset": "wiki/topics/assets/T-0001/T-0001-energy-tradeoff.svg",
+      "caption_in": "wiki/topics/T-0001.md",
+      "source_locations": [
+        "P-0001 arXiv v2 p.7 V-C; V-A"
+      ],
+      "kind": "editorial_redraw",
+      "source_location_verified": true,
+      "original_pdf_modified": false,
+      "publish_web": true,
+      "publish_feishu": true,
+      "rights_status": "Editorial redraw; numerical source cited"
+    }
+  ]
 }

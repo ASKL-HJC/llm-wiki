@@ -43,7 +43,11 @@
       "reading/S-0001/assets/chart-2.svg",
       "inbox/g1-inputs/assets/chart-1.svg",
       "inbox/g1-inputs/assets/chart-2.svg",
-      "inbox/g1-inputs/assets/tan-technical-flow.svg"
+      "inbox/g1-inputs/assets/tan-technical-flow.svg",
+      "wiki/topics/assets/T-0001/T-0001-platform-comparison.svg",
+      "wiki/topics/assets/T-0001/T-0001-TAN-architecture.svg",
+      "wiki/topics/assets/T-0001/T-0001-TAN-tracking.svg",
+      "wiki/topics/assets/T-0001/T-0001-energy-tradeoff.svg"
     ],
     "input_policy": "只装配登记且 publish_web 为 true 的白名单页面和附件；独立目录构建",
     "visibility": "public",
@@ -97,7 +101,11 @@
     "feishu_asset_allowlist": [
       "inbox/g1-inputs/assets/tan-technical-flow.svg",
       "inbox/g1-inputs/assets/chart-1.svg",
-      "inbox/g1-inputs/assets/chart-2.svg"
+      "inbox/g1-inputs/assets/chart-2.svg",
+      "wiki/topics/assets/T-0001/T-0001-platform-comparison.svg",
+      "wiki/topics/assets/T-0001/T-0001-TAN-architecture.svg",
+      "wiki/topics/assets/T-0001/T-0001-TAN-tracking.svg",
+      "wiki/topics/assets/T-0001/T-0001-energy-tradeoff.svg"
     ],
     "scope": "G3; four explicit DEV pages; G3-DRILL is an independent validation fixture",
     "visibility": "inherit_existing_private_space",

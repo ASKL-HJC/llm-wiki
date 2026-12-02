@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-12-02T04:38:29.161Z",
+  "result": "pass",
+  "figures": 4,
+  "original_figure_crops": 6,
+  "input_tests": 4,
+  "isolated_build": "pass with latest 25-page registry and concurrent reading intake",
+  "source_pdfs_modified": false,
+  "existing_topic_text_preserved": true,
+  "concurrent_reading_intake_preserved": true,
+  "published": false,
+  "site_verification": {
+    "checked_at": "2026-12-02T05:09:28.564Z",
+    "result": "pass",
+    "base_url": "https://askl-hjc.github.io/llm-wiki/",
+    "registered_pages": 28,
+    "html_pages": 30,
+    "source_svg_assets": 9,
+    "local_references_checked": 1513,
+    "local_paths_exposed": false,
+    "private_source_directories_exported": false,
+    "deployment": false
+  },
+  "accepted": true,
+  "applied": true,
+  "integration_base_commit": "52e12d5738f8f3cce2260c461e8b53dffe4a4331",
+  "publication_status": "Recorded separately after source commit"
+}
