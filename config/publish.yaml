@@ -32,7 +32,8 @@
       "wiki/papers/index.md",
       "wiki/concepts/index.md",
       "wiki/comparisons/index.md",
-      "wiki/topics/index.md"
+      "wiki/topics/index.md",
+      "wiki/topics/T-0001-reading-intake-2026-12-02.md"
     ],
     "asset_allowlist": [
       "reading/S-0001/assets/chart-1.svg",
@@ -47,7 +48,7 @@
     "hosting": "github_pages",
     "account_plan_reported": "GitHub Pro",
     "base_url": "https://askl-hjc.github.io/llm-wiki/",
-    "authorization": "2026-12-01 当前阶段可以用公开 Pages；范围为现有知识库页面与登记附件"
+    "authorization": "2026-12-01 当前阶段可以用公开 Pages；范围为现有知识库页面与登记附件；2026-12-02 用户要求将本次精读增量发布到 Pages，新增该补充页及专题导航入口，原始会话不在本次发布范围"
   },
   "feishu": {
     "enabled": false,

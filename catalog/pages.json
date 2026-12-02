@@ -206,7 +206,10 @@
       ],
       "review_status": "key_judgments_adopted_with_authorization",
       "review_scope": "CL-T0001-041–044 adopted for this topic; 045 recording policy confirmed; 40 original-source claims retain individual review status",
-      "review_record": "catalog/topics/T-0001-adjudication-2026-12-01.json"
+      "review_record": "catalog/topics/T-0001-adjudication-2026-12-01.json",
+      "supplements": [
+        "T-0001-reading-intake-2026-12-02"
+      ]
     },
     {
       "page_id": "P-0013",
@@ -237,6 +240,26 @@
       "related_topics": [
         "T-0001"
       ]
+    },
+    {
+      "page_id": "T-0001-reading-intake-2026-12-02",
+      "page_type": "topic_supplement",
+      "path": "wiki/topics/T-0001-reading-intake-2026-12-02.md",
+      "title": "陆空两栖研究：四条精读的相关性判断",
+      "topic_id": "T-0001",
+      "related_topics": [
+        "T-0001"
+      ],
+      "related_sources": [
+        "S-0007",
+        "S-0008",
+        "S-0009",
+        "S-0010"
+      ],
+      "content_status": "initial_relevance_screening",
+      "review_status": "not_researcher_adjudication",
+      "publish_web": true,
+      "publish_feishu": false
     }
   ],
   "navigation": [
