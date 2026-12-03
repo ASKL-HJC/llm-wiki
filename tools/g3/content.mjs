@@ -68,7 +68,7 @@ export function sourceFor(page, registry) {
     .replace(/^# .+\r?\n/m, '')
     .replace(/^\[首页\].+\r?\n/m, '')
     .replace(/<!--[^]*?-->/g, '')
-    .replace(/<span id="[^"]+"><\/span>/g, '')
+    .replace(/<(span|a) id="[^"]+"><\/\1>/g, '')
   return { markdown, inputs }
 }
 

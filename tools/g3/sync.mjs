@@ -14,6 +14,8 @@ export function anchorsFor(xml) {
   for (const heading of content.headings) {
     const slug = heading.text.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-')
     if (heading.id) anchors[slug] = heading.id
+    const reference = heading.text.match(/^(R\d{2,})\b/)
+    if (reference && heading.id) anchors[reference[1].toLowerCase()] = heading.id
     if (heading.text === '跨论文综合与记录口径' && heading.id) anchors['跨论文综合待审定'] = heading.id
   }
   // Evidence IDs occur inside table paragraphs; use real remote paragraph IDs.

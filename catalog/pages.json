@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_on": "2026-12-02",
+  "updated_on": "2026-12-03",
   "stage": "G2",
   "publication": {
     "publish_web": true,
@@ -302,6 +302,30 @@
         "source": "reading/S-0010/review.md",
         "body_policy": "reuse_after_first_h1"
       }
+    },
+    {
+      "page_id": "T-0002",
+      "page_type": "topic",
+      "path": "wiki/topics/T-0002.md",
+      "title": "机器人强化学习控制方法研究",
+      "content_status": "independent_research_synthesis",
+      "related_papers": ["P-0001", "P-0017", "P-0018", "P-0019"],
+      "review_status": "pending_researcher",
+      "source_catalog": "catalog/topics/T-0002-sources.json",
+      "evidence_catalog": "catalog/topics/T-0002-claims.json",
+      "publish_web": true,
+      "publish_feishu": true
+    },
+    {
+      "page_id": "M-0002",
+      "page_type": "comparison",
+      "path": "wiki/comparisons/M-0002.md",
+      "title": "机器人强化学习控制文献与证据",
+      "content_status": "targeted_primary_source_evidence",
+      "related_topics": ["T-0002"],
+      "review_status": "pending_researcher",
+      "publish_web": true,
+      "publish_feishu": true
     }
   ],
   "navigation": [
@@ -348,6 +372,10 @@
     {
       "source": "wiki/topics/assets/T-0001/T-0001-energy-tradeoff.svg",
       "destination": "topics/assets/T-0001/T-0001-energy-tradeoff.svg"
+    },
+    {
+      "source": "wiki/topics/assets/T-0002/T-0002-control-architecture.svg",
+      "destination": "topics/assets/T-0002/T-0002-control-architecture.svg"
     }
   ],
   "quality_catalog": "catalog/papers.json",

@@ -15,9 +15,11 @@ const mapFile = path.join(root, 'config/feishu-map.json')
 const mapping = readJSON(mapFile)
 const scope = policy.g3_inputs
 assert(scope?.allow_feishu_write === true && target.identity === 'user')
-const ids = scope.feishu_page_allowlist
-assert.deepEqual(new Set(ids), new Set(['P-0002', 'C-0001', 'M-0001', 'T-0001']))
-mapping.allowed = ids
+const requested = process.argv.slice(3)
+const ids = requested.length ? requested : scope.feishu_page_allowlist
+assert(ids.every(id => scope.feishu_page_allowlist.includes(id)), 'Page outside Feishu allowlist')
+assert.equal(new Set(ids).size, ids.length, 'Duplicate page selection')
+mapping.allowed = scope.feishu_page_allowlist
 const pages = ids.map(id => {
   const page = registry.pages.find(page => page.page_id === id)
   assert(page, 'Unregistered page: ' + id)
@@ -87,7 +89,7 @@ for (const page of pages) {
   }
   save(mapping)
 }
-mapping.scope = 'G3; four explicitly permitted DEV pages'
+mapping.scope = scope.scope
 save(mapping)
 
 if (mode === 'targets') {
@@ -117,8 +119,9 @@ const adapter = {
 
 try {
   // Matrix first supplies real evidence block IDs for paper/topic hyperlinks.
-  for (const id of ['M-0001', 'C-0001', 'P-0002', 'T-0001']) {
-    const page = pages.find(page => page.page_id === id)
+  const order = { comparison: 0, concept: 1, paper: 2, topic: 3 }
+  for (const page of pages.toSorted((a, b) => order[a.page_type] - order[b.page_type])) {
+    const id = page.page_id
     const rendered = renderPage(page, registry, mapping, assets)
     fs.writeFileSync(path.join(privateDir, id + '-prepared.xml'), rendered.xml)
     saveJSON(path.join(privateDir, id + '-source-inputs.json'), rendered.inputs)
