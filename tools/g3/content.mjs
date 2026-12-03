@@ -76,7 +76,7 @@ export function renderPage(page, registry, mapping, assets) {
   const source = sourceFor(page, registry)
   const math = []
   let markdown = source.markdown.replace(/\$\$\s*([\s\S]*?)\s*\$\$/g, (_, formula) => {
-    math.push(formula.trim()); return `\n\nG3MATH${math.length - 1}END\n\n`
+    math.push(formula.trim().replace(/\r?\n/g, ' ')); return `\n\nG3MATH${math.length - 1}END\n\n`
   }).replace(/(?<!\\)\$([^$\n]+?)(?<!\\)\$/g, (_, formula) => {
     math.push(formula); return `G3MATH${math.length - 1}END`
   })

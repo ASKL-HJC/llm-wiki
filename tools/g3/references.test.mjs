@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
+import { createRequire } from 'node:module'
 import { root } from './cli.mjs'
 import { renderPage, inspectXML } from './content.mjs'
 import { anchorsFor } from './sync.mjs'
@@ -26,6 +27,8 @@ test('new topic renders its evidence links, diagram, tables and math without lit
   assert.deepEqual(topic.unresolved, [])
   assert.equal(content.tables, 7)
   assert.equal(content.formulas.length, 9)
+  const katex = createRequire(new URL('../quartz-runtime/package.json', import.meta.url))('katex')
+  for (const formula of content.formulas) katex.renderToString(formula.replace(/\r?\n/g, ''), { throwOnError: true })
   assert.equal(content.images.length, 1)
   assert(content.links.includes('https://example.org/wiki/matrix#block-41'))
   const matrix = renderPage(registry.pages.find(page => page.page_id === 'M-0002'), registry, mapping, {})
