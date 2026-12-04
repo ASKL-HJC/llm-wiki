@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-12-04T15:47:19.535614+00:00",
+  "result": "pass",
+  "http_status": 200,
+  "topic_url": "https://askl-hjc.github.io/llm-wiki/topics/T-0003.html",
+  "evidence_url": "https://askl-hjc.github.io/llm-wiki/comparisons/M-0003.html",
+  "evidence_links": 84,
+  "evidence_records": 40,
+  "formulas": 2,
+  "figure_matches_source": true,
+  "figure_newlines": "Windows Actions checkout CRLF; identical content after newline normalization",
+  "navigation_present": true,
+  "private_paths_exposed": false,
+  "verification_client": "Python urllib (Node fetch encountered connection reset)"
+}

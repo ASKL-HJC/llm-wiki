@@ -1,0 +1,12 @@
+{
+  "verified_at": "2026-12-04T15:43:05.192Z",
+  "result": "pass",
+  "updated": 2,
+  "failed": 0,
+  "conflicts": 0,
+  "resolved_evidence_links": 84,
+  "evidence_records": 40,
+  "formulas": 2,
+  "tables": 5,
+  "images": 1
+}

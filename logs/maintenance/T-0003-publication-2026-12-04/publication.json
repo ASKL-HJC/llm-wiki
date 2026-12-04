@@ -1,0 +1,59 @@
+{
+  "completed_on": "2026-12-04",
+  "result": "success",
+  "scope": ["T-0003", "M-0003", "T-0003-research-map.svg"],
+  "source_commit": "7a083948408d66ddc03c8e332498f0da31df709a",
+  "research": {
+    "references": 40,
+    "located_fulltexts": 35,
+    "official_summary_or_author_overview": 5,
+    "key_claim_records": 26,
+    "mainstream_routes": 6,
+    "major_problem_groups": 8,
+    "new_hypotheses": 3,
+    "fulltext_verification": "partial",
+    "researcher_review": "pending"
+  },
+  "pages": {
+    "workflow": "https://github.com/ASKL-HJC/llm-wiki/actions/runs/47367565962",
+    "conclusion": "success",
+    "topic_url": "https://askl-hjc.github.io/llm-wiki/topics/T-0003.html",
+    "evidence_url": "https://askl-hjc.github.io/llm-wiki/comparisons/M-0003.html",
+    "http_status": 200,
+    "registered_public_pages": 32,
+    "source_svg_assets": 11,
+    "evidence_links_verified": 84,
+    "evidence_records": 40,
+    "display_formulas": 2,
+    "figure_verified": true
+  },
+  "feishu": {
+    "updated": 2,
+    "failed": 0,
+    "conflicts": 0,
+    "readback_verified": true,
+    "evidence_links_verified": 84,
+    "evidence_records": 40,
+    "topic_formulas": 2,
+    "topic_tables": 5,
+    "topic_images": 1,
+    "mapping_and_raw_receipts": "protected_local_only"
+  },
+  "base": {"changed": 0, "reason": "No P-ID or global paper index changes"},
+  "validation": {
+    "existing_public_input_tests_passed": 4,
+    "public_output_verification": "pass",
+    "source_provenance_check": "pass",
+    "source_svg_visual_inspection": "pass",
+    "runtime_publication_code_changed": false
+  },
+  "privacy": {
+    "source_repository_visibility": "public_unchanged",
+    "raw_archives_published": false,
+    "private_original_locations_published": false,
+    "full_local_source_manifest_excluded_from_git": true,
+    "private_feishu_mapping_committed": false
+  },
+  "unrelated_uncommitted_work_preserved": true,
+  "existing_locked_bodies_modified": false
+}

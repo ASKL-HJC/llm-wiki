@@ -1,0 +1,15 @@
+{
+  "topic_id": "T-0003",
+  "completed_on": "2026-12-04",
+  "research_and_publication": "complete",
+  "local_topic": "wiki/topics/T-0003.md",
+  "local_evidence": "wiki/comparisons/M-0003.md",
+  "publication_record": "logs/maintenance/T-0003-publication-2026-12-04/publication.json",
+  "researcher_academic_acceptance": "pending",
+  "open_work_required_for_user_request": [],
+  "limitations": [
+    "Directed research synthesis; fulltext verification remains partial.",
+    "Five historical or deployment references rely on official summaries rather than original fulltexts.",
+    "No new robot experiment was performed; three proposed research directions remain hypotheses."
+  ]
+}
