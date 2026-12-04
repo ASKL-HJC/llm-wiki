@@ -38,7 +38,9 @@
       "wiki/papers/P-0018.md",
       "wiki/papers/P-0019.md",
       "wiki/topics/T-0002.md",
-      "wiki/comparisons/M-0002.md"
+      "wiki/comparisons/M-0002.md",
+      "wiki/topics/T-0003.md",
+      "wiki/comparisons/M-0003.md"
     ],
     "asset_allowlist": [
       "reading/S-0001/assets/chart-1.svg",
@@ -50,7 +52,8 @@
       "wiki/topics/assets/T-0001/T-0001-TAN-architecture.svg",
       "wiki/topics/assets/T-0001/T-0001-TAN-tracking.svg",
       "wiki/topics/assets/T-0001/T-0001-energy-tradeoff.svg",
-      "wiki/topics/assets/T-0002/T-0002-control-architecture.svg"
+      "wiki/topics/assets/T-0002/T-0002-control-architecture.svg",
+      "wiki/topics/assets/T-0003/T-0003-research-map.svg"
     ],
     "input_policy": "只装配登记且 publish_web 为 true 的白名单页面和附件；独立目录构建",
     "visibility": "public",
@@ -58,6 +61,7 @@
     "hosting": "github_pages",
     "account_plan_reported": "GitHub Pro",
     "base_url": "https://askl-hjc.github.io/llm-wiki/",
+    "authorization_2026_12_04": "用户要求新增机器人 locomotion 深度研究专题并发布到 Pages 与飞书；本次扩展 T-0003、M-0003 和配套研究地图，复用现有目标。原始 PDF、来源存档和私有路径不公开。",
     "authorization": "2026-12-01 当前阶段可以用公开 Pages；范围为现有知识库页面与登记附件；2026-12-02 用户要求将本次精读增量发布到 Pages，新增该补充页及专题导航入口，原始会话不在本次发布范围；2026-12-02 按用户纠正取消独立补充页，四篇分别编目并将相关内容直接融入 T-0001，公开对应论文页和阅读副本；2026-12-03 用户授权发布 T-0002 专题、M-0002 文献证据及配套控制图到 Pages，并同步到现有飞书知识库"
   },
   "feishu": {
@@ -101,7 +105,9 @@
       "M-0001",
       "T-0001",
       "M-0002",
-      "T-0002"
+      "T-0002",
+      "M-0003",
+      "T-0003"
     ],
     "feishu_asset_allowlist": [
       "inbox/g1-inputs/assets/tan-technical-flow.svg",
@@ -111,9 +117,10 @@
       "wiki/topics/assets/T-0001/T-0001-TAN-architecture.svg",
       "wiki/topics/assets/T-0001/T-0001-TAN-tracking.svg",
       "wiki/topics/assets/T-0001/T-0001-energy-tradeoff.svg",
-      "wiki/topics/assets/T-0002/T-0002-control-architecture.svg"
+      "wiki/topics/assets/T-0002/T-0002-control-architecture.svg",
+      "wiki/topics/assets/T-0003/T-0003-research-map.svg"
     ],
-    "scope": "G3 existing DEV knowledge base; four original pages plus T-0002 and M-0002 authorized on 2026-12-03; G3-DRILL remains an independent validation fixture",
+    "scope": "G3 existing DEV knowledge base; four original pages plus T-0002 and M-0002 authorized on 2026-12-03; T-0003 and M-0003 authorized on 2026-12-04; G3-DRILL remains an independent validation fixture",
     "visibility": "inherit_existing_private_space",
     "out_of_scope_paper_links": "DOI/arXiv source URLs; retain paper IDs; no extra paper pages published"
   },

@@ -1,0 +1,16 @@
+{
+  "topic_id": "T-0003",
+  "updated_on": "2026-12-04",
+  "figures": [{
+    "figure_id": "T-0003-research-map",
+    "path": "wiki/topics/assets/T-0003/T-0003-research-map.svg",
+    "kind": "original_literature_synthesis_diagram",
+    "title": "Locomotion 历史与近两年研究地图",
+    "source_catalog": "catalog/topics/T-0003-sources.json",
+    "source_scope": "Historical R01–R14 and R39; recent research R15–R38 and R40",
+    "data_integrity": "Conceptual synthesis; no invented quantitative data, no performance ranking, dates indicate research periods or named publication years",
+    "researcher_review": "pending",
+    "publish_web": true,
+    "publish_feishu": true
+  }]
+}

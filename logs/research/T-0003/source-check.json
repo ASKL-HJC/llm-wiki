@@ -1,0 +1,12 @@
+{
+  "result": "pass",
+  "fulltexts_and_sha256_checked": 35,
+  "metadata_only_sources": [
+    "R01",
+    "R04",
+    "R05",
+    "R06",
+    "R33"
+  ],
+  "crossref_records": 5
+}

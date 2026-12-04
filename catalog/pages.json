@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_on": "2026-12-03",
+  "updated_on": "2026-12-04",
   "stage": "G2",
   "publication": {
     "publish_web": true,
@@ -326,6 +326,28 @@
       "review_status": "pending_researcher",
       "publish_web": true,
       "publish_feishu": true
+    },
+    {
+      "page_id": "T-0003",
+      "page_type": "topic",
+      "path": "wiki/topics/T-0003.md",
+      "title": "机器人 locomotion：发展历程、近两年前沿与重大问题",
+      "content_status": "primary_source_research_synthesis",
+      "related_topics": ["T-0001", "T-0002"],
+      "review_status": "pending_researcher",
+      "publish_web": true,
+      "publish_feishu": true
+    },
+    {
+      "page_id": "M-0003",
+      "page_type": "comparison",
+      "path": "wiki/comparisons/M-0003.md",
+      "title": "机器人 locomotion 文献地图与原文证据",
+      "content_status": "targeted_primary_source_evidence",
+      "related_topics": ["T-0003"],
+      "review_status": "pending_researcher",
+      "publish_web": true,
+      "publish_feishu": true
     }
   ],
   "navigation": [
@@ -376,6 +398,10 @@
     {
       "source": "wiki/topics/assets/T-0002/T-0002-control-architecture.svg",
       "destination": "topics/assets/T-0002/T-0002-control-architecture.svg"
+    },
+    {
+      "source": "wiki/topics/assets/T-0003/T-0003-research-map.svg",
+      "destination": "topics/assets/T-0003/T-0003-research-map.svg"
     }
   ],
   "quality_catalog": "catalog/papers.json",

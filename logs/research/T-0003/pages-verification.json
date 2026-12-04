@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-04T15:37:05.092Z",
+  "result": "pass",
+  "base_url": "https://askl-hjc.github.io/llm-wiki/",
+  "registered_pages": 32,
+  "html_pages": 34,
+  "source_svg_assets": 11,
+  "local_references_checked": 2026,
+  "local_paths_exposed": false,
+  "private_source_directories_exported": false,
+  "deployment": false
+}

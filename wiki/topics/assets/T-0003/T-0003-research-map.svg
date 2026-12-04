@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1240" viewBox="0 0 1040 1240" role="img" aria-labelledby="title desc">
+<title id="title">机器人 locomotion 的能力演进与近两年研究地图</title>
+<desc id="desc">上半部从动态平衡、自然动力学和模型规划，到仿真学习、感知与全身技能；下半部列出六条近期路线及贯穿其中的接触、迁移、可靠性和能效问题。为文献综合示意，不表示方法替代或统计热度。</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8" fill="none" stroke="#75869b" stroke-width="1.6"/></marker></defs>
+<rect width="1040" height="1240" fill="#f5f7fb"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#172b42">
+<text x="44" y="58" font-size="32" font-weight="700">Locomotion：从动态平衡到持续任务能力</text>
+<text x="44" y="94" font-size="20" fill="#51657b">发展脉络与 2025—2026 年路线 · 文献综合 · 截止 2026-12-04</text>
+<text x="44" y="144" font-size="22" font-weight="700">能力逐层扩展，模型与学习持续组合</text>
+<g stroke="#d5deea" fill="white" stroke-width="1.5">
+<rect x="44" y="165" width="296" height="123" rx="14"/>
+<rect x="372" y="165" width="296" height="123" rx="14"/>
+<rect x="700" y="165" width="296" height="123" rx="14"/>
+<rect x="44" y="323" width="296" height="123" rx="14"/>
+<rect x="372" y="323" width="296" height="123" rx="14"/>
+<rect x="700" y="323" width="296" height="123" rx="14"/>
+</g>
+<g font-size="20" fill="#57708a"><text x="64" y="195">1980—1990 年代</text><text x="392" y="195">2000—2010 年代</text><text x="720" y="195">2018—2021</text><text x="64" y="353">2021—2024</text><text x="392" y="353">2025—2026</text><text x="720" y="353">贯穿前沿的目标</text></g>
+<g font-size="25" font-weight="700"><text x="64" y="232">动态平衡与自然步态</text><text x="392" y="232">模型、稳定性与规划</text><text x="720" y="232">仿真学习与运动先验</text><text x="64" y="390">感知运动与敏捷技能</text><text x="392" y="390">全身、通用与生成</text><text x="720" y="390">持续可靠的任务执行</text></g>
+<g font-size="18" fill="#51657b"><text x="64" y="264">Raibert · McGeer</text><text x="392" y="264">ZMP / HZD / CPG · MPC / WBC</text><text x="720" y="264">实机 RL · 教师学生 · RMA</text><text x="64" y="422">GPU 并行 · 野外行走 · 跑酷</text><text x="392" y="422">动作数据 · 长历史 · 场景接触</text><text x="720" y="422">感知降级 · 恢复 · 能源与热</text></g>
+<g stroke="#75869b" stroke-width="2" fill="none" marker-end="url(#arrow)"><path d="M345 228H365"/><path d="M673 228H693"/><path d="M848 295V305H192V316"/><path d="M345 386H365"/><path d="M673 386H693"/></g>
+<text x="44" y="503" font-size="24" font-weight="700">近两年的六条阅读路线</text>
+<g stroke-width="1.3">
+<rect x="44" y="525" width="952" height="90" rx="12" fill="#e9f1ff" stroke="#b8cee9"/>
+<rect x="44" y="630" width="952" height="90" rx="12" fill="#e6f5f2" stroke="#afd5cc"/>
+<rect x="44" y="735" width="952" height="90" rx="12" fill="#f0ecfc" stroke="#cbbce7"/>
+<rect x="44" y="840" width="952" height="90" rx="12" fill="#edf2fa" stroke="#bdcce0"/>
+<rect x="44" y="945" width="952" height="90" rx="12" fill="#fff3e4" stroke="#e6c799"/>
+<rect x="44" y="1050" width="952" height="90" rx="12" fill="#fceced" stroke="#e0b9bd"/>
+</g>
+<g font-size="25" font-weight="700"><text x="66" y="562">01 鲁棒控制与迁移</text><text x="66" y="667">02 感知运动与跑酷</text><text x="66" y="772">03 动作模仿与全身技能</text><text x="66" y="877">04 通用与跨构型控制</text><text x="66" y="982">05 运动生成与运动操作</text><text x="66" y="1087">06 长期运行与可比评测</text></g>
+<g font-size="21" fill="#405870"><text x="420" y="562">ASAP：真实数据怎样改善仿真训练？</text><text x="420" y="667">RPL / Watch Your Step / PROOF：看什么，何时信？</text><text x="420" y="772">BeyondMimic / SONIC：数据如何变成执行能力？</text><text x="420" y="877">LocoFormer：身体变了，历史能否帮助适应？</text><text x="420" y="982">OmniRetarget / PHP / ULTRA：接触与技能怎样连接？</text><text x="420" y="1087">BAS / HoST / RAIBO2：失败、恢复与能量怎样计入？</text></g>
+<g font-size="19" fill="#51657b"><text x="66" y="595">关键接口：执行器、状态估计、随机化、真实校准与适应</text><text x="66" y="700">关键接口：深度 / 高程图、本体历史、落脚相关信息与回退</text><text x="66" y="805">关键接口：重定向、运动参考、跟踪策略、规划与动作 token</text><text x="66" y="910">关键接口：统一关节空间、构型分布、长记忆与失败后的反馈</text><text x="66" y="1015">关键接口：身体—物体—地形关系，参考分布与低层可执行域</text><text x="66" y="1120">关键接口：风险估计、控制切换、任务统计、电池测量与共同协议</text></g>
+<text x="44" y="1183" font-size="20" font-weight="700">读每篇论文：观测 → 数据与训练 → 动作接口 → 实机条件 → 指标分母 → 失败样例</text>
+<text x="44" y="1217" font-size="17" fill="#63788c">来源：T-0003 / M-0003，40 项参考。示意不表示论文份额、统一性能排名或已解决全部任务。</text>
+</g></svg>
