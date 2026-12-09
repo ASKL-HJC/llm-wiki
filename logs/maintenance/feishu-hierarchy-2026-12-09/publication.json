@@ -1,0 +1,43 @@
+{
+  "completed_on": "2026-12-09",
+  "result": "success",
+  "source_commit": "eb5f0e063f0d6caf52e34903cd310a01acea6a90",
+  "feishu": {
+    "formal_pages_moved": 8,
+    "fixtures_archived": 2,
+    "new_category_nodes": 5,
+    "existing_home_reused": true,
+    "navigation_updated": 6,
+    "readback_verified": true,
+    "repeat_publish_skipped": 6,
+    "original_ids_bodies_and_revisions_preserved": true,
+    "conflicts": 0,
+    "failed": 0,
+    "private_snapshot_saved": true
+  },
+  "pages": {
+    "workflow": "https://github.com/ASKL-HJC/llm-wiki/actions/runs/48218428123",
+    "conclusion": "success",
+    "homepage": "https://askl-hjc.github.io/llm-wiki/",
+    "registered_public_pages": 32,
+    "navigation_urls_checked": 5,
+    "http_status": 200
+  },
+  "validation": {
+    "focused_local_tests_passed": 2,
+    "syntax_checks": "pass",
+    "existing_deployment_checks": "pass",
+    "full_g3_g4_g5_acceptance_rerun": false,
+    "drill_rerun": false,
+    "pdf_export": false,
+    "browser_visual_check": "not_completed_browser_tool_timeout"
+  },
+  "content_scope": {
+    "formal_body_updates": 0,
+    "papers_in_directory": 19,
+    "native_feishu_paper_pages": 1,
+    "paper_pages_linked_to_pages": 18,
+    "base_changed": 0
+  },
+  "unrelated_uncommitted_work_preserved": true
+}

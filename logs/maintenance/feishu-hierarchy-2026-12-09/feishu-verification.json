@@ -1,0 +1,46 @@
+{
+  "checked_at": "2026-12-09T03:11:22.879Z",
+  "result": "pass",
+  "homepage_title": "科研知识库总目录",
+  "categories": [
+    {
+      "category": "01 专题研究",
+      "children": [
+        "陆空两栖平台的现有工作",
+        "机器人强化学习控制方法研究",
+        "机器人 locomotion：发展历程、近两年前沿与重大问题"
+      ]
+    },
+    {
+      "category": "02 文献证据与方法对比",
+      "children": [
+        "陆空平台方法比较：证据矩阵",
+        "机器人强化学习控制文献与证据",
+        "机器人 locomotion 文献地图与原文证据"
+      ]
+    },
+    {
+      "category": "03 论文资料",
+      "children": [
+        "P-0002 · TAN"
+      ]
+    },
+    {
+      "category": "04 概念与术语",
+      "children": [
+        "模式、规划与动力协调：专题术语口径"
+      ]
+    },
+    {
+      "category": "90 维护与归档",
+      "children": [
+        "[G3-DRILL] 同步失败恢复与编辑冲突验证",
+        "[G5回滚演练] 陆空两栖平台的现有工作"
+      ]
+    }
+  ],
+  "managed_pages": 14,
+  "fixture_pages": 2,
+  "navigation_written_and_readback_verified": 6,
+  "repeat_publish_skipped": 6
+}
