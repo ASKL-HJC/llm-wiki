@@ -8,13 +8,14 @@ import { publishPage, ConflictError } from './sync.mjs'
 const action = process.argv[2]
 assert(['create', 'resume', 'conflict'].includes(action), 'Use create, resume, or conflict')
 const target = readJSON(path.join(root, 'config/feishu-targets.json')).wiki
+const parent = target.maintenance_node_token || target.parent_node_token
 const file = path.join(root, 'config/feishu-g3-probes.local.json')
 const state = fs.existsSync(file) ? readJSON(file) : { pages: {} }
 const save = () => saveJSON(file, state)
 const id = 'G3-DRILL'
 const title = '[G3-DRILL] 同步失败恢复与编辑冲突验证'
 const list = () => lark(['wiki', '+node-list', '--space-id', target.space_id,
-  '--parent-node-token', target.parent_node_token, '--page-all'], 'drill-nodes').nodes
+  '--parent-node-token', parent, '--page-all'], 'drill-nodes').nodes
 const xml = `<title>${title}</title><p>G3_PROBE=baseline</p>`
 const rendered = { xml, source_hash: hash(xml) }
 const payload = path.join(privateDir, 'drill-body.xml')
@@ -31,7 +32,7 @@ if (action === 'create') {
   const existing = list().filter(node => node.title === title)
   assert(existing.length <= 1)
   const node = existing[0] || lark(['wiki', '+node-create', '--space-id', target.space_id,
-    '--parent-node-token', target.parent_node_token, '--obj-type', 'docx', '--title', title], 'drill-create')
+    '--parent-node-token', parent, '--obj-type', 'docx', '--title', title], 'drill-create')
   state.pages[id] = { doc_token: node.obj_token, wiki_node_token: node.node_token, status: 'target_created' }
   save()
   state.interruption = { created_at: new Date().toISOString(), status: 'target_created', body_written: false, nodes: list().length }

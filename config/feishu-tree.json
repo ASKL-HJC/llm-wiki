@@ -1,0 +1,22 @@
+{
+  "parents": {
+    "home": null,
+    "topics-index": "home",
+    "comparisons-index": "home",
+    "papers-index": "home",
+    "concepts-index": "home",
+    "maintenance-index": "home",
+    "T-0001": "topics-index",
+    "T-0002": "topics-index",
+    "T-0003": "topics-index",
+    "M-0001": "comparisons-index",
+    "M-0002": "comparisons-index",
+    "M-0003": "comparisons-index",
+    "P-0002": "papers-index",
+    "C-0001": "concepts-index"
+  },
+  "fixtures": [
+    { "mapping": "config/feishu-g3-probes.local.json", "page_id": "G3-DRILL" },
+    { "mapping": "config/feishu-g5-rollback.local.json", "page_id": "T-0001" }
+  ]
+}

@@ -1,13 +1,13 @@
 ---
 page_id: papers-index
 page_type: navigation
-title: "论文目录"
+title: "03 论文资料"
 review_locked: false
 publish_web: true
-publish_feishu: false
+publish_feishu: true
 ---
 
-# 论文目录
+# 03 论文资料
 
 [首页](../index.md) · [核验看板](../quality.md)
 

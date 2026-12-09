@@ -3,13 +3,16 @@ import assert from 'node:assert/strict'
 import { root, privateDir, readJSON, saveJSON, lark, fetchDocument } from './cli.mjs'
 import { renderPage, verifyReadback, remoteHash, inspectXML } from './content.mjs'
 import { anchorsFor } from './sync.mjs'
+import { registeredPages, listPageNodes } from './hierarchy.mjs'
 
 const policy = readJSON(path.join(root, 'config/publish.yaml')).g3_inputs
 const registry = readJSON(path.join(root, 'catalog/pages.json'))
 const mapping = readJSON(path.join(root, 'config/feishu-map.json'))
 const target = readJSON(path.join(root, 'config/feishu-targets.json'))
-const nodes = lark(['wiki', '+node-list', '--space-id', target.wiki.space_id,
-  '--parent-node-token', target.wiki.parent_node_token, '--page-all'], 'acceptance-nodes').nodes
+const registered = registeredPages(registry)
+const pages = policy.feishu_page_allowlist.map(id => registered.find(page => page.page_id === id))
+const tree = readJSON(path.join(root, 'config/feishu-tree.json'))
+const nodes = listPageNodes(pages, tree, mapping, target.wiki, 'acceptance-nodes')
 const space = lark(['wiki', 'spaces', 'get', '--space-id', target.wiki.space_id], 'acceptance-space').space
 assert.equal(space.visibility, 'private')
 assert.equal(space.open_sharing, 'closed')
@@ -24,7 +27,7 @@ for (const id of policy.feishu_page_allowlist) {
   const mapped = mapping.pages[id]
   assert(nodes.some(node => node.node_token === mapped.wiki_node_token && node.obj_token === mapped.doc_token && node.obj_type === 'docx'))
   const doc = documents[id] = fetchDocument(mapped, id + '-acceptance')
-  const expected = renderPage(registry.pages.find(page => page.page_id === id), registry, mapping, assets)
+  const expected = renderPage(registered.find(page => page.page_id === id), registry, mapping, assets)
   assert.equal(expected.unresolved.length, 0, 'Unresolved anchor: ' + id)
   assert.equal(expected.source_hash, mapped.last_successful_source_hash, 'Source changed since publication')
   const counts = verifyReadback(expected.xml, doc.content)

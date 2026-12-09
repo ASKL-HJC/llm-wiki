@@ -100,6 +100,12 @@
   "g3_inputs": {
     "allow_feishu_write": true,
     "feishu_page_allowlist": [
+      "home",
+      "topics-index",
+      "comparisons-index",
+      "papers-index",
+      "concepts-index",
+      "maintenance-index",
       "P-0002",
       "C-0001",
       "M-0001",
@@ -120,7 +126,7 @@
       "wiki/topics/assets/T-0002/T-0002-control-architecture.svg",
       "wiki/topics/assets/T-0003/T-0003-research-map.svg"
     ],
-    "scope": "G3 existing DEV knowledge base; four original pages plus T-0002 and M-0002 authorized on 2026-12-03; T-0003 and M-0003 authorized on 2026-12-04; G3-DRILL remains an independent validation fixture",
+    "scope": "G3 existing DEV knowledge base; four original pages plus T-0002 and M-0002 authorized on 2026-12-03; T-0003 and M-0003 authorized on 2026-12-04; homepage, four category indexes and maintenance archive authorized on 2026-12-09; G3/G5 fixtures remain independent under maintenance",
     "visibility": "inherit_existing_private_space",
     "out_of_scope_paper_links": "DOI/arXiv source URLs; retain paper IDs; no extra paper pages published"
   },

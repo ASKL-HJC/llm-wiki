@@ -5,6 +5,7 @@ import { createRequire } from 'node:module'
 import { lark, fetchDocument, root, privateDir, readJSON, saveJSON } from './cli.mjs'
 import { renderPage, remoteHash } from './content.mjs'
 import { publishPage, anchorsFor } from './sync.mjs'
+import { registeredPages, parentToken, listPageNodes } from './hierarchy.mjs'
 
 const mode = process.argv[2] || 'plan'
 assert(['plan', 'targets', 'publish'].includes(mode), 'Use plan, targets, or publish')
@@ -13,6 +14,8 @@ const registry = readJSON(path.join(root, 'catalog/pages.json'))
 const target = readJSON(path.join(root, 'config/feishu-targets.json'))
 const mapFile = path.join(root, 'config/feishu-map.json')
 const mapping = readJSON(mapFile)
+const tree = readJSON(path.join(root, 'config/feishu-tree.json'))
+const registered = registeredPages(registry)
 const scope = policy.g3_inputs
 assert(scope?.allow_feishu_write === true && target.identity === 'user')
 const requested = process.argv.slice(3)
@@ -20,10 +23,12 @@ const ids = requested.length ? requested : scope.feishu_page_allowlist
 assert(ids.every(id => scope.feishu_page_allowlist.includes(id)), 'Page outside Feishu allowlist')
 assert.equal(new Set(ids).size, ids.length, 'Duplicate page selection')
 mapping.allowed = scope.feishu_page_allowlist
+mapping.web_base_url = policy.web.base_url
 const pages = ids.map(id => {
-  const page = registry.pages.find(page => page.page_id === id)
+  const page = registered.find(page => page.page_id === id)
   assert(page, 'Unregistered page: ' + id)
   assert(/^publish_feishu: true\r?$/m.test(fs.readFileSync(path.join(root, page.path), 'utf8')), 'Page publishing is disabled: ' + id)
+  if (!mapping.pages[id]) mapping.pages[id] = { page_type: page.page_type }
   return page
 })
 fs.mkdirSync(privateDir, { recursive: true })
@@ -32,7 +37,7 @@ const run = { started_at: new Date().toISOString(), mode, scope: ids, pages: [] 
 const save = state => saveJSON(mapFile, state)
 
 if (mode === 'plan') {
-  console.log(JSON.stringify({ mode, pages: pages.map(page => ({ page_id: page.page_id, type: page.page_type, source: page.path, mapped: Boolean(mapping.pages[page.page_id]) })), parent: 'Existing G1 test parent; no permission changes' }, null, 2))
+  console.log(JSON.stringify({ mode, pages: pages.map(page => ({ page_id: page.page_id, type: page.page_type, source: page.path, mapped: Boolean(mapping.pages[page.page_id]?.wiki_node_token), parent_id: tree.parents[page.page_id] })), hierarchy: 'config/feishu-tree.json' }, null, 2))
   process.exit(0)
 }
 
@@ -41,31 +46,31 @@ saveJSON(path.join(privateDir, runId + '-mapping-before.json'), mapping)
 const space = lark(['wiki', 'spaces', 'get', '--space-id', target.wiki.space_id], runId + '-space').space
 assert.equal(space.visibility, 'private')
 assert.equal(space.open_sharing, 'closed')
-const listNodes = () => lark(['wiki', '+node-list', '--space-id', target.wiki.space_id,
-  '--parent-node-token', target.wiki.parent_node_token, '--page-all'], runId + '-nodes').nodes
+const listNodes = () => listPageNodes(pages, tree, mapping, target.wiki, runId + '-nodes')
 let nodes = listNodes()
 
 for (const page of pages) {
   let mapped = mapping.pages[page.page_id]
-  if (!mapped) {
-    const title = `[${page.page_id}] ${page.title}`
-    const existing = nodes.filter(node => node.title === title)
+  const parent = parentToken(page.page_id, tree, mapping, target.wiki)
+  if (!mapped?.wiki_node_token) {
+    const title = page.page_type === 'navigation' ? page.title : `[${page.page_id}] ${page.title}`
+    const existing = nodes.filter(node => node.title === title && node.parent_node_token === parent)
     assert(existing.length <= 1, 'Ambiguous existing target: ' + page.page_id)
     const node = existing[0] || lark(['wiki', '+node-create', '--space-id', target.wiki.space_id,
-      '--parent-node-token', target.wiki.parent_node_token, '--obj-type', 'docx', '--title', title], page.page_id + '-create')
+      '--parent-node-token', parent, '--obj-type', 'docx', '--title', title], page.page_id + '-create')
     assert(node?.node_token && node?.obj_token)
     mapped = mapping.pages[page.page_id] = {
       wiki_node_token: node.node_token, doc_token: node.obj_token,
       wiki_url: `https://my.feishu.cn/wiki/${node.node_token}`,
       url: `https://my.feishu.cn/docx/${node.obj_token}`,
-      space_id: target.wiki.space_id, parent_node_token: target.wiki.parent_node_token,
+      space_id: target.wiki.space_id, parent_node_token: parent,
       status: 'target_created',
     }
     save(mapping) // Persist returned identity BEFORE fetching or writing body.
-    nodes = listNodes()
+    nodes.push(node)
   }
   const node = nodes.find(node => node.node_token === mapped.wiki_node_token)
-  assert(node && node.obj_token === mapped.doc_token && node.obj_type === 'docx', 'Mapped target identity mismatch')
+  assert(node && node.obj_token === mapped.doc_token && node.obj_type === 'docx' && node.parent_node_token === parent, 'Mapped target identity or parent mismatch')
   mapped.page_type = page.page_type
   mapped.source_path = page.path
   if (!mapped.last_remote_hash) {
@@ -119,7 +124,7 @@ const adapter = {
 
 try {
   // Matrix first supplies real evidence block IDs for paper/topic hyperlinks.
-  const order = { comparison: 0, concept: 1, paper: 2, topic: 3 }
+  const order = { comparison: 0, concept: 1, paper: 2, topic: 3, navigation: 4 }
   for (const page of pages.toSorted((a, b) => order[a.page_type] - order[b.page_type])) {
     const id = page.page_id
     const rendered = renderPage(page, registry, mapping, assets)

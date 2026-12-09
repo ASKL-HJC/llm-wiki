@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { createRequire } from 'node:module'
 import { root } from './cli.mjs'
+import { registeredPages } from './hierarchy.mjs'
 
 const requireMarkdown = createRequire(new URL('../format-audit/package.json', import.meta.url))
 const requireQuartz = createRequire(new URL('../quartz-runtime/package.json', import.meta.url))
@@ -66,7 +67,7 @@ export function sourceFor(page, registry) {
   }
   markdown = markdown.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '')
     .replace(/^# .+\r?\n/m, '')
-    .replace(/^\[首页\].+\r?\n/m, '')
+    .replace(/^\[首页\].+\r?\n/m, line => page.page_type === 'navigation' ? line : '')
     .replace(/<!--[^]*?-->/g, '')
     .replace(/<(span|a) id="[^"]+"><\/\1>/g, '')
   return { markdown, inputs }
@@ -74,6 +75,8 @@ export function sourceFor(page, registry) {
 
 export function renderPage(page, registry, mapping, assets) {
   const source = sourceFor(page, registry)
+  const registered = registeredPages(registry)
+  const webURL = linked => new URL(linked.path.slice('wiki/'.length).replace(/\.md$/, '.html'), mapping.web_base_url).href
   const math = []
   let markdown = source.markdown.replace(/\$\$\s*([\s\S]*?)\s*\$\$/g, (_, formula) => {
     math.push(formula.trim().replace(/\r?\n/g, ' ')); return `\n\nG3MATH${math.length - 1}END\n\n`
@@ -91,7 +94,7 @@ export function renderPage(page, registry, mapping, assets) {
     if (!/^https?:\/\//i.test(href)) {
       const [file, fragment] = href.split('#')
       const resolved = file ? path.posix.normalize(path.posix.join(path.posix.dirname(page.path), file)) : page.path
-      const linked = registry.pages.find(item => item.path === resolved)
+      const linked = registered.find(item => item.path === resolved)
       if (linked && mapping.pages[linked.page_id]) {
         const mapped = mapping.pages[linked.page_id]
         target = mapped.wiki_url
@@ -102,9 +105,17 @@ export function renderPage(page, registry, mapping, assets) {
         }
       } else if (linked?.page_type === 'paper') {
         const paper = fs.readFileSync(path.join(root, linked.path), 'utf8')
-        target = paper.match(/https:\/\/doi\.org\/[^\s)]+/)?.[0] || paper.match(/https:\/\/arxiv\.org\/abs\/[^\s)]+/)?.[0]
+        target = page.page_type === 'navigation' && mapping.web_base_url ? webURL(linked) :
+          paper.match(/https:\/\/doi\.org\/[^\s)]+/)?.[0] || paper.match(/https:\/\/arxiv\.org\/abs\/[^\s)]+/)?.[0]
+        if (page.page_type === 'navigation' && mapping.web_base_url) tokens[index + 1].content += '（Pages）'
         assert(target, 'Unpublished paper has no public source: ' + linked.page_id)
       } else if (registry.navigation.includes(resolved)) {
+        if (mapping.web_base_url && linked.publish_web === true) {
+          target = webURL(linked)
+          tokens[index + 1].content += '（Pages）'
+          rewrites.push({ source: href, target })
+          return `<a href="${escapeXML(target)}">`
+        }
         // Navigation pages remain local; retain their labels without dead links.
         const close = tokens.find((item, next) => next > index && item.type === 'link_close')
         close.tag = 'span'
@@ -132,9 +143,12 @@ export function renderPage(page, registry, mapping, assets) {
   xml = xml.replace(/<(td|th)(?: style="[^"]*")?>\s*/g, '<$1><p>').replace(/\s*<\/(td|th)>/g, '</p></$1>')
     .replace(/<strong>/g, '<b>').replace(/<\/strong>/g, '</b>').replace(/<s>/g, '<del>').replace(/<\/s>/g, '</del>')
     .replace(/<hr>/g, '<hr/>').replace(/<br>/g, '<br/>')
-  const navigation = Object.entries(mapping.pages).filter(([id]) => id !== page.page_id && mapping.allowed.includes(id))
+  const navigation = Object.entries(mapping.pages).filter(([id, value]) => id !== page.page_id && mapping.allowed.includes(id) && value.page_type !== 'navigation')
     .map(([id, value]) => `<a href="${escapeXML(value.wiki_url)}">${id}</a>`).join(' · ')
-  xml = `<title>${escapeXML(page.title)}</title><p>相关页面：${navigation}</p>` + xml
+  if (page.page_id === 'home' && mapping.pages['maintenance-index']) {
+    xml += `<p><a href="${escapeXML(mapping.pages['maintenance-index'].wiki_url)}">90 维护与归档</a></p>`
+  }
+  xml = `<title>${escapeXML(page.title)}</title>` + (page.page_type === 'navigation' ? '' : `<p>相关页面：${navigation}</p>`) + xml
   parseXML(xml)
   return { xml, source_hash: hash(JSON.stringify(source.inputs)), inputs: source.inputs, rewrites, unresolved }
 }

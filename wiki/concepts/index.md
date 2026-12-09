@@ -1,13 +1,13 @@
 ---
 page_id: concepts-index
 page_type: navigation
-title: "概念目录"
+title: "04 概念与术语"
 review_locked: false
 publish_web: true
-publish_feishu: false
+publish_feishu: true
 ---
 
-# 概念目录
+# 04 概念与术语
 
 [首页](../index.md) · [核验看板](../quality.md)
 

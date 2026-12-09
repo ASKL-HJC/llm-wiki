@@ -27,6 +27,7 @@ const before = fs.readFileSync(path.join(privateDir, 'before.xml'), 'utf8')
 const accepted = fs.readFileSync(path.join(root, 'logs/g3/feishu/T-0001-payload.xml'), 'utf8')
 assert.notEqual(before, accepted)
 const target = readJSON(path.join(root, 'config/feishu-targets.json')).wiki
+const parent = target.maintenance_node_token || target.parent_node_token
 const mapFile = path.join(root, 'config/feishu-g5-rollback.local.json')
 const state = fs.existsSync(mapFile) ? readJSON(mapFile) : { pages: {} }
 const id = 'T-0001'
@@ -36,13 +37,13 @@ const call = (args, name) => {
   return data
 }
 const nodes = () => call(['wiki', '+node-list', '--space-id', target.space_id,
-  '--parent-node-token', target.parent_node_token, '--page-all'], 'rollback-nodes').nodes
+  '--parent-node-token', parent, '--page-all'], 'rollback-nodes').nodes
 if (!state.pages[id]) {
   const title = '[G5-ROLLBACK] T-0001 增量回滚验证'
   const existing = nodes().filter(node => node.title === title)
   assert(existing.length <= 1)
   const node = existing[0] || call(['wiki', '+node-create', '--space-id', target.space_id,
-    '--parent-node-token', target.parent_node_token, '--obj-type', 'docx', '--title', title], 'rollback-create')
+    '--parent-node-token', parent, '--obj-type', 'docx', '--title', title], 'rollback-create')
   state.pages[id] = { doc_token: node.obj_token, wiki_node_token: node.node_token, status: 'target_created' }
   saveJSON(mapFile, state)
 }
