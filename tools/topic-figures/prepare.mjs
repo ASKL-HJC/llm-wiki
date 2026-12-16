@@ -64,9 +64,15 @@ function framed(name, key, title, source, width, height) {
 framed('T-0001-TAN-architecture', 'architecture', 'TAN：感知、规划与控制的并行链路', 'Zhang et al., RA-L 2022 · PDF p.2 / 印刷页 3009 · Fig.2（原图截取）', 1440, 870)
 framed('T-0001-TAN-tracking', 'tracking', 'TAN：1.2 m/s 八字轨迹跟踪', 'Zhang et al., RA-L 2022 · PDF p.6 / 印刷页 3013 · Fig.10（原图截取）', 1200, 940)
 const original = fs.readFileSync(path.join(root, 'reading/S-0001/assets/chart-2.svg'), 'utf8')
+const errorBars = '<g stroke="#2357a6" stroke-width="1.6"><line x1="198.33333333333331" y1="70" x2="198.33333333333331" y2="113.2"/><line x1="191.33333333333331" y1="70" x2="205.33333333333331" y2="70"/><line x1="191.33333333333331" y1="113.2" x2="205.33333333333331" y2="113.2"/><line x1="443" y1="132.8" x2="443" y2="152.8"/><line x1="436" y1="132.8" x2="450" y2="132.8"/><line x1="436" y1="152.8" x2="450" y2="152.8"/><line x1="687.6666666666666" y1="240.4" x2="687.6666666666666" y2="269.2"/><line x1="680.6666666666666" y1="240.4" x2="694.6666666666666" y2="240.4"/><line x1="680.6666666666666" y1="269.2" x2="694.6666666666666" y2="269.2"/></g>'
+const valueLabels = '<text x="212" y="83" font-size="13" fill="#23314a">52.6% ± 5.4%</text><text x="456" y="131" font-size="13" fill="#23314a">39.8% ± 2.5%</text><text x="687.6666666666666" y="232" text-anchor="middle" font-size="13" fill="#23314a">11.8% ± 3.6%</text>'
 fs.writeFileSync(path.join(output, 'T-0001-energy-tradeoff.svg'), original
-  .replace('按原会话图表数据转换；数值见随附数据表。论文事实待原文核验。', '据本地 arXiv v2 p.7 §V-C 整理；展示均值，原文标准误差见图题。')
-  .replace('</svg>', text(450, 348, '能耗惩罚系数 wE', 'text-anchor="middle"') + '</svg>'))
+  .replace('width="900" height="390" viewBox="0 0 900 390"', 'width="900" height="400" viewBox="0 0 900 400"')
+  .replace('<rect width="900" height="390" fill="white"/>', '<rect width="900" height="400" fill="white"/>')
+  .replace('<text x="97" y="51">跨越率</text>', '<text x="97" y="51">跨越率（均值 ± 跨检查点 SE）</text>' + errorBars)
+  .replace('y="371" fill="#566277"', 'y="380" fill="#566277"')
+  .replace('按原会话图表数据转换；数值见随附数据表。论文事实待原文核验。', '据本地 arXiv v2 p.7 §V-C 整理；展示均值与跨检查点标准误（±SE，单次训练，口径见 §V-A）。')
+  .replace('</svg>', valueLabels + '<text x="450" y="352" text-anchor="middle">能耗惩罚系数 w<tspan font-size="11" dy="3">E</tspan></text></svg>'))
 for (const name of fs.readdirSync(output).filter(n => n.endsWith('.svg'))) {
   await sharp(path.join(output, name)).resize({ width: 1440 }).png().toFile(path.join(review, name.replace('.svg', '-preview.png')))
 }

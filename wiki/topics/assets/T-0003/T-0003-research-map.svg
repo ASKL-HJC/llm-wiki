@@ -28,7 +28,7 @@
 <rect x="44" y="945" width="952" height="90" rx="12" fill="#fff3e4" stroke="#e6c799"/>
 <rect x="44" y="1050" width="952" height="90" rx="12" fill="#fceced" stroke="#e0b9bd"/>
 </g>
-<g font-size="25" font-weight="700"><text x="66" y="562">01 鲁棒控制与迁移</text><text x="66" y="667">02 感知运动与跑酷</text><text x="66" y="772">03 动作模仿与全身技能</text><text x="66" y="877">04 通用与跨构型控制</text><text x="66" y="982">05 运动生成与运动操作</text><text x="66" y="1087">06 长期运行与可比评测</text></g>
+<g font-size="25" font-weight="700"><text x="66" y="562">01 鲁棒控制与迁移</text><text x="66" y="667">02 感知运动与跑酷</text><text x="66" y="772">03 动作模仿与全身技能</text><text x="66" y="877">04 通用与跨构型控制</text><text x="66" y="982">05 运动生成与全身接触/操作</text><text x="66" y="1087">06 长期运行与可比评测</text></g>
 <g font-size="21" fill="#405870"><text x="420" y="562">ASAP：真实数据怎样改善仿真训练？</text><text x="420" y="667">RPL / Watch Your Step / PROOF：看什么，何时信？</text><text x="420" y="772">BeyondMimic / SONIC：数据如何变成执行能力？</text><text x="420" y="877">LocoFormer：身体变了，历史能否帮助适应？</text><text x="420" y="982">OmniRetarget / PHP / ULTRA：接触与技能怎样连接？</text><text x="420" y="1087">BAS / HoST / RAIBO2：失败、恢复与能量怎样计入？</text></g>
 <g font-size="19" fill="#51657b"><text x="66" y="595">关键接口：执行器、状态估计、随机化、真实校准与适应</text><text x="66" y="700">关键接口：深度 / 高程图、本体历史、落脚相关信息与回退</text><text x="66" y="805">关键接口：重定向、运动参考、跟踪策略、规划与动作 token</text><text x="66" y="910">关键接口：统一关节空间、构型分布、长记忆与失败后的反馈</text><text x="66" y="1015">关键接口：身体—物体—地形关系，参考分布与低层可执行域</text><text x="66" y="1120">关键接口：风险估计、控制切换、任务统计、电池测量与共同协议</text></g>
 <text x="44" y="1183" font-size="20" font-weight="700">读每篇论文：观测 → 数据与训练 → 动作接口 → 实机条件 → 指标分母 → 失败样例</text>
