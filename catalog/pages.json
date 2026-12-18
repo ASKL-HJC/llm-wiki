@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_on": "2026-12-04",
+  "updated_on": "2026-12-18",
   "stage": "G2",
   "publication": {
     "publish_web": true,
@@ -348,6 +348,28 @@
       "review_status": "pending_researcher",
       "publish_web": true,
       "publish_feishu": true
+    },
+    {
+      "page_id": "T-0004",
+      "page_type": "topic",
+      "path": "wiki/topics/T-0004.md",
+      "title": "机器人可微方法：从梯度原理到无人机实飞",
+      "content_status": "primary_source_research_synthesis",
+      "related_topics": ["T-0001", "T-0002", "T-0003"],
+      "review_status": "pending_researcher",
+      "publish_web": true,
+      "publish_feishu": true
+    },
+    {
+      "page_id": "M-0004",
+      "page_type": "comparison",
+      "path": "wiki/comparisons/M-0004.md",
+      "title": "机器人可微方法与无人机实飞文献证据",
+      "content_status": "targeted_primary_source_evidence",
+      "related_topics": ["T-0004"],
+      "review_status": "pending_researcher",
+      "publish_web": true,
+      "publish_feishu": true
     }
   ],
   "navigation": [
@@ -403,6 +425,10 @@
     {
       "source": "wiki/topics/assets/T-0003/T-0003-research-map.svg",
       "destination": "topics/assets/T-0003/T-0003-research-map.svg"
+    },
+    {
+      "source": "wiki/topics/assets/T-0004/T-0004-gradient-paths.svg",
+      "destination": "topics/assets/T-0004/T-0004-gradient-paths.svg"
     }
   ],
   "quality_catalog": "catalog/papers.json",
