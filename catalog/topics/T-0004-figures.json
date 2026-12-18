@@ -1,0 +1,23 @@
+{
+  "topic_id": "T-0004",
+  "updated_on": "2026-12-18",
+  "figures": [
+    {
+      "figure_id": "T-0004-gradient-paths",
+      "path": "wiki/topics/assets/T-0004/T-0004-gradient-paths.svg",
+      "kind": "original_literature_synthesis_diagram",
+      "title": "飞行控制的四种梯度更新路径",
+      "source_catalog": "catalog/topics/T-0004-sources.json",
+      "source_scope": [
+        "R19",
+        "R39",
+        "R43",
+        "R46"
+      ],
+      "data_integrity": "概念图，箭头仅表示可选计算路径，不代表统一算法或性能排名。",
+      "researcher_review": "pending",
+      "publish_web": true,
+      "publish_feishu": true
+    }
+  ]
+}
