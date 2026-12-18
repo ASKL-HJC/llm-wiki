@@ -1,7 +1,7 @@
 {
-  "content_commit": "768eb7068a0e45086b7aad3a7c156a9ee10c2a57",
+  "content_commit": "2f72654cb06838a3686ff0f23e7dd5e28e30aec4",
   "pages": {
-    "workflow": "https://github.com/ASKL-HJC/llm-wiki/actions/runs/50310239222",
+    "workflow": "https://github.com/ASKL-HJC/llm-wiki/actions/runs/50314448219",
     "conclusion": "success",
     "readback": [
       {
@@ -24,20 +24,82 @@
         "status": 200,
         "expected_content_present": true
       }
-    ]
+    ],
+    "format_fix_readback": {
+      "url": "https://askl-hjc.github.io/llm-wiki/topics/T-0004.html",
+      "status": 200,
+      "explicit_step_four_present": true
+    }
   },
   "feishu": {
-    "status": "blocked_authentication",
-    "updated": 0,
-    "remote_writes": 0,
-    "reason": "Existing research-wiki user refresh token expired; reauthorization required",
-    "requested_scope": [
-      "M-0004",
-      "T-0004",
-      "topics-index",
-      "comparisons-index",
-      "home"
-    ]
+    "status": "published_and_readback_verified",
+    "updated": 5,
+    "conflicts": 0,
+    "failures": 0,
+    "run_receipt_local": "logs/g3/feishu/2026-12-18T14-21-47-747Z-run.json",
+    "pages": [
+      {
+        "page_id": "M-0004",
+        "status": "body_written_and_readback_verified",
+        "remote_revision": 7,
+        "formulas": 0,
+        "tables": 1,
+        "cells": 18,
+        "images": 0,
+        "links": 82,
+        "headings": 52,
+        "unresolved_anchors": []
+      },
+      {
+        "page_id": "T-0004",
+        "status": "body_written_and_readback_verified",
+        "remote_revision": 13,
+        "formulas": 29,
+        "tables": 11,
+        "cells": 184,
+        "images": 1,
+        "links": 186,
+        "headings": 34,
+        "unresolved_anchors": []
+      },
+      {
+        "page_id": "topics-index",
+        "status": "body_written_and_readback_verified",
+        "remote_revision": 5,
+        "formulas": 0,
+        "tables": 0,
+        "cells": 0,
+        "images": 0,
+        "links": 10,
+        "headings": 0,
+        "unresolved_anchors": []
+      },
+      {
+        "page_id": "comparisons-index",
+        "status": "body_written_and_readback_verified",
+        "remote_revision": 5,
+        "formulas": 0,
+        "tables": 0,
+        "cells": 0,
+        "images": 0,
+        "links": 6,
+        "headings": 0,
+        "unresolved_anchors": []
+      },
+      {
+        "page_id": "home",
+        "status": "body_written_and_readback_verified",
+        "remote_revision": 5,
+        "formulas": 0,
+        "tables": 1,
+        "cells": 15,
+        "images": 0,
+        "links": 16,
+        "headings": 3,
+        "unresolved_anchors": []
+      }
+    ],
+    "format_fix": "Explicit step four marker preserves numbering after a display equation without unsupported ol start attribute."
   },
   "base": "not_in_requested_scope"
 }
