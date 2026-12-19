@@ -1,64 +1,174 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="864" viewBox="0 0 1040 864" role="img" aria-labelledby="title desc">
-<title id="title">飞行控制中的四条梯度路径</title>
-<desc id="desc">前向执行由观测经过策略与飞控进入动力学，状态再产生观测。反向训练可沿动力学、优化器或闭环灵敏度更新策略、代价和增益，也可用实测误差辨识模型。底部列出四种更新频率。</desc>
-<defs>
-<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#2d5779" d="M0 0L10 5 0 10Z"/></marker>
-<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#ba492f" d="M0 0L10 5 0 10Z"/></marker>
-</defs>
-<rect width="1040" height="864" rx="20" fill="#f7f9fc"/>
-<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#173553">
-<text x="39" y="55" font-size="32" font-weight="700">同一架四旋翼，梯度可以走四条路</text>
-<g font-size="21" fill="#45607a">
-<path d="M42 94h56" stroke="#2d5779" stroke-width="3" marker-end="url(#blue)"/><text x="113" y="101">前向计算与反馈</text>
-<path d="M343 94h56" stroke="#ba492f" stroke-width="3" stroke-dasharray="8 5" marker-end="url(#red)"/><text x="413" y="101">训练时可选的反向路径</text>
-<text x="1000" y="101" text-anchor="end">取决于模型与训练目标</text>
-</g>
-<rect x="36" y="132" width="968" height="246" rx="16" fill="#fff" stroke="#cddce8"/>
-<g stroke="#2d5779" stroke-width="3" fill="none" marker-end="url(#blue)">
-<path d="M225 230H272"/><path d="M465 230H512"/><path d="M704 230H750"/><path d="M860 185V158H145V185"/>
-</g>
-<rect x="423" y="141" width="175" height="33" fill="#fff"/>
-<text x="510" y="166" text-anchor="middle" font-size="19">下一步观测</text>
-<rect x="63" y="185" width="162" height="91" rx="10" fill="#e4eef9"/>
-<rect x="275" y="185" width="190" height="91" rx="10" fill="#e4eef9"/>
-<rect x="515" y="185" width="189" height="91" rx="10" fill="#e1f3ef"/>
-<rect x="753" y="185" width="220" height="91" rx="10" fill="#e1f3ef"/>
-<g text-anchor="middle" font-weight="700" font-size="24">
-<text x="144" y="222">观测</text><text x="370" y="222">策略</text><text x="609" y="222">飞控 / MPC</text><text x="863" y="222">动力学模型</text>
-</g>
-<g font-size="19" fill="#39516b" text-anchor="middle">
-<text x="144" y="254">深度、姿态</text><text x="370" y="254">指令或代价</text><text x="609" y="254">求控制量</text><text x="863" y="254">预测下一状态</text>
-</g>
-<g fill="none" stroke="#ba492f" stroke-width="3" stroke-dasharray="8 5" marker-end="url(#red)">
-<path d="M863 318V278"/><path d="M751 261H706"/><path d="M513 261H467"/><path d="M371 278V331H225"/>
-</g>
-<g font-size="20" fill="#a23e28">
-<text x="863" y="346" text-anchor="middle" font-weight="700">轨迹损失</text>
-<text x="65" y="339">传感器可截断</text><text x="454" y="339">可用简化模型求导</text>
-</g>
-<g font-size="20" font-weight="700" fill="#45607a">
-<text x="52" y="423">更新对象</text><text x="267" y="423">用什么信息更新</text><text x="695" y="423">飞行时发生什么</text>
-</g>
-<rect x="36" y="441" width="968" height="84" rx="10" fill="#e5effa"/>
-<rect x="36" y="533" width="968" height="84" rx="10" fill="#e1f3ef"/>
-<rect x="36" y="625" width="968" height="84" rx="10" fill="#f0edfa"/>
-<rect x="36" y="717" width="968" height="84" rx="10" fill="#fceee2"/>
-<g font-size="23" font-weight="700">
-<text x="53" y="477">01　策略权重</text><text x="53" y="569">02　控制增益</text>
-<text x="53" y="661">03　MPC 代价</text><text x="53" y="753">04　模型与策略</text>
-</g>
-<g font-size="19" fill="#304b65">
-<text x="53" y="506">视觉敏捷飞行</text><text x="53" y="598">DiffTune</text><text x="53" y="690">AC-MPC</text><text x="53" y="782">Learning on the Fly</text>
-</g>
-<g font-size="21">
-<text x="267" y="475">在仿真中展开闭环</text><text x="267" y="505">把避障和速度误差传回策略</text>
-<text x="267" y="567">沿实测轨迹递推灵敏度</text><text x="267" y="597">飞行结束后调整下一轮增益</text>
-<text x="267" y="659">对局部最优解求导</text><text x="267" y="689">训练网络选择代价参数</text>
-<text x="267" y="751">从实测误差拟合残差</text><text x="267" y="781">在修正后的仿真中更新策略</text>
-<text x="695" y="475">策略前向推理</text><text x="695" y="505">底层飞控执行</text>
-<text x="695" y="567">固定本轮增益</text><text x="695" y="597">记录状态与动作</text>
-<text x="695" y="659">网络前向推理</text><text x="695" y="689">每步仍求解 MPC</text>
-<text x="695" y="751">机外工作站周期更新</text><text x="695" y="781">控制回路持续运行</text>
-</g>
-<text x="41" y="841" font-size="18" fill="#4d6680">T-0004　示意图仅列代表实现。实际系统可绕过部分模块，实测状态本身不提供模型导数。</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="940" viewBox="0 0 1040 940" role="img" aria-labelledby="title desc">
+  <title id="title">飞行控制中的四条梯度路径</title>
+  <desc id="desc">上半部展示四旋翼闭环流程图，标注 01 策略仿真闭环反传、02 飞控与 MPC 实测灵敏度飞行间整定、03 策略与飞控代价接口的可微优化层求导、04 动力学模型实测残差拟合后修正仿真更新策略；下半部以同色编号徽章逐行对照四类更新对象、更新信息与飞行时行为。</desc>
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path fill="#2d5779" d="M0 0L10 5L0 10Z"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path fill="#ba492f" d="M0 0L10 5L0 10Z"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path fill="#c86528" d="M0 0L10 5L0 10Z"/>
+    </marker>
+  </defs>
+
+  <rect width="1040" height="940" rx="20" fill="#f7f9fc"/>
+
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#173553">
+    <!-- Header -->
+    <text x="38" y="54" font-size="31" font-weight="700">同一架四旋翼，梯度可以走四条路</text>
+
+    <!-- Legend -->
+    <g font-size="19" fill="#45607a">
+      <path d="M40 90h48" stroke="#2d5779" stroke-width="3" marker-end="url(#arr-blue)"/>
+      <text x="98" y="96">前向执行与反馈</text>
+
+      <path d="M258 90h48" stroke="#ba492f" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arr-red)"/>
+      <text x="316" y="96">训练反向求导路径</text>
+
+      <path d="M494 90h48" stroke="#c86528" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#arr-orange)"/>
+      <text x="552" y="96">实测残差校正路径</text>
+
+      <text x="1002" y="96" text-anchor="end" font-size="18" fill="#4d6680">编号 01–04 上下对应</text>
+    </g>
+
+    <!-- Top Closed-Loop Diagram Card -->
+    <rect x="36" y="118" width="968" height="338" rx="16" fill="#ffffff" stroke="#cddce8" stroke-width="1.5"/>
+
+    <!-- Top Feedback Wire: 动力学模型 -> 观测 -->
+    <path d="M950 214V148H132V208" fill="none" stroke="#2d5779" stroke-width="3" marker-end="url(#arr-blue)"/>
+    <rect x="430" y="131" width="166" height="32" rx="8" fill="#ffffff"/>
+    <text x="513" y="154" text-anchor="middle" font-size="18" font-weight="600" fill="#2d5779">下一步观测</text>
+
+    <!-- 03 Cost Interface Highlight Box (between 策略 and 飞控/MPC) -->
+    <rect x="454" y="226" width="70" height="72" rx="10" fill="#f5f2fc" stroke="#6b56b0" stroke-width="1.8" stroke-dasharray="5 3"/>
+    <text x="489" y="216" text-anchor="middle" font-size="17" font-weight="700" fill="#6b56b0">代价接口</text>
+
+    <!-- Forward Arrows (Blue) -->
+    <g stroke="#2d5779" stroke-width="3" fill="none" marker-end="url(#arr-blue)">
+      <path d="M206 244H250"/>
+      <path d="M432 244H540"/>
+      <path d="M726 244H770"/>
+    </g>
+
+    <!-- Backward Arrows (Brick Red Dashed) -->
+    <g stroke="#ba492f" stroke-width="3" stroke-dasharray="7 5" fill="none" marker-end="url(#arr-red)">
+      <path d="M920 350V312"/>
+      <path d="M776 278H732"/>
+      <path d="M546 278H438"/>
+      <path d="M300 306V360H202"/>
+    </g>
+    <!-- Stop-gradient bar at sensor boundary -->
+    <line x1="194" y1="349" x2="194" y2="371" stroke="#ba492f" stroke-width="3.5"/>
+
+    <!-- 04 Residual Fit Path (Warm Orange Dashed): 动力学模型 -> 修正仿真更新策略 -> 策略 -->
+    <path d="M824 306V416H368V312" fill="none" stroke="#c86528" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#arr-orange)"/>
+    <rect x="444" y="397" width="322" height="38" rx="10" fill="#fff7f0" stroke="#e4be9e" stroke-width="1.5"/>
+    <text x="605" y="423" text-anchor="middle" font-size="18" font-weight="700" fill="#c86528">实测残差拟合 → 修正仿真更新策略</text>
+
+    <!-- Four Main Nodes -->
+    <rect x="58" y="214" width="148" height="92" rx="12" fill="#edf3fa" stroke="#c3d5e8" stroke-width="1.5"/>
+    <rect x="256" y="214" width="176" height="92" rx="12" fill="#e5effa" stroke="#9ec0e2" stroke-width="1.8"/>
+    <rect x="546" y="214" width="180" height="92" rx="12" fill="#e1f3ef" stroke="#94cdc0" stroke-width="1.8"/>
+    <rect x="776" y="214" width="204" height="92" rx="12" fill="#fceee2" stroke="#e4bc9a" stroke-width="1.8"/>
+
+    <!-- Node Titles -->
+    <g text-anchor="middle" font-weight="700" font-size="23" fill="#173553">
+      <text x="132" y="253">观测</text>
+      <text x="344" y="253">策略</text>
+      <text x="636" y="253">飞控 / MPC</text>
+      <text x="878" y="253">动力学模型</text>
+    </g>
+
+    <!-- Node Subtitles -->
+    <g text-anchor="middle" font-size="18" fill="#39516b">
+      <text x="132" y="285">深度、姿态</text>
+      <text x="344" y="285">指令或代价</text>
+      <text x="636" y="285">求控制量</text>
+      <text x="878" y="285">预测下一状态</text>
+    </g>
+
+    <!-- Numbered Colored Badges 01-04 in Top Diagram -->
+    <!-- 01 Policy -->
+    <circle cx="272" cy="214" r="17" fill="#2d5779" stroke="#ffffff" stroke-width="2.5"/>
+    <text x="272" y="220" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">01</text>
+    <text x="358" y="198" text-anchor="middle" font-size="17" font-weight="700" fill="#2d5779">仿真闭环反传</text>
+
+    <!-- 02 FC/MPC -->
+    <circle cx="562" cy="214" r="17" fill="#1f7a6b" stroke="#ffffff" stroke-width="2.5"/>
+    <text x="562" y="220" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">02</text>
+    <text x="656" y="198" text-anchor="middle" font-size="17" font-weight="700" fill="#1f7a6b">实测灵敏度整定</text>
+
+    <!-- 03 Cost Interface -->
+    <circle cx="489" cy="306" r="17" fill="#6b56b0" stroke="#ffffff" stroke-width="2.5"/>
+    <text x="489" y="312" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">03</text>
+    <text x="489" y="346" text-anchor="middle" font-size="17" font-weight="700" fill="#6b56b0">可微优化层求导</text>
+
+    <!-- 04 Dynamics Model -->
+    <circle cx="792" cy="214" r="17" fill="#c86528" stroke="#ffffff" stroke-width="2.5"/>
+    <text x="792" y="220" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">04</text>
+    <text x="878" y="198" text-anchor="middle" font-size="17" font-weight="700" fill="#c86528">实测残差辨识</text>
+
+    <!-- Backward Annotations -->
+    <g font-size="18" fill="#a23e28">
+      <text x="920" y="376" text-anchor="middle" font-weight="700">轨迹损失</text>
+      <text x="60" y="366">传感器可截断</text>
+      <text x="688" y="346" text-anchor="middle" font-size="17">可用简化模型求导</text>
+    </g>
+
+    <!-- Bottom Comparison Table Header -->
+    <g font-size="19" font-weight="700" fill="#45607a">
+      <text x="52" y="494">更新对象</text>
+      <text x="342" y="494">用什么信息更新</text>
+      <text x="712" y="494">飞行时发生什么</text>
+    </g>
+
+    <!-- Row 01 -->
+    <rect x="36" y="510" width="968" height="86" rx="12" fill="#e5effa" stroke="#c3d9f0" stroke-width="1.2"/>
+    <circle cx="74" cy="553" r="19" fill="#2d5779"/>
+    <text x="74" y="560" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">01</text>
+    <text x="108" y="546" font-size="22" font-weight="700">策略权重</text>
+    <text x="108" y="576" font-size="17" fill="#304b65">视觉敏捷飞行 · R19</text>
+    <text x="342" y="544" font-size="20">在仿真中展开闭环</text>
+    <text x="342" y="575" font-size="20">把避障和速度误差传回策略</text>
+    <text x="712" y="544" font-size="20">策略前向推理</text>
+    <text x="712" y="575" font-size="20">底层飞控执行</text>
+
+    <!-- Row 02 -->
+    <rect x="36" y="606" width="968" height="86" rx="12" fill="#e1f3ef" stroke="#b6dcd3" stroke-width="1.2"/>
+    <circle cx="74" cy="649" r="19" fill="#1f7a6b"/>
+    <text x="74" y="656" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">02</text>
+    <text x="108" y="642" font-size="22" font-weight="700">控制增益</text>
+    <text x="108" y="672" font-size="17" fill="#304b65">DiffTune · R39</text>
+    <text x="342" y="640" font-size="20">沿实测轨迹递推灵敏度</text>
+    <text x="342" y="671" font-size="20">飞行结束后调整下一轮增益</text>
+    <text x="712" y="640" font-size="20">固定本轮增益</text>
+    <text x="712" y="671" font-size="20">记录状态与动作</text>
+
+    <!-- Row 03 -->
+    <rect x="36" y="702" width="968" height="86" rx="12" fill="#f0edfa" stroke="#cfc5ea" stroke-width="1.2"/>
+    <circle cx="74" cy="745" r="19" fill="#6b56b0"/>
+    <text x="74" y="752" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">03</text>
+    <text x="108" y="738" font-size="22" font-weight="700">MPC 代价</text>
+    <text x="108" y="768" font-size="17" fill="#304b65">AC-MPC · R43</text>
+    <text x="342" y="736" font-size="20">对局部最优解隐式求导</text>
+    <text x="342" y="767" font-size="20">训练网络选择代价参数</text>
+    <text x="712" y="736" font-size="20">网络前向推理</text>
+    <text x="712" y="767" font-size="20">每步仍求解 MPC</text>
+
+    <!-- Row 04 -->
+    <rect x="36" y="798" width="968" height="86" rx="12" fill="#fceee2" stroke="#eac8ac" stroke-width="1.2"/>
+    <circle cx="74" cy="841" r="19" fill="#c86528"/>
+    <text x="74" y="848" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">04</text>
+    <text x="108" y="834" font-size="22" font-weight="700">模型与策略</text>
+    <text x="108" y="864" font-size="17" fill="#304b65">Learning on the Fly · R46</text>
+    <text x="342" y="832" font-size="20">从实测误差拟合动力学残差</text>
+    <text x="342" y="863" font-size="20">在修正后的仿真中更新策略</text>
+    <text x="712" y="832" font-size="20">机外工作站周期更新</text>
+    <text x="712" y="863" font-size="20">控制回路持续运行</text>
+
+    <!-- Footnote -->
+    <text x="40" y="918" font-size="17" fill="#4d6680">T-0004　示意图仅列代表实现（R19 / R39 / R43 / R46）。实际系统可绕过部分模块，实测状态本身不提供模型导数。</text>
+  </g>
+</svg>

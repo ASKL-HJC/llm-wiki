@@ -56,7 +56,9 @@
       "wiki/topics/assets/T-0001/T-0001-energy-tradeoff.svg",
       "wiki/topics/assets/T-0002/T-0002-control-architecture.svg",
       "wiki/topics/assets/T-0003/T-0003-research-map.svg",
-      "wiki/topics/assets/T-0004/T-0004-gradient-paths.svg"
+      "wiki/topics/assets/T-0004/T-0004-gradient-paths.svg",
+      "wiki/topics/assets/T-0004/T-0004-action-interfaces.svg",
+      "wiki/topics/assets/T-0004/T-0004-gradient-failure.svg"
     ],
     "input_policy": "只装配登记且 publish_web 为 true 的白名单页面和附件；独立目录构建",
     "visibility": "public",
@@ -131,7 +133,9 @@
       "wiki/topics/assets/T-0001/T-0001-energy-tradeoff.svg",
       "wiki/topics/assets/T-0002/T-0002-control-architecture.svg",
       "wiki/topics/assets/T-0003/T-0003-research-map.svg",
-      "wiki/topics/assets/T-0004/T-0004-gradient-paths.svg"
+      "wiki/topics/assets/T-0004/T-0004-gradient-paths.svg",
+      "wiki/topics/assets/T-0004/T-0004-action-interfaces.svg",
+      "wiki/topics/assets/T-0004/T-0004-gradient-failure.svg"
     ],
     "scope": "G3 existing DEV knowledge base; four original pages plus T-0002 and M-0002 authorized on 2026-12-03; T-0003 and M-0003 authorized on 2026-12-04; homepage, four category indexes and maintenance archive authorized on 2026-12-09; G3/G5 fixtures remain independent under maintenance; T-0004, M-0004, gradient-paths figure and related navigation authorized on 2026-12-18",
     "visibility": "inherit_existing_private_space",

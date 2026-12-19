@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 1040 560" role="img" aria-labelledby="title desc">
+  <title id="title">可微方法梯度失效的两类反例</title>
+  <desc id="desc">左面板展示阶跃反例，单样本硬阶跃几乎处处平坦且局部导数为零，而高斯平滑期望曲线在零点附近斜率最大；右面板展示替代模型与接触切换情形，代理曲线在当前点预测接近但斜率与带折弯的真实损失相反，导致代理梯度将参数推向更高损失。</desc>
+  <defs>
+    <marker id="axis-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path fill="#6d849b" d="M0 1L10 5L0 9Z"/>
+    </marker>
+    <marker id="teal-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path fill="#1f7a6b" d="M0 0L10 5L0 10Z"/>
+    </marker>
+    <marker id="red-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path fill="#ba492f" d="M0 0L10 5L0 10Z"/>
+    </marker>
+  </defs>
+
+  <rect width="1040" height="560" rx="20" fill="#f7f9fc"/>
+
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#173553">
+    <!-- Header -->
+    <text x="36" y="48" font-size="30" font-weight="700">梯度算出来了，为什么策略仍学不好？</text>
+    <text x="36" y="80" font-size="18" fill="#45607a">两类核心反例：不连续奖励使逐样本导数归零，代理或切换误差使更新方向反向</text>
+
+    <!-- ==================== LEFT PANEL ==================== -->
+    <rect x="36" y="98" width="474" height="418" rx="16" fill="#ffffff" stroke="#cddce8" stroke-width="1.5"/>
+
+    <!-- Left Panel Title -->
+    <text x="56" y="132" font-size="21" font-weight="700" fill="#173553">阶跃反例：逐样本导数为零</text>
+    <text x="490" y="132" text-anchor="end" font-size="17" font-weight="700" fill="#2d5779">Suh 等 · R06</text>
+
+    <!-- Left Panel Legend -->
+    <line x1="56" y1="158" x2="86" y2="158" stroke="#2d5779" stroke-width="3.5"/>
+    <text x="94" y="164" font-size="17" fill="#2d5779" font-weight="600">期望成功率 Φ(θ)</text>
+    <path d="M250 163h12v-10h14" fill="none" stroke="#ba492f" stroke-width="3"/>
+    <text x="284" y="164" font-size="17" fill="#ba492f" font-weight="600">单样本硬阶跃</text>
+
+    <!-- Left Plot Grid & Axes (x: 102..474, y: 218..380) -->
+    <line x1="102" y1="218" x2="470" y2="218" stroke="#e4edf5" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <line x1="288" y1="208" x2="288" y2="380" stroke="#d5e1ed" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+    <!-- Y-axis & X-axis -->
+    <line x1="102" y1="386" x2="102" y2="192" stroke="#6d849b" stroke-width="2" marker-end="url(#axis-arr)"/>
+    <line x1="96" y1="380" x2="478" y2="380" stroke="#6d849b" stroke-width="2" marker-end="url(#axis-arr)"/>
+    <text x="112" y="200" font-size="17" fill="#45607a">得分 / 成功率</text>
+    <text x="90" y="224" text-anchor="end" font-size="17" fill="#45607a">1</text>
+    <text x="90" y="386" text-anchor="end" font-size="17" fill="#45607a">0</text>
+    <text x="288" y="404" text-anchor="middle" font-size="17" fill="#45607a">0</text>
+    <text x="478" y="404" text-anchor="end" font-size="17" fill="#45607a">参数 θ</text>
+
+    <!-- Hard Step Curve (fixed sample w > 0, jumps at x=206) -->
+    <path d="M106 377 H206 V218 H468" fill="none" stroke="#ba492f" stroke-width="3.2" stroke-linejoin="miter"/>
+    <!-- Highlight zero-slope markers on flat segments -->
+    <circle cx="288" cy="218" r="5" fill="#ba492f"/>
+    <line x1="264" y1="218" x2="312" y2="218" stroke="#ba492f" stroke-width="4.5"/>
+    <line x1="296" y1="211" x2="318" y2="199" stroke="#ba492f" stroke-width="1.6"/>
+    <text x="322" y="202" font-size="17" font-weight="700" fill="#ba492f">逐样本局部导数 = 0</text>
+    <text x="155" y="362" text-anchor="middle" font-size="16" font-weight="700" fill="#ba492f">导数 = 0</text>
+
+    <!-- Smooth Gaussian CDF Curve Phi(theta): center (288, 299) -->
+    <path d="M114 379 C168 378 206 368 236 346 C262 327 276 312 288 299 C300 286 314 271 340 252 C370 230 408 220 462 219"
+          fill="none" stroke="#2d5779" stroke-width="3.6" stroke-linecap="round"/>
+
+    <!-- Tangent Arrow at theta = 0 (288, 299) -->
+    <line x1="252" y1="339" x2="328" y2="255" stroke="#1f7a6b" stroke-width="3.4" marker-end="url(#teal-arr)"/>
+    <circle cx="288" cy="299" r="5.5" fill="#1f7a6b" stroke="#ffffff" stroke-width="1.8"/>
+
+    <!-- Tangent Callout in spacious lower-right area -->
+    <line x1="298" y1="303" x2="346" y2="320" stroke="#1f7a6b" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <rect x="346" y="294" width="144" height="58" rx="8" fill="#edf8f5" stroke="#a6d5ca" stroke-width="1.3"/>
+    <text x="418" y="319" text-anchor="middle" font-size="17" font-weight="700" fill="#1f7a6b">期望成功率</text>
+    <text x="418" y="343" text-anchor="middle" font-size="17" font-weight="700" fill="#1f7a6b">斜率最大</text>
+
+    <!-- Left Bottom Footnote Box -->
+    <rect x="54" y="424" width="438" height="74" rx="10" fill="#f2f6fb" stroke="#d5e2ef" stroke-width="1.2"/>
+    <text x="70" y="454" font-size="17" fill="#173553">二元过门 / 碰撞奖励在单条样本上几乎处处平坦，</text>
+    <text x="70" y="482" font-size="17" fill="#173553">精确自动微分给出零梯度，找不到提升成功概率的方向。</text>
+
+    <!-- ==================== RIGHT PANEL ==================== -->
+    <rect x="530" y="98" width="474" height="418" rx="16" fill="#ffffff" stroke="#cddce8" stroke-width="1.5"/>
+
+    <!-- Right Panel Title -->
+    <text x="550" y="132" font-size="20" font-weight="700" fill="#173553">替代模型 / 接触切换：预测准但斜率反</text>
+
+    <!-- Right Panel Legend -->
+    <line x1="550" y1="158" x2="580" y2="158" stroke="#173553" stroke-width="3.5"/>
+    <text x="588" y="164" font-size="17" fill="#173553" font-weight="600">真实损失</text>
+    <line x1="674" y1="158" x2="704" y2="158" stroke="#c86528" stroke-width="3.2" stroke-dasharray="7 4"/>
+    <text x="712" y="164" font-size="17" fill="#c86528" font-weight="600">代理 / 简化曲线</text>
+    <text x="986" y="164" text-anchor="end" font-size="16" font-weight="700" fill="#c86528">R11 / R20 / R46</text>
+
+    <!-- Right Plot Grid & Axes (x: 590..976, y: 208..380) -->
+    <!-- Switching / Saturation Kink Guideline at x=734 -->
+    <line x1="734" y1="204" x2="734" y2="380" stroke="#e4bc9a" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <text x="734" y="196" text-anchor="middle" font-size="16" font-weight="700" fill="#c86528">饱和 / 切换点</text>
+
+    <!-- Current Point u0 Vertical Guideline at x=790 -->
+    <line x1="790" y1="296" x2="790" y2="380" stroke="#b9cadb" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+    <!-- Y-axis & X-axis -->
+    <line x1="590" y1="386" x2="590" y2="192" stroke="#6d849b" stroke-width="2" marker-end="url(#axis-arr)"/>
+    <line x1="584" y1="380" x2="978" y2="380" stroke="#6d849b" stroke-width="2" marker-end="url(#axis-arr)"/>
+    <text x="600" y="198" font-size="17" fill="#45607a">损失 L</text>
+    <text x="790" y="404" text-anchor="middle" font-size="17" font-weight="700" fill="#173553">u₀</text>
+    <text x="980" y="404" text-anchor="end" font-size="17" fill="#45607a">动作 / 参数 u</text>
+
+    <!-- True Loss Curve (solid dark blue: descends to kink x=734, then rises through u0 x=790 to x=954) -->
+    <path d="M608 248 Q666 306 734 334 C766 312 830 278 954 232"
+          fill="none" stroke="#173553" stroke-width="3.6" stroke-linecap="round"/>
+
+    <!-- Surrogate / Simplified Curve (dashed warm orange: hugs true curve at x=790, continues downward to 360) -->
+    <path d="M610 226 Q702 260 790 301 Q870 338 954 358"
+          fill="none" stroke="#c86528" stroke-width="3.2" stroke-dasharray="8 5" stroke-linecap="round"/>
+
+    <!-- Highlight Current Point u0 (x=790: true y~297, surrogate y~301) -->
+    <circle cx="790" cy="299" r="12" fill="none" stroke="#6b56b0" stroke-width="1.8" stroke-dasharray="3 2"/>
+    <circle cx="790" cy="297" r="4.8" fill="#173553"/>
+    <circle cx="790" cy="301" r="4.5" fill="#c86528"/>
+
+    <!-- Annotation: Current point small prediction error (cleanly above both curves with ample clearance) -->
+    <line x1="790" y1="285" x2="808" y2="239" stroke="#6b56b0" stroke-width="1.6"/>
+    <rect x="762" y="209" width="130" height="30" rx="7" fill="#f3f0fc" stroke="#cbc0e8" stroke-width="1.2"/>
+    <text x="827" y="230" text-anchor="middle" font-size="16" font-weight="700" fill="#6b56b0">当前点预测很准</text>
+
+    <!-- True Descent Direction Arrow (Teal, pointing LEFT toward valley x=734) -->
+    <line x1="784" y1="364" x2="720" y2="364" stroke="#1f7a6b" stroke-width="3.6" marker-end="url(#teal-arr)"/>
+    <text x="654" y="369" text-anchor="middle" font-size="17" font-weight="700" fill="#1f7a6b">真实下降方向</text>
+
+    <!-- Surrogate Gradient Update Arrow (Brick Red, pointing RIGHT to x=858) -->
+    <line x1="796" y1="364" x2="862" y2="364" stroke="#ba492f" stroke-width="3.6" marker-end="url(#red-arr)"/>
+
+    <!-- Vertical Red Dashed Arrow at x=858 rising from surrogate curve (y=327) up to true curve (y=273) -->
+    <line x1="858" y1="327" x2="858" y2="275" stroke="#ba492f" stroke-width="2.6" stroke-dasharray="5 3" marker-end="url(#red-arr)"/>
+    <rect x="870" y="268" width="122" height="56" rx="8" fill="#fdf0ed" stroke="#e4b5aa" stroke-width="1.2"/>
+    <text x="931" y="292" text-anchor="middle" font-size="16" font-weight="700" fill="#ba492f">代理梯度方向</text>
+    <text x="931" y="315" text-anchor="middle" font-size="16" font-weight="700" fill="#ba492f">推高真实损失</text>
+
+    <!-- Right Bottom Footnote Box -->
+    <rect x="548" y="424" width="438" height="74" rx="10" fill="#fdf5ee" stroke="#ebd1bc" stroke-width="1.2"/>
+    <text x="564" y="454" font-size="17" fill="#173553">前向预测误差小，不等于动作灵敏度（斜率）正确；</text>
+    <text x="564" y="482" font-size="17" fill="#173553">漏掉饱和限幅或接触切换拐点，梯度会指向反向。</text>
+
+    <!-- Overall Footnote -->
+    <text x="36" y="542" font-size="17" fill="#4d6680">T-0004　机制示意：左图改绘自 Suh 等（R06）；右图综合接触时刻修正（R11）与代理 / 残差梯度消融（R20、R46）。</text>
+  </g>
+</svg>

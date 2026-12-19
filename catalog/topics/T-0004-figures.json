@@ -1,6 +1,6 @@
 {
   "topic_id": "T-0004",
-  "updated_on": "2026-12-18",
+  "updated_on": "2026-12-19",
   "figures": [
     {
       "figure_id": "T-0004-gradient-paths",
@@ -14,7 +14,44 @@
         "R43",
         "R46"
       ],
-      "data_integrity": "概念图，箭头仅表示可选计算路径，不代表统一算法或性能排名。",
+      "data_integrity": "概念图，上半部闭环 01–04 彩色编号徽章与下半部四条更新路径卡片一一对应；箭头仅表示可选计算路径，不代表统一算法或性能排名。",
+      "researcher_review": "pending",
+      "publish_web": true,
+      "publish_feishu": true
+    },
+    {
+      "figure_id": "T-0004-action-interfaces",
+      "path": "wiki/topics/assets/T-0004/T-0004-action-interfaces.svg",
+      "kind": "original_literature_synthesis_diagram",
+      "title": "四旋翼四层动作接口与物理误差隐藏层级",
+      "source_catalog": "catalog/topics/T-0004-sources.json",
+      "source_scope": [
+        "R19",
+        "R23",
+        "R24",
+        "R27",
+        "R29",
+        "R31",
+        "R38"
+      ],
+      "data_integrity": "概念合成图，比例条仅定性表示策略接管范围与底层飞控/执行器消化范围的相对分工，不代表精确量化比例或性能排名。",
+      "researcher_review": "pending",
+      "publish_web": true,
+      "publish_feishu": true
+    },
+    {
+      "figure_id": "T-0004-gradient-failure",
+      "path": "wiki/topics/assets/T-0004/T-0004-gradient-failure.svg",
+      "kind": "original_literature_synthesis_diagram",
+      "title": "阶跃反例与替代梯度斜率错位示意图",
+      "source_catalog": "catalog/topics/T-0004-sources.json",
+      "source_scope": [
+        "R06",
+        "R11",
+        "R20",
+        "R46"
+      ],
+      "data_integrity": "概念示意图，用于对照逐样本阶跃导数为零与替代模型/接触切换导致的斜率错位机理，不代表特定实验的实测曲线。",
       "researcher_review": "pending",
       "publish_web": true,
       "publish_feishu": true

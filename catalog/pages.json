@@ -429,6 +429,14 @@
     {
       "source": "wiki/topics/assets/T-0004/T-0004-gradient-paths.svg",
       "destination": "topics/assets/T-0004/T-0004-gradient-paths.svg"
+    },
+    {
+      "source": "wiki/topics/assets/T-0004/T-0004-action-interfaces.svg",
+      "destination": "topics/assets/T-0004/T-0004-action-interfaces.svg"
+    },
+    {
+      "source": "wiki/topics/assets/T-0004/T-0004-gradient-failure.svg",
+      "destination": "topics/assets/T-0004/T-0004-gradient-failure.svg"
     }
   ],
   "quality_catalog": "catalog/papers.json",
