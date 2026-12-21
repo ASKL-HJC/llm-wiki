@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "topic_id": "T-0005",
+  "updated_on": "2026-12-21",
+  "source_draft": "Gemini Deep Research shared report (https://share.gemini.google/d0FHRrUTjUsr), archived locally in raw/other-sources/T-0005/gemini-report-raw.md (private)",
+  "discrepancies": [
+    {
+      "id": "D-T0005-001",
+      "severity": "high",
+      "category": "sim_vs_real_conflation",
+      "reference_id": "R29",
+      "gemini_claim": "在实机全状态悬停抗扰测试中，Learning on the Fly 平均误差 0.105 m（较 L1-MPC 降 81%、较 DATT 降 55%），仅需 5 秒在线训练并支持无显式状态估计的纯视觉控制。",
+      "primary_source_fact": "arXiv:2508.21065v2 (IEEE RA-L 2026) Table I (p.5) 的 0.105/0.552/0.231 m（81%/55%）以及 Table III (p.6) 的视觉悬停 0.207 m 均为仿真（各 8 趟）；实机 Fig. 7 (pp.7-8) 仅测状态反馈任务且依赖 100 Hz 动捕与机外工作站约每 5 秒更新一次。",
+      "resolution": "在 T-0005 §3.2、§6.2 及 M-0005#r29 中严格分列仿真与实机结果，并与 M-0004#r46 口径完全对齐。"
+    },
+    {
+      "id": "D-T0005-002",
+      "severity": "high",
+      "category": "sim_vs_real_conflation_and_omission",
+      "reference_id": "R10",
+      "gemini_claim": "将 L1-MPPI 的 24.78%、58.61%、30.12%、44.37%、38.59% 降幅紧接机载 100 Hz / 13.50 m/s / 2.5 g 实飞并列叙述，未说明实飞标称性能损耗。",
+      "primary_source_fact": "arXiv:2609.38467v1 §IV-B Table I（超 400 次仿真）给出上述百分比；§IV-C Table II 真机八字轨迹（峰值 13.51 m/s、2.5 g）中，无扰动标称启用 L1 反令 RMSE 增加 7.49%（0.703 vs. 0.654 m），在 +79% 表观失配与 +35% 实体载荷下才大幅胜出（0.727 vs. 1.266 m；0.621 m vs. 失败）。",
+      "resolution": "在 T-0005 §4.1 防误读提示与 M-0005#r10 中完整拆分仿真表 I 与真机表 II。"
+    },
+    {
+      "id": "D-T0005-003",
+      "severity": "medium",
+      "category": "sim_vs_real_conflation",
+      "reference_id": "R30",
+      "gemini_claim": "OCCAM 在未见风场中取得低于 7 cm 误差优于 L1 的 10 cm，未交代属仿真还是实机。",
+      "primary_source_fact": "arXiv:2406.17620v2 (CoRL 2024 Oral) §6 & Fig. 7 明确指出 <7 cm vs. 10 cm（最高 0.5 m/s 风场）为仿真 Crazyflie；实机 Crazyflie（Appendix I, Fig. 8）测试加挂 5 g（+20%）载荷，z 轴误差较标称降 54%、较 L1 降 17%。",
+      "resolution": "在 T-0005 §6.2 表格与 M-0005#r30 中分开列示仿真风场与实机加 5 g 实验。"
+    },
+    {
+      "id": "D-T0005-004",
+      "severity": "medium",
+      "category": "venue_error",
+      "reference_id": "R20",
+      "gemini_claim": "L1-CBF（Nguyen & Sreenath）发表于 IEEE CDC（2022）。",
+      "primary_source_fact": "Crossref DOI:10.23919/ACC53348.2022.9867596 确认该文正式发表于 2022 American Control Conference (ACC 2022), pp. 721-728。",
+      "resolution": "全文、演进图 2 与 M-0005#r20 均修正为 ACC 2022。"
+    },
+    {
+      "id": "D-T0005-005",
+      "severity": "medium",
+      "category": "author_and_scope_conflation",
+      "reference_id": "R22",
+      "gemini_claim": "将 Aoun/Zhao/Almubarak (AIAA 2023)、IEEE TAC 2025 与 ACC 2025 (arXiv:2504.15423) 混称为同一组作者的 BaS-L1 演化。",
+      "primary_source_fact": "AIAA 2023 (Aoun, Zhao, Almubarak, Hovakimyan, Theodorou) 为线性系统 BaS-L1；IEEE TAC 2025 (Almubarak, Sadegh, Theodorou) 为通用障碍状态理论；ACC 2025 (AL-Sunni, Almubarak, Dolan, arXiv:2504.15423v1) 为非线性参数不确定自适应控制（非 L1AC）。",
+      "resolution": "在 T-0005 §4.4 与 M-0005#r22 中显式拆离三项工作并准确署名。"
+    },
+    {
+      "id": "D-T0005-006",
+      "severity": "medium",
+      "category": "metric_and_gait_conflation",
+      "reference_id": "R08",
+      "gemini_claim": "12 kg Unitree A1 背负 6 kg（50% 自重）在草地、碎石与双层软海绵上快跑跳跃。",
+      "primary_source_fact": "arXiv:2307.04030v2 (IEEE T-RO 2024) §VII 实机行走与 1 m/s 小跑未知载荷为 5 kg（约 50%），1 m/s 跳跃为 3 kg，双层软海绵为行走测试，92% 时变载荷属 §VII-C 仿真。",
+      "resolution": "按原文 §VII-A/B/C 分步态与工况精确表述。"
+    },
+    {
+      "id": "D-T0005-007",
+      "severity": "high",
+      "category": "missed_core_mechanism",
+      "reference_id": "R12,R27",
+      "gemini_claim": "仅将 DATT 作为纯学习基线数字提及，未点出 DiffTune 实飞已使用 L1 补偿。",
+      "primary_source_fact": "DATT (CoRL 2023 Oral) 部署期闭环接入 L1 扰动估计器作为 RL 条件输入，实机显著胜过 DATT-RMA；DiffTune (IEEE T-RO 2024, pp.1-2) 在真实四旋翼上显式启用 L1 补偿物理不确定性，防止标称模型灵敏度梯度产生偏差（另 p.11 记录 2 m/s 第 7 轮振荡回退）。",
+      "resolution": "在图 1 架构体系中独立增设“02 策略条件化与梯度去偏”层级，并在 §4.2、§4.5 详细展开。"
+    },
+    {
+      "id": "D-T0005-008",
+      "severity": "medium",
+      "category": "literature_omissions_and_status_updates",
+      "reference_id": "R03,R09,R31,R32,R33,R34",
+      "gemini_claim": "缺少联合基准 AdaptiveQuadBench、UC-MPC、Neural-Fly、MIT 自适应×RL 综述及陆空两栖 L1 起飞控制；ExtremeAdapt 仍标为 2024 稿件；Verse-L1 未注明 ICCPS 2023 WiP 性质。",
+      "primary_source_fact": "本地 PDF 与 Crossref 核实上述文献及 ExtremeAdapt IEEE T-RO 2025 接收状态、Verse-L1 ICCPS 2023 WiP + AIAA 2024 脉络。",
+      "resolution": "全数纳入 T-0005 正文、图 2 与 M-0005 证据页，并打通与 T-0001/T-0004 的跨专题链接。"
+    },
+    {
+      "id": "D-T0005-009",
+      "severity": "medium",
+      "category": "unverified_secondary_ranking_sources",
+      "reference_id": "all",
+      "gemini_claim": "以大量商业资讯与自媒体博客为据编制“2025 中科院分区表 / 2026 新锐分区表”筛选门槛，且对 IJRR 分区前后矛盾。",
+      "primary_source_fact": "第三方非官方榜单与自媒体摘要不符合本知识库一手来源核验规范。",
+      "resolution": "在 T-0005 §3.1 改用正式发表载体、同行评审状态与实证层级双轨分类，显式说明不采信未核实的第三方商业榜单。"
+    }
+  ]
+}

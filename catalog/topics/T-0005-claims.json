@@ -1,0 +1,112 @@
+{
+  "topic_id": "T-0005",
+  "updated_on": "2026-12-21",
+  "source_catalog": "catalog/topics/T-0005-sources.json",
+  "review_status": "pending_researcher",
+  "claims": [
+    {
+      "claim_id": "CL-T0005-001",
+      "kind": "author_method",
+      "claim": "L1 自适应控制通过控制通道严格真低通滤波器将快速估计与闭环鲁棒性解耦，并以 L1 范数小增益条件保证一致有界瞬态误差与远离零的时延裕度。",
+      "sources": ["R01", "R02"],
+      "locator": "R01 IEEE CSM 2011 PDF pp.1-12；R02 IEEE TCST 2025 PDF p.4 式 (13)、p.5 式 (20)",
+      "check": "区分匹配与非匹配不确定性，非匹配侧风过大时管径放宽伴随精度权衡。"
+    },
+    {
+      "claim_id": "CL-T0005-002",
+      "kind": "ai_synthesis",
+      "claim": "L1 与学习型方法的融合可划分为四级耦合：01 控制信号层外挂、02 策略条件化与梯度去偏、03 动力学模型层融合、04 认证规划层闭环。",
+      "sources": ["R02", "R05", "R06", "R09", "R10", "R11", "R12", "R13", "R16", "R24", "R27"],
+      "locator": "T-0005 图 1 与 §1.2、§4",
+      "check": "AI 综合框架，待研究者审定；在 Gemini 三级划分上独立增补 02 层级。"
+    },
+    {
+      "claim_id": "CL-T0005-003",
+      "kind": "author_result",
+      "claim": "L1-NMPC 以同一组未重调增益实现 70 km/h 实飞与未知大载荷误差降幅超 90%；L1Quad 在 Pixhawk 400 Hz 实机验证多种物理故障。",
+      "sources": ["R02", "R05"],
+      "locator": "R05 IEEE RA-L 2022；R02 IEEE TCST 2025 PDF pp.8-9",
+      "check": "两者均依赖室内动捕提供位置反馈，属控制信号层外挂。"
+    },
+    {
+      "claim_id": "CL-T0005-004",
+      "kind": "author_result",
+      "claim": "L1-KNODE-MPC 与 L1 KNODE-DW MPC 将 L1 残差写入学习动力学后，在逐步增载（4.9 g）和 0.3 m 紧密编队下洗流实飞中显著优于纯 L1-MPC 与纯学习 KNODE。",
+      "sources": ["R06", "R07"],
+      "locator": "R06 arXiv:2308.00570v1 §IV-B Fig. 7；R07 arXiv:2506.17488v3 §3",
+      "check": "均在 34 g Crazyflie + 动捕环境完成，R07 为预印本。"
+    },
+    {
+      "claim_id": "CL-T0005-005",
+      "kind": "author_experiment_condition",
+      "claim": "足式 L1 自适应力控在 Unitree A1 实机上实现 1 m/s 负重 5 kg 小跑、3 kg 跳跃与双层软海绵行走，92% 时变载荷属仿真。",
+      "sources": ["R08"],
+      "locator": "R08 arXiv:2307.04030v2 §VII-A/B/C, Fig. 8",
+      "check": "已纠正 Gemini 底稿将 6 kg 与快跑跳跃混写的误差。"
+    },
+    {
+      "claim_id": "CL-T0005-006",
+      "kind": "author_method_and_result",
+      "claim": "L1-MPPI 需从实测单桨推力显式剥离 L1 补偿量以消除多环冲突；仿真表 I 载荷降幅 58.61%，而真机表 II 标称工况启用 L1 令 RMSE 上升 7.49%，+35% 载荷下稳定完飞（无 L1 失败）。",
+      "sources": ["R10"],
+      "locator": "R10 arXiv:2609.38467v1 §III-G 式 (25)、§IV-B 表 I、§IV-C 表 II",
+      "check": "预印本；严格区分仿真百分比与真机绝对 RMSE 及标称代价。"
+    },
+    {
+      "claim_id": "CL-T0005-007",
+      "kind": "author_result",
+      "claim": "DATT 在真实 Crazyflie 阻力板+三风扇湍流测试中以 L1 估计器作为 RL 条件输入，在光滑与不可行折线轨迹上全面优于纯 L1、L1-MPC 与 DATT-RMA。",
+      "sources": ["R12"],
+      "locator": "R12 arXiv:2310.09053v3 PDF p.2、pp.7-8 §4.5 Table 2",
+      "check": "揭示解析 L1 估计器可规避纯学习编码器（RMA）的分布外失真。"
+    },
+    {
+      "claim_id": "CL-T0005-008",
+      "kind": "author_result",
+      "claim": "L1-MBRL 在 MuJoCo 五任务四象限消融中证实训练与测试双期嵌入 L1 可同步提升样本效率与含噪鲁棒性；Flying Hand 在六旋翼与 4 自由度机械臂双环部署 L1 支撑空中操作模仿学习。",
+      "sources": ["R13", "R14"],
+      "locator": "R13 ICLR 2024 PDF pp.8-9 Table 1-2；R14 arXiv:2504.10334v1 §VI-B 式 (11a)-(11c)",
+      "check": "R13 属纯 MuJoCo 仿真，R14 真机依赖动捕提供机体位姿。"
+    },
+    {
+      "claim_id": "CL-T0005-009",
+      "kind": "author_method_and_condition",
+      "claim": "CL1-GP 与 Neural-L1 分别以高斯过程和神经网络增量拓展安全同步学习；Neural-L1 在 F1TENTH 实车中保持 BIBO 稳定并优于 Deep-MRAC。",
+      "sources": ["R04", "R16", "R17", "R18"],
+      "locator": "R16 PMLR v144；R18 arXiv:2405.16358v1 PDF pp.4-5 式 (6)、pp.9-10 Fig. 7",
+      "check": "R16/R17 为理论与仿真，R18 为 arXiv 预印本。"
+    },
+    {
+      "claim_id": "CL-T0005-010",
+      "kind": "author_method_and_condition",
+      "claim": "L1-CBF（ACC 2022）、L1+参考调节器（TAC 2024）、UC-MPC（ACC 2024）、BaS-L1（AIAA 2023）与 Verse-L1（ICCPS 2023 WiP）在硬约束与形式化验证上层层推进；2025-2026 年 L1-DRAC / DRP-L1AC / DR-iCS / DRIP 将认证推向 Wasserstein 概率分布空间。",
+      "sources": ["R09", "R15", "R20", "R21", "R22", "R23", "R24", "R25", "R26"],
+      "locator": "R20 ACC 2022；R22 AIAA 2023；R26 arXiv:2610.12774v1 1000 次蒙特卡洛仿真",
+      "check": "2025-2026 分布鲁棒集群均为预印本且处于理论/仿真阶段，尚无实体飞行验证。"
+    },
+    {
+      "claim_id": "CL-T0005-011",
+      "kind": "author_method_and_condition",
+      "claim": "DiffTune 在真机 12 维参数自动调参中显式依赖 L1 补偿物理不确定性以保持标称模型灵敏度梯度无偏，3 m/s 圆轨迹 10 轮 RMSE 降 3.5 倍，但 2 m/s 试验出现振荡需回退。",
+      "sources": ["R27", "R28"],
+      "locator": "R27 IEEE T-RO 2024 PDF pp.1-2、p.11 Fig. 8",
+      "check": "尚无将 DiffTune 直接用于实机优化 L1 低通滤波器结构的公开验证。"
+    },
+    {
+      "claim_id": "CL-T0005-012",
+      "kind": "author_experiment_condition",
+      "claim": "纯学习竞品 Learning on the Fly（0.105 m vs. L1-MPC 0.552 m）与 OCCAM（<7 cm vs. L1 10 cm）的核心降幅出自仿真，实机另有独立测试条件；ExtremeAdapt 在 T-RO 2025 验证跨 3.7 倍质量实飞，AdaptiveQuadBench 提供了统一 RotorPy 压测平台。",
+      "sources": ["R29", "R30", "R31", "R32", "R33"],
+      "locator": "R29 Table I/III & Fig. 7；R30 Fig. 7 & App. I；R31 §V Table V；R33 Table II",
+      "check": "必须将仿真与实机、机载与机外工作站、有无先验安全界拆开评价。"
+    },
+    {
+      "claim_id": "CL-T0005-013",
+      "kind": "author_result_and_hypothesis",
+      "claim": "增强状态预测器与 L1 增稳控制器已在陆空两栖载具非结构地形起飞实机中将状态估计 MAE/RMSE 降低 80.31%/84.26%；将模型层 L1 融合引入轮地卸载与接触切换是连接 T-0001、T-0004 与 T-0005 的拟议方向。",
+      "sources": ["R34"],
+      "locator": "R34 IEEE TVT 2024 PDF pp.1-2",
+      "check": "陆空全流程多接触模型层 L1 融合为 AI 综合研究假设，尚未实验验证。"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="960" viewBox="0 0 1120 960" role="img" aria-labelledby="title desc">
+  <title id="title">L1 自适应控制与学习型方法的四级耦合架构</title>
+  <desc id="desc">上半部展示 L1 自适应控制三模块（状态预测器、分段常数自适应律、带宽受限低通滤波器）与上层学习或优化模块的闭环关系，并以 01 至 04 彩色编号徽章标注控制信号层外挂、策略条件化与梯度去偏、动力学模型层融合、认证规划层闭环四种接口；下半部以同色编号卡片逐项对比作用位置、非匹配扰动能力、工程前提与代表文献。</desc>
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path fill="#2d5779" d="M0 0L10 5L0 10Z"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path fill="#1f7a6b" d="M0 0L10 5L0 10Z"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path fill="#c86528" d="M0 0L10 5L0 10Z"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path fill="#6b56b0" d="M0 0L10 5L0 10Z"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="960" rx="20" fill="#f7f9fc"/>
+
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#173553">
+    <!-- Header -->
+    <text x="38" y="52" font-size="30" font-weight="700">L1 自适应控制与学习型方法的四级耦合架构</text>
+
+    <!-- Legend (well-spaced) -->
+    <g font-size="16" fill="#45607a">
+      <path d="M40 86h38" stroke="#2d5779" stroke-width="3" marker-end="url(#arr-navy)"/>
+      <text x="86" y="92">主控制与传感反馈</text>
+
+      <path d="M236 86h38" stroke="#1f7a6b" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#arr-teal)"/>
+      <text x="282" y="92">扰动估计条件化</text>
+
+      <path d="M416 86h38" stroke="#c86528" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#arr-orange)"/>
+      <text x="462" y="92">动力学残差注入</text>
+
+      <path d="M598 86h38" stroke="#6b56b0" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#arr-purple)"/>
+      <text x="644" y="92">管径 / 分布界回传</text>
+
+      <text x="1082" y="92" text-anchor="end" font-size="15" fill="#4d6680">编号 01–04 上下对应</text>
+    </g>
+
+    <!-- Top Architecture Panel -->
+    <rect x="36" y="114" width="1048" height="398" rx="16" fill="#ffffff" stroke="#cddce8" stroke-width="1.5"/>
+
+    <!-- Top Layer Box: High-Level Learning / Planning / Control -->
+    <rect x="64" y="140" width="564" height="120" rx="14" fill="#edf4fc" stroke="#9ec0e2" stroke-width="1.8"/>
+    <text x="84" y="168" font-size="20" font-weight="700" fill="#173553">上层学习策略 / 预测规划 / 安全优化模块</text>
+
+    <rect x="84" y="182" width="160" height="62" rx="10" fill="#ffffff" stroke="#b6cde4" stroke-width="1.4"/>
+    <text x="164" y="209" text-anchor="middle" font-size="17" font-weight="700">规划 / 安全约束</text>
+    <text x="164" y="231" text-anchor="middle" font-size="14" fill="#45607a">DR-MPC / CBF / RG</text>
+
+    <rect x="262" y="182" width="164" height="62" rx="10" fill="#ffffff" stroke="#b6cde4" stroke-width="1.4"/>
+    <text x="344" y="209" text-anchor="middle" font-size="17" font-weight="700">学习动力学模型</text>
+    <text x="344" y="231" text-anchor="middle" font-size="14" fill="#45607a">KNODE / GP / MBRL</text>
+
+    <rect x="444" y="182" width="166" height="62" rx="10" fill="#ffffff" stroke="#b6cde4" stroke-width="1.4"/>
+    <text x="527" y="209" text-anchor="middle" font-size="17" font-weight="700">基线策略 / 控制器</text>
+    <text x="527" y="231" text-anchor="middle" font-size="14" fill="#45607a">RL / IL / NMPC / MPPI</text>
+
+    <!-- Summing Junction (01) -->
+    <circle cx="712" cy="213" r="24" fill="#eef4fb" stroke="#2d5779" stroke-width="2.5"/>
+    <text x="712" y="221" text-anchor="middle" font-size="26" font-weight="700" fill="#2d5779">+</text>
+
+    <!-- Plant Box -->
+    <rect x="798" y="156" width="258" height="114" rx="14" fill="#fef1e6" stroke="#e4bc9a" stroke-width="1.8"/>
+    <text x="927" y="191" text-anchor="middle" font-size="21" font-weight="700" fill="#173553">受扰真实物理系统</text>
+    <text x="927" y="218" text-anchor="middle" font-size="15" fill="#45607a">匹配不确定性 σm（载荷/力矩）</text>
+    <text x="927" y="242" text-anchor="middle" font-size="15" fill="#45607a">非匹配不确定性 σum（侧风/接触）</text>
+
+    <!-- Bottom Layer Box: L1 Adaptive Three Modules -->
+    <rect x="64" y="348" width="714" height="138" rx="14" fill="#f2f9f7" stroke="#94cdc0" stroke-width="1.8"/>
+    <text x="84" y="376" font-size="19" font-weight="700" fill="#165a4f">L1 自适应核心三模块（快估计与带宽鲁棒解耦）</text>
+
+    <rect x="84" y="390" width="204" height="78" rx="10" fill="#ffffff" stroke="#9cd0c4" stroke-width="1.5"/>
+    <text x="186" y="418" text-anchor="middle" font-size="17" font-weight="700">1. 状态预测器</text>
+    <text x="186" y="442" text-anchor="middle" font-size="14" fill="#39516b">推演 x̂，输出误差 x̃ = x̂ − x</text>
+    <text x="186" y="461" text-anchor="middle" font-size="13" fill="#5b7288">含名义模型与扰动估计</text>
+
+    <rect x="310" y="390" width="224" height="78" rx="10" fill="#ffffff" stroke="#9cd0c4" stroke-width="1.5"/>
+    <text x="422" y="418" text-anchor="middle" font-size="17" font-weight="700">2. 分段常数自适应律</text>
+    <text x="422" y="442" text-anchor="middle" font-size="14" fill="#39516b">高频周期 Ts 反算 σ̂m, σ̂um</text>
+    <text x="422" y="461" text-anchor="middle" font-size="13" fill="#5b7288">高增益快估计，免持续激励</text>
+
+    <rect x="556" y="390" width="202" height="78" rx="10" fill="#ffffff" stroke="#9cd0c4" stroke-width="1.5"/>
+    <text x="657" y="418" text-anchor="middle" font-size="17" font-weight="700">3. 低通滤波控制律</text>
+    <text x="657" y="442" text-anchor="middle" font-size="14" fill="#39516b">uad(s) = −C(s) σ̂m(s)</text>
+    <text x="657" y="461" text-anchor="middle" font-size="13" fill="#5b7288">滤除高频噪声，保时延裕度</text>
+
+    <!-- L1 Internal Arrows -->
+    <g stroke="#1f7a6b" stroke-width="2.5" fill="none" marker-end="url(#arr-teal)">
+      <path d="M288 429H304"/>
+      <path d="M534 429H550"/>
+    </g>
+
+    <!-- Main Control Forward Arrows -->
+    <g stroke="#2d5779" stroke-width="3" fill="none" marker-end="url(#arr-navy)">
+      <path d="M610 213H682"/>
+      <path d="M736 213H792"/>
+    </g>
+    <text x="648" y="203" text-anchor="middle" font-size="15" font-weight="700" fill="#2d5779">u_b</text>
+    <text x="765" y="203" text-anchor="middle" font-size="15" font-weight="700" fill="#2d5779">u</text>
+
+    <!-- L1 Output u_ad -> Summing Junction (01) cleanly from top border of L1 box -->
+    <path d="M712 348V243" fill="none" stroke="#2d5779" stroke-width="3" marker-end="url(#arr-navy)"/>
+    <text x="726" y="302" font-size="16" font-weight="700" fill="#2d5779">u_ad</text>
+
+    <!-- State Feedback Loop -->
+    <path d="M927 270V498H186V474" fill="none" stroke="#2d5779" stroke-width="2.8" marker-end="url(#arr-navy)"/>
+    <path d="M927 270V314H1068V126H527V176" fill="none" stroke="#2d5779" stroke-width="2.3" marker-end="url(#arr-navy)"/>
+    <rect x="822" y="476" width="198" height="28" rx="6" fill="#ffffff"/>
+    <text x="921" y="496" text-anchor="middle" font-size="15" font-weight="600" fill="#2d5779">实测状态 x(t) / 传感反馈</text>
+
+    <!-- Coupling Paths 02, 03, 04 starting cleanly from TOP border (y=348) of L1 container -->
+    <!-- 02 Teal -->
+    <path d="M527 348V250" fill="none" stroke="#1f7a6b" stroke-width="2.8" stroke-dasharray="7 4" marker-end="url(#arr-teal)"/>
+    <rect x="454" y="286" width="146" height="28" rx="6" fill="#eef9f6" stroke="#9cd0c4" stroke-width="1.2"/>
+    <text x="527" y="305" text-anchor="middle" font-size="14" font-weight="700" fill="#165a4f">估计 σ̂ / 去偏状态</text>
+
+    <!-- 03 Orange -->
+    <path d="M344 348V250" fill="none" stroke="#c86528" stroke-width="2.8" stroke-dasharray="7 4" marker-end="url(#arr-orange)"/>
+    <rect x="270" y="286" width="148" height="28" rx="6" fill="#fff6ee" stroke="#e4bc9a" stroke-width="1.2"/>
+    <text x="344" y="305" text-anchor="middle" font-size="14" font-weight="700" fill="#b4531b">残差 (σ̂m, σ̂um)</text>
+
+    <!-- 04 Purple -->
+    <path d="M164 348V250" fill="none" stroke="#6b56b0" stroke-width="2.8" stroke-dasharray="7 4" marker-end="url(#arr-purple)"/>
+    <rect x="76" y="286" width="176" height="28" rx="6" fill="#f5f2fc" stroke="#c2b4e8" stroke-width="1.2"/>
+    <text x="164" y="305" text-anchor="middle" font-size="14" font-weight="700" fill="#59439e">几何管径 ρ / 分布界 ρW</text>
+
+    <!-- Numbered Badges 01-04 in Diagram -->
+    <circle cx="712" cy="172" r="16" fill="#2d5779" stroke="#ffffff" stroke-width="2.5"/>
+    <text x="712" y="178" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">01</text>
+
+    <circle cx="604" cy="286" r="15" fill="#1f7a6b" stroke="#ffffff" stroke-width="2.5"/>
+    <text x="604" y="291" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">02</text>
+
+    <circle cx="422" cy="286" r="15" fill="#c86528" stroke="#ffffff" stroke-width="2.5"/>
+    <text x="422" y="291" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">03</text>
+
+    <circle cx="256" cy="286" r="15" fill="#6b56b0" stroke="#ffffff" stroke-width="2.5"/>
+    <text x="256" y="291" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">04</text>
+
+    <!-- Bottom Comparison Table Header (3 clean non-overlapping columns: 98, 386, 718) -->
+    <text x="98" y="546" font-size="16" font-weight="700" fill="#45607a">耦合层级与接口机制</text>
+    <text x="386" y="546" font-size="16" font-weight="700" fill="#45607a">非匹配扰动与规划前瞻能力</text>
+    <text x="718" y="546" font-size="16" font-weight="700" fill="#45607a">关键前提与代表文献</text>
+
+    <!-- Card 01 -->
+    <rect x="36" y="560" width="1048" height="84" rx="12" fill="#ffffff" stroke="#cddce8" stroke-width="1.5"/>
+    <circle cx="66" cy="602" r="17" fill="#2d5779"/>
+    <text x="66" y="608" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">01</text>
+    <text x="98" y="594" font-size="18" font-weight="700" fill="#173553">控制信号层外挂</text>
+    <text x="98" y="622" font-size="14" fill="#45607a">u = u_b + u_ad，不改上层模型</text>
+    <text x="386" y="594" font-size="15" fill="#173553">高效抑制匹配扰动（载荷 / 力矩）</text>
+    <text x="386" y="622" font-size="14" fill="#45607a">规划端不感知非匹配项，须防多环冲突</text>
+    <text x="718" y="594" font-size="15" fill="#173553">L1-NMPC [R05]、L1Quad [R02]、L1-RL [R11]</text>
+    <text x="718" y="622" font-size="14" fill="#45607a">足式力控 [R08]、Flying Hand [R14]、L1-MPPI [R10]</text>
+
+    <!-- Card 02 -->
+    <rect x="36" y="656" width="1048" height="84" rx="12" fill="#ffffff" stroke="#b9ded5" stroke-width="1.5"/>
+    <circle cx="66" cy="698" r="17" fill="#1f7a6b"/>
+    <text x="66" y="704" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">02</text>
+    <text x="98" y="690" font-size="18" font-weight="700" fill="#173553">策略条件化与梯度去偏</text>
+    <text x="98" y="718" font-size="14" fill="#45607a">输入 σ̂ 至策略，或消偏实测梯度</text>
+    <text x="386" y="690" font-size="15" fill="#173553">以 L1 充当解析估计器或去偏底座</text>
+    <text x="386" y="718" font-size="14" fill="#45607a">避开纯学习潜变量（如 RMA）分布外失真</text>
+    <text x="718" y="690" font-size="15" fill="#173553">DATT [R12]（RL 策略条件输入 L1 估计）</text>
+    <text x="718" y="718" font-size="14" fill="#45607a">DiffTune [R27]（L1 补偿使灵敏度无偏）</text>
+
+    <!-- Card 03 -->
+    <rect x="36" y="752" width="1048" height="84" rx="12" fill="#ffffff" stroke="#ebd0b8" stroke-width="1.5"/>
+    <circle cx="66" cy="794" r="17" fill="#c86528"/>
+    <text x="66" y="800" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">03</text>
+    <text x="98" y="786" font-size="18" font-weight="700" fill="#173553">动力学模型层融合</text>
+    <text x="98" y="814" font-size="14" fill="#45607a">残差 (σ̂m, σ̂um) 注入学习动力学</text>
+    <text x="386" y="786" font-size="15" fill="#173553">同步处理匹配与非匹配残差，支持前瞻</text>
+    <text x="386" y="814" font-size="14" fill="#45607a">学习记系统性非线性，L1 兜底突发扰动</text>
+    <text x="718" y="786" font-size="15" fill="#173553">L1-KNODE-MPC [R06]、L1 KNODE-DW [R07]</text>
+    <text x="718" y="814" font-size="14" fill="#45607a">L1-MBRL [R13]、Neural-L1 [R18]</text>
+
+    <!-- Card 04 -->
+    <rect x="36" y="848" width="1048" height="84" rx="12" fill="#ffffff" stroke="#d0c6eb" stroke-width="1.5"/>
+    <circle cx="66" cy="890" r="17" fill="#6b56b0"/>
+    <text x="66" y="896" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">04</text>
+    <text x="98" y="882" font-size="18" font-weight="700" fill="#173553">认证规划层闭环</text>
+    <text x="98" y="910" font-size="14" fill="#45607a">管径 ρ 或分布半径 ρW 回传上层</text>
+    <text x="386" y="882" font-size="15" fill="#173553">收缩安全约束集，保障学习期瞬态安全</text>
+    <text x="386" y="910" font-size="14" fill="#45607a">数据积累缩减保守度；分布版尚缺实机</text>
+    <text x="718" y="882" font-size="15" fill="#173553">CL1-GP [R16]、UC-MPC [R09]、L1-CBF [R20]</text>
+    <text x="718" y="910" font-size="14" fill="#45607a">L1+RG [R21]、L1-DRAC / DRP / DRIP [R24–26,R15]</text>
+  </g>
+</svg>

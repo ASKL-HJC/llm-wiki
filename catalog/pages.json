@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_on": "2026-12-18",
+  "updated_on": "2026-12-21",
   "stage": "G2",
   "publication": {
     "publish_web": true,
@@ -370,6 +370,30 @@
       "review_status": "pending_researcher",
       "publish_web": true,
       "publish_feishu": true
+    },
+    {
+      "page_id": "T-0005",
+      "page_type": "topic",
+      "path": "wiki/topics/T-0005.md",
+      "title": "L1 自适应控制与学习型方法融合：耦合架构、实证边界与前沿演进",
+      "content_status": "primary_source_verified_synthesis",
+      "related_topics": ["T-0001", "T-0002", "T-0003", "T-0004"],
+      "review_status": "pending_researcher",
+      "source_catalog": "catalog/topics/T-0005-sources.json",
+      "evidence_catalog": "catalog/topics/T-0005-claims.json",
+      "publish_web": true,
+      "publish_feishu": true
+    },
+    {
+      "page_id": "M-0005",
+      "page_type": "comparison",
+      "path": "wiki/comparisons/M-0005.md",
+      "title": "L1 自适应控制与学习融合文献证据与来源核验",
+      "content_status": "targeted_primary_source_evidence",
+      "related_topics": ["T-0005"],
+      "review_status": "pending_researcher",
+      "publish_web": true,
+      "publish_feishu": true
     }
   ],
   "navigation": [
@@ -437,6 +461,18 @@
     {
       "source": "wiki/topics/assets/T-0004/T-0004-gradient-failure.svg",
       "destination": "topics/assets/T-0004/T-0004-gradient-failure.svg"
+    },
+    {
+      "source": "wiki/topics/assets/T-0005/T-0005-coupling-architectures.svg",
+      "destination": "topics/assets/T-0005/T-0005-coupling-architectures.svg"
+    },
+    {
+      "source": "wiki/topics/assets/T-0005/T-0005-research-map.svg",
+      "destination": "topics/assets/T-0005/T-0005-research-map.svg"
+    },
+    {
+      "source": "wiki/topics/assets/T-0005/T-0005-decoupling-and-boundaries.svg",
+      "destination": "topics/assets/T-0005/T-0005-decoupling-and-boundaries.svg"
     }
   ],
   "quality_catalog": "catalog/papers.json",

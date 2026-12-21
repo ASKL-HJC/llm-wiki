@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="860" viewBox="0 0 1100 860" role="img" aria-labelledby="title desc">
+  <title id="title">2021—2026 L1 与学习型控制融合五大脉络演进与验证层级图谱</title>
+  <desc id="desc">按时间轴（2021—2022、2023、2024、2025—2026）与五大技术脉络排列代表文献，并用四种胶囊边框颜色区分同行评审实机验证、同行评审仿真或理论、预印本前沿进展以及纯学习对照基准。</desc>
+
+  <rect width="1100" height="860" rx="20" fill="#f7f9fc"/>
+
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#173553">
+    <!-- Header -->
+    <text x="38" y="50" font-size="29" font-weight="700">2021—2026 L1 与学习融合：五大脉络与验证层级图谱</text>
+
+    <!-- Legend for Verification Tiers -->
+    <g font-size="15" font-weight="600">
+      <rect x="38" y="68" width="224" height="30" rx="8" fill="#e4f3ef" stroke="#1f7a6b" stroke-width="1.8"/>
+      <text x="150" y="88" text-anchor="middle" fill="#15574c">同行评审 · 含实机验证</text>
+
+      <rect x="276" y="68" width="228" height="30" rx="8" fill="#e8f1fb" stroke="#2d5779" stroke-width="1.8"/>
+      <text x="390" y="88" text-anchor="middle" fill="#1f4463">同行评审 · 仿真 / 理论</text>
+
+      <rect x="518" y="68" width="244" height="30" rx="8" fill="#f5f1fc" stroke="#6b56b0" stroke-width="1.8" stroke-dasharray="6 3"/>
+      <text x="640" y="88" text-anchor="middle" fill="#523f94">2024–26 预印本（未见刊）</text>
+
+      <rect x="776" y="68" width="286" height="30" rx="8" fill="#fff2e6" stroke="#c86528" stroke-width="1.8"/>
+      <text x="919" y="88" text-anchor="middle" fill="#9c4814">纯学习 / 相邻自适应对照基准</text>
+    </g>
+
+    <!-- Column Headers -->
+    <rect x="196" y="114" width="204" height="36" rx="8" fill="#2d5779"/>
+    <text x="298" y="138" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">2021—2022 奠基与外挂</text>
+
+    <rect x="408" y="114" width="198" height="36" rx="8" fill="#2d5779"/>
+    <text x="507" y="138" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">2023 融合与条件化</text>
+
+    <rect x="614" y="114" width="198" height="36" rx="8" fill="#2d5779"/>
+    <text x="713" y="138" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">2024 嵌入训练与力控</text>
+
+    <rect x="820" y="114" width="244" height="36" rx="8" fill="#2d5779"/>
+    <text x="942" y="138" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">2025—2026 认证与竞争</text>
+
+    <!-- Vertical Grid Dividers -->
+    <g stroke="#d7e2ec" stroke-width="1" stroke-dasharray="4 4">
+      <line x1="404" y1="158" x2="404" y2="824"/>
+      <line x1="610" y1="158" x2="610" y2="824"/>
+      <line x1="816" y1="158" x2="816" y2="824"/>
+    </g>
+
+    <!-- ROW 1: Predictive / Path Integral / Legged Force -->
+    <rect x="36" y="162" width="1028" height="122" rx="12" fill="#ffffff" stroke="#cddce8" stroke-width="1.4"/>
+    <rect x="36" y="162" width="150" height="122" rx="12" fill="#edf4fc" stroke="#cddce8" stroke-width="1.4"/>
+    <text x="111" y="210" text-anchor="middle" font-size="17" font-weight="700">脉络一</text>
+    <text x="111" y="234" text-anchor="middle" font-size="15" fill="#39516b">预测控制、路径</text>
+    <text x="111" y="256" text-anchor="middle" font-size="15" fill="#39516b">积分与足式力控</text>
+
+    <rect x="204" y="172" width="188" height="46" rx="8" fill="#e4f3ef" stroke="#1f7a6b" stroke-width="1.6"/>
+    <text x="298" y="193" text-anchor="middle" font-size="14" font-weight="700">L1-NMPC [R05]</text>
+    <text x="298" y="211" text-anchor="middle" font-size="12" fill="#39516b">RA-L 2022 · 70 km/h 实飞</text>
+
+    <rect x="204" y="226" width="188" height="46" rx="8" fill="#e4f3ef" stroke="#1f7a6b" stroke-width="1.6"/>
+    <text x="298" y="247" text-anchor="middle" font-size="14" font-weight="700">L1Quad [R02]</text>
+    <text x="298" y="265" text-anchor="middle" font-size="12" fill="#39516b">ICRA 22 / TCST 25 · 开源</text>
+
+    <rect x="416" y="198" width="182" height="50" rx="8" fill="#e4f3ef" stroke="#1f7a6b" stroke-width="1.6"/>
+    <text x="507" y="220" text-anchor="middle" font-size="14" font-weight="700">L1-KNODE-MPC [R06]</text>
+    <text x="507" y="239" text-anchor="middle" font-size="12" fill="#39516b">IROS 2023 · 模型层融合</text>
+
+    <rect x="622" y="172" width="182" height="46" rx="8" fill="#e4f3ef" stroke="#1f7a6b" stroke-width="1.6"/>
+    <text x="713" y="193" text-anchor="middle" font-size="14" font-weight="700">足式 L1 力控 [R08]</text>
+    <text x="713" y="211" text-anchor="middle" font-size="12" fill="#39516b">T-RO 2024 · A1 载重实机</text>
+
+    <rect x="622" y="226" width="182" height="46" rx="8" fill="#e8f1fb" stroke="#2d5779" stroke-width="1.6"/>
+    <text x="713" y="247" text-anchor="middle" font-size="14" font-weight="700">UC-MPC [R09]</text>
+    <text x="713" y="265" text-anchor="middle" font-size="12" fill="#39516b">ACC 2024 · 管径紧缩约束</text>
+
+    <rect x="828" y="172" width="228" height="46" rx="8" fill="#f5f1fc" stroke="#6b56b0" stroke-width="1.6" stroke-dasharray="6 3"/>
+    <text x="942" y="193" text-anchor="middle" font-size="14" font-weight="700">L1 KNODE-DW [R07]</text>
+    <text x="942" y="211" text-anchor="middle" font-size="12" fill="#39516b">arXiv 2025 · 紧密编队实飞</text>
+
+    <rect x="828" y="226" width="228" height="46" rx="8" fill="#f5f1fc" stroke="#6b56b0" stroke-width="1.6" stroke-dasharray="6 3"/>
+    <text x="942" y="247" text-anchor="middle" font-size="14" font-weight="700">L1-MPPI [R10]</text>
+    <text x="942" y="265" text-anchor="middle" font-size="12" fill="#39516b">arXiv 2026 · 100 Hz 实飞解耦</text>
+
+    <!-- ROW 2: RL & Imitation Learning -->
+    <rect x="36" y="294" width="1028" height="122" rx="12" fill="#ffffff" stroke="#cddce8" stroke-width="1.4"/>
+    <rect x="36" y="294" width="150" height="122" rx="12" fill="#edf4fc" stroke="#cddce8" stroke-width="1.4"/>
+    <text x="111" y="342" text-anchor="middle" font-size="17" font-weight="700">脉络二</text>
+    <text x="111" y="366" text-anchor="middle" font-size="15" fill="#39516b">强化学习、策略</text>
+    <text x="111" y="388" text-anchor="middle" font-size="15" fill="#39516b">条件与模仿学习</text>
+
+    <rect x="204" y="330" width="188" height="50" rx="8" fill="#e4f3ef" stroke="#1f7a6b" stroke-width="1.6"/>
+    <text x="298" y="352" text-anchor="middle" font-size="14" font-weight="700">L1-RL [R11]</text>
+    <text x="298" y="371" text-anchor="middle" font-size="12" fill="#39516b">RA-L 2022 · 外挂策略鲁棒化</text>
+
+    <rect x="416" y="330" width="182" height="50" rx="8" fill="#e4f3ef" stroke="#1f7a6b" stroke-width="1.6"/>
+    <text x="507" y="352" text-anchor="middle" font-size="14" font-weight="700">DATT [R12]</text>
+    <text x="507" y="371" text-anchor="middle" font-size="12" fill="#39516b">CoRL 2023 · RL + L1 估计器</text>
+
+    <rect x="622" y="330" width="182" height="50" rx="8" fill="#e8f1fb" stroke="#2d5779" stroke-width="1.6"/>
+    <text x="713" y="352" text-anchor="middle" font-size="14" font-weight="700">L1-MBRL [R13]</text>
+    <text x="713" y="371" text-anchor="middle" font-size="12" fill="#39516b">ICLR 2024 · MuJoCo 嵌入</text>
+
+    <rect x="828" y="304" width="228" height="46" rx="8" fill="#e4f3ef" stroke="#1f7a6b" stroke-width="1.6"/>
+    <text x="942" y="325" text-anchor="middle" font-size="14" font-weight="700">Flying Hand [R14]</text>
+    <text x="942" y="343" text-anchor="middle" font-size="12" fill="#39516b">RSS 2025 · 空中操作双环 L1</text>
+
+    <rect x="828" y="358" width="228" height="46" rx="8" fill="#f5f1fc" stroke="#6b56b0" stroke-width="1.6" stroke-dasharray="6 3"/>
+    <text x="942" y="379" text-anchor="middle" font-size="14" font-weight="700">DRIP [R15]</text>
+    <text x="942" y="397" text-anchor="middle" font-size="12" fill="#39516b">arXiv 25 / AIAA 26 · 分层 IL</text>
+
+    <!-- ROW 3: GP / NN / Safe Simultaneous Learning & Land-Air -->
+    <rect x="36" y="426" width="1028" height="122" rx="12" fill="#ffffff" stroke="#cddce8" stroke-width="1.4"/>
+    <rect x="36" y="426" width="150" height="122" rx="12" fill="#edf4fc" stroke="#cddce8" stroke-width="1.4"/>
+    <text x="111" y="474" text-anchor="middle" font-size="17" font-weight="700">脉络三</text>
+    <text x="111" y="498" text-anchor="middle" font-size="15" fill="#39516b">GP、神经网络</text>
+    <text x="111" y="520" text-anchor="middle" font-size="15" fill="#39516b">与安全同步学习</text>
+
+    <rect x="204" y="434" width="188" height="34" rx="7" fill="#e8f1fb" stroke="#2d5779" stroke-width="1.5"/>
+    <text x="298" y="456" text-anchor="middle" font-size="12" font-weight="700">CL1-GP [R16] · L4DC 21</text>
+
+    <rect x="204" y="472" width="188" height="34" rx="7" fill="#e8f1fb" stroke="#2d5779" stroke-width="1.5"/>
+    <text x="298" y="494" text-anchor="middle" font-size="12" font-weight="700">Robust-CCM [R17] · RA-L 22</text>
+
+    <rect x="204" y="510" width="188" height="32" rx="7" fill="#e8f1fb" stroke="#2d5779" stroke-width="1.5"/>
+    <text x="298" y="531" text-anchor="middle" font-size="12" font-weight="700">Learn-to-Fly [R19] · JGCD 22</text>
+
+    <rect x="416" y="462" width="182" height="50" rx="8" fill="#e8f1fb" stroke="#2d5779" stroke-width="1.6"/>
+    <text x="507" y="484" text-anchor="middle" font-size="14" font-weight="700">MIT 综述 [R03]</text>
+    <text x="507" y="503" text-anchor="middle" font-size="12" fill="#39516b">Annu. Rev. 23 · 自适应×RL</text>
+
+    <rect x="622" y="436" width="182" height="46" rx="8" fill="#f5f1fc" stroke="#6b56b0" stroke-width="1.6" stroke-dasharray="6 3"/>
+    <text x="713" y="457" text-anchor="middle" font-size="14" font-weight="700">Neural-L1 [R18]</text>
+    <text x="713" y="475" text-anchor="middle" font-size="12" fill="#39516b">arXiv 2024 · F1TENTH 实车</text>
+
+    <rect x="622" y="490" width="182" height="46" rx="8" fill="#e4f3ef" stroke="#1f7a6b" stroke-width="1.6"/>
+    <text x="713" y="511" text-anchor="middle" font-size="14" font-weight="700">陆空 L1 起飞 [R34]</text>
+    <text x="713" y="529" text-anchor="middle" font-size="12" fill="#39516b">TVT 2024 · 非结构地形实机</text>
+
+    <rect x="828" y="462" width="228" height="50" rx="8" fill="#f7f9fc" stroke="#cddce8" stroke-width="1.4" stroke-dasharray="5 3"/>
+    <text x="942" y="484" text-anchor="middle" font-size="13" font-weight="700" fill="#4d6680">开放空白：部分可观视觉 +</text>
+    <text x="942" y="503" text-anchor="middle" font-size="12" fill="#4d6680">神经网络在线学习瞬态边界</text>
+
+    <!-- ROW 4: Safety Constraints & Distributionally Robust Certification -->
+    <rect x="36" y="558" width="1028" height="122" rx="12" fill="#ffffff" stroke="#cddce8" stroke-width="1.4"/>
+    <rect x="36" y="558" width="150" height="122" rx="12" fill="#edf4fc" stroke="#cddce8" stroke-width="1.4"/>
+    <text x="111" y="606" text-anchor="middle" font-size="17" font-weight="700">脉络四</text>
+    <text x="111" y="630" text-anchor="middle" font-size="15" fill="#39516b">安全约束与分布</text>
+    <text x="111" y="652" text-anchor="middle" font-size="15" fill="#39516b">鲁棒认证前沿</text>
+
+    <rect x="204" y="594" width="188" height="50" rx="8" fill="#e8f1fb" stroke="#2d5779" stroke-width="1.6"/>
+    <text x="298" y="616" text-anchor="middle" font-size="14" font-weight="700">L1-CBF [R20]</text>
+    <text x="298" y="635" text-anchor="middle" font-size="12" fill="#39516b">ACC 2022 · 双足仿真约束</text>
+
+    <rect x="416" y="568" width="182" height="46" rx="8" fill="#e8f1fb" stroke="#2d5779" stroke-width="1.6"/>
+    <text x="507" y="589" text-anchor="middle" font-size="14" font-weight="700">BaS-L1 [R22]</text>
+    <text x="507" y="607" text-anchor="middle" font-size="12" fill="#39516b">AIAA 2023 · 障碍状态增广</text>
+
+    <rect x="416" y="622" width="182" height="46" rx="8" fill="#e8f1fb" stroke="#2d5779" stroke-width="1.6"/>
+    <text x="507" y="643" text-anchor="middle" font-size="14" font-weight="700">Verse-L1 [R23]</text>
+    <text x="507" y="661" text-anchor="middle" font-size="12" fill="#39516b">ICCPS 23 WiP · 18维可达性</text>
+
+    <rect x="622" y="594" width="182" height="50" rx="8" fill="#e8f1fb" stroke="#2d5779" stroke-width="1.6"/>
+    <text x="713" y="616" text-anchor="middle" font-size="14" font-weight="700">L1 + 参考调节器 [R21]</text>
+    <text x="713" y="635" text-anchor="middle" font-size="12" fill="#39516b">TAC 2024 · 状态依赖约束</text>
+
+    <rect x="828" y="568" width="228" height="46" rx="8" fill="#f5f1fc" stroke="#6b56b0" stroke-width="1.6" stroke-dasharray="6 3"/>
+    <text x="942" y="589" text-anchor="middle" font-size="14" font-weight="700">L1-DRAC / DRP [R24,R25]</text>
+    <text x="942" y="607" text-anchor="middle" font-size="12" fill="#39516b">arXiv 25–26 · Wasserstein 管</text>
+
+    <rect x="828" y="622" width="228" height="46" rx="8" fill="#f5f1fc" stroke="#6b56b0" stroke-width="1.6" stroke-dasharray="6 3"/>
+    <text x="942" y="643" text-anchor="middle" font-size="14" font-weight="700">DR-Adaptive iCS [R26]</text>
+    <text x="942" y="661" text-anchor="middle" font-size="12" fill="#39516b">arXiv 2026 · 航天避障仿真</text>
+
+    <!-- ROW 5: Autotuning & Competing Pure-Learning Baselines -->
+    <rect x="36" y="690" width="1028" height="134" rx="12" fill="#ffffff" stroke="#cddce8" stroke-width="1.4"/>
+    <rect x="36" y="690" width="150" height="134" rx="12" fill="#fff5eb" stroke="#e4bc9a" stroke-width="1.4"/>
+    <text x="111" y="742" text-anchor="middle" font-size="17" font-weight="700">脉络五与对照</text>
+    <text x="111" y="766" text-anchor="middle" font-size="15" fill="#6e3d19">自动调参、基准</text>
+    <text x="111" y="788" text-anchor="middle" font-size="15" fill="#6e3d19">与纯学习竞争</text>
+
+    <rect x="204" y="702" width="188" height="50" rx="8" fill="#fff2e6" stroke="#c86528" stroke-width="1.6"/>
+    <text x="298" y="724" text-anchor="middle" font-size="14" font-weight="700">Neural-Fly [R32]</text>
+    <text x="298" y="743" text-anchor="middle" font-size="12" fill="#6e3d19">Sci. Robot. 22 · 复合自适应</text>
+
+    <rect x="204" y="762" width="188" height="48" rx="8" fill="#e4f3ef" stroke="#1f7a6b" stroke-width="1.6"/>
+    <text x="298" y="783" text-anchor="middle" font-size="14" font-weight="700">SafeOpt-PSO [R28]</text>
+    <text x="298" y="801" text-anchor="middle" font-size="12" fill="#39516b">IFAC 17 源头 · 安全 BO 调参</text>
+
+    <rect x="416" y="732" width="182" height="50" rx="8" fill="#e8f1fb" stroke="#2d5779" stroke-width="1.6"/>
+    <text x="507" y="754" text-anchor="middle" font-size="14" font-weight="700">DiffTune+ [R27]</text>
+    <text x="507" y="773" text-anchor="middle" font-size="12" fill="#39516b">L4DC 2023 · 免学习率调参</text>
+
+    <rect x="622" y="702" width="182" height="50" rx="8" fill="#e4f3ef" stroke="#1f7a6b" stroke-width="1.6"/>
+    <text x="713" y="724" text-anchor="middle" font-size="14" font-weight="700">DiffTune / MPC [R27]</text>
+    <text x="713" y="743" text-anchor="middle" font-size="12" fill="#39516b">T-RO / RA-L 24 · L1 去偏</text>
+
+    <rect x="622" y="762" width="182" height="48" rx="8" fill="#fff2e6" stroke="#c86528" stroke-width="1.6"/>
+    <text x="713" y="783" text-anchor="middle" font-size="14" font-weight="700">OCCAM [R30]</text>
+    <text x="713" y="801" text-anchor="middle" font-size="12" fill="#6e3d19">CoRL 2024 · 元学习在线调参</text>
+
+    <rect x="828" y="698" width="228" height="36" rx="7" fill="#fff2e6" stroke="#c86528" stroke-width="1.5"/>
+    <text x="942" y="721" text-anchor="middle" font-size="13" font-weight="700">ExtremeAdapt [R31] · T-RO 25</text>
+
+    <rect x="828" y="740" width="228" height="36" rx="7" fill="#fff2e6" stroke="#c86528" stroke-width="1.5"/>
+    <text x="942" y="763" text-anchor="middle" font-size="12" font-weight="700">Learning on the Fly [R29] · RA-L 26</text>
+
+    <rect x="828" y="782" width="228" height="34" rx="7" fill="#f5f1fc" stroke="#6b56b0" stroke-width="1.5" stroke-dasharray="6 3"/>
+    <text x="942" y="804" text-anchor="middle" font-size="12" font-weight="700">AdaptiveQuadBench [R33] · 基准</text>
+  </g>
+</svg>

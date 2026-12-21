@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="670" viewBox="0 0 1080 670" role="img" aria-labelledby="title desc">
+  <title id="title">多环控制解耦机制与 L1 融合和纯学习适应的适用边界</title>
+  <desc id="desc">左侧面板展示上层预测优化器（MPPI 或 MPC）与底层 L1 自适应控制级联时的控制量冲突问题，以及 L1-MPPI 通过从实测单桨推力中显式减去 L1 补偿量的解耦回路；右侧面板从四个工程维度定性比较 L1 自适应融合路线与纯学习在线适应路线的优势与短板。</desc>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path fill="#2d5779" d="M0 0L10 5L0 10Z"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path fill="#ba492f" d="M0 0L10 5L0 10Z"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path fill="#1f7a6b" d="M0 0L10 5L0 10Z"/>
+    </marker>
+  </defs>
+
+  <rect width="1080" height="670" rx="20" fill="#f7f9fc"/>
+
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#173553">
+    <text x="38" y="50" font-size="29" font-weight="700">工程落地两道关：多环控制解耦 vs. L1 与纯学习分工</text>
+
+    <!-- LEFT PANEL: Multi-loop Decoupling -->
+    <rect x="36" y="76" width="500" height="558" rx="16" fill="#ffffff" stroke="#cddce8" stroke-width="1.5"/>
+    <text x="60" y="114" font-size="21" font-weight="700" fill="#173553">A. 级联多环为何“打架”及如何解耦</text>
+    <text x="60" y="139" font-size="14" fill="#4d6680">依据 L1-MPPI [R10] 式 (25) 与 DiffTune [R27] 实机去偏机制整理</text>
+
+    <!-- Conflict Scenario Box -->
+    <rect x="58" y="158" width="456" height="184" rx="12" fill="#fff6f4" stroke="#e8b8ad" stroke-width="1.6"/>
+    <text x="76" y="186" font-size="17" font-weight="700" fill="#a23e28">直接串联陷阱（未剥离 L1 补偿量）</text>
+
+    <rect x="76" y="204" width="148" height="58" rx="8" fill="#ffffff" stroke="#d9a598" stroke-width="1.4"/>
+    <text x="150" y="230" text-anchor="middle" font-size="15" font-weight="700">上层 MPPI / MPC</text>
+    <text x="150" y="250" text-anchor="middle" font-size="13" fill="#5c403a">按名义模型前向推演</text>
+
+    <rect x="288" y="204" width="206" height="58" rx="8" fill="#ffffff" stroke="#d9a598" stroke-width="1.4"/>
+    <text x="391" y="230" text-anchor="middle" font-size="15" font-weight="700">实测电机转速 → 总推力</text>
+    <text x="391" y="250" text-anchor="middle" font-size="13" fill="#a23e28">F_Ω 已混入上一拍 F_L1</text>
+
+    <path d="M224 226H282" fill="none" stroke="#2d5779" stroke-width="2.4" marker-end="url(#arr-b)"/>
+    <path d="M391 262V294H150V268" fill="none" stroke="#ba492f" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arr-r)"/>
+    <rect x="176" y="280" width="192" height="24" rx="5" fill="#fff6f4"/>
+    <text x="272" y="297" text-anchor="middle" font-size="13" font-weight="700" fill="#a23e28">误判电机状态 → 两环相互抵消</text>
+    <text x="76" y="329" font-size="13" fill="#6b4b43">同理：实飞调参若不消去未建模扰动，名义雅可比梯度将被系统性带偏</text>
+
+    <!-- Decoupled Solution Box -->
+    <rect x="58" y="362" width="456" height="250" rx="12" fill="#f1faf7" stroke="#9cd0c4" stroke-width="1.6"/>
+    <text x="76" y="390" font-size="17" font-weight="700" fill="#15574c">显式解耦方案（分离两环物理职责）</text>
+
+    <rect x="76" y="408" width="178" height="62" rx="8" fill="#ffffff" stroke="#9cd0c4" stroke-width="1.4"/>
+    <text x="165" y="434" text-anchor="middle" font-size="15" font-weight="700">1. L1-MPPI 推力剥离</text>
+    <text x="165" y="456" text-anchor="middle" font-size="13" fill="#15574c">Fr = FΩ − FL1 / nmot</text>
+
+    <rect x="278" y="408" width="218" height="62" rx="8" fill="#ffffff" stroke="#9cd0c4" stroke-width="1.4"/>
+    <text x="387" y="434" text-anchor="middle" font-size="15" font-weight="700">2. MPPI 仅规划名义增量</text>
+    <text x="387" y="456" text-anchor="middle" font-size="13" fill="#39516b">前向采样与真实飞控动态一致</text>
+
+    <path d="M254 439H272" fill="none" stroke="#1f7a6b" stroke-width="2.5" marker-end="url(#arr-g)"/>
+
+    <rect x="76" y="488" width="420" height="108" rx="8" fill="#ffffff" stroke="#b6d9d0" stroke-width="1.4"/>
+    <text x="92" y="514" font-size="15" font-weight="700" fill="#173553">三条跨论文通用的离散接口检查清单</text>
+    <text x="92" y="538" font-size="13.5" fill="#39516b">• 频率对齐：L1 高频运行（如 400 Hz），上层 50–100 Hz</text>
+    <text x="92" y="561" font-size="13.5" fill="#39516b">• 控制量归账：预测模型与梯度传播须明示是否计入 u_ad</text>
+    <text x="92" y="584" font-size="13.5" fill="#39516b">• 饱和保护：叠加补偿后须防执行器限幅诱发预测失真</text>
+
+    <!-- RIGHT PANEL: L1 Fusion vs Pure Learning Boundary Matrix -->
+    <rect x="556" y="76" width="488" height="558" rx="16" fill="#ffffff" stroke="#cddce8" stroke-width="1.5"/>
+    <text x="580" y="114" font-size="21" font-weight="700" fill="#173553">B. L1 融合 vs. 纯学习在线适应边界</text>
+    <text x="580" y="139" font-size="14" fill="#4d6680">定性能力边界对照（非同协议量化排名，须区分仿真与实机）</text>
+
+    <!-- Subheaders -->
+    <rect x="578" y="158" width="216" height="32" rx="7" fill="#e4f3ef"/>
+    <text x="686" y="179" text-anchor="middle" font-size="14" font-weight="700" fill="#15574c">L1 自适应融合路线</text>
+    <rect x="806" y="158" width="216" height="32" rx="7" fill="#fff2e6"/>
+    <text x="914" y="179" text-anchor="middle" font-size="14" font-weight="700" fill="#9c4814">纯学习在线适应路线</text>
+
+    <!-- Dimension 1 -->
+    <text x="580" y="218" font-size="15" font-weight="700" fill="#173553">1. 零样本瞬态安全与误差上界</text>
+    <rect x="578" y="228" width="216" height="50" rx="8" fill="#f3fbf8" stroke="#9cd0c4" stroke-width="1.3"/>
+    <text x="590" y="249" font-size="13" font-weight="700" fill="#15574c">强：先验 L∞ / Wasserstein 界</text>
+    <text x="590" y="268" font-size="12" fill="#39516b">适配安全认证与航空规范</text>
+    <rect x="806" y="228" width="216" height="50" rx="8" fill="#fffaf5" stroke="#ebd0b8" stroke-width="1.3"/>
+    <text x="818" y="249" font-size="13" font-weight="700" fill="#9c4814">弱：缺乏严格先验瞬态证明</text>
+    <text x="818" y="268" font-size="12" fill="#39516b">更新窗口内依赖试错与启发保护</text>
+
+    <!-- Dimension 2 -->
+    <text x="580" y="304" font-size="15" font-weight="700" fill="#173553">2. 感知输入与全状态估计依赖</text>
+    <rect x="578" y="314" width="216" height="50" rx="8" fill="#fffaf5" stroke="#ebd0b8" stroke-width="1.3"/>
+    <text x="590" y="335" font-size="13" font-weight="700" fill="#9c4814">高：强依赖精确全状态反馈</text>
+    <text x="590" y="354" font-size="12" fill="#39516b">多数实机依赖 Vicon / VIO 融合</text>
+    <rect x="806" y="314" width="216" height="50" rx="8" fill="#f3fbf8" stroke="#9cd0c4" stroke-width="1.3"/>
+    <text x="818" y="335" font-size="13" font-weight="700" fill="#15574c">灵活：可接入视觉特征 / 历史</text>
+    <text x="818" y="354" font-size="12" fill="#39516b">LotF 仿真验证无显式状态估计</text>
+
+    <!-- Dimension 3 -->
+    <text x="580" y="390" font-size="15" font-weight="700" fill="#173553">3. 跨量级硬件差异与强非线性</text>
+    <rect x="578" y="400" width="216" height="50" rx="8" fill="#f7f9fc" stroke="#cddce8" stroke-width="1.3"/>
+    <text x="590" y="421" font-size="13" font-weight="700" fill="#2d5779">中：受带宽与名义模型范围限制</text>
+    <text x="590" y="440" font-size="12" fill="#39516b">极端参数失配下纯外挂易退化</text>
+    <rect x="806" y="400" width="216" height="50" rx="8" fill="#f3fbf8" stroke="#9cd0c4" stroke-width="1.3"/>
+    <text x="818" y="421" font-size="13" font-weight="700" fill="#15574c">强：隐变量 / 元学习跨构型泛化</text>
+    <text x="818" y="440" font-size="12" fill="#39516b">ExtremeAdapt 跨 3.7 倍质量实飞</text>
+
+    <!-- Dimension 4 -->
+    <text x="580" y="476" font-size="15" font-weight="700" fill="#173553">4. 机载部署算力与通信条件</text>
+    <rect x="578" y="486" width="216" height="50" rx="8" fill="#f3fbf8" stroke="#9cd0c4" stroke-width="1.3"/>
+    <text x="590" y="507" font-size="13" font-weight="700" fill="#15574c">轻：可在 Pixhawk 400 Hz 运行</text>
+    <text x="590" y="526" font-size="12" fill="#39516b">L1Quad / L1-MPPI 均已机载实时</text>
+    <rect x="806" y="486" width="216" height="50" rx="8" fill="#f7f9fc" stroke="#cddce8" stroke-width="1.3"/>
+    <text x="818" y="507" font-size="13" font-weight="700" fill="#2d5779">分化：推理轻量，在线训练偏重</text>
+    <text x="818" y="526" font-size="12" fill="#39516b">LotF 实飞仍需机外工作站 5 s 更新</text>
+
+    <!-- Bottom Synthesis Note -->
+    <rect x="578" y="556" width="444" height="56" rx="8" fill="#eef4fb" stroke="#9ec0e2" stroke-width="1.3"/>
+    <text x="592" y="579" font-size="13.5" font-weight="700" fill="#173553">互补共识：学习负责可泛化的非线性与前瞻策略；</text>
+    <text x="592" y="600" font-size="13.5" fill="#39516b">L1 负责高频扰动兜底、解析残差估计与安全管径认证。</text>
+  </g>
+</svg>

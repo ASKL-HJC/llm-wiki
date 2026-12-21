@@ -42,7 +42,9 @@
       "wiki/topics/T-0003.md",
       "wiki/comparisons/M-0003.md",
       "wiki/topics/T-0004.md",
-      "wiki/comparisons/M-0004.md"
+      "wiki/comparisons/M-0004.md",
+      "wiki/topics/T-0005.md",
+      "wiki/comparisons/M-0005.md"
     ],
     "asset_allowlist": [
       "reading/S-0001/assets/chart-1.svg",
@@ -58,7 +60,10 @@
       "wiki/topics/assets/T-0003/T-0003-research-map.svg",
       "wiki/topics/assets/T-0004/T-0004-gradient-paths.svg",
       "wiki/topics/assets/T-0004/T-0004-action-interfaces.svg",
-      "wiki/topics/assets/T-0004/T-0004-gradient-failure.svg"
+      "wiki/topics/assets/T-0004/T-0004-gradient-failure.svg",
+      "wiki/topics/assets/T-0005/T-0005-coupling-architectures.svg",
+      "wiki/topics/assets/T-0005/T-0005-research-map.svg",
+      "wiki/topics/assets/T-0005/T-0005-decoupling-and-boundaries.svg"
     ],
     "input_policy": "只装配登记且 publish_web 为 true 的白名单页面和附件；独立目录构建",
     "visibility": "public",
@@ -68,7 +73,8 @@
     "base_url": "https://askl-hjc.github.io/llm-wiki/",
     "authorization_2026_12_04": "用户要求新增机器人 locomotion 深度研究专题并发布到 Pages 与飞书；本次扩展 T-0003、M-0003 和配套研究地图，复用现有目标。原始 PDF、来源存档和私有路径不公开。",
     "authorization": "2026-12-01 当前阶段可以用公开 Pages；范围为现有知识库页面与登记附件；2026-12-02 用户要求将本次精读增量发布到 Pages，新增该补充页及专题导航入口，原始会话不在本次发布范围；2026-12-02 按用户纠正取消独立补充页，四篇分别编目并将相关内容直接融入 T-0001，公开对应论文页和阅读副本；2026-12-03 用户授权发布 T-0002 专题、M-0002 文献证据及配套控制图到 Pages，并同步到现有飞书知识库",
-    "authorization_2026_12_18": "User requested publication of local topic 04 to Pages and the existing Feishu knowledge base: T-0004, M-0004, the gradient-paths figure, and related navigation. Researcher review remains pending. Raw sources and private paths remain excluded."
+    "authorization_2026_12_18": "User requested publication of local topic 04 to Pages and the existing Feishu knowledge base: T-0004, M-0004, the gradient-paths figure, and related navigation. Researcher review remains pending. Raw sources and private paths remain excluded.",
+    "authorization_2026_12_21": "User requested editing, supplementing, correcting, and publishing a new topic derived from the shared Gemini Deep Research report on L1 adaptive control and learning: T-0005, M-0005, three topic SVGs, and related navigation to Pages and the existing Feishu knowledge base. Researcher review remains pending. Raw Gemini archive and local PDF paths remain excluded."
   },
   "feishu": {
     "enabled": false,
@@ -121,7 +127,9 @@
       "M-0003",
       "T-0003",
       "M-0004",
-      "T-0004"
+      "T-0004",
+      "M-0005",
+      "T-0005"
     ],
     "feishu_asset_allowlist": [
       "inbox/g1-inputs/assets/tan-technical-flow.svg",
@@ -135,9 +143,12 @@
       "wiki/topics/assets/T-0003/T-0003-research-map.svg",
       "wiki/topics/assets/T-0004/T-0004-gradient-paths.svg",
       "wiki/topics/assets/T-0004/T-0004-action-interfaces.svg",
-      "wiki/topics/assets/T-0004/T-0004-gradient-failure.svg"
+      "wiki/topics/assets/T-0004/T-0004-gradient-failure.svg",
+      "wiki/topics/assets/T-0005/T-0005-coupling-architectures.svg",
+      "wiki/topics/assets/T-0005/T-0005-research-map.svg",
+      "wiki/topics/assets/T-0005/T-0005-decoupling-and-boundaries.svg"
     ],
-    "scope": "G3 existing DEV knowledge base; four original pages plus T-0002 and M-0002 authorized on 2026-12-03; T-0003 and M-0003 authorized on 2026-12-04; homepage, four category indexes and maintenance archive authorized on 2026-12-09; G3/G5 fixtures remain independent under maintenance; T-0004, M-0004, gradient-paths figure and related navigation authorized on 2026-12-18",
+    "scope": "G3 existing DEV knowledge base; four original pages plus T-0002 and M-0002 authorized on 2026-12-03; T-0003 and M-0003 authorized on 2026-12-04; homepage, four category indexes and maintenance archive authorized on 2026-12-09; G3/G5 fixtures remain independent under maintenance; T-0004, M-0004, gradient-paths figure and related navigation authorized on 2026-12-18; T-0005, M-0005, three T-0005 figures and related navigation authorized on 2026-12-21",
     "visibility": "inherit_existing_private_space",
     "out_of_scope_paper_links": "DOI/arXiv source URLs; retain paper IDs; no extra paper pages published"
   },
