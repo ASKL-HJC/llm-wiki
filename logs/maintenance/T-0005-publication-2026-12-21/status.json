@@ -1,0 +1,113 @@
+{
+  "content_commit": "bffb3a7a018ee542b03729ba20279f0ed8ebc01a",
+  "initial_commit": "69dc7f714c84a693c654c58d5b32ed6a9c773bdd",
+  "pages": {
+    "workflow": "https://github.com/ASKL-HJC/llm-wiki/actions/runs/50835606161",
+    "conclusion": "success",
+    "readback": [
+      {
+        "url": "https://askl-hjc.github.io/llm-wiki/topics/T-0005.html",
+        "status": 200,
+        "expected_content_present": true
+      },
+      {
+        "url": "https://askl-hjc.github.io/llm-wiki/comparisons/M-0005.html",
+        "status": 200,
+        "expected_content_present": true
+      },
+      {
+        "url": "https://askl-hjc.github.io/llm-wiki/topics/assets/T-0005/T-0005-coupling-architectures.svg",
+        "status": 200,
+        "expected_content_present": true
+      },
+      {
+        "url": "https://askl-hjc.github.io/llm-wiki/topics/assets/T-0005/T-0005-research-map.svg",
+        "status": 200,
+        "expected_content_present": true
+      },
+      {
+        "url": "https://askl-hjc.github.io/llm-wiki/topics/assets/T-0005/T-0005-decoupling-and-boundaries.svg",
+        "status": 200,
+        "expected_content_present": true
+      },
+      {
+        "url": "https://askl-hjc.github.io/llm-wiki/index.html",
+        "status": 200,
+        "expected_content_present": true
+      }
+    ]
+  },
+  "feishu": {
+    "status": "published_and_readback_verified",
+    "updated": 5,
+    "skipped": 0,
+    "conflicts": 0,
+    "failures": 0,
+    "run_receipt_local": "logs/g3/feishu/2026-12-21T15-35-31-585Z-run.json",
+    "pages": [
+      {
+        "page_id": "M-0005",
+        "status": "body_written_and_readback_verified",
+        "remote_revision": 5,
+        "formulas": 28,
+        "tables": 1,
+        "cells": 18,
+        "images": 0,
+        "links": 97,
+        "headings": 41,
+        "unresolved_anchors": []
+      },
+      {
+        "page_id": "T-0005",
+        "status": "body_written_and_readback_verified",
+        "remote_revision": 11,
+        "formulas": 59,
+        "tables": 8,
+        "cells": 306,
+        "images": 3,
+        "links": 250,
+        "headings": 29,
+        "unresolved_anchors": []
+      },
+      {
+        "page_id": "topics-index",
+        "status": "body_written_and_readback_verified",
+        "remote_revision": 7,
+        "formulas": 0,
+        "tables": 0,
+        "cells": 0,
+        "images": 0,
+        "links": 12,
+        "headings": 0,
+        "unresolved_anchors": []
+      },
+      {
+        "page_id": "comparisons-index",
+        "status": "body_written_and_readback_verified",
+        "remote_revision": 7,
+        "formulas": 0,
+        "tables": 0,
+        "cells": 0,
+        "images": 0,
+        "links": 7,
+        "headings": 0,
+        "unresolved_anchors": []
+      },
+      {
+        "page_id": "home",
+        "status": "body_written_and_readback_verified",
+        "remote_revision": 7,
+        "formulas": 0,
+        "tables": 1,
+        "cells": 18,
+        "images": 0,
+        "links": 18,
+        "headings": 3,
+        "unresolved_anchors": []
+      }
+    ],
+    "format_fix": "Converted step 3 after DATT Table 2 into bold paragraph heading to avoid unsupported ol start attribute in Feishu DocxXML."
+  },
+  "base": "not_in_requested_scope",
+  "researcher_review": "pending"
+}
